@@ -88,6 +88,15 @@
   }
   enhanceAbout();
   normalizeFooter();
+  // The desktop home owns its measured height. Do not walk its children
+  // again while Chrome's address bar changes height during a swipe.
+  if(r==='home'&&screen.querySelector(':scope > #ljpc-exact-html-home')){
+    if(screen.dataset.ljpcFinishMinHeight==='1'){
+      screen.style.removeProperty('min-height');
+      delete screen.dataset.ljpcFinishMinHeight;
+    }
+    return;
+  }
   // UEFA-style PC fixtures and standings have flow-sized layouts. Do not
   // expand their screen from old shell bounds: doing so leaves a huge empty
   // navy area after the compact table/footer in forced desktop browser mode.
@@ -138,7 +147,11 @@
   // used to schedule repeated layout writes on every generated navigation update.
   if(screen)new MutationObserver(schedule).observe(screen,{childList:true,subtree:false});
   window.addEventListener('hashchange',schedule);
-  window.addEventListener('resize',schedule);
+  let lastWidth=innerWidth;
+  window.addEventListener('resize',()=>{
+    if(route()==='home'&&lastWidth===innerWidth)return;
+    lastWidth=innerWidth;schedule();
+  });
   window.addEventListener('ljr:official-data',schedule);
   document.addEventListener('load',e=>{if(e.target?.id==='ljpc-exact-html-home')schedule()},true);
   schedule();setTimeout(schedule,700);setTimeout(schedule,2100);

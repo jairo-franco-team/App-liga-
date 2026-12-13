@@ -256,6 +256,11 @@ html.ljpc-embedded-home #root .ucl :is(a,button,img){-webkit-backdrop-filter:non
 html.ljpc-embedded-home #root .ucl img{transition:none!important;will-change:auto!important}
 html.ljpc-embedded-home #root .ucl a:hover img{transform:none!important}
 </style>
+<style id="ljpc-scroll-stability-v6">
+/* Avoid rendering effects across the entire long embedded PC document. */
+html.ljpc-embedded-home #root .ucl :is([data-name="moments grid container"],[data-name="video highlights grid"],[data-name="spotlight videos grid"]){overscroll-behavior-y:auto!important}
+html.ljpc-embedded-home #root .ucl :is([data-name="featured hero article card"],[data-name="highlighted articles sidebar"],[data-name="moments grid container"],[data-name="news row 1 container"],[data-name="news row 2 container"],[data-name="video highlights grid"],[data-name="spotlight videos grid"]){filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+</style>
 </head><body>
   <div id="root"><style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -1552,7 +1557,11 @@ window.addEventListener('message',e=>{
  setFixtures(e.data.fixtures);
 });
 window.addEventListener('load',()=>{notify({kind:'ready'});requestHeight()});
-window.addEventListener('resize',requestHeight);
+let lastPCLayoutWidth=window.innerWidth;
+window.addEventListener('resize',()=>{
+ if(lastPCLayoutWidth===window.innerWidth)return;
+ lastPCLayoutWidth=window.innerWidth;requestHeight();
+});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(requestHeight);
 if(window.ResizeObserver){
  const page=document.querySelector('#root .ucl[data-name="page layout container"]');
@@ -1607,7 +1616,11 @@ function setupRail(config){
  prev.addEventListener('click',()=>move(-1));
  next.addEventListener('click',()=>move(1));
  list.addEventListener('scroll',status,{passive:true});
- window.addEventListener('resize',status);
+ let lastRailWidth=window.innerWidth;
+ window.addEventListener('resize',()=>{
+  if(lastRailWidth===window.innerWidth)return;
+  lastRailWidth=window.innerWidth;status();
+ });
  // Ratón puede agarrar y arrastrar; táctil utiliza scroll horizontal nativo.
  let pointer=null;let draggedUntil=0;
  list.addEventListener('pointerdown',e=>{

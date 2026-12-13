@@ -365,7 +365,11 @@ document.addEventListener('scroll',e=>{
  if(e.target?.matches?.('#ljpc-unified-pc-header .ljpc-u-links'))positionOpenNavPanels();
 },true);
 window.addEventListener('hashchange',schedule);
-window.addEventListener('resize',()=>{schedule();positionOpenNavPanels()});
+let lastPCNavWidth=innerWidth;
+window.addEventListener('resize',()=>{
+ if(route()==='home'&&lastPCNavWidth===innerWidth)return;
+ lastPCNavWidth=innerWidth;schedule();positionOpenNavPanels();
+});
 window.addEventListener('ljr:official-data',()=>{refreshFixtures();schedule();});
 function boot(){
  schedule();
