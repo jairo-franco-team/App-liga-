@@ -30,11 +30,11 @@ test('trabajador PWA conserva push y prioriza datos frescos',()=>{
  assert.match(sw,/keys\.length-LIMIT/);
  new Script(sw);
 });
-function mockWorker(){
- const handlers={}, calls=[];
+function mockWorker({cacheHit=true}={}){
+ const handlers={}, calls=[], lookups=[];
  const cached={ok:true,fromCache:true};
  const caches={
-  match:async()=>cached,
+  match:async(request,options)=>{lookups.push({request,options});return cacheHit?cached:undefined},
   open:async()=>({
    put:async()=>{},keys:async()=>[],delete:async()=>true,addAll:async()=>{}
   }),
@@ -44,7 +44,7 @@ function mockWorker(){
  const self={location:{origin:'https://liga.example'},addEventListener:(t,cb)=>{handlers[t]=cb},skipWaiting:()=>{},clients:{claim:()=>{}}};
  const fetch=async(req,opts)=>{calls.push({req,opts});return {ok:true,headers:{get:()=> '5000'},clone(){return this}}};
  runInNewContext(sw,{self,caches,fetch,URL,Response:{error:()=>({error:true})},Promise});
- return {handlers,calls,cached};
+ return {handlers,calls,cached,lookups};
 }
 test('archivos versionados provienen de caché y no descargan una segunda vez',async()=>{
  const w=mockWorker();
@@ -56,6 +56,16 @@ test('archivos versionados provienen de caché y no descargan una segunda vez',a
  });
  assert.equal(await response,w.cached);
  assert.equal(w.calls.length,0);
+ assert.equal(w.lookups[0].options.cacheName,'liga-juventino-v20261213-v8-loadfix1');
+});
+test('nuevos recursos de la versión publicada no reutilizan caché HTTP antigua',async()=>{
+ const w=mockWorker({cacheHit:false});
+ let response;
+ w.handlers.fetch({request:{method:'GET',url:'https://liga.example/assets/index-new.css?release=20261213-v8-loadfix1',mode:'cors',headers:{has:()=>false}},respondWith:p=>{response=p},waitUntil:()=>{}});
+ assert.equal((await response).ok,true);
+ assert.equal(w.calls.length,1);
+ assert.equal(w.calls[0].opts.cache,'no-cache');
+ assert.equal(w.lookups[0].options.cacheName,'liga-juventino-v20261213-v8-loadfix1');
 });
 test('página principal y JSON de partidos no usan caché antigua',async()=>{
  const w=mockWorker();
