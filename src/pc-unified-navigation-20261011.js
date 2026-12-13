@@ -7,7 +7,7 @@ if(window.__LJPC_SHARED_SHELL_OCT11__)return;
 window.__LJPC_SHARED_SHELL_OCT11__=true;
 const NAV=[
  ['Partidos','pc-fixtures'],['Clasificación','pc-standings'],
- ['Liga TV','video'],['Sorteos','pc-draws'],['Simulador','pc-simulator'],['Gaming','gamingPortal'],
+ ['Liga TV','video'],['Sorteos','pc-draws'],['Gaming','gamingPortal'],
  ['Datos','pc-data'],['Más','pc-tools']
 ];
 const MENUS={
@@ -31,11 +31,12 @@ const MENUS={
   ['Comparar clubes','pc-team-compare'],
   ['Comparar jugadores','playerCompare'],
   ['Fase de clasificación','pc-standings'],
+  ['Simulador de resultados','pc-simulator'],
   ['Estadísticas históricas','history','history-link'],
   ['Performance Zone','safe-performance']
  ],
- Más:[['Equipos','teams'],['Noticias','news'],['Historia','historia','history-toggle'],
- ['Equipos históricos de la liga','equipos','history-child'],['Noticias históricas','noticias','history-child'],
+ Más:[['Historia','historia','history-toggle'],
+ ['Equipos','equipos','history-child'],['Noticias','noticias','history-child'],
  ['Historia de la liga','historia','history-child'],
  ['Temporadas','temporadas','history-child'],['Estadísticas históricas','estadisticas','history-child'],
  ['Vídeos','videos','history-child'],['Equipos históricos','historicos','history-child'],
