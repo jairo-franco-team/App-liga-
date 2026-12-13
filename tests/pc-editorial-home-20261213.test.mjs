@@ -66,3 +66,10 @@ test('Native PC home uses static scoped markup without cross-document scrolling'
  assert.ok(build.includes('withoutEnlargement:true'));
  assert.ok(build.includes("dist/pc-home-native.html"));
 });
+
+test('Optional damaged PC photographs cannot abort compilation',()=>{
+ const build=read('scripts/build-native-pc-home.mjs');
+ assert.match(build,/catch\(error\)\{[\s\S]*?unreadable\.push\(asset\)/);
+ assert.ok(build.includes('Local photo fallback:'));
+ assert.ok(build.includes('for(const [asset,dest] of converted)'));
+});

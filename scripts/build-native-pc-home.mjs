@@ -35,13 +35,29 @@ export async function buildNativePCHome(){
   .replace(/:root\b/g,':host');
  let optimized=markup;
  mkdirSync(resolve('dist/assets/pc-home'),{recursive:true});
- for(const [i,asset] of ['assets/moments/moments-original-a.png','assets/moments/moments-original-b.png','assets/home-players-user.png','deportiva-sur-partido.jpg','video-hero-reference.webp'].entries()){
+ const photoAssets=['assets/moments/moments-original-a.png','assets/moments/moments-original-b.png','assets/home-players-user.png','deportiva-sur-partido.jpg','video-hero-reference.webp'];
+ const converted=new Map(),unreadable=[];
+ for(const [i,asset] of photoAssets.entries()){
   const input=resolve('dist',asset);
-  if(!existsSync(input))continue;
+  if(!existsSync(input)){unreadable.push(asset);continue;}
   const dest='assets/pc-home/photo-'+i+'.webp';
-  await sharp(input).rotate().resize({width:1280,height:1280,fit:'inside',withoutEnlargement:true}).webp({quality:86}).toFile(resolve('dist',dest));
-  optimized=optimized.replaceAll('src="./'+asset+'"','src="./'+dest+'"');
+  try{
+   await sharp(input).rotate().resize({width:1280,height:1280,fit:'inside',withoutEnlargement:true}).webp({quality:86}).toFile(resolve('dist',dest));
+   converted.set(asset,dest);
+   console.log('[PC home] Photo ready: '+asset);
+  }catch(error){
+   // A damaged optional photo must not stop the deployment of the website.
+   // Substitute a verified local league photograph in the native PC home only.
+   unreadable.push(asset);
+   console.warn('[PC home] Unreadable photo: '+asset+' — '+error.message);
+  }
  }
+ const fallback=converted.get('deportiva-sur-partido.jpg')||converted.get('assets/home-players-user.png')||converted.values().next().value;
+ for(const asset of unreadable){
+  if(fallback){converted.set(asset,fallback);console.warn('[PC home] Local photo fallback: '+asset+' -> '+fallback);}
+  else console.warn('[PC home] No verified alternative photo; preserving original reference: '+asset);
+ }
+ for(const [asset,dest] of converted)optimized=optimized.replaceAll('src="./'+asset+'"','src="./'+dest+'"');
  const stable=':host{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;touch-action:auto!important;contain:none!important;}\n#root{display:contents} .ucl{height:auto!important;min-height:0!important;overflow:visible!important;} .ucl img{max-width:100%;} .ucl [data-name="hero and content section"]{overflow:visible!important;}';
  // Preserve the original controls without downloading the icon webfont.
  const icons='.ucl .ti{display:inline-block;font-style:normal;line-height:1}.ucl .ti-chevron-left::before{content:"‹"}.ucl .ti-chevron-right::before{content:"›"}.ucl .ti-chevron-down::before{content:"⌄"}.ucl .ti-player-play-filled::before{content:"▶"}.ucl .ti-user-circle::before{content:"●"}.ucl .ti-calendar-event::before{content:"▦"}.ucl .ti-brand-x::before{content:"X"}.ucl .ti-brand-facebook::before{content:"f"}.ucl .ti-brand-youtube::before{content:"▶"}.ucl .ti-brand-instagram::before{content:"◎"}.ucl .ti-brand-apple::before{content:"●"}.ucl .ti-brand-google-play::before{content:"▷"}';
