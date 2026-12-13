@@ -54,7 +54,7 @@ test('producción y demo tienen el mismo código, enlazado solo en avisos',()=>{
      assert.match(html,/v1212-notice-series-cancel\.css/);
    }else{
      // Vite agrupa los estilos en assets/index-*.css para la demo publicada.
-     const cssHref=html.match(/href="\.\/assets\/([^"]+\.css)"/)?.[1];
+     const cssHref=html.match(/href="\.\/assets\/(index-[A-Za-z0-9_-]+\.css)(?:\?[^"]*)?"/)?.[1];
      assert.ok(cssHref,'La demo debe cargar los estilos empaquetados');
      const bundled=read('demo/assets/'+cssHref);
      if(!existsSync(resolve(base,standalone)))assert.match(bundled,/data-v1212-cancel/);

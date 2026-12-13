@@ -24,7 +24,9 @@ test('Módulo de avisos recurrentes cargado sin romper el anterior',()=>{
  assert.match(demoHtml,/v1211-notice-recurrence\.js/);
  // Vite empaqueta las hojas CSS en demo/assets/index-*.css en lugar de
  // conservar la ruta original. Validar la referencia compilada, no el nombre antiguo.
- assert.match(demoHtml,/href="\.\/assets\/index-[A-Za-z0-9_-]+\.css"/);
+ const bundledCss=demoHtml.match(/href="\.\/assets\/(index-[A-Za-z0-9_-]+\.css)(?:\?[^"]*)?"/)?.[1];
+ assert.ok(bundledCss,"La demo enlaza el CSS empaquetado, incluso con versión de caché");
+ assert.ok(existsSync(resolve(root,"demo/assets",bundledCss)),"El CSS empaquetado debe existir");
  assert.match(read('src/v1211-notice-recurrence.css'),/\.v1211-recurrence/);
  assert.match(html,/v1211-notice-libs\.mjs/);
  const module=read('src/v1211-notice-libs.mjs');
