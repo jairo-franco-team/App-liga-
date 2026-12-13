@@ -1,6 +1,41 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
+  <script id="ljpc-v8-load-recovery">
+    (function(){
+      var mode=new URLSearchParams(location.search).get('mode')||'';
+      if(mode!=='desktop'&&(mode==='mobile'||mode==='apk'||innerWidth<1024))return;
+      var failures=[];
+      window.addEventListener('error',function(e){
+        var t=e.target;
+        if(t&&/^(SCRIPT|LINK)$/.test(t.tagName||'')){
+          var u=t.src||t.href||'';
+          try{if(new URL(u,location.href).origin===location.origin)failures.push(u);}catch(_){}
+        }
+      },true);
+      function check(){
+        var header=document.getElementById('ljpc-unified-pc-header');
+        var screen=document.getElementById('screen');
+        if(header&&screen&&screen.children.length)return;
+        if(document.getElementById('ljpc-load-recovery'))return;
+        var recovery=document.createElement('aside');
+        recovery.id='ljpc-load-recovery';
+        recovery.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0a1061;color:white;display:grid;place-content:center;padding:24px;font:16px/1.5 Arial,sans-serif;text-align:center';
+        var heading=document.createElement('strong');heading.textContent='Liga Juventino Rosas';
+        var message=document.createElement('p');message.textContent=failures.length?'No se pudieron cargar algunos archivos de la página.':'La página aún no pudo iniciar.';
+        var link=document.createElement('a');
+        var url=new URL('./pc-v8-loadfix1.html',location.href);url.searchParams.set('mode','desktop');url.searchParams.set('retry',Date.now());url.hash=location.hash||'#/home';
+        link.href=url.href;link.textContent='Volver a cargar Web PC';link.style.cssText='color:#43d9ff;padding:12px;border:1px solid #43d9ff;border-radius:8px;text-decoration:none';
+        recovery.append(heading,message,link);document.body.appendChild(recovery);
+        var observer=new MutationObserver(function(){
+          var h=document.getElementById('ljpc-unified-pc-header');var s=document.getElementById('screen');
+          if(h&&s&&s.children.length){recovery.remove();observer.disconnect();}
+        });observer.observe(document.body,{childList:true,subtree:true});
+      }
+      window.addEventListener('load',function(){setTimeout(check,5000)},{once:true});
+      setTimeout(check,18000);
+    })();
+  </script>
   <!-- PC: detectar escritorio antes del primer dibujo del encabezado móvil. -->
   <script id="ljpc-desktop-head-early">
     (function(){

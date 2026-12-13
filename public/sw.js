@@ -2,7 +2,7 @@
    PWA / Web Push: HTML y datos oficiales siempre intentan la red;
    solamente assets versionados (JS/CSS) usan cache-first.
    No intercepta endpoints API, peticiones privadas ni otros dominios. */
-const CACHE='liga-juventino-v20261105-rea-pc-v13';
+const CACHE='liga-juventino-v20261213-v8-loadfix1';
 const DATA_CACHE='liga-juventino-v20261105-official-offline';
 const CORE=['./','./index.html','./manifest.webmanifest','./brand-neon-header.svg','./profile-reference.svg'];
 const LIMIT=250,MAX_SIZE=750000;
@@ -14,13 +14,13 @@ self.addEventListener('install',event=>{
 });
 self.addEventListener('activate',event=>{
   event.waitUntil(caches.keys()
-    .then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k!==DATA_CACHE&&!k.startsWith('ljr-referee-offline-')).map(k=>caches.delete(k))))
+    .then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k!==DATA_CACHE&&k.startsWith('liga-juventino-v')&&!k.includes('official-offline')).map(k=>caches.delete(k))))
     .then(()=>self.clients.claim()));
 });
 function isAsset(url){
   // Las versiones ?v=... y las compilaciones con hash evitan CSS/JS antiguos.
   if(!/\.(?:js|css)$/i.test(url.pathname))return false;
-  return url.searchParams.has('v')||/\/assets\/[^/]+[-.][\w-]{8,}\.(?:js|css)$/i.test(url.pathname);
+  return url.searchParams.has('release')||url.searchParams.has('v')||/\/assets\/[^/]+[-.][\w-]{8,}\.(?:js|css)$/i.test(url.pathname);
 }
 function cacheable(response){
   if(!response||!response.ok||response.type==='opaque')return false;
@@ -50,7 +50,7 @@ self.addEventListener('fetch',event=>{
   // HTML, resultados, usuarios y demás JSON siguen frescos (red primero).
   if(request.mode==='navigate'){
     event.respondWith(fetch(request,{cache:'no-cache'})
-      .catch(()=>caches.match('./index.html').then(r=>r||Response.error())));
+      .catch(()=>caches.match(request).then(r=>r||caches.match('./index.html')).then(r=>r||Response.error())));
     return;
   }
   if(/\/data\/official-live\.json$/i.test(url.pathname)){
@@ -73,10 +73,11 @@ self.addEventListener('fetch',event=>{
   }
   if(isAsset(url)){
     event.respondWith((async()=>{
-      const cached=await caches.match(request);
+      const cache=await caches.open(CACHE);
+      const cached=await cache.match(request);
       if(cached)return cached;
       try{
-        const response=await fetch(request,{cache:'default'});
+        const response=await fetch(request,{cache:url.searchParams.has('release')?'no-cache':'default'});
         if(cacheable(response))event.waitUntil(saveAsset(request,response.clone()));
         return response;
       }catch(_){return Response.error()}

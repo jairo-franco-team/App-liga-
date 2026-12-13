@@ -136,14 +136,22 @@ function copyStaticReferences() {
       const indexBuilt = resolve('dist/index.html');
       if (existsSync(indexBuilt)) {
         let html = readFileSync(indexBuilt, 'utf8');
-        html = html.replace(/(src=["']\.\/src\/[^"'?]+\.js\?v=[^"']+)(["'])/g, '$1-rea20261105v13$2');
-        const swPurge = `<script id="ljpc-sw-cache-purge-20261105">(function(){try{if('caches'in window){caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('20261105-rea-pc-v13')<0)caches.delete(k);});});}if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}}catch(_){}})();</script>\n`;
+        // Each released HTML references a fresh, consistent set of local code.
+        // An older service worker cannot return a cached script for this URL.
+        const release='20261213-v8-loadfix1';
         if (!html.includes('v1166-meeting-officers.css')) {
-          html = html.replace('</head>', '  <link rel="stylesheet" href="./src/v1166-meeting-officers.css" />\n' + swPurge + '</head>');
-        } else {
-          html = html.replace('</head>', swPurge + '</head>');
+          html = html.replace('</head>', '  <link rel="stylesheet" href="./src/v1166-meeting-officers.css" />\n</head>');
         }
+        html = html.replace(/((?:src|href)=["'])(\.\/[^"'?#]+\.(?:js|mjs|css))((?:\?[^"']*)?)(["'])/gi,
+          (_,open,file,query,close)=>open+file+query+(query?'&':'?')+'release='+release+close);
+        html=html.replace('</head>','<meta name="ljr-release" content="'+release+'">\n</head>');
         writeFileSync(indexBuilt, html);
+        // A different path bypasses cached HTML from previous installations.
+        // The file remains in the same directory so all SPA routes/assets work.
+        writeFileSync(resolve('dist/pc-v8-loadfix1.html'),html);
+        for(const match of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']\.\/([^"'?#]+\.(?:js|mjs|css))(?:\?[^"']*)?["']/gi)){
+          if(!existsSync(resolve('dist',match[1])))throw new Error('Published code missing: '+match[1]);
+        }
       }
     },
   };

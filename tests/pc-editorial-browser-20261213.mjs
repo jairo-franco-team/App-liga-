@@ -79,4 +79,14 @@ try {
  await touch.waitForFunction(()=>window.scrollY>60,{},{timeout:5000});
  await touch.screenshot({path:'pc-audit/home-touch-scroll.png'});
  await touch.close();
+ // Match the portrait phone in the user's report: fresh recovery entry, real
+ // touchscreen UA and no existing browser cache.
+ const phone=await browser.newPage({viewport:{width:390,height:844},screen:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,userAgent:'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'});
+ await phone.goto('http://127.0.0.1:4173/App-liga-/pc-v8-loadfix1.html?mode=desktop#/home',{waitUntil:'domcontentloaded'});
+ await phone.locator('#ljpc-unified-pc-header').waitFor({state:'visible',timeout:30000});
+ await phone.locator('#ljpc-exact-html-home[data-pc-native-home="ready"] [data-name="story ring"]').first().waitFor({state:'visible',timeout:30000});
+ assert.equal(await phone.locator('#ljpc-load-recovery').count(),0,'Phone should not show a failed-load message');
+ assert.ok(await phone.evaluate(()=>getComputedStyle(document.querySelector('#ljpc-unified-pc-header')).backgroundColor!=='rgba(0, 0, 0, 0)'),'PC header has styles');
+ await phone.screenshot({path:'pc-audit/home-phone-loadfix.png'});
+ await phone.close();
 }finally{await browser?.close();server.kill()}

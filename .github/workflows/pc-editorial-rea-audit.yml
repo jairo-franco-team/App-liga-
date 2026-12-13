@@ -6,6 +6,10 @@ on:
     paths:
       - 'pc-exact-original-20261011.html'
       - 'src/desktop-shell.js'
+      - 'vite.config.js'
+      - 'index.html'
+      - 'public/sw.js'
+      - 'tests/pc-editorial-browser-20261213.mjs'
       - 'scripts/build-native-pc-home.mjs'
       - 'src/pc-home-uefa-colors-scroll-fast-20261012.css'
       - '.github/workflows/pc-editorial-rea-audit.yml'

@@ -80,3 +80,15 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-public:
+    runs-on: ubuntu-22.04
+    needs: deploy
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify actual public Web PC resources
+        run: node scripts/verify-public-pc-release.mjs https://jairo-franco-team.github.io/App-liga-/
