@@ -28,3 +28,18 @@ test('PC stylesheet is actual CSS, not JSON-escaped text',()=>{
  assert.ok(!css.includes('\\n'));
  assert.ok(!css.includes('\\\"'));
 });
+
+test('PC full editorial layout includes both lower bands, real carousel controls and direct frame sizing',()=>{
+ const h=read('pc-exact-original-20261011.html');
+ const shell=read('src/desktop-shell.js');
+ const index=read('index.html');
+ assert.ok(h.includes('ljpc-editorial-full-20261213-v4'));
+ assert.ok(h.includes("section:'video highlights section'"));
+ assert.ok(h.includes("section:'spotlight videos section'"));
+ assert.ok(h.includes('background:#f1f2f5!important'));
+ assert.ok(shell.includes('function measurePCVisibleHome(frame)'));
+ assert.ok(shell.includes("frame.style.setProperty('min-height',height+'px','important')"));
+ assert.ok(shell.includes('railstatus=20261213v4'));
+ assert.ok(index.includes('&rev=20261213v4'));
+ for(const script of h.matchAll(/<script id="[^"]+">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new vm.Script(script[1]));
+});

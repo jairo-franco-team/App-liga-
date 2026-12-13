@@ -114,6 +114,37 @@ function watchNativeMobileHeader(){
  });
  nativeHeaderObserver.observe(app,{childList:true});
 }
+// Same-origin fallback: measure visible sections even if the iframe message
+// arrives before the parent or a legacy style collapses its height.
+let pcHomeObserver=null;
+function measurePCVisibleHome(frame){
+ if(!desktop()||route()!=='home'||frame!==pcExactFrame())return;
+ try{
+  const doc=frame.contentDocument;
+  const root=doc?.querySelector('#root .ucl[data-name="page layout container"]');
+  if(!root)return;
+  const top=root.getBoundingClientRect().top;
+  const sections=[...root.querySelectorAll('[data-name="hero section container"],[data-name="moments section container"],[data-name="news section container"],[data-name="video section container"],[data-name="spotlight videos section"]')];
+  const height=Math.ceil(Math.max(root.offsetHeight,root.scrollHeight,...sections.filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect().bottom-top)));
+  if(Number.isFinite(height)&&height>300&&height<30000){
+   frame.style.setProperty('height',height+'px','important');
+   frame.style.setProperty('min-height',height+'px','important');
+   frame.style.setProperty('max-height','none','important');
+  }
+ }catch(_){}
+}
+function observePCVisibleHome(frame){
+ pcHomeObserver?.disconnect();pcHomeObserver=null;
+ measurePCVisibleHome(frame);
+ try{
+  const root=frame.contentDocument?.querySelector('#root .ucl[data-name="page layout container"]');
+  if(root&&typeof ResizeObserver!=='undefined'){
+   pcHomeObserver=new ResizeObserver(()=>measurePCVisibleHome(frame));
+   pcHomeObserver.observe(root);
+  }
+  frame.contentDocument?.fonts?.ready.then(()=>measurePCVisibleHome(frame));
+ }catch(_){}
+}
 function render(){
  if(!desktop())return;
  document.body.classList.add('lj-desktop');
@@ -125,12 +156,13 @@ function render(){
  if(window.LJR_PC_NATIVE_ROUTES?.has(r))return;
  if(r==='home'){
   if(!pcExactFrame()){
-   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v2" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none" referrerpolicy="same-origin"></iframe>';
+   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v4" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none" referrerpolicy="same-origin"></iframe>';
    const frame=pcExactFrame();
-   if(frame)frame.addEventListener('load',syncPCExactFixtures,{once:true});
-  }else syncPCExactFixtures();
+   if(frame)frame.addEventListener('load',()=>{syncPCExactFixtures();observePCVisibleHome(frame)});
+  }else {syncPCExactFixtures();measurePCVisibleHome(pcExactFrame());}
   return;
  }
+ pcHomeObserver?.disconnect();pcHomeObserver=null;
  h.innerHTML=generic(r);
 }
 /* Chrome Android desktop mode: scroll the active vertical container. */
@@ -179,9 +211,10 @@ window.addEventListener('message',e=>{
    if(Math.abs(target-prior)>4 || frame.style.getPropertyPriority('height')!=='important'){
     frame.style.height=target+'px';
     frame.style.setProperty('height',target+'px','important');
+    frame.style.setProperty('min-height',target+'px','important');
    }
   }
- }else if(e.data.kind==='ready')syncPCExactFixtures();
+ }else if(e.data.kind==='ready'){syncPCExactFixtures();observePCVisibleHome(frame);}
  else if(e.data.kind==='pan'){
   // El iframe de portada utiliza altura dinámica y no tiene scroll propio.
   // Transferir sólo sus gestos verticales; las listas horizontales se deslizan
