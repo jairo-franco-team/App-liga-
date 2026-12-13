@@ -36,8 +36,9 @@ test('PC circles do not leave an empty band after the fixtures; carousels stay i
  assert.doesNotThrow(()=>new vm.Script(script));
  for(const label of ['previous story button','next story button','previous fixtures button','next fixtures button'])assert.ok(script.includes(label),label);
  assert.match(script,/list\.scrollBy\(/);
- assert.match(script,/addEventListener\('touchmove'/);
- assert.match(script,/kind:'pan'/);
+ assert.doesNotMatch(script,/addEventListener\('touchmove'/);
+ assert.doesNotMatch(script,/kind:'pan'/);
+ assert.match(home,/id="ljpc-native-scroll-20261213"/);
  const shell=load('src/desktop-shell.js');
  assert.match(shell,/e\.data\.kind==='pan'/);
  assert.match(shell,/window\.scrollBy\(/);

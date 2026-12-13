@@ -48,6 +48,7 @@
    }
    let doc;
    try{doc=iframe.contentDocument}catch(_){return}
+   if(doc?.getElementById?.('ljpc-native-scroll-20261213')){restore();return;}
    const rail=doc?.querySelector('#root .ucl [data-name="stories list container"]');
    if(!rail)return;
    if(rail!==stories){stories=rail;}

@@ -53,13 +53,14 @@ test('PC hides duplicate mobile neon bar without altering mobile styles',()=>{
  assert.doesNotMatch(footer,/new MutationObserver\(schedule\)\.observe\(document\.body/);
 });
 
-test('vertical gestures are batched once per animation frame',()=>{
- assert.match(html,/let contact=null,pendingPan=0,panScheduled=false/);
- assert.match(html,/function queueVerticalPan\(value\)/);
- assert.match(html,/requestAnimationFrame\(\(\)=>\{/);
- assert.match(html,/queueVerticalPan\(-dy\)/);
- assert.match(html,/queueVerticalPan\(e\.deltaY\)/);
- assert.match(shell,/scrollDesktopFlow\(dy\)/);
+test('PC vertical scrolling is native, without blocking touch or wheel',()=>{
+ const script=html.match(/<script id="ljpc-story-fixtures-interaction">([\s\S]*?)<\/script>/)[1];
+ assert.doesNotMatch(script,/addEventListener\(['"](?:touchmove|wheel)['"]/);
+ assert.doesNotMatch(script,/queueVerticalPan|kind:'pan'/);
+ assert.match(html,/id="ljpc-native-scroll-20261213"/);
+ assert.match(html,/overscroll-behavior-y:auto!important/);
+ assert.match(shell,/function schedulePCVisibleHome\(frame\)/);
+ assert.match(shell,/if\(pcHomeMeasurePending\)return/);
 });
 
 test('forced PC mode on Android unlocks the mobile 100dvh overflow lock',()=>{

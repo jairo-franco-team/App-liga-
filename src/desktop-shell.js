@@ -116,7 +116,20 @@ function watchNativeMobileHeader(){
 }
 // Same-origin fallback: measure visible sections even if the iframe message
 // arrives before the parent or a legacy style collapses its height.
-let pcHomeObserver=null;
+let pcHomeObserver=null,pcHomeObservedFrame=null,pcHomeObservedRoot=null,pcHomeMeasurePending=false;
+function applyPCFrameHeight(frame,height){
+ if(!Number.isFinite(height)||height<300||height>=30000)return;
+ const target=Math.ceil(height),value=target+'px';
+ if(frame.style.getPropertyValue('height')===value&&frame.style.getPropertyPriority('height')==='important'&&frame.style.getPropertyValue('min-height')===value)return;
+ frame.style.setProperty('height',target+'px','important');
+ frame.style.setProperty('min-height',height+'px','important');
+ frame.style.setProperty('max-height','none','important');
+}
+function schedulePCVisibleHome(frame){
+ if(pcHomeMeasurePending)return;
+ pcHomeMeasurePending=true;
+ requestAnimationFrame(()=>{pcHomeMeasurePending=false;measurePCVisibleHome(frame)});
+}
 function measurePCVisibleHome(frame){
  if(!desktop()||route()!=='home'||frame!==pcExactFrame())return;
  try{
@@ -126,23 +139,22 @@ function measurePCVisibleHome(frame){
   const top=root.getBoundingClientRect().top;
   const sections=[...root.querySelectorAll('[data-name="hero section container"],[data-name="moments section container"],[data-name="news section container"],[data-name="video section container"],[data-name="spotlight videos section"]')];
   const height=Math.ceil(Math.max(root.offsetHeight,root.scrollHeight,...sections.filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect().bottom-top)));
-  if(Number.isFinite(height)&&height>300&&height<30000){
-   frame.style.setProperty('height',height+'px','important');
-   frame.style.setProperty('min-height',height+'px','important');
-   frame.style.setProperty('max-height','none','important');
-  }
+  applyPCFrameHeight(frame,height);
  }catch(_){}
 }
 function observePCVisibleHome(frame){
- pcHomeObserver?.disconnect();pcHomeObserver=null;
- measurePCVisibleHome(frame);
  try{
   const root=frame.contentDocument?.querySelector('#root .ucl[data-name="page layout container"]');
-  if(root&&typeof ResizeObserver!=='undefined'){
-   pcHomeObserver=new ResizeObserver(()=>measurePCVisibleHome(frame));
+  if(!root)return;
+  if(pcHomeObservedFrame===frame&&pcHomeObservedRoot===root)return;
+  pcHomeObserver?.disconnect();pcHomeObserver=null;
+  pcHomeObservedFrame=frame;pcHomeObservedRoot=root;
+  schedulePCVisibleHome(frame);
+  if(typeof ResizeObserver!=='undefined'){
+   pcHomeObserver=new ResizeObserver(()=>schedulePCVisibleHome(frame));
    pcHomeObserver.observe(root);
   }
-  frame.contentDocument?.fonts?.ready.then(()=>measurePCVisibleHome(frame));
+  frame.contentDocument?.fonts?.ready.then(()=>schedulePCVisibleHome(frame));
  }catch(_){}
 }
 function render(){
@@ -156,13 +168,13 @@ function render(){
  if(window.LJR_PC_NATIVE_ROUTES?.has(r))return;
  if(r==='home'){
   if(!pcExactFrame()){
-   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v4" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none" referrerpolicy="same-origin"></iframe>';
+   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v5" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none;touch-action:pan-x pan-y;overscroll-behavior-y:auto" referrerpolicy="same-origin"></iframe>';
    const frame=pcExactFrame();
    if(frame)frame.addEventListener('load',()=>{syncPCExactFixtures();observePCVisibleHome(frame)});
-  }else {syncPCExactFixtures();measurePCVisibleHome(pcExactFrame());}
+  }else {syncPCExactFixtures();schedulePCVisibleHome(pcExactFrame());}
   return;
  }
- pcHomeObserver?.disconnect();pcHomeObserver=null;
+ pcHomeObserver?.disconnect();pcHomeObserver=null;pcHomeObservedFrame=null;pcHomeObservedRoot=null;
  h.innerHTML=generic(r);
 }
 /* Chrome Android desktop mode: scroll the active vertical container. */
@@ -206,13 +218,8 @@ window.addEventListener('message',e=>{
   if(Number.isFinite(height)&&height>=300&&height<30000){
    // Iframe reports ONLY the natural height of its PC content. Never add
    // extra pixels on each resize or create an unbounded feedback loop.
-   const target=Math.ceil(height);
-   const prior=parseFloat(frame.style.height)||0;
-   if(Math.abs(target-prior)>4 || frame.style.getPropertyPriority('height')!=='important'){
-    frame.style.height=target+'px';
-    frame.style.setProperty('height',target+'px','important');
-    frame.style.setProperty('min-height',target+'px','important');
-   }
+   // A single scheduled measurement reconciles child and parent geometry.
+   schedulePCVisibleHome(frame);
   }
  }else if(e.data.kind==='ready'){syncPCExactFixtures();observePCVisibleHome(frame);}
  else if(e.data.kind==='pan'){

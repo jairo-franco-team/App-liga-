@@ -28,6 +28,12 @@ try {
    return {end:f.getBoundingClientRect().bottom,footer:footer.getBoundingClientRect().top};
   });
   assert.ok(bounds.footer>=bounds.end-3,'Footer overlaps complete home');
+  // Real browser input: scroll while the pointer is over the iframe.
+  await page.evaluate(()=>window.scrollTo(0,0));
+  const iframeBox=await page.locator('#ljpc-exact-html-home').boundingBox();
+  await page.mouse.move(iframeBox.x+Math.min(200,iframeBox.width/2),Math.min(850,iframeBox.y+150));
+  await page.mouse.wheel(0,550);
+  await page.waitForFunction(()=>window.scrollY>80,{},{timeout:5000});
   const rail=frame.locator('[data-name="video highlights grid"]');
   const next=frame.locator('[data-name="video highlights section"] [data-name="next video button"]');
   if(await next.isEnabled()){
