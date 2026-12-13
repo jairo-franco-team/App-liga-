@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <script id="ljpc-v8-load-recovery">
+    (function(){
+      var mode=new URLSearchParams(location.search).get('mode')||'';
+      if(mode!=='desktop'&&(mode==='mobile'||mode==='apk'||innerWidth<1024))return;
+      var failures=[];
+      window.addEventListener('error',function(e){
+        var t=e.target;
+        if(t&&/^(SCRIPT|LINK)$/.test(t.tagName||'')){
+          var u=t.src||t.href||'';
+          try{if(new URL(u,location.href).origin===location.origin)failures.push(u);}catch(_){}
+        }
+      },true);
+      function check(){
+        var header=document.getElementById('ljpc-unified-pc-header');
+        var screen=document.getElementById('screen');
+        if(header&&screen&&screen.children.length)return;
+        if(document.getElementById('ljpc-load-recovery'))return;
+        var recovery=document.createElement('aside');
+        recovery.id='ljpc-load-recovery';
+        recovery.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0a1061;color:white;display:grid;place-content:center;padding:24px;font:16px/1.5 Arial,sans-serif;text-align:center';
+        var heading=document.createElement('strong');heading.textContent='Liga Juventino Rosas';
+        var message=document.createElement('p');message.textContent=failures.length?'No se pudieron cargar algunos archivos de la página.':'La página aún no pudo iniciar.';
+        var link=document.createElement('a');
+        var url=new URL('./pc-v8-loadfix1.html',location.href);url.searchParams.set('mode','desktop');url.searchParams.set('retry',Date.now());url.hash=location.hash||'#/home';
+        link.href=url.href;link.textContent='Volver a cargar Web PC';link.style.cssText='color:#43d9ff;padding:12px;border:1px solid #43d9ff;border-radius:8px;text-decoration:none';
+        recovery.append(heading,message,link);document.body.appendChild(recovery);
+        var observer=new MutationObserver(function(){
+          var h=document.getElementById('ljpc-unified-pc-header');var s=document.getElementById('screen');
+          if(h&&s&&s.children.length){recovery.remove();observer.disconnect();}
+        });observer.observe(document.body,{childList:true,subtree:true});
+      }
+      window.addEventListener('load',function(){setTimeout(check,5000)},{once:true});
+      setTimeout(check,18000);
+    })();
+  </script>
+  <!-- PC: detectar escritorio antes del primer dibujo del encabezado móvil. -->
+  <script id="ljpc-desktop-head-early">
+    (function(){
+      var mode=new URLSearchParams(location.search).get('mode')||'';
+      if(mode==='desktop'||(mode!=='mobile'&&mode!=='apk'&&window.innerWidth>=1024)){
+        document.documentElement.classList.add('ljpc-header-free-desktop');
+      }
+    })();
+  </script>
+
+  <style>@layer ljr-mobile-shell, ljr-captured-design, ljr-reference-surfaces;</style>
+  <script>
+    (function(){
+      if(window.__LJR_PREDICTOR_LAST5_HARD_GUARD_V898__)return;
+      window.__LJR_PREDICTOR_LAST5_HARD_GUARD_V898__=true;
+      function route(){
+        return String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||
+          String(document.body&&document.body.dataset&&document.body.dataset.appRoute||'home');
+      }
+      document.addEventListener('click',function(e){
+        if(route()!=='predictorSix'||!(e.target instanceof Element))return;
+        var hit=e.target.closest('[data-v851-card-form],[data-v851-form]');
+        if(!hit)return;
+        e.preventDefault();
+        e.stopPropagation();
+        if(typeof e.stopImmediatePropagation==='function')e.stopImmediatePropagation();
+        try{localStorage.removeItem('v42-open-compare')}catch(_){}
+        var api=window.LJR_V589_PREDICTOR_API;
+        if(!api)return;
+        if(hit.hasAttribute('data-v851-card-form')){
+          api.openLastFiveByGame(hit.getAttribute('data-v851-card-form')||'');
+        }else{
+          api.openLastFiveTeam(hit.getAttribute('data-v851-form')||'');
+        }
+      },true);
+    })();
+  </script>
+  <script src="./src/v776-navigation.js?v=20261012-v1462&release=20261213-v8-loadfix1"></script>
+  <meta name="app-build" content="v1463-reference-chrome-media-size">
+  <script src="./src/mobile-list-pages-20261011.js?v=20261011-six-row-source-pages&release=20261213-v8-loadfix1"></script>
+  <style data-ljr-entry-guard>
+    html.ljr-preboot #app{visibility:hidden!important}
+    html.ljr-preboot body{background:#000144!important}
+    /* Avoid exposing legacy markup during route transitions; no layout shift. */
+    html.ljr-route-staging #screen{visibility:hidden!important}
+  </style>
+  <script>
+    document.documentElement.classList.add('ljr-preboot');
+  </script>
+  <script src="./src/v929-route-paint-guard.js?v=20261012-v1461-r4-clean-mobile-boot&release=20261213-v8-loadfix1"></script>
+  <!-- Core router loads independently from optional feature bundles. -->
+
+  <script>
+    (function(){
+      if(window.__LJR_PERMISSION_SELECTOR_HARD_GUARD_V681__) return;
+      window.__LJR_PERMISSION_SELECTOR_HARD_GUARD_V681__=true;
+      var lastKey='',lastAt=0;
+      function route(){
+        return String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||
+          String(document.body&&document.body.dataset&&document.body.dataset.appRoute||'home');
+      }
+      function stop(e){
+        e.preventDefault();
+        e.stopPropagation();
+        if(typeof e.stopImmediatePropagation==='function')e.stopImmediatePropagation();
+      }
+      function handle(e){
+        if(route()!=='permissionBuilder'||!(e.target instanceof Element))return;
+        var t=e.target;
+        var hit=t.closest(
+          '[data-v635-team-open],[data-v635-team-choice],[data-v635-team-close],'+
+          '[data-v635-player-open],[data-v635-player-choice],[data-v635-player-close]'
+        );
+        if(!hit)return;
+        var api=window.LJR_PERMISSION_BUILDER_API;
+        if(!api)return;
+        stop(e);
+        var key='';
+        if(hit.hasAttribute('data-v635-team-choice'))key='team:'+String(hit.dataset.v635TeamChoice||'');
+        else if(hit.hasAttribute('data-v635-team-open'))key='team-open';
+        else if(hit.hasAttribute('data-v635-team-close'))key='team-close';
+        else if(hit.hasAttribute('data-v635-player-choice'))key='player:'+String(hit.dataset.v635PlayerChoice||'');
+        else if(hit.hasAttribute('data-v635-player-open'))key='player-open';
+        else if(hit.hasAttribute('data-v635-player-close'))key='player-close';
+        var now=Date.now();
+        if(key&&key===lastKey&&now-lastAt<420)return;
+        lastKey=key;lastAt=now;
+        if(hit.hasAttribute('data-v635-team-choice'))api.chooseTeam?.(hit.dataset.v635TeamChoice||'');
+        else if(hit.hasAttribute('data-v635-team-open'))api.openTeamPicker?.();
+        else if(hit.hasAttribute('data-v635-team-close'))api.closeTeamPicker?.();
+        else if(hit.hasAttribute('data-v635-player-choice'))api.choosePlayer?.(hit.dataset.v635PlayerChoice||'');
+        else if(hit.hasAttribute('data-v635-player-open'))api.openPlayerPicker?.(e);
+        else if(hit.hasAttribute('data-v635-player-close'))api.closePlayerPicker?.(e);
+      }
+      /* V1054: una sola activación por toque; pointerup abría el modal antes del click
+         y podía cerrarlo inmediatamente sobre el fondo en Chrome Android. */
+      window.addEventListener('click',handle,true);
+    })();
+  </script>
+
+
+
+
+  <script>
+    (function(){
+      if(window.__LJR_V449_CONTROL_FASTLANE_V471__) return;
+      window.__LJR_V449_CONTROL_FASTLANE_V471__=true;
+
+      window.addEventListener('click',function(e){
+        if(!(e.target instanceof Element)) return;
+        var btn=e.target.closest('#v449-reference-lower button');
+        if(!btn) return;
+        var api=window.LJR_V449;
+        if(!api || typeof api.handleButton!=='function') return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        api.handleButton(btn);
+      },true);
+
+      window.addEventListener('change',function(e){
+        var el=e.target;
+        if(!(el instanceof HTMLSelectElement) || !el.closest('#v449-reference-lower')) return;
+        var api=window.LJR_V449;
+        if(!api || typeof api.handleSelect!=='function') return;
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        api.handleSelect(el);
+      },true);
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if(window.__LJR_V33_STATS_FASTLANE_V456__) return;
+      window.__LJR_V33_STATS_FASTLANE_V456__=true;
+      window.addEventListener('click',function(e){
+        if(!(e.target instanceof Element)) return;
+        var target=e.target.closest('[data-v33-tab],[data-v33-back],[data-v33-share],[data-v33-route],[data-v33-ref-view]');
+        if(!target) return;
+        var api=window.LJR_V33_STATS;
+        if(!api) return;
+
+        if(target.hasAttribute('data-v33-tab') && typeof api.setTab==='function'){
+          e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+          api.setTab(target.dataset.v33Tab||'general');return;
+        }
+        if(target.hasAttribute('data-v33-back') && typeof api.goRoute==='function'){
+          e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+          if(window.LJR_APP_BACK)window.LJR_APP_BACK();else api.goRoute('more');return;
+        }
+        if(target.hasAttribute('data-v33-share') && typeof api.share==='function'){
+          e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+          api.share();return;
+        }
+        if(target.hasAttribute('data-v33-route') && typeof api.goRoute==='function'){
+          e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+          api.goRoute(target.dataset.v33Route||'leagueData');return;
+        }
+        if(target.hasAttribute('data-v33-ref-view') && typeof api.setRefView==='function'){
+          e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+          api.setRefView(target.dataset.v33RefView||'player');
+        }
+      },true);
+    })();
+  </script>
+
+
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="//raw.githubusercontent.com">
+  <link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin>
+
+  <script>
+    (function(){
+      if(window.__LJR_HISTORY_TAB_FASTLANE_V350__) return;
+      window.__LJR_HISTORY_TAB_FASTLANE_V350__=true;
+      document.addEventListener('click',function(e){
+        const target=e.target && e.target.closest ? e.target.closest('[data-v35-tab]') : null;
+        if(!target) return;
+        const route=(location.hash.replace(/^#\/?/,'')||'home').split('?')[0];
+        if(route!=='history') return;
+        const fn=window.LJR_HISTORY_FAST_TAB;
+        if(typeof fn!=='function') return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        fn(target.dataset.v35Tab||'Resumen');
+      },true);
+    })();
+  </script>
+  <script>
+    (function(){
+      if(window.__LJR_STORE_ROUTE_LOCK_V433__) return;
+      window.__LJR_STORE_ROUTE_LOCK_V433__=true;
+      document.addEventListener('click',function(e){
+        if(!(e.target instanceof Element)) return;
+        const card=e.target.closest('[data-v66-open-team]');
+        if(!card || !card.closest('[data-v66-directory="store"]')) return;
+        const team=card.dataset.v66OpenTeam||'';
+        const cat=card.dataset.v66CatId||'3';
+        if(!team) return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        try{
+          localStorage.removeItem('v42-open-compare');
+          sessionStorage.setItem('v431-store-open','1');
+          sessionStorage.setItem('v431-store-team',team);
+          sessionStorage.setItem('v431-store-cat',String(cat));
+        }catch(_){}
+        if(window.LJR_V431_STORE_API && typeof window.LJR_V431_STORE_API.open==='function'){
+          window.LJR_V431_STORE_API.open(team,cat);
+          return;
+        }
+        let tries=0;
+        const timer=setInterval(function(){
+          tries++;
+          if(window.LJR_V431_STORE_API && typeof window.LJR_V431_STORE_API.open==='function'){
+            clearInterval(timer);
+            window.LJR_V431_STORE_API.open(team,cat);
+          }else if(tries>30){clearInterval(timer)}
+        },25);
+      },true);
+    })();
+  </script>
+  <script>
+    (function(){
+      window.__LJR_REFRESH_CACHE_V445__=true;
+      var token=new URLSearchParams(location.search).get('refresh')||'';
+      if(!token)return;
+      if(/v5(?:29|30)-facebook-(?:reset|hard-reset)/i.test(token)){
+        window.__LJR_FACEBOOK_LEGACY_RESET_V530__=true;
+        try{
+          var legacy='1cbukpctcm';
+          var normName=function(v){
+            try{return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+            catch(_){return String(v||'').toLowerCase().trim()}
+          };
+          var stale=function(url,name){
+            var u=String(url||'').toLowerCase(),n=normName(name);
+            return u.indexOf(legacy)>=0 || n==='facebook / transmision externa' || n==='facebook/transmision externa';
+          };
+          for(var j=localStorage.length-1;j>=0;j--){
+            var lk=localStorage.key(j);
+            if(!lk)continue;
+            try{
+              var raw=localStorage.getItem(lk)||'';
+              if(lk==='ljr-live-source-v144'){
+                var g=JSON.parse(raw||'null');
+                if(g&&stale(g.url,g.name))localStorage.removeItem(lk);
+              }else if(lk.indexOf('ljr-match-live-v144:')===0){
+                var st=JSON.parse(raw||'null');
+                if(st&&st.source&&stale(st.source.url,st.source.name)){
+                  st.source.url='';st.source.name='';st.source.feedUrl='';st.source.connected=false;st.source.lastSync=0;
+                  localStorage.setItem(lk,JSON.stringify(st));
+                }
+              }else if(lk.indexOf('ljr-stream-list-v196:')===0){
+                var list=JSON.parse(raw||'[]');
+                if(Array.isArray(list)){
+                  list=list.filter(function(x){return !stale(x&&x.url,x&&x.name)});
+                  localStorage.setItem(lk,JSON.stringify(list));
+                }
+              }
+            }catch(_){}
+          }
+          var clean=new URL(location.href);
+          if(stale(clean.searchParams.get('live')||'',clean.searchParams.get('liveName')||'')){
+            clean.searchParams.delete('live');clean.searchParams.delete('liveName');
+            history.replaceState(null,'',clean.toString());
+          }
+        }catch(_){}
+      }
+      /* V1075 — ?refresh consulta HTML fresco sin borrar cachés de toda la app.
+         Solo requiere una segunda carga si existe un SW antiguo controlando. */
+      try {
+        var key='ljr-refresh-token-v445';
+        if(sessionStorage.getItem(key)===token)return;
+        sessionStorage.setItem(key,token);
+      } catch (_) {}
+      (async function(){
+        var oldController=false;
+        try {
+          if('serviceWorker' in navigator){
+            var controller=String(navigator.serviceWorker.controller?.scriptURL||'');
+            oldController=controller.split('?')[0].endsWith('/sw.js');
+            var regs=await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(function(r){
+              var script=String(r.active?.scriptURL||r.waiting?.scriptURL||'');
+              // No desactivar el SW de avisos ni servicios de otros proyectos.
+              return script.split('?')[0].endsWith('/sw.js')
+                ? r.unregister().catch(function(){})
+                : r.update().catch(function(){});
+            }));
+          }
+        } catch (_) {}
+        if(!oldController)return;
+        try {
+          var marker='ljr-refresh-reloaded-v1071';
+          if(sessionStorage.getItem(marker)===token)return;
+          sessionStorage.setItem(marker,token);
+          var fresh=new URL(location.href);
+          fresh.searchParams.set('_fresh',token.replace(/[^a-zA-Z0-9._-]/g,'').slice(0,64));
+          location.replace(fresh.href);
+        } catch (_) {}
+      })();
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    (function () {
+      const mode = new URLSearchParams(location.search).get('mode') || '';
+      const html = document.documentElement;
+      const smallTouchscreen = navigator.maxTouchPoints > 0 &&
+        Math.min(Number(screen.width)||1366,Number(screen.height)||1366) < 700;
+      if (mode === 'desktop') {
+        html.classList.add('preview-desktop');
+        const viewport = document.querySelector('meta[name="viewport"]');
+        // Chrome Android must not shrink an entire 1366px desktop into the phone viewport.
+        if (smallTouchscreen) {
+          html.classList.add('ljpc-compact-phone');
+          if (viewport) viewport.setAttribute('content','width=device-width, initial-scale=1.0, viewport-fit=cover');
+        } else if (viewport) viewport.setAttribute('content', 'width=1366, initial-scale=1.0');
+      } else if (mode === 'mobile' || mode === 'apk') {
+        html.classList.add('preview-mobile');
+        if (mode === 'apk') html.classList.add('preview-apk');
+      }
+      // Desktop solicitado: mantener una interfaz PC real también en Chrome Android.
+      // El modo móvil y APK conservan intactos el viewport y los estilos originales.
+      if (mode === 'desktop') {
+        html.classList.add('ljpc-forced-desktop');
+        const useDesktop = () => document.body && document.body.classList.add('lj-desktop');
+        if (document.body) useDesktop();
+        else document.addEventListener('DOMContentLoaded',useDesktop,{once:true});
+      }
+      html.dataset.previewMode = mode || 'auto';
+    })();
+  </script>
+  <meta name="theme-color" content="#000144" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Liga Juventino" />
+  <meta name="description" content="Torneo Municipal Liga Juventino" />
+  <link rel="manifest" href="./manifest.webmanifest?v=20261002-v572-account-registration-biometric" />
+  <link rel="icon" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3JNvttsAwr0QjxhuX5O1uaa9bvv/720d1f82-1d59-4a7a-af69-9e7e8da0250a.png" type="image/png" />
+  <link rel="apple-touch-icon" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3JNvttsAwr0QjxhuX5O1uaa9bvv/720d1f82-1d59-4a7a-af69-9e7e8da0250a.png" />
+  <title>Liga Juventino</title>
+  
+
+  <style id="v398QuizArenaHardLock">
+    /* V398 QUIZ ARENA DOM HARD LOCK — funciona incluso si un bundle viejo intenta pintar el landing roto. */
+    #app:has(#screen .v48-quiz-arena-page) > .topbar,
+    .app-shell:has(#screen .v48-quiz-arena-page) > .topbar{
+      display:none!important;
+      visibility:hidden!important;
+      height:0!important;
+      min-height:0!important;
+      max-height:0!important;
+      margin:0!important;
+      padding:0!important;
+      overflow:hidden!important;
+    }
+    #screen .v48-quiz-arena-page .v48-arena-landing{
+      display:none!important;
+      visibility:hidden!important;
+    }
+    #screen .v48-quiz-arena-page .v48-game{
+      display:block!important;
+      position:relative!important;
+      width:100%!important;
+      min-height:620px!important;
+      margin:0!important;
+    }
+    #screen:has(.v48-quiz-arena-page){
+      padding-top:0!important;
+      margin-top:0!important;
+    }
+  </style>
+
+  <style id="v400StatsFallbackStyle">
+    /* V400 STATS FALLBACK — visible even if an older JS bundle renders v38Stats. */
+    #screen .v400-stats-fallback{
+      margin:16px 16px 120px;
+      padding:14px;
+      border:1px solid rgba(82,104,221,.34);
+      border-radius:18px;
+      background:linear-gradient(180deg,#121377,#090963);
+      color:#fff;
+      font-family:Inter,Roboto,Arial,sans-serif;
+    }
+    #screen .v400-stats-fallback *{box-sizing:border-box}
+    #screen .v400-stats-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    #screen .v400-stats-head small{display:block;margin-bottom:4px;color:#1de0eb;font-size:9px;font-weight:900;letter-spacing:.12em}
+    #screen .v400-stats-head h2{margin:0;font-size:20px;line-height:1}
+    #screen .v400-stats-head button{min-height:34px;padding:0 10px;border:1px solid rgba(29,224,235,.45);border-radius:10px;background:#0e3097;color:#1de0eb;font-size:10px;font-weight:850}
+    #screen .v400-leader{min-height:74px;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px;border-radius:14px;background:linear-gradient(90deg,#102a9e,#10106f)}
+    #screen .v400-leader img{width:42px;height:42px;object-fit:contain}
+    #screen .v400-leader span{min-width:0}
+    #screen .v400-leader span small{display:block;color:#1de0eb;font-size:8px;font-weight:900;letter-spacing:.1em}
+    #screen .v400-leader span b{display:block;margin-top:3px;overflow:hidden;font-size:14px;white-space:nowrap;text-overflow:ellipsis}
+    #screen .v400-leader span em{display:block;margin-top:5px;color:#aeb7db;font-size:10px;font-style:normal}
+    #screen .v400-leader>strong{font-size:23px;text-align:center}
+    #screen .v400-leader>strong small{display:block;margin-top:3px;color:#1de0eb;font-size:8px}
+    #screen .v400-table{overflow:hidden;margin-top:12px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:#0b0a69}
+    #screen .v400-row{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) 30px 34px 36px;align-items:center;gap:5px;min-height:43px;padding:0 9px;border:0;border-top:1px solid rgba(255,255,255,.065);background:transparent;color:#c5cae3;font:700 10px/1 Inter,Roboto,Arial,sans-serif;text-align:center}
+    #screen .v400-row.head{min-height:30px;border-top:0;background:rgba(0,0,0,.12);color:#7883bf;font-size:8px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+    #screen .v400-team{min-width:0;display:flex;align-items:center;gap:6px;text-align:left}
+    #screen .v400-team img{width:23px;height:23px;flex:0 0 23px;object-fit:contain}
+    #screen .v400-team b{min-width:0;overflow:hidden;color:#fff;font-size:10px;white-space:nowrap;text-overflow:ellipsis}
+    #screen .v400-row strong{color:#fff;font-size:12px}
+    #screen .v400-pos{color:#7e8ac7}
+    #screen .v400-posdg{color:#40e6b1}
+    #screen .v400-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}
+    #screen .v400-chips span{min-width:0;min-height:50px;display:flex;flex-direction:column;justify-content:center;padding:8px 9px;border-radius:11px;background:rgba(18,44,145,.55)}
+    #screen .v400-chips small{color:#7785c4;font-size:7px;font-weight:900;letter-spacing:.09em}
+    #screen .v400-chips b{margin-top:4px;overflow:hidden;font-size:11px;white-space:nowrap;text-overflow:ellipsis}
+  </style>  
+<link rel="stylesheet" href="./media-ui.css?v=612&release=20261213-v8-loadfix1">
+
+  
+
+<script src="./season-logos.js?v=774&release=20261213-v8-loadfix1"></script>
+<style id="v795QuizNoTopbarHardLock">
+    html.ljr-quiz-no-topbar body #app > .topbar,
+    html.ljr-quiz-no-topbar body .app-shell > .topbar,
+    html.ljr-quiz-no-topbar body header.topbar{
+      display:none!important;
+      visibility:hidden!important;
+      opacity:0!important;
+      position:absolute!important;
+      inset:0 auto auto 0!important;
+      width:0!important;
+      height:0!important;
+      min-width:0!important;
+      min-height:0!important;
+      max-width:0!important;
+      max-height:0!important;
+      margin:0!important;
+      padding:0!important;
+      border:0!important;
+      overflow:hidden!important;
+      pointer-events:none!important;
+    }
+    html.ljr-quiz-no-topbar body{
+      --v768-head-h:0px!important;
+      --ui-master-topbar-h:0px!important;
+      --topbar-h:0px!important;
+    }
+    html.ljr-quiz-no-topbar body #screen{
+      top:0!important;
+      margin-top:0!important;
+      padding-top:0!important;
+    }
+    html.ljr-quiz-no-topbar body .ljr-chrome-actions,
+    html.ljr-quiz-no-topbar body #v5Bell{
+      display:none!important;
+      visibility:hidden!important;
+    }
+  </style>
+  <script id="v795QuizNoTopbarHardLock">
+    (function(){
+      function syncQuizTopbar(){
+        var route=String(location.hash||'').replace(/^#\/?/,'').split('?')[0];
+        document.documentElement.classList.toggle('ljr-quiz-no-topbar',route==='quizArena'||route==='quiz');
+      }
+      syncQuizTopbar();
+      window.addEventListener('hashchange',syncQuizTopbar);
+      document.addEventListener('DOMContentLoaded',syncQuizTopbar,{once:true});
+    })();
+  </script>
+<style id="v824FantasyJerseyInlineFix">
+/* V825 — remove translucent spots; lower half of shirt under the blue card. */
+html body[data-app-route="fantasyTeam"] .v821-source-eraser,
+html body.v587-fantasy-team-open .v821-source-eraser,
+html body[data-app-route="fantasyTeam"] .v821-team-crest,
+html body.v587-fantasy-team-open .v821-team-crest,
+html body[data-app-route="fantasyTeam"] .v820-team-logo,
+html body.v587-fantasy-team-open .v820-team-logo,
+html body[data-app-route="fantasyTeam"] .v820-source-cover,
+html body.v587-fantasy-team-open .v820-source-cover{
+  display:none!important;visibility:hidden!important;opacity:0!important;
+}
+html body[data-app-route="fantasyTeam"] .v576-slot.filled,
+html body.v587-fantasy-team-open .v576-slot.filled{
+  display:grid!important;
+  grid-template-rows:50px 23px 19px!important;
+  align-content:start!important;justify-items:center!important;
+  gap:0!important;overflow:visible!important;
+}
+html body[data-app-route="fantasyTeam"] .v576-slot.filled .v590-kit-wrap,
+html body.v587-fantasy-team-open .v576-slot.filled .v590-kit-wrap{
+  position:relative!important;z-index:48!important;
+  width:48px!important;height:50px!important;
+  min-width:48px!important;min-height:50px!important;
+  max-width:48px!important;max-height:50px!important;
+  margin:0 auto!important;padding:0!important;
+  overflow:visible!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;transform:none!important;
+}
+html body[data-app-route="fantasyTeam"] .v576-slot.filled .v820-lineup-kit,
+html body.v587-fantasy-team-open .v576-slot.filled .v820-lineup-kit{
+  position:absolute!important;z-index:34!important;
+  left:50%!important;top:auto!important;bottom:-24px!important;
+  width:48px!important;height:52px!important;
+  min-width:48px!important;min-height:52px!important;
+  max-width:48px!important;max-height:52px!important;
+  margin:0!important;display:block!important;
+  transform:translateX(-50%)!important;transform-origin:50% 100%!important;
+  filter:drop-shadow(0 4px 3px rgba(0,24,50,.22))!important;
+  perspective:none!important;
+}
+html body[data-app-route="fantasyTeam"] .v576-slot.filled .v820-lineup-jersey,
+html body.v587-fantasy-team-open .v576-slot.filled .v820-lineup-jersey{
+  position:absolute!important;left:50%!important;bottom:0!important;top:auto!important;
+  width:48px!important;height:52px!important;
+  min-width:48px!important;min-height:52px!important;
+  max-width:48px!important;max-height:52px!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  transform:translateX(-50%)!important;
+  opacity:1!important;visibility:visible!important;
+}
+html body[data-app-route="fantasyTeam"] .v576-slot.filled>b,
+html body.v587-fantasy-team-open .v576-slot.filled>b{
+  position:relative!important;z-index:50!important;
+  width:60px!important;min-width:60px!important;max-width:60px!important;
+  height:23px!important;min-height:23px!important;
+  margin:0!important;padding:4px 2px!important;border-radius:0!important;
+  line-height:15px!important;font-size:8px!important;text-align:center!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body[data-app-route="fantasyTeam"] .v576-slot.filled>small,
+html body.v587-fantasy-team-open .v576-slot.filled>small{
+  position:relative!important;z-index:50!important;
+  width:60px!important;min-width:60px!important;max-width:60px!important;
+  height:19px!important;min-height:19px!important;
+  margin:0!important;padding:3px 2px!important;border-radius:0!important;
+  line-height:13px!important;font-size:7.5px!important;text-align:center!important;
+}
+html body[data-app-route="fantasyTeam"] .v576-slot.filled .v590-kit-wrap>.remove,
+html body.v587-fantasy-team-open .v576-slot.filled .v590-kit-wrap>.remove{
+  position:absolute!important;z-index:70!important;
+  right:-5px!important;top:18px!important;
+  width:15px!important;height:15px!important;
+  min-width:15px!important;min-height:15px!important;
+  max-width:15px!important;max-height:15px!important;
+  display:grid!important;place-items:center!important;
+  font-size:11px!important;line-height:15px!important;border-radius:50%!important;
+}
+html body[data-app-route="fantasyTeam"] .v824-source-cover,
+html body.v587-fantasy-team-open .v824-source-cover{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  width:0!important;
+  height:0!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body[data-app-route="fantasyTeam"] .v824-team-crest,
+html body.v587-fantasy-team-open .v824-team-crest{
+  position:absolute!important;z-index:12!important;
+  left:59%!important;top:28%!important;
+  width:9px!important;height:9px!important;
+  min-width:9px!important;min-height:9px!important;
+  max-width:9px!important;max-height:9px!important;
+  display:grid!important;place-items:center!important;
+  transform:translate(-50%,-50%) translateZ(9px) rotateY(-12deg) rotateZ(-2deg)!important;
+  transform-origin:50% 60%!important;pointer-events:none!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.42))!important;
+}
+html body[data-app-route="fantasyTeam"] .v824-team-crest img,
+html body.v587-fantasy-team-open .v824-team-crest img{
+  width:9px!important;height:9px!important;max-width:9px!important;max-height:9px!important;
+  object-fit:contain!important;background:transparent!important;border:0!important;
+}
+html body[data-app-route="fantasyTeam"] .v824-team-crest b,
+html body.v587-fantasy-team-open .v824-team-crest b{
+  display:none!important;width:9px!important;height:9px!important;
+  place-items:center!important;border-radius:50%!important;background:#0a3a8f!important;color:#fff!important;
+  font:800 4px/9px Inter,Roboto,Arial,sans-serif!important;
+}
+html body[data-app-route="fantasyTeam"] .v824-team-crest.is-fallback img,
+html body.v587-fantasy-team-open .v824-team-crest.is-fallback img{display:none!important}
+html body[data-app-route="fantasyTeam"] .v824-team-crest.is-fallback b,
+html body.v587-fantasy-team-open .v824-team-crest.is-fallback b{display:grid!important}
+html body[data-app-route="fantasyTeam"] .v576-field-row.del,
+html body.v587-fantasy-team-open .v576-field-row.del,
+html body[data-app-route="fantasyTeam"] .v576-field-row.cen,
+html body.v587-fantasy-team-open .v576-field-row.cen,
+html body[data-app-route="fantasyTeam"] .v576-field-row.def,
+html body.v587-fantasy-team-open .v576-field-row.def{
+  height:88px!important;align-items:start!important;
+}
+html body[data-app-route="fantasyTeam"] .v576-field-row.por,
+html body.v587-fantasy-team-open .v576-field-row.por{
+  height:80px!important;align-items:start!important;
+}
+</style>
+  <!-- V911.1_PAGES_TRIGGER -->
+  <!-- V912_PAGES_TRIGGER -->  
+
+  <!-- V915_STORE_3D_PLAYER_PHOTOS_TRIGGER -->
+  <script defer src="./src/v927-poll-safearea.js?v=20261007-v928-refresh-latest&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v944-compare-selectors-modern.js?v=20261010-v1100-reference-layout&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v945-compare-single-screen.js?v=20261008-v945-measured-height&release=20261213-v8-loadfix1"></script>
+  <!-- Preview PNG: versión nueva antes de otros módulos para evitar caché antigua. -->
+  <script defer src="./src/v328-publications-team-logos.js?v=20261008-v951-publication-png-preview&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v948-compare-crest-live-guard.js?v=20261008-v948-replace-old-balls&release=20261213-v8-loadfix1"></script>
+
+  <!-- V972: únicamente la iluminación y curvas neón de la cabecera Equipos -->
+  <!-- V1009: lienzos de luz AZUL EXCLUSIVOS de Hospitalidad; Siguiendo no se modifica. -->
+  <!-- V1160: instalación unificada en Android, iOS y PC, con instrucciones y SVG azul. -->
+  <!-- V1166: selectors sede Deportiva Sur, presidente y secretario -->
+  <script defer src="./src/v1222-notifications-local-assistant.js?v=20261010-v1222-blue-ai&release=20261213-v8-loadfix1"></script>
+  <!-- Diseño editorial exclusivo del navegador PC (CSS, no cambia funcionalidad ni móvil). -->
+  <link rel="stylesheet" href="./assets/desktop-browser-editorial-20261011-Dvq680Zr.css?v=pc-editorial-20261011&release=20261213-v8-loadfix1" media="screen" />
+  <!-- PC-only compact layout. Scoped selectors outrank mobile rules; the mobile Perfil stylesheet keeps its required final position. -->
+  <link rel="stylesheet" href="./assets/pc-compact-integrated-20261011-YWRyK-NN.css?v=20261011-compact-pc-inside-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Reparación de solapes PC: flujo vertical real, filas automáticas y banners con altura de contenido. -->
+  <link rel="stylesheet" href="./assets/pc-home-no-overlap-20261011-C3nQ_6iz.css?v=20261011-no-overlap-pc-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- PC-INTEGRADO-117: módulos compactos y pie de página debajo del contenido; sólo escritorio. -->
+  <!-- PC: document scroll, non-sticky footer; overrides stale mobile scroll roots. -->
+  <!-- Más de escritorio, aislado de la aplicación móvil/APK. -->
+  <!-- Referencias visuales Drive: aisladas en Datos PC, sin tocar APK/móvil. -->
+  <!-- Aislamiento PC: al final de TODOS los estilos de cabecera. -->
+  <style id="ljpc-native-topbar-before-paint">
+    html.ljpc-header-free-desktop body #app > header.topbar,
+    html.ljpc-header-free-desktop body #app > .topbar,
+    html.ljpc-header-free-desktop body .app-shell > header.topbar{
+      display:none!important;visibility:hidden!important;opacity:0!important;
+      height:0!important;min-height:0!important;max-height:0!important;
+      margin:0!important;padding:0!important;border:0!important;
+      position:static!important;overflow:hidden!important;
+      pointer-events:none!important;background-image:none!important;
+    }
+    html.ljpc-header-free-desktop body #app > header.topbar::before,
+    html.ljpc-header-free-desktop body #app > header.topbar::after{
+      display:none!important;content:none!important;
+    }
+  </style>
+  <link rel="stylesheet" href="data:text/css;base64,LyogUmFpbmJvdyBib3R0b20gbmF2aWdhdGlvbiBmb3IgbW9iaWxlL0FQSyBPTkxZLgogICBEbyBub3QgdG91Y2ggZ2VvbWV0cnksIHRhcCB0YXJnZXRzIG9yIGRlc2t0b3AvUEMgYnJvd3NlciBtb2RlLiAqLwovKiBVc2UgdGhlIFNBTUUgY2FzY2FkZSBsYXllciBhcyBtb2JpbGUtc2hlbGwuY3NzOiBsYXllcmVkICFpbXBvcnRhbnQgcnVsZXMKICAgb3V0cmFuayB1bmxheWVyZWQgIWltcG9ydGFudCByZWdhcmRsZXNzIG9mIHNlbGVjdG9yIHNwZWNpZmljaXR5LiAqLwpAbGF5ZXIgbGpyLW1vYmlsZS1zaGVsbCB7CkBtZWRpYShtYXgtd2lkdGg6MTAyM3B4KXsKICBodG1sOm5vdCgubGpwYy11bmlmaWVkLXBjKTpub3QoLmxqcGMtaGVhZGVyLWZyZWUtZGVza3RvcCkgYm9keSAuYm90dG9tLW5hdiAubmF2LWl0ZW1bZGF0YS1yb3V0ZT0iaG9tZSJdIC5uYXYtaWNvbntjb2xvcjojZmY1ZDgzIWltcG9ydGFudH0KICBodG1sOm5vdCgubGpwYy11bmlmaWVkLXBjKTpub3QoLmxqcGMtaGVhZGVyLWZyZWUtZGVza3RvcCkgYm9keSAuYm90dG9tLW5hdiAubmF2LWl0ZW1bZGF0YS1yb3V0ZT0iY29tcGV0aXRpb24iXSAubmF2LWljb257Y29sb3I6I2ZmYzg1OCFpbXBvcnRhbnR9CiAgaHRtbDpub3QoLmxqcGMtdW5pZmllZC1wYyk6bm90KC5sanBjLWhlYWRlci1mcmVlLWRlc2t0b3ApIGJvZHkgLmJvdHRvbS1uYXYgLm5hdi1pdGVtW2RhdGEtcm91dGU9InZpZGVvIl0gLm5hdi1pY29ue2NvbG9yOiM1N2VmYTMhaW1wb3J0YW50fQogIGh0bWw6bm90KC5sanBjLXVuaWZpZWQtcGMpOm5vdCgubGpwYy1oZWFkZXItZnJlZS1kZXNrdG9wKSBib2R5IC5ib3R0b20tbmF2IC5uYXYtaXRlbVtkYXRhLXJvdXRlPSJmYW50YXN5Il0gLm5hdi1pY29ue2NvbG9yOiM0NWNmZmYhaW1wb3J0YW50fQogIGh0bWw6bm90KC5sanBjLXVuaWZpZWQtcGMpOm5vdCgubGpwYy1oZWFkZXItZnJlZS1kZXNrdG9wKSBib2R5IC5ib3R0b20tbmF2IC5uYXYtaXRlbVtkYXRhLXJvdXRlPSJtb3JlIl0gLm5hdi1pY29ue2NvbG9yOiNiMjhiZmYhaW1wb3J0YW50fQogIGh0bWw6bm90KC5sanBjLXVuaWZpZWQtcGMpOm5vdCgubGpwYy1oZWFkZXItZnJlZS1kZXNrdG9wKSBib2R5IC5ib3R0b20tbmF2IC5uYXYtaXRlbSAubmF2LWljb257b3BhY2l0eToxIWltcG9ydGFudH0KICBodG1sOm5vdCgubGpwYy11bmlmaWVkLXBjKTpub3QoLmxqcGMtaGVhZGVyLWZyZWUtZGVza3RvcCkgYm9keSAuYm90dG9tLW5hdiAubmF2LWl0ZW0gLm5hdi1pY29uIHN2Z3tjb2xvcjppbmhlcml0IWltcG9ydGFudDtmaWxsOmN1cnJlbnRDb2xvciFpbXBvcnRhbnR9CiAgLyogUmVmZXJlbmNlIGFza3MgZm9yIGEgbGFyZ2VyIGFuZCB2ZXJ0aWNhbGx5IGNlbnRyZWQgTcOBUyBsYWJlbCBhbmQgaWNvbi4gKi8KICBodG1sOm5vdCgubGpwYy11bmlmaWVkLXBjKTpub3QoLmxqcGMtaGVhZGVyLWZyZWUtZGVza3RvcCkgYm9keSAuYm90dG9tLW5hdiAubmF2LWl0ZW1bZGF0YS1yb3V0ZT0ibW9yZSJde2dyaWQtdGVtcGxhdGUtcm93czoyNnB4IDE1cHghaW1wb3J0YW50O2dhcDowIWltcG9ydGFudH0KICBodG1sOm5vdCgubGpwYy11bmlmaWVkLXBjKTpub3QoLmxqcGMtaGVhZGVyLWZyZWUtZGVza3RvcCkgYm9keSAuYm90dG9tLW5hdiAubmF2LWl0ZW1bZGF0YS1yb3V0ZT0ibW9yZSJdIC5uYXYtaWNvbiwKICBodG1sOm5vdCgubGpwYy11bmlmaWVkLXBjKTpub3QoLmxqcGMtaGVhZGVyLWZyZWUtZGVza3RvcCkgYm9keSAuYm90dG9tLW5hdiAubmF2LWl0ZW1bZGF0YS1yb3V0ZT0ibW9yZSJdIC5uYXYtaWNvbiBzdmd7d2lkdGg6MjZweCFpbXBvcnRhbnQ7aGVpZ2h0OjI2cHghaW1wb3J0YW50O21pbi13aWR0aDoyNnB4IWltcG9ydGFudDttaW4taGVpZ2h0OjI2cHghaW1wb3J0YW50O21heC13aWR0aDoyNnB4IWltcG9ydGFudDttYXgtaGVpZ2h0OjI2cHghaW1wb3J0YW50fQogIGh0bWw6bm90KC5sanBjLXVuaWZpZWQtcGMpOm5vdCgubGpwYy1oZWFkZXItZnJlZS1kZXNrdG9wKSBib2R5IC5ib3R0b20tbmF2IC5uYXYtaXRlbVtkYXRhLXJvdXRlPSJtb3JlIl0gc21hbGx7Zm9udC1zaXplOjEycHghaW1wb3J0YW50O2xpbmUtaGVpZ2h0OjE1cHghaW1wb3J0YW50O2ZvbnQtd2VpZ2h0OjcwMCFpbXBvcnRhbnR9Cn0KCn0K" media="screen" />
+  <link rel="stylesheet" href="./assets/mobile-static-loader-safe-insets-20261012-BjtYDgD_.css?v=20261012-static-loading-v1&release=20261213-v8-loadfix1" media="screen" />
+  <script type="module" crossorigin src="./assets/index-DhNljdRW.js?release=20261213-v8-loadfix1"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BbhEXSKC.css?release=20261213-v8-loadfix1">
+  <link rel="stylesheet" href="./src/v1166-meeting-officers.css?release=20261213-v8-loadfix1" />
+<meta name="ljr-release" content="20261213-v8-loadfix1">
+</head>
+<body>
+<div id="ljr-route-loader" role="status" aria-label="Cargando sección"><i aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M10 18a20 20 0 0 1 38 10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></svg></i><span aria-hidden="true"></span></div>
+<div id="ljr-boot" aria-label="Cargando Liga Juventino" role="status"><i></i></div>
+<script>setTimeout(()=>document.getElementById("ljr-boot")?.remove(),8000)</script>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <button id="backButton" class="icon-button back-button" aria-label="Volver"></button>
+      <button class="wordmark" data-route="home" aria-label="Ir a Inicio">LIGA <strong>JUVENTINO</strong></button>
+      <span class="v918-transfer-title" aria-label="Centro de fichajes">Centro de fichajes</span>
+      <button id="v918TransferBell" class="v918-transfer-bell" type="button" aria-label="Notificaciones" title="Notificaciones"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7.8 19.4h12.4c-1.5-1.8-2.1-3.5-2.1-6.7 0-3.1-1.6-5.5-4.1-6.2V5.4a1.6 1.6 0 0 0-3.2 0v1.1c-2.5.7-4.1 3.1-4.1 6.2 0 3.2-.6 4.9-2.1 6.7h3.2Z"/><path d="M10.6 21.1c.4 1.3 1.5 2.1 2.8 2.1s2.4-.8 2.8-2.1"/><circle cx="20.9" cy="7.2" r="4.3" fill="#fff" stroke="#fff" stroke-width="1"/><path d="m18.8 7.2 1.3 1.4 2.7-3" stroke="#0b51df" stroke-width="1.7"/></svg></button>
+      <button class="icon-button profile-button" data-route="profile" aria-label="Perfil"></button>
+    </header>
+
+    <main id="screen" class="screen" aria-live="polite"></main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button data-route="home" class="nav-item active" aria-label="Inicio"><span class="nav-icon" data-nav-icon="home"></span><small>Inicio</small></button>
+      <button data-route="competition" class="nav-item" aria-label="Competición"><span class="nav-icon" data-nav-icon="trophy"></span><small>Competición</small></button>
+      <button data-route="video" class="nav-item" aria-label="Vídeo"><span class="nav-icon" data-nav-icon="play"></span><small>Vídeo</small></button>
+      <button data-route="fantasy" class="nav-item" aria-label="Fantasy"><span class="nav-icon" data-nav-icon="shirt"></span><small>Fantasy</small></button>
+      <button data-route="more" class="nav-item" aria-label="Más"><span class="nav-icon" data-nav-icon="menu"></span><small>Más</small></button>
+    </nav>
+  </div>
+
+  <script>
+  (function(){
+    if(window.__LJR_V577_MONITO_HARD_OPEN__)return;
+    window.__LJR_V577_MONITO_HARD_OPEN__=true;
+    var lastOpen=0;
+    function currentRoute(){
+      return String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
+    }
+    function openGallery(){
+      var now=Date.now();
+      if(now-lastOpen<350)return;
+      lastOpen=now;
+      try{
+        if(window.LJR_APP_ROUTER&&typeof window.LJR_APP_ROUTER.go==='function'){
+          window.LJR_APP_ROUTER.go('moreLessGallery');
+        }else{
+          location.hash='#/moreLessGallery';
+        }
+      }catch(_){
+        location.hash='#/moreLessGallery';
+      }
+      /* Respaldo para navegadores Android donde otro listener reescribe el hash. */
+      setTimeout(function(){
+        if(currentRoute()!=='moreLessGallery')location.hash='#/moreLessGallery';
+      },40);
+    }
+    function isMonito(e){
+      if(currentRoute()!=='moreLess'||!(e.target instanceof Element))return false;
+      var primary=e.target.closest('#screen [data-v12-moreless]');
+      if(!primary)return false;
+      var hit=e.target.closest(
+        '.v12-ml-choice > button:not(.up-arrow):not(.down-arrow), .v12-ml-choice > button:not(.up-arrow):not(.down-arrow) .v12-avatar, .v12-avatar'
+      );
+      if(!hit||!primary.contains(hit))return false;
+      var btn=hit.closest('button');
+      if(btn&&(btn.classList.contains('up-arrow')||btn.classList.contains('down-arrow')))return false;
+      return true;
+    }
+    function handle(e){
+      if(!isMonito(e))return;
+      e.preventDefault();
+      e.stopPropagation();
+      if(typeof e.stopImmediatePropagation==='function')e.stopImmediatePropagation();
+      openGallery();
+    }
+    /* Captura antes que los handlers viejos: funciona con toque Android, mouse y click. */
+    document.addEventListener('pointerup',handle,true);
+    document.addEventListener('touchend',handle,{capture:true,passive:false});
+    document.addEventListener('click',handle,true);
+  })();
+  </script>
+  <script src="./src/v488-cat3-global-sync.js?v=20261008-v968-global-official-coherence&release=20261213-v8-loadfix1"></script>
+  <script src="./src/reference-icons.js?v=20261011-v1442-visible-pip-icon&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/native-insets.js?release=20261213-v8-loadfix1"></script>
+<script defer src="./src/main.js?v=20261012-v1462-core-independent&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v882-home-galacticos-logo-hardfix.js?v=20261007-v882&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/desktop-home-restore-20261011.js?v=20261011-restore-pc-reference&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/desktop-home-bottom-integration-20261011.js?v=20261011-compact-inside-v1&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/desktop-parity-20261008.js?v=20261010-v1175-pc-global&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/desktop-parity-runtime-20261008.js?v=20261012-pc-mobile-parity-v2&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/desktop-official-data-v976.js?v=pc-official-v976&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/desktop-mobile-function-bridge.js?v=pc-fixtures-compact-rows-oct12-v1&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-native-reference-sections-20261011.js?v=pc-native-ref-phase1-20261011&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-unified-navigation-20261011.js?v=pc-data-menu-compact-20261012-v1&rev=20261213v4&scrollrev=20261213v6&designrev=20261213v8&menufix=20261213v11&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/desktop-home-score-story-gap-20261011.js?v=pc-only-score-story-tight-v1&scrollrev=20261213v6&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-remove-legacy-topbar-20261012.js?v=pc-topbar-removed-20261012-dom-detach-v2&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-history-hub-20261011.js?v=pc-history-hub-oct11-v2&release=20261213-v8-loadfix1"></script>
+  <script src="./src/knockout-reference.js?v=20261010-v1100-reference-layout&release=20261213-v8-loadfix1"></script>
+  <script src="./src/fixture-reference-scroll.js?v=20261010-v1100-category-scroll&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v813-fantasy-jersey-library.js?v=20261005-v819-no-catalog&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v819-three-quarter-jerseys.js?v=20261008-v970-53-team-catalog&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v814-store-jersey-library.js?v=20261006-v837-shared-kits&release=20261213-v8-loadfix1"></script>
+
+
+
+  
+
+<script defer src="./src/v881-global-field-normalizer.js?v=20261010-v1154-venue-id-safe&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/vendor/qrcode-generator-mit.js?v=20261009-v1062-local&release=20261213-v8-loadfix1"></script>
+
+  
+
+  
+
+  <script>
+    (function(){
+      if(window.__LJR_QUIZ_V398_HARDLOCK__) return;
+      window.__LJR_QUIZ_V398_HARDLOCK__=true;
+      function lockQuiz(){
+        var route=(location.hash||'').replace(/^#\/?/,'').split('?')[0];
+        if(route!=='quizArena' && route!=='quiz') return;
+        document.body.dataset.appRoute='quizArena';
+        var app=document.getElementById('app');
+        var screen=document.getElementById('screen');
+        var topbar=app && app.querySelector(':scope > .topbar');
+        if(topbar){
+          topbar.style.setProperty('display','none','important');
+          topbar.style.setProperty('visibility','hidden','important');
+          topbar.style.setProperty('height','0','important');
+          topbar.style.setProperty('min-height','0','important');
+          topbar.style.setProperty('max-height','0','important');
+          topbar.style.setProperty('padding','0','important');
+          topbar.style.setProperty('margin','0','important');
+        }
+        if(!screen) return;
+        var page=screen.querySelector('.v48-quiz-arena-page');
+        if(!page) return;
+        page.classList.add('v48-playing');
+        var landing=page.querySelector('.v48-arena-landing');
+        if(landing){landing.style.setProperty('display','none','important'); landing.setAttribute('aria-hidden','true');}
+        var game=page.querySelector('.v48-game');
+        if(game){game.style.setProperty('display','block','important'); game.setAttribute('aria-hidden','false');}
+      }
+      window.addEventListener('hashchange',function(){requestAnimationFrame(lockQuiz)});
+      document.addEventListener('DOMContentLoaded',lockQuiz,{once:true});
+      var mo=new MutationObserver(function(){lockQuiz()});
+      mo.observe(document.documentElement,{subtree:true,childList:true});
+      lockQuiz();
+    })();
+  </script>
+
+  <script>
+    (function(){
+      if(window.__LJR_V400_STATS_FALLBACK__) return;
+      window.__LJR_V400_STATS_FALLBACK__=true;
+
+      const rows=[
+        ['San José FC','https://res.cloudinary.com/rdk7ndhb/image/upload/v1/logos/SanJoseMonta%C3%B1a_ilen4d',5,12,15],
+        ['Juventus','https://res.cloudinary.com/rdk7ndhb/image/upload/v1/logos/Juventus_fpshqs',5,11,9],
+        ['Linces','https://res.cloudinary.com/rdk7ndhb/image/upload/v1/logos/Linces_l1lc7c',4,6,9],
+        ['Napoli','https://res.cloudinary.com/rdk7ndhb/image/upload/v1/logos/Napoli_cp25dv',5,3,9],
+        ['Hermanos','https://res.cloudinary.com/rdk7ndhb/image/upload/v1/logos/Hermanos_kbfrmh',4,2,7],
+        ['Franco FC','https://res.cloudinary.com/rdk7ndhb/image/upload/v1/logos/FrancoFC_vtd8d7',3,0,6]
+      ];
+
+      function route(){
+        return String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
+      }
+      function goStandings(){
+        try{localStorage.setItem('competitionTab','standings')}catch(_){}
+        location.hash='#/competition';
+      }
+      function mount(){
+        if(route()!=='v38Stats') return;
+        const screen=document.getElementById('screen');
+        if(!screen) return;
+        if(screen.querySelector('.v399-stats-summary,.v400-stats-fallback')) return;
+
+        const note=[...screen.querySelectorAll('.v60-note')].find(el=>
+          (el.textContent||'').includes('Estos accesos reutilizan las pantallas existentes')
+        );
+        if(!note) return;
+
+        const host=note.closest('.v60-panel')||note;
+        const wrap=document.createElement('section');
+        wrap.className='v400-stats-fallback';
+        wrap.setAttribute('aria-label','Tabla rápida de Primera Fuerza');
+        wrap.innerHTML=
+          '<div class="v400-stats-head"><div><small>PRIMERA FUERZA</small><h2>Tabla rápida</h2></div><button type="button" data-v400-table>Ver completa ›</button></div>'+
+          '<div class="v400-leader"><img src="'+rows[0][1]+'" alt=""><span><small>LÍDER ACTUAL</small><b>'+rows[0][0]+'</b><em>'+rows[0][2]+' PJ · DG +'+rows[0][3]+'</em></span><strong>'+rows[0][4]+'<small>PTS</small></strong></div>'+
+          '<div class="v400-table"><div class="v400-row head"><span>#</span><span>Equipo</span><span>PJ</span><span>DG</span><span>PTS</span></div>'+
+          rows.map((r,i)=>'<button type="button" class="v400-row" data-v400-table><span class="v400-pos">'+(i+1)+'</span><span class="v400-team"><img src="'+r[1]+'" alt=""><b>'+r[0]+'</b></span><span>'+r[2]+'</span><span class="'+(r[3]>0?'v400-posdg':'')+'">'+(r[3]>0?'+':'')+r[3]+'</span><strong>'+r[4]+'</strong></button>').join('')+
+          '</div>'+
+          '<div class="v400-chips"><span><small>EQUIPOS</small><b>11</b></span><span><small>LÍDER</small><b>San José FC</b></span><span><small>PUNTOS</small><b>12</b></span></div>';
+        host.insertAdjacentElement('afterend',wrap);
+        wrap.querySelectorAll('[data-v400-table]').forEach(b=>b.addEventListener('click',goStandings));
+      }
+
+      let t=0;
+      function schedule(){
+        clearTimeout(t);
+        t=setTimeout(mount,40);
+      }
+      window.addEventListener('hashchange',schedule);
+      window.addEventListener('load',schedule);
+      document.addEventListener('DOMContentLoaded',schedule,{once:true});
+      const screen=document.getElementById('screen');
+      if(screen)new MutationObserver(schedule).observe(screen,{childList:true,subtree:true});
+      schedule();
+      setTimeout(mount,400);
+      setTimeout(mount,1200);
+    })();
+  </script>
+
+<script>
+(function(){
+  if(window.__LJR_V407_TV_NAV_VISIBLE__) return;
+  window.__LJR_V407_TV_NAV_VISIBLE__=true;
+
+  function setImp(el,name,value){ if(el) el.style.setProperty(name,value,'important'); }
+  function syncTvChrome(){
+    const layer=document.querySelector('body > .v160-tv-layer');
+    if(!layer)return;
+
+    document.querySelectorAll('#app > .bottom-nav,.app-shell > .bottom-nav,nav.bottom-nav').forEach(nav=>{
+      setImp(nav,'display','grid');
+      setImp(nav,'visibility','visible');
+      setImp(nav,'opacity','1');
+      setImp(nav,'pointer-events','auto');
+      setImp(nav,'z-index','2147483000');
+    });
+
+    setImp(layer,'z-index','2147482500');
+    setImp(layer,'padding-bottom','calc(var(--v34-nav-h,69px) + 54px + env(safe-area-inset-bottom))');
+    setImp(layer,'scroll-padding-bottom','calc(var(--v34-nav-h,69px) + 54px + env(safe-area-inset-bottom))');
+
+    const actions=layer.querySelector('.v160-tv-actions');
+    if(actions){
+      setImp(actions,'display','grid');
+      setImp(actions,'visibility','visible');
+      setImp(actions,'opacity','1');
+      setImp(actions,'z-index','20');
+      setImp(actions,'margin-bottom','14px');
+    }
+  }
+
+  new MutationObserver(syncTvChrome).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('load',syncTvChrome);
+  document.addEventListener('DOMContentLoaded',syncTvChrome,{once:true});
+  syncTvChrome();
+})();
+</script>
+
+  <script defer src="./src/v523-competition-tournament-ui.js?v=20261010-v1100-reference-layout&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v569-browser-inspired-lower.js?v=20261010-v1100-reference-layout&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v571-tournament-lower-tools.js?v=20261008-v997-menu-icons&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v806-face-camera-scan.js?v=20261005-v807-detector-fix&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v607-shirt-logo-cutout.js?v=20261002-v607-shirt-logo-cutout&restore=v765&release=20261213-v8-loadfix1"></script>
+<script>window.LJR_MEDIA_BASE="https://liga-juventino-media.ruchiz27mb0698.chatgpt.site";</script>
+<script defer src="./media-client.js?v=20261010-v1246-content-library&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v620-admin-access-biometric.js?v=20261003-v621-phone-default&restore=v765&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v609-more-bottom-cleanup.js?v=20261003-v725-tools-dedup-force&restore=v765&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v657-global-gap-audit.js?v=20261003-v657-global-gap-audit&restore=v765&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v668-field-operations.js?v=20261010-v1154-venue-id-safe&restore=v765&release=20261213-v8-loadfix1"></script>
+  <script>
+    (function(){
+      if(window.__LJR_ENTRY_REVEAL_V626__)return;
+      window.__LJR_ENTRY_REVEAL_V626__=true;
+      var root=document.documentElement;
+      var screen=document.querySelector('#screen');
+      var ready=document.readyState!=='loading';
+      var lastChange=performance.now();
+      var released=false,watch=null,checkTimer=0;
+      function hasRealContent(){
+        if(!screen||!screen.children.length)return false;
+        var first=screen.firstElementChild;
+        /* Avoid revealing placeholder containers while the original route
+           design has not yet replaced them. */
+        if(screen.children.length===1&&first&&
+          (first.hasAttribute('data-ljr-reference-mount')||
+           (first.attributes.length===1&&/^data-v\d+.*-mount$/.test(first.attributes[0].name)))){
+          return false;
+        }
+        return screen.children.length>0||(screen.textContent||'').trim().length>0;
+      }
+      function reveal(){
+        if(released)return;
+        released=true;
+        clearTimeout(checkTimer);
+        watch?.disconnect();
+        root.classList.remove('ljr-preboot');
+      }
+      function check(){
+        if(released||!ready||!hasRealContent())return;
+        if(performance.now()-lastChange>=130)reveal();
+        else checkTimer=setTimeout(check,145);
+      }
+      function schedule(){
+        lastChange=performance.now();
+        clearTimeout(checkTimer);
+        checkTimer=setTimeout(check,150);
+      }
+      if(screen){
+        watch=new MutationObserver(schedule);
+        watch.observe(screen,{childList:true});
+      }
+      if(!ready)document.addEventListener('DOMContentLoaded',function(){
+        ready=true;schedule();
+      },{once:true});
+      else schedule();
+      window.addEventListener('load',check,{once:true});
+      /* Even after a failed module, never leave the app invisible forever. */
+      setTimeout(reveal,2400);
+    })();
+  </script>
+  <script defer src="./src/v713-auto-notice-scheduler.js?v=20261009-v1077-schedule-safe&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1210-notice-local-assistant.js?v=20261010-v1210&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1211-notice-recurrence.js?v=20261010-v1213&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1212-notice-series-cancel.js?v=20261010-v1213&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v768-ui-polish.js?v=20261004-v768-ui-polish&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v769-final-polish.js?v=20261004-v770-final-polish&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v776-admin-content.js?v=20261010-v1246&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v852-rich-league-notifications.js?v=20261007-v880.2&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v776-ui.js?v=20261011-v1460-mobile-corrections&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v880-local-design-art.js?v=20261007-v880.2&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v1246-content-layouts.js?v=20261010-v1246&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v1246-content-assets.js?v=20261010-v1246&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v776-design-studio.js?v=20261010-v1246&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v776-preferences.js?v=777&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v777-interface.js?v=20261010-v1100-reference-layout&release=20261213-v8-loadfix1"></script>
+<script defer src="./src/v777-profile.js?v=20261009-v1122-profile-shirt-logo&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v796-quiz-no-topbar.js?v=20261009-v1060-keep-quiz-menu&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v802-css3d-football-reference.js?v=20261005-v802-css3d-football-real-players&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v803-css3d-animated-lineup.js?v=20261005-v804-fast-complete-field&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v820-fantasy-lineup-hardlock.js?v=20261007-v880-cloth&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v821-predictor-clean-render.js?v=20261005-v822-pronostica-lower-align&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v849-scorers-old-ranking.js?v=20261006-v850-single-photo-clean&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v926-meeting-media.js?v=20261009-v1122-minuta-shirt-logo&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v875-review-corrections.js?v=20261010-v1203-meeting-expanded&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v889-where-watch-title.js?v=20261007-v890-visible-label&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v892-more-tools-relocation.js?v=20261007-v893-more-tools-relocation&release=20261213-v8-loadfix1"></script>
+
+
+
+
+  <script>
+    /* V891 — Noticias: un solo bloque SÍGUENOS. */
+    (function(){
+      if(window.__LJR_V891_NEWS_SINGLE_SOCIAL__)return;
+      window.__LJR_V891_NEWS_SINGLE_SOCIAL__=true;
+      var FB='https://www.facebook.com/share/19SsGuzsRi/';
+      function route(){return String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||String(document.body&&document.body.dataset&&document.body.dataset.appRoute||'home')}
+      function share(){
+        var d={title:'Liga Municipal de Fútbol Juventino Rosas',text:'Facebook de la Liga Municipal de Fútbol Juventino Rosas',url:FB};
+        try{if(navigator.share){navigator.share(d).catch(function(){});return}}catch(_){}
+        try{navigator.clipboard&&navigator.clipboard.writeText(FB).catch(function(){})}catch(_){}
+      }
+      function style(){
+        if(document.getElementById('v891-news-single-social-style'))return;
+        var s=document.createElement('style');s.id='v891-news-single-social-style';
+        s.textContent=
+          'body[data-app-route="news"] [data-v411-zone="news"] .v411-social{display:none!important}'+
+          'body[data-app-route="news"] [data-v74-facebook-source="news"]{display:none!important}'+
+          'body[data-app-route="news"] [data-v412-screen="news"] .v412-news-socials{display:grid!important;gap:0!important;overflow:hidden!important;border-radius:21px!important}'+
+          'body[data-app-route="news"] [data-v412-screen="news"] .v891-news-social-extra{padding:12px 13px 13px!important;border-top:1px solid rgba(255,255,255,.10)!important;background:linear-gradient(180deg,rgba(7,20,86,.24),rgba(7,15,67,.54))!important}'+
+          'body[data-app-route="news"] [data-v412-screen="news"] .v891-news-social-extra p{margin:0!important;color:#b8c9ef!important;font:650 10.5px/1.42 Inter,Roboto,Arial,sans-serif!important}'+
+          'body[data-app-route="news"] [data-v412-screen="news"] .v891-news-tags{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:10px!important}'+
+          'body[data-app-route="news"] [data-v412-screen="news"] .v891-news-tags span{min-height:28px!important;display:inline-flex!important;align-items:center!important;padding:0 10px!important;border:1px solid rgba(132,169,255,.20)!important;border-radius:999px!important;background:rgba(255,255,255,.045)!important;color:#d8e5ff!important;font:800 9px/1 Inter,Roboto,Arial,sans-serif!important}'+
+          'body[data-app-route="news"] [data-v412-screen="news"] .v891-news-actions{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;margin-top:11px!important}'+
+          'body[data-app-route="news"] [data-v412-screen="news"] .v891-news-actions button{min-height:40px!important;padding:0 14px!important;border:1px solid rgba(77,224,255,.42)!important;border-radius:12px!important;background:linear-gradient(135deg,#39dcf0,#27c6e3)!important;color:#071050!important;font:900 10.5px/1 Inter,Roboto,Arial,sans-serif!important}'+
+          'body[data-app-route="news"] [data-v412-screen="news"] .v891-news-actions button+button{min-width:98px!important;border-color:rgba(255,255,255,.15)!important;background:rgba(255,255,255,.055)!important;color:#fff!important}';
+        document.head.appendChild(s);
+      }
+      function sync(){
+        if(route()!=='news')return;
+        style();
+        document.querySelectorAll('[data-v74-facebook-source="news"],[data-v411-zone="news"] .v411-social,.v74-news-merged').forEach(function(n){n.remove()});
+        var social=document.querySelector('[data-v412-screen="news"] .v412-news-socials');
+        if(!social)return;
+
+        var blocks=[].slice.call(social.querySelectorAll('.v891-news-social-extra'));
+        if(blocks.length){
+          blocks.slice(1).forEach(function(n){n.remove()});
+          return;
+        }
+
+        var extra=document.createElement('div');
+        extra.className='v891-news-social-extra';
+        extra.innerHTML='<p>Facebook oficial · Tablas, calendarios, avisos, campeones, finales, historia y fotografías de la Liga.</p><div class="v891-news-tags"><span>Tablas</span><span>Calendarios</span><span>Avisos</span><span>Campeones</span><span>Historia</span></div><div class="v891-news-actions"><button type="button" data-v891-open>Ver publicaciones</button><button type="button" data-v891-share>Compartir</button></div>';
+        extra.querySelector('[data-v891-open]').onclick=function(){try{window.open(FB,'_blank','noopener,noreferrer')}catch(_){}};
+        extra.querySelector('[data-v891-share]').onclick=share;
+        social.appendChild(extra);
+      }
+      var queued=false;
+      function queue(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;sync()})}
+      window.addEventListener('hashchange',queue);
+      document.addEventListener('DOMContentLoaded',queue,{once:true});
+      var screen=document.getElementById('screen');
+      if(screen)new MutationObserver(queue).observe(screen,{childList:true,subtree:true});
+      queue();
+    })();
+  </script>
+
+
+  <style id="V912_PRONOSTICA_ACTIONS_CENTER_AND_DOTS">
+    /* V912 — botones centrados y puntos en flujo, sin tapar el texto. */
+    @media (max-width:1023px){
+      body[data-app-route="predictorSix"] #screen .v589-page.intro{
+        position:relative!important;
+      }
+
+      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-actions{
+        position:absolute!important;
+        left:50%!important;
+        right:auto!important;
+        bottom:64px!important;
+        width:min(calc(100% - 56px),430px)!important;
+        max-width:430px!important;
+        margin:0!important;
+        padding:0!important;
+        transform:translateX(-50%)!important;
+        display:grid!important;
+        grid-template-columns:1fr!important;
+        gap:12px!important;
+        z-index:40!important;
+      }
+
+      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-actions button{
+        box-sizing:border-box!important;
+        width:100%!important;
+        min-width:0!important;
+        max-width:none!important;
+        margin:0!important;
+        padding-left:16px!important;
+        padding-right:16px!important;
+        display:flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        text-align:center!important;
+      }
+
+      /* Los puntos vuelven al flujo natural: debajo del texto y arriba de los botones. */
+      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-dots{
+        position:static!important;
+        left:auto!important;
+        right:auto!important;
+        bottom:auto!important;
+        top:auto!important;
+        width:max-content!important;
+        height:10px!important;
+        margin:18px auto 0!important;
+        padding:0!important;
+        display:flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        gap:9px!important;
+        transform:none!important;
+        z-index:auto!important;
+      }
+
+      /* Reserva inferior para que botones y puntos jamás se monten sobre el texto. */
+      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-copy{
+        padding-bottom:190px!important;
+      }
+    }
+
+    @media (max-width:420px){
+      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-actions{
+        left:50%!important;
+        bottom:54px!important;
+        width:min(calc(100% - 44px),360px)!important;
+        max-width:360px!important;
+        transform:translateX(-50%)!important;
+      }
+      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-dots{
+        margin-top:14px!important;
+      }
+      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-copy{
+        padding-bottom:174px!important;
+      }
+    }
+  </style>
+  <script>
+    (function(){
+      if(window.__LJR_V912_PRONOSTICA_ACTIONS_CENTER_AND_DOTS__)return;
+      window.__LJR_V912_PRONOSTICA_ACTIONS_CENTER_AND_DOTS__=true;
+
+      function route(){
+        return String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||
+          String(document.body&&document.body.dataset&&document.body.dataset.appRoute||'home');
+      }
+      function imp(el,name,value){
+        if(el)el.style.setProperty(name,value,'important');
+      }
+      function sync(){
+        if(route()!=='predictorSix')return;
+        var page=document.querySelector('#screen .v589-page.intro');
+        if(!page)return;
+
+        var actions=page.querySelector('.v589-intro-actions');
+        var dots=page.querySelector('.v589-dots');
+        var copy=page.querySelector('.v589-intro-copy');
+        var small=window.matchMedia&&window.matchMedia('(max-width:420px)').matches;
+
+        if(actions){
+          imp(actions,'position','absolute');
+          imp(actions,'left','50%');
+          imp(actions,'right','auto');
+          imp(actions,'bottom',small?'54px':'64px');
+          imp(actions,'width',small?'min(calc(100% - 44px),360px)':'min(calc(100% - 56px),430px)');
+          imp(actions,'max-width',small?'360px':'430px');
+          imp(actions,'margin','0');
+          imp(actions,'padding','0');
+          imp(actions,'transform','translateX(-50%)');
+          imp(actions,'display','grid');
+          imp(actions,'grid-template-columns','1fr');
+          imp(actions,'gap','12px');
+          imp(actions,'z-index','40');
+
+          actions.querySelectorAll('button').forEach(function(btn){
+            imp(btn,'width','100%');
+            imp(btn,'min-width','0');
+            imp(btn,'max-width','none');
+            imp(btn,'margin','0');
+            imp(btn,'display','flex');
+            imp(btn,'align-items','center');
+            imp(btn,'justify-content','center');
+            imp(btn,'text-align','center');
+          });
+        }
+
+        if(dots){
+          imp(dots,'position','static');
+          imp(dots,'left','auto');
+          imp(dots,'right','auto');
+          imp(dots,'bottom','auto');
+          imp(dots,'top','auto');
+          imp(dots,'width','max-content');
+          imp(dots,'height','10px');
+          imp(dots,'margin',small?'14px auto 0':'18px auto 0');
+          imp(dots,'padding','0');
+          imp(dots,'display','flex');
+          imp(dots,'align-items','center');
+          imp(dots,'justify-content','center');
+          imp(dots,'gap','9px');
+          imp(dots,'transform','none');
+        }
+
+        if(copy){
+          imp(copy,'padding-bottom',small?'174px':'190px');
+        }
+      }
+
+      var queued=false;
+      function queue(){
+        if(queued)return;
+        queued=true;
+        requestAnimationFrame(function(){queued=false;sync()});
+      }
+      window.addEventListener('hashchange',queue);
+      window.addEventListener('resize',queue);
+      document.addEventListener('DOMContentLoaded',queue,{once:true});
+      var screen=document.getElementById('screen');
+      if(screen)new MutationObserver(queue).observe(screen,{childList:true,subtree:true});
+      queue();
+      setTimeout(sync,250);
+      setTimeout(sync,900);
+    })();
+  </script>
+
+  <script>
+  (function(){
+    if(window.__LJR_V918_TRANSFER_HEADER__)return;
+    window.__LJR_V918_TRANSFER_HEADER__=true;
+    var pending=false;
+    function inFichajes(){
+      var path=String(location.hash||''); return (path.startsWith('#/')?path.slice(2):path.replace('#','')).split('?')[0]==='transfers';
+    }
+    function align(){
+      pending=false;
+      if(!inFichajes())return;
+      var header=document.querySelector('#app > .topbar');
+      var profile=header&&header.querySelector('.profile-button');
+      if(!header||!profile)return;
+      var rect=header.getBoundingClientRect();
+      var anchor=profile.getBoundingClientRect();
+      if(rect.width>0&&anchor.width>0&&anchor.height>0){
+        var top=Math.round(anchor.top-rect.top+anchor.height/2);
+        var right=Math.round(rect.right-anchor.right);
+        header.style.setProperty('--v918-control-top',top+'px');
+        header.style.setProperty('--v918-profile-right',Math.max(0,right)+'px');
+      }
+      window.LJR_SCROLL_CHROME?.refresh?.();
+    }
+    function queue(){if(pending)return;pending=true;requestAnimationFrame(align);}
+    document.addEventListener('click',function(e){
+      if(!(e.target instanceof Element))return;
+      var bell=e.target.closest('#v918TransferBell');
+      if(!bell||!inFichajes())return;
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+      if(typeof window.LJR_MAIN_ROUTE?.go==='function')window.LJR_MAIN_ROUTE.go('notifications');
+      else location.hash='#/notifications';
+    },true);
+    window.addEventListener('hashchange',queue);
+    window.addEventListener('resize',queue);
+    window.addEventListener('load',queue);
+    document.addEventListener('DOMContentLoaded',queue,{once:true});
+    queue();setTimeout(queue,450);setTimeout(queue,1250);
+  })();
+  </script>
+
+  <script defer src="./src/v922-sanction-safeedges.js?v=20261007-v922-nav-measure&release=20261213-v8-loadfix1"></script>
+  <!-- V937: sin huecos gigantes. Restablece la corrección de scroll del detalle. -->
+  <script defer src="./src/v937-global-no-empty-gaps.js?v=20261007-v937-global-density&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v938-category-png-premium-card.js?v=20261007-v938-modern-png&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v942-scorers-final-lock.js?v=20261010-v1100-reference-layout&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v941-tv-card-play.js?v=20261008-v941-tv-fullwidth&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v946-fantasy-display-filter-hardfix.js?v=20261008-v954-arrow-filter&release=20261213-v8-loadfix1"></script>
+<!-- V951: el último estilo corrige SOLO los dos iconos de Fantasy -->
+  <!-- V952: sólo Resultados y los controles de jornada en Competición -->
+  <!-- V971: fotos y fichas deportivas oficiales en todas las pantallas, sin CURP. -->
+  <script defer src="./src/v971-global-official-player-media.js?v=20261012-v1462-indexed-players&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v959-scorers-header-final.js?v=20261008-scorers-lines-collapse&release=20261213-v8-loadfix1"></script>
+  
+  
+  <!-- V977: reproductor HTML5 unificado (solo videos, no cámaras ni fondos animados). -->
+  <script defer src="./src/v977-global-video-controls.js?v=20261010-v1100-reference-layout&release=20261213-v8-loadfix1"></script>
+  <!-- V986: composición Rankings sin superposiciones; conserva filtros y escudos. -->
+  <!-- V991: cabecera Rankings tipo UEFA, normal y compacta al deslizar. -->
+  <!-- V992: mismas proporciones de UEFA y controles Rankings táctiles. -->
+  <!-- V993: menú UEFA en Rankings, palomita visible, flecha y estado oscuro. -->
+  <!-- V994: ranking completo expandible y texto basado en el reglamento Juventino Rosas. -->
+  <!-- V996: fondo uniforme del filtro, etiqueta en la fila y barra turquesa de mayor grosor. -->
+  <script defer src="./src/v991-rankings-uefa-scroll.js?v=20261009-v991-expanded-compact&release=20261213-v8-loadfix1"></script>
+
+  <!-- V985: tarjetas e iconos modernos SOLO en Buscar; no altera navegación ni resultados. -->
+  <script defer src="./src/v985-search-modern-cards.js?v=20261008-v985-search-cards&release=20261213-v8-loadfix1"></script>
+  <!-- V989: lienzo superior y filtros reales de categorías en Tienda de clubes. -->
+
+  <!-- V994: Sobre la Liga conserva únicamente los logos originales y limpia los sobrantes. -->
+  <script defer src="./src/v992-about-modern-cards.js?v=20261008-v994-about-remove-extra-logos&release=20261213-v8-loadfix1"></script>
+
+  <!-- V995: cierre compacto del bloque Facebook sin hueco antes de barra inferior. -->
+  <!-- V996: compactar exclusivamente el final de Máximo goleador. -->
+  <!-- V997: tarjetas de acceso modernas en Competición; conserva eventos originales. -->
+  <script defer src="./src/v997-competition-access-tiles.js?v=20261008-v997-competition-tiles&release=20261213-v8-loadfix1"></script>
+
+  <!-- V998: sin texto encimado en Estadísticas > Jugadores. -->
+  <!-- V999: barra Máximo goleador: lienzo azul difuminado, sin alterar controles. -->
+  <!-- V1002: desliza la línea blanca del pronóstico hacia abajo para cerrar el panel. -->
+  <!-- V1003: evita que Categoria, equipos, Fecha, Campo y Arbitro se encimen en Cedulas. -->
+  <!-- V1003: Preparar mi jornada · tarjetas compactas, iconos SVG y barra superior moderna. -->
+  <script defer src="./src/v1003-agenda-header-title.js?v=20261009-agenda-v1003&release=20261213-v8-loadfix1"></script>
+  <!-- V1001: flechas pegadas a las palabras con separación segura. -->
+  <script defer src="./src/v1001-moreless-arrows-anchor.js?v=20261010-v1382-tight-arrows&release=20261213-v8-loadfix1"></script>
+  <!-- V1004: emblema oficial de la Liga transparente en la cédula A4. -->
+  <!-- V1004: título grande y blanco en Preparar mi jornada. -->
+  <!-- V1005: registro ligero y rediseño aislado. Funciones oficiales intactas. -->
+  <script defer src="./src/v1005-credential-fast-ui.js?v=20261009-v1005-credential-nav&release=20261213-v8-loadfix1"></script>
+  <!-- V1011: local-only Dexie, no CDN: backup encrypted and fast season index. -->
+  <!-- V1012: Reglamento — cabecera azul con lienzos sutiles y título visible, sin tocar PDF. -->
+  <script defer src="./src/v1012-rulebook-header-title.js?v=20261009-v1012-rulebook-title&release=20261213-v8-loadfix1"></script>
+  <!-- V1011: escudo de la Liga sin fondo negro en pantallas dinámicas. -->
+  <!-- V1013: PDF 100% local con pdf-lib 1.17.1, credenciales individuales y lotes A4. -->
+  <!-- V1050: diseño de Quiz Aleatorio / salida / notificaciones basado en las referencias del usuario. -->
+  <!-- V1051: acabados azules en Noticias y Registro de jugadores, sin redimensionar. -->
+  <!-- V1051: Más o Menos — tamaños y geometrías compactas según capturas. -->
+  <!-- V1051: Estatísticas / Tabla completa — lienzo azul continuo con barra superior. -->
+  <!-- V1053: solo cuadros pequeños de competición y simulador: escudos y siglas de 3 letras. -->
+  <!-- V1054: Más o menos, tarjetas con arcoíris, proporciones fieles y sin scroll durante juego. -->
+  <!-- V1052: Exportar tabla oficial — barra azul degradada que se funde con la pantalla. -->
+  <!-- V1057: Centro de jornada — degradado azul claro a azul oscuro, unido al fondo. -->
+  <!-- V1057: Quiz Arena sin huecos, menú ⋮ funcional sin notificaciones; retos Más o Menos compactos. -->
+  <!-- V1058: pantalla de partida y cuenta 3-2-1 ajustadas al video sin tocar el HUB. -->
+  <!-- V1059: canchas de la liga, partida sin scroll y cabeceras sin dobles líneas. -->
+  <!-- V1058: Aviso de suspensión — botones iguales con iconos y topbar azul degradada. -->
+  <script defer src="./src/v1058-suspension-notice-icons.js?v=20261009-v1058-notice-action-icons&release=20261213-v8-loadfix1"></script>
+  <!-- V1059: portada Quiz Arena a pantalla completa, referencia 691x1536. -->
+  <!-- V1059: Aviso de suspensión — selectores compactos y modernos, iconos SVG sin reemplazar los campos. -->
+  <script defer src="./src/v1059-suspension-selectors-polish.js?v=20261009-v1065-remove-circle-cloud-gaps&release=20261213-v8-loadfix1"></script>
+  <!-- V1061: remate inferior del estadio y geometría uniforme A/B/C/D; solo portada Quiz Arena. -->
+  <!-- V1062: sin huecos ni flechas dobles; asistente de redacción (IA local si compatible). -->
+  <script defer src="./src/v1062-suspension-text-assistant.js?v=20261009-v1062-ai-draft-variants&release=20261213-v8-loadfix1"></script>
+  <!-- V1063: portada Quiz Arena usa imagen ORIGINAL de Google Drive, hitboxes interactivas A-D. -->
+  <!-- V1064: cuadros reales visibles incluso sin cruces publicados; sin equipos de ejemplo. -->
+  <!-- V1066: Automatización segura de avisos. Revisión, clima y enlace al programador existente. -->
+  <script defer src="./src/v1066-suspension-automation.js?v=20261009-v1074-approval-gate&release=20261213-v8-loadfix1"></script>
+  <!-- V1067: restauración del Simulador y giro limpio de tarjetas, sin filtros duplicados. -->
+  <!-- V1068: escudos reales, tabla compacta y cabecera clásica del Simulador. -->
+  <script defer src="./src/v1068-simulator-crest-fallback.js?v=20261009-v1068-logo-retry&release=20261213-v8-loadfix1"></script>
+  <!-- V1070: A-D lleva a portada, Generar quiz inicia 3-2-1; azul continuo y cancelar en hoja. -->
+  <!-- V1072: Quiz Arena standalone is loaded independently of 118 other app modules. -->
+  <script defer src="./quiz-arena-independent.js?v=20261009-v1072-isolated-quiz&release=20261213-v8-loadfix1"></script>
+  <!-- V1071: Administración moderna con botones originales funcionales y CMS sin solapamientos. -->
+  <script defer src="./src/v1071-admin-modern.js?v=20261010-v1100-reference-layout&release=20261213-v8-loadfix1"></script>
+  <!-- V1075: Noticias y Registro con tarjetas, avatares y degradado unificados. -->
+  <!-- V1074: revisión, autorización registrada localmente, programación y seguimiento por equipos. -->
+  <script defer src="./src/v1074-suspension-approval-workflow.js?v=20261010-v1201-whatsapp-president&release=20261213-v8-loadfix1"></script>
+  <!-- V1073: Noticias — avisos oficiales, filtros, guardados y sincronización al abrir la app; sin huecos. -->
+  <script defer src="./src/v1073-news-notice-center.js?v=20261009-v1080-public-notices-safe&release=20261213-v8-loadfix1"></script>
+  <!-- V1073: Preparar jornada: avisos locales, conflictos, recordatorios, .ics y compartir sin publicar datos oficiales. -->
+  <script defer src="./src/v1073-agenda-alerts-automation.js?v=20261010-v1191-svg-team-venue&release=20261213-v8-loadfix1"></script>
+  <!-- V1073: avisos meteorologicos locales (no alteran decisiones oficiales). -->
+  <script defer src="./src/v1073-field-weather-alerts.js?v=20261009-v1094-svg-field-icons&venues=v1171&release=20261213-v8-loadfix1"></script>
+  <!-- V1075: centro de avisos sin código; autorización siempre en el servidor. -->
+  <script defer src="./src/v1075-admin-editor-center.js?v=20261010-v1242-review-android-check&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1212-notice-compose-enhance.js?v=20261010-v1212-oficial-azul-selectores&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1230-notice-device-check.js?v=20261010-v1231-selftest&release=20261213-v8-loadfix1"></script>
+  <!-- V1073: alertas climáticas preventivas, sin alterar decisiones oficiales. -->
+  <script defer src="./src/v1073-weather-alerts.js?v=20261009-v1073&release=20261213-v8-loadfix1"></script>
+  <!-- V1073: Noticias oficiales + lectura, búsqueda y alertas vinculadas al CMS. -->
+  <script defer src="./src/v1073-news-automation.js?v=20261011-v1460-mobile-corrections&release=20261213-v8-loadfix1"></script>
+  <!-- V1076: restauración exacta de los dos botones y cuadro del SIMULADOR. -->
+  <!-- V1073: accesos compactos de administración, iguales a las tarjetas de Liga Control. -->
+  <script defer src="./src/v1073-cms-entry-compact.js?v=20261011-v1440-scoped-drive-background-variety&release=20261213-v8-loadfix1"></script>
+  <!-- V1074: Google Calendar, Twilio backend y Web Push solo con consentimiento -->
+  <script defer src="./src/v1074-agenda-integrations.js?v=20261010-v1191-svg-team-venue&release=20261213-v8-loadfix1"></script>
+  <!-- V1075: administración privada de avisos push / SMS / WhatsApp; el backend exige token propio. -->
+  <script defer src="./src/v1075-agenda-admin-delivery.js?v=20261010-v1081-session-roles&release=20261213-v8-loadfix1"></script>
+  <!-- V1082: suscripciones voluntarias a avisos oficiales. Web Push solo con servidor seguro configurado. -->
+  <script defer src="./src/v1082-push-notifications.js?v=20261010-v1331-native-webview-guard&release=20261213-v8-loadfix1"></script>
+  <!-- V1083: tarjetas de campos y mosaicos de imagen nítidos, sin franjas ni estiramiento. -->
+  <!-- V1081: roles verificados, avisos globales y auditoría; backend independiente HTTPS. -->
+  <script defer src="./src/v1081-global-admin-notices.js?v=20261010-v1224-verified-roles&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1208-coadmins-ui.js?v=20261010-v1220-cms-railway-status&release=20261213-v8-loadfix1"></script>
+  <!-- V1083: Estadísticas sin franja vacía bajo pestañas; títulos y botones sin encimarse. -->
+  <!-- V1094: Más herramientas sin franja vacía bajo Ver publicaciones / Compartir. -->
+  <!-- V1095: formularios de administración compactos, accesibles e instrucciones sencillas. -->
+  <script defer src="./src/v1095-admin-friendly.js?v=20261011-v1441-original-guide-icons&release=20261213-v8-loadfix1"></script>
+  <!-- V1096: Shot Map compacto, iconos vectoriales y controles sin tapar la cancha. -->
+  <!-- V1098: limita físicamente el final del contenido a la tarjeta Facebook. -->
+  <script defer src="./src/v1098-leaguetools-tail-measure.js?v=20261009-v1098-real-scroll&release=20261213-v8-loadfix1"></script>
+  <!-- V1085: baja el panel de publicaciones de Quiniela bajo la cabecera, sin encimarse. -->
+  <!-- V1101: Patrocinadores — modal, botones e iconos compactos, sin tocar almacenamiento. -->
+  <!-- V1102: retratos de goleadores completos, cara centrada y laterales difuminados. -->
+  <!-- V1107: estilo azul unificado para herramientas de gestión (no altera lógica) -->
+  <!-- V1125: directorio y designaciones de árbitros (datos locales privados). -->
+  <!-- V1126: selección desde rol oficial (lectura), historial y pagos locales, respaldo cifrado y avisos .ics. -->
+  <script defer src="./src/v1126-officials-operations.js?v=20261010-v1126-officials-operations&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1102-scorers-face-framing.js?v=20261010-v1211-scorer-faces-all-categories&release=20261213-v8-loadfix1"></script>
+  <!-- V1108: Reclutamiento a pantalla útil completa, textos legibles e iconos SVG (sin cambiar guardado). -->
+  <script defer src="./src/v1108-recruitment-fullwidth-polish.js?v=20261010-v1108-fullwidth&release=20261213-v8-loadfix1"></script>
+  <!-- V1124: selector de comunidad sin iconos/flechas dobles y lista de equipos con escudos oficiales. -->
+  <script defer src="./src/v1124-recruitment-team-logos.js?v=20261010-v1151-native-hidden&release=20261213-v8-loadfix1"></script>
+  <!-- V1130: expedientes disciplinarios locales (sin publicación oficial) -->
+  <script defer src="./src/v1130-sanctions-pro.js?v=20261010-v1210-selectores&release=20261213-v8-loadfix1"></script>
+  <!-- V1130: gestión local de juntas (asistencia QR, acuerdos, votaciones, actas, historial y calendario). -->
+  <!-- V1140: resúmenes, firmas manuscritas, adjuntos y recordatorios verificados. -->
+  <script defer src="./src/v1140-meeting-suite.js?v=20261010-v1140-juntas&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1150-meeting-sync.js?v=20261010-v1150-sync&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1130-meeting-hub.js?v=20261010-v1243-team-selector&release=20261213-v8-loadfix1"></script>
+  <!-- V1131: consulta avanzada de partidos, calendarios, CSV y compartir; sin estados falsos. -->
+  <script defer src="./src/v1131-cedulas-center.js?v=20261010-v1208-google-calendar-direct&release=20261213-v8-loadfix1"></script>
+  <!-- V1132: Centro de Jornada con partidos oficiales seleccionables, escudos, agenda, avisos y compartir. -->
+  <script defer src="./src/v1132-matchday-premium.js?v=20261010-v1193-teams-transparent&venues=v1171&autorol=20261011-1454-chrono-live&release=20261213-v8-loadfix1"></script>
+  <!-- V1153: sin filtro de fondos; tarjetas completas y nombres sin solapamiento. -->
+  <!-- V1167: logos PNG oficiales de Equipos y Siguiendo; texto centrado y sin solapamiento. -->
+
+
+  <!-- V1132: patrocinadores PRO, seguimiento privado (sin publicación automática) -->
+  <script defer src="./src/v1132-sponsors-pro.js?v=20261010-v1174-sponsors-payments-deliverables-qr&release=20261213-v8-loadfix1"></script>
+  <!-- Texto normalizado al instalar la aplicación, incluso al volver a Más. -->
+  <script defer src="./src/v1142-more-install-sentence-case.js?v=20261010-v1142&release=20261213-v8-loadfix1"></script>
+  <!-- V1163: posición idéntica para Partidos, Clasificación y Cuadro -->
+  <script defer src="./src/v1164-competition-tabs-lock.js?v=20261010-v1164-hardlock&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1160-install-center.js?v=20261010-v1240-local-install-advisor&release=20261213-v8-loadfix1"></script>
+  <!-- V1171: color azul y controles de sedes coherentes con el diseño de la Liga. -->
+  <!-- V1175: Patrocinadores, botones, números e interiores con azul oficial de la Liga. -->
+  <!-- V1181: Noticias en azul oficial y Registro de jugadores moderno (todos los diseños activos). -->
+  <!-- V1192: controles de Match Center compactos, iconos modernos y etiquetas completas. -->
+  <!-- V1181: centro privado de actas arbitrales y validación pública de folios. -->
+  <script defer src="./src/v1181-cedulas-workflow.js?v=20261010-v1181-reports-live&release=20261213-v8-loadfix1"></script>
+  <!-- V1206: rol oficial dentro de la app; botones Mapa leen ubicaciones de Sedes. -->
+  <script defer src="./src/v1206-calendar-local-fix.js?v=20261010-v1206-role-maps&release=20261213-v8-loadfix1"></script>
+  <!-- V1206: Calendarios oficiales sin recortes: ancho completo, escudos, botones legibles y scroll libre. -->
+  <!-- V1207: una sola experiencia Google Calendar en partidos, avisos, juntas y exportaciones. -->
+  <script defer src="./src/v1207-google-calendar-global.js?v=20261010-v1215-no-autofocus&release=20261213-v8-loadfix1"></script>
+  <!-- V1213: buscador, filtros, resultados completos y fichas responsive del Historial. -->
+  <!-- V1215: asistente local de Historial, revisión automática e IA opcional. -->
+
+  <!-- V1187: barra Estadísticas compacta y sin franja azul vacía. -->
+  <!-- V1212: auditoría local con búsqueda, filtros, fechas, detalles y exportación CSV/JSON. -->
+  <script defer src="./src/v1212-audit-tools-pro.js?v=20261010-v1242-filters-tap&release=20261213-v8-loadfix1"></script>
+  <!-- Centro de administración: interfaz táctil, buscador inteligente local y tareas del día. -->
+  <script defer src="./src/admin-smart-hub-20261010.js?v=20261010-admin-readability-smart&release=20261213-v8-loadfix1"></script>
+  <!-- V1221: Partidos · nombres, escudos, horarios y favoritos legibles sin alterar las tarjetas. -->
+
+  <!-- V1221 · IA local + automatización de avisos (sin servicio externo de IA). -->
+  <script defer src="./src/v1221-notification-ai-local.js?v=20261010-v1222-ai-local&release=20261213-v8-loadfix1"></script>
+  <!-- V1222: administración compacta, selectores de equipos, delegados y árbitros reutilizados. -->
+  <script defer src="./src/v1222-admin-offices-compact.js?v=20261010-v1224-open-safe&release=20261213-v8-loadfix1"></script>
+  <!-- V1223: auditoría inteligente local sin red y paleta azul exacta del CMS. -->
+  <script defer src="./src/v1223-audit-local-intelligence.js?v=20261010-v1242-refresh-tap&release=20261213-v8-loadfix1"></script>
+  <!-- V1230: carga diferida de imágenes de todas las pantallas sin alterar escudos ni botones. -->
+  <script defer src="./src/v1230-global-mobile-perf.js?v=20261010-v1230-fast-all-screens&release=20261213-v8-loadfix1"></script>
+  <!-- V1225: Estudio visual ligero; borradores locales, sin publicación automática. -->
+  <script defer src="./src/v1236-editor-cms-bridge.js?v=20261010-v1236-touch-cms&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/v1225-editor-visual-studio.js?v=20261010-v1225&release=20261213-v8-loadfix1"></script>
+  <!-- V1230: incidencias con color oficial azul oscuro y asistente local ligero. -->
+  <!-- V1240: instalador con azul oficial y diagnóstico local sin nube. -->
+  <!-- V1232: revision inteligente local + azul oficial de la Liga (solo Aviso de suspension). -->
+  <script defer src="./src/v1232-suspension-quality.js?v=20261010-v1232-local-review&release=20261213-v8-loadfix1"></script>
+
+  <!-- V1240: asistente local ligero para el calendario; azul oficial y visor sin solapamientos. -->
+  <script defer src="./src/v1240-calendario-asistente-local.js?v=20261010-v1240-local-calendar&release=20261213-v8-loadfix1" ></script>
+  <!-- V1241: correcciones visuales móvil sin modificar los datos ni la lógica. -->
+  <!-- V1242: colores oficiales para IA de avisos, respaldo local y auditoría; botones táctiles. -->
+  <!-- V1302: elimina huecos de Encuesta y Avisos, botones y azules unificados en móvil. -->
+  <!-- V1310: solo presentación de Administración, sin alterar controles ni APIs. -->
+  <!-- V1321: arreglo exclusivo de selectores Android en Aviso de suspension. -->
+  <!-- V1340: armonia visual en Junta de la Liga y CURP/INE; no cambia controles. -->
+  <!-- V1340: misma paleta azul en los 9 módulos capturados; iconos proporcionales. -->
+  <!-- V1360: ajustes visuales Android de estadísticas, instalación, giro, Quiz y Quiniela (sin tocar funcionalidad). -->
+  <!-- V1362: capa visual final de iconos proporcional y multicolor, sin redimensionar graficas SVG. -->
+  <!-- V1373: giro hacia adelante, rapidez y reverso de tarjetas como en la referencia de video. -->
+  <!-- V1374: restauración de la portada Más o Menos, referencia HD sin recorte del estadio. -->
+  <!-- V1372: iconos SVG originales del ZIP para Más o menos; sin alterar lógica del juego. -->
+  <script defer src="./src/v1372-moreless-zip-icons.js?v=20261010-v1372-zip-real-icons&release=20261213-v8-loadfix1"></script>
+  <!-- V1385: V1381 armonizada con la misma paleta nocturna V1384 en todas las ventanas administrativas. -->
+  <!-- V1383: Juntas / delegados ancho completo sin recuadros anidados. -->
+  <!-- V1384: paleta nocturna de la app para Administración, Avisos y Edición; footer sin solapamientos. -->
+  <!-- V1387: Perfil/Cuenta/Ajustes, iconos SVG y switches en la paleta nocturna. -->
+  <!-- V1386: colores, botones e iconos comunes en todas las ventanas de administración (10 capturas Android). -->
+  <!-- V1387: botones de Avisos con la misma altura, ancho, iconos y azul nocturno. -->
+  <!-- Armonía visual para ventanas CMS y publicación; sin cambios funcionales. -->
+  <!-- V1391: reclutamiento, solidaridad y comunidad restaurados (solo apariencia). -->
+  <!-- V1392: tonos mas calidos como el azul general, sin cambiar funciones. -->
+  <!-- V1395: corrección visual de Registro, Preparar mi jornada y Patrocinadores PRO; CSS únicamente. -->
+  <!-- V1393: diálogos CMS cálidos y luminosos, control de archivos Android legible. -->
+  <!-- V1396: Perfil y Mi cuenta en azules más claros, sin dorados ni cambios funcionales. -->
+  <!-- PC aislado: compactación real, iconos funcionales, footer después del contenido. -->
+  <link rel="stylesheet" href="./assets/pc-independent-finish-20261011-D-AiUvcZ.css?v=20261011-pc-isolated-v5&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Cuenta/Perfil/Ajustes: azul real luminoso en lugar de marino opaco o acentos solares. -->  <!-- V1396: Perfil y Mi cuenta en azul rey luminoso. Sin cambios funcionales. -->
+  <!-- V1396: Mi cuenta y todas las ventanas asociadas en AZUL REY más claro; sin tocar lógica. -->
+  <!-- V1396: Mi cuenta azul rey brillante, sin dorados ni fondos nocturnos; sólo CSS. -->
+  <!-- V1398: Junta y Calendarios, fondo mas calido y cuadros sin huecos. -->
+  <!-- V1396: Mi cuenta, Perfil y 7 diálogos con azul rey luminoso; sin modificar lógica. -->
+  <!-- V1406: Mi Cuenta azul rey intermedio, cercano a la barra superior; sin cambios funcionales. -->
+  <!-- V1407: único ajuste final de Mi Cuenta y Administración al azul rey medio de la barra superior; solo colores. -->
+  <!-- V1407: Junta y Calendario en azul rey intermedio, igual que la barra superior. -->
+  <!-- V1420: cuadros, botones e iconos de capturas en azul de referencia; sólo CSS. -->
+  <!-- V1411: restauración visual de Perfil como la captura oscura original; sin tocar funciones. -->
+  <!-- V1417: Perfil azul noche identico a la captura de referencia, sin alterar funciones. -->
+  <!-- V1426: restauración EXACTA del fondo #000040 de Clasificación y Cuadro, sin tocar pestañas. -->
+  <!-- V1428: colores de Más (referencia) para Herramientas, Notificaciones y Administración; solo CSS. -->
+  <!-- V1434: regreso a la paleta original de Inicio y Competición; sin estilos globales. -->
+  <!-- V1435: colores solo en JR Control y Más herramientas; sin doble capa. -->
+  <!-- V1435: solo cuadros de JR Control, Más herramientas y Editar mi página. -->
+  <!-- V1436: fondo original marino del Simulador detrás de Clasificación / Cuadro. -->
+  <script defer src="./src/v1441-captured-design.js?v=20261012-v1461-r4-clean-mobile-boot&release=20261213-v8-loadfix1"></script>
+  <!-- Datos PC: estilo aislado antes del último CSS protector del Perfil. -->
+  <!-- Pantallas UEFA adicionales: CSS sólo PC antes de la protección final de Perfil. -->
+  <link rel="stylesheet" href="./assets/pc-standings-uefa-geometry-20261012-KKBU9HUb.css?v=pc-footer-blue-gap-fix-v9&release=20261213-v8-loadfix1" media="screen" />
+  <link rel="stylesheet" href="data:text/css;base64,LyogSG9tZSBQQzogcmVkdWNlIHNjcm9sbCBwYWludCB3b3JrOyBhbGwgY2FyZCBnZW9tZXRyeSwgcm91dGVzLCBsb2dvcyBhbmQgbW9iaWxlIHJlbWFpbiB1bnRvdWNoZWQuICovCmh0bWwubGpwYy11bmlmaWVkLXBjIGJvZHkubGotZGVza3RvcFtkYXRhLWFwcC1yb3V0ZT0iaG9tZSJdICNzY3JlZW4gLnY3My1yZXZlYWwsCmh0bWwubGpwYy11bmlmaWVkLXBjIGJvZHkubGotZGVza3RvcFtkYXRhLWFwcC1yb3V0ZT0iaG9tZSJdICNzY3JlZW4gLnY3My1yZXZlYWwudjczLXZpc2libGV7CiAgZmlsdGVyOm5vbmUhaW1wb3J0YW50O3RyYW5zZm9ybTpub25lIWltcG9ydGFudDtvcGFjaXR5OjEhaW1wb3J0YW50OwogIHRyYW5zaXRpb246bm9uZSFpbXBvcnRhbnQ7YW5pbWF0aW9uOm5vbmUhaW1wb3J0YW50Owp9Cmh0bWwubGpwYy11bmlmaWVkLXBjIGJvZHkubGotZGVza3RvcFtkYXRhLWFwcC1yb3V0ZT0iaG9tZSJdICNzY3JlZW4gOmlzKC52NzMtbW90aW9uLWJhbm5lciwudjczLW1vdGlvbi1waWxscyBidXR0b24sLnY3My1tb3Rpb24tYmFubmVyLnY1MDktc3RhdHMtaW50ZWdyYXRlZCl7CiAgLXdlYmtpdC1iYWNrZHJvcC1maWx0ZXI6bm9uZSFpbXBvcnRhbnQ7YmFja2Ryb3AtZmlsdGVyOm5vbmUhaW1wb3J0YW50OwogIHdpbGwtY2hhbmdlOmF1dG8haW1wb3J0YW50Owp9Cmh0bWwubGpwYy11bmlmaWVkLXBjIGJvZHkubGotZGVza3RvcFtkYXRhLWFwcC1yb3V0ZT0iaG9tZSJdICNzY3JlZW4gOmlzKC52NzMtbW90aW9uLWJhbm5lciwudjczLW1vdGlvbi1pbm5lciwudjEwNS1tb3Rpb24sLnYxMDUtZmluYWwsLnYxMDAtZmF2LWNhcmQpewogIHNjcm9sbC1iZWhhdmlvcjphdXRvIWltcG9ydGFudDsKfQpodG1sLmxqcGMtdW5pZmllZC1wYyBib2R5LmxqLWRlc2t0b3BbZGF0YS1hcHAtcm91dGU9ImhvbWUiXSAjc2NyZWVuID4gLnY3My1tb3Rpb24tYmFubmVyewogIGNvbnRhaW46bGF5b3V0IHN0eWxlIWltcG9ydGFudDsKfQo=" media="screen" />
+  <!-- Inicio PC: compactar todos los cuadros conservando sus acciones y el móvil. -->
+  <link rel="stylesheet" href="./assets/pc-home-all-cards-compact-20261011-Bk1dHdwM.css?v=pc-all-cards-compact-20261011-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Vista PC en telefono: fotos e historias compactas, sin tocar movil. -->
+  <!-- PC exclusivamente: compactación de Partidos/resultados en navegador pequeño. -->
+  <!-- PC Partidos · geometría UEFA con controles, tarjetas y marcadores reales -->
+  <!-- Inicio PC: reproductor compacto, Mi equipo sin huecos, herramientas y footer. -->
+  <link rel="stylesheet" href="./assets/pc-home-lower-video-compact-20261012-n4_hTk2C.css?v=pc-home-lower-compact-20261012-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- PC footer limpio: columnas y ultimo cuadro en flujo normal. -->
+  <link rel="stylesheet" href="./assets/pc-footer-flow-columns-20261012-P80eNOTd.css?v=pc-footer-flow-document-v3-20261013&release=20261213-v8-loadfix1" media="screen" />
+  <!-- CMS shortcuts PC only. Retain profile final visual priority. -->
+  <link rel="stylesheet" href="./assets/pc-admin-shortcuts-compact-20261012-C-7uRYzd.css?v=pc-admin-mini-20261012-v3&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Reparación de las capturas PC: CSS PC independiente; Perfil mantiene prioridad final. -->
+  <link rel="stylesheet" href="./assets/pc-desktop-screen-repair-20261012-B9uNWo5j.css?v=pc-pixel-repair-20261012-v1&release=20261213-v8-loadfix1" media="screen" />
+  <link rel="stylesheet" href="./assets/pc-draws-exact-uefa-geometry-20261012-T6QsUusv.css?v=pc-draws-ref-exact-20261012-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Full PC adaptation of mobile-origin components: JR Control, Liga Control, tools and administration. -->
+  <link rel="stylesheet" href="./assets/pc-mobile-origin-adaptive-20261012-B9-KuV6H.css?v=desktop-mobile-parity-20261012-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Mobile media and match screens reflowed for the independent PC browser. -->
+  <link rel="stylesheet" href="./assets/pc-native-media-match-density-20261012-DNHBQ_kw.css?v=pc-match-moments-tv-20261012-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Correct desktop dimensions when native phone screens render inside PC shell. -->
+  <link rel="stylesheet" href="./assets/pc-native-admin-geometric-lock-20261012-CxgnljmH.css?v=pc-native-tool-parity-20261012-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Pronostica Seis: estilos exclusivos de PC, antes de la protección visual final de Perfil. -->
+  <link rel="stylesheet" href="./assets/pc-predict-six-uefa-20261012-DlOUSO-j.css?v=pc-six-uefa-20261012-v1&release=20261213-v8-loadfix1" media="screen" />
+  <link rel="stylesheet" href="./assets/pc-fantasy-browser-fix-20261012-n7o9lJ8u.css?v=pc-fantasy-alignment-20261012-v1&release=20261213-v8-loadfix1" media="screen" />
+  <!-- Fantasy constructor UEFA: PC browser only, independent from mobile and APK -->
+  <link rel="stylesheet" href="./assets/pc-fantasy-uefa-builder-20261012-CW0AmVPp.css?v=mobile-pitch-shirts-v3&release=20261213-v8-loadfix1" media="screen" />
+  <!-- V1439: fondos originales Drive con azul oscuro visible; controles planos de Botones ZIP e iconos Miapp. -->
+
+  <!-- V1455: Referencias Mi UEFA adaptadas a Mi Liga + viewport compacto legible para Chrome Android. -->
+  <script defer src="./src/v1455-account-uefa-compact.js?v=20261011-v1460-mobile-corrections&release=20261213-v8-loadfix1"></script>
+    <script defer src="./src/pc-admin-session-gate-20261012.js?v=pc-admin-session-20261012-v1&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-compact-scroll-guard-20261011.js?v=20261011-no-auto-scroll-v1&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-independent-finish-20261011.js?v=pc-standings-height-guard-v8&scrollrev=20261213v6&release=20261213-v8-loadfix1"></script>
+  <!-- PC únicamente: diseño Datos tipo UEFA, original de móvil/APK intacto. -->
+  <script defer src="./src/pc-datos-uefa-reference-20261011.js?v=20261011-pc-eight-references-v2&release=20261213-v8-loadfix1"></script>
+  <!-- Referencias visuales de UEFA en Más, sólo PC. -->
+  <script defer src="./src/pc-mas-uefa-20261011.js?v=20261011-mas-pc-only&release=20261213-v8-loadfix1"></script>
+  <!-- Desplegables UEFA exclusivos de escritorio: no afectan a móvil o APK. -->
+
+  <script defer src="./src/pc-drive-eight-references-20261011.js?v=20261011-pixel-ref-exact-v4&release=20261213-v8-loadfix1"></script>
+<!-- 18 capturas UEFA: solamente en escritorio; navegación, datos y APK protegidos. -->
+
+<script defer src="./src/pc-uefa-18-references-20261012.js?v=pc-standings-inline-simulator-footer-v8&designrev=20261213v10&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-forced-handset-layout-20261012.js?v=pc-full-visible-20261012-v2&rev=20261213v4&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-footer-flow-columns-20261012.js?v=pc-footer-flow-document-v3-20261013&scrollrev=20261213v5&designrev=20261213v10-simulator&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/mobile-shell.js?v=20261012-v1462-r2&release=20261213-v8-loadfix1"></script>
+
+  <!-- Pronostica Seis: UEFA-inspired five-tab gaming layout, PC browser ONLY -->
+  <script defer src="./src/pc-predict-six-uefa-20261012.js?v=pc-six-uefa-20261012-v1&release=20261213-v8-loadfix1"></script>
+  <script defer src="./src/pc-fantasy-uefa-builder-20261012.js?v=20261012-pc-fantasy-uefa-v1&release=20261213-v8-loadfix1"></script>
+</body>
+</html>
