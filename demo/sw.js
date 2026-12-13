@@ -73,11 +73,11 @@ self.addEventListener('fetch',event=>{
   }
   if(isAsset(url)){
     event.respondWith((async()=>{
-      const cache=await caches.open(CACHE);
-      const cached=await cache.match(request);
+      const cached=await caches.match(request,{cacheName:CACHE});
       if(cached)return cached;
       try{
-        const response=await fetch(request,{cache:url.searchParams.has('release')?'no-cache':'default'});
+        const options=url.searchParams.has('release')?{cache:'no-cache'}:{cache:'default'};
+        const response=await fetch(request,options);
         if(cacheable(response))event.waitUntil(saveAsset(request,response.clone()));
         return response;
       }catch(_){return Response.error()}
