@@ -39,8 +39,8 @@ test('PC full editorial layout includes both lower bands, real carousel controls
  assert.ok(h.includes('background:#f1f2f5!important'));
  assert.ok(shell.includes('function measurePCVisibleHome(frame)'));
  assert.ok(shell.includes("frame.style.setProperty('min-height',height+'px','important')"));
- assert.ok(shell.includes('railstatus=20261213v5'));
- assert.ok(index.includes('&scrollrev=20261213v5'));
+ assert.ok(shell.includes('railstatus=20261213v6'));
+ assert.ok(index.includes('&scrollrev=20261213v6'));
  for(const script of h.matchAll(/<script id="[^"]+">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new vm.Script(script[1]));
 });
 
@@ -52,5 +52,7 @@ test('PC frame writes its dimensions only when they change',()=>{
  const frame={style:{getPropertyValue:k=>values.get(k)||'',getPropertyPriority:()=> 'important',setProperty:(k,v)=>{writes++;values.set(k,v)}}};
  apply(frame,2200);assert.equal(writes,3);
  apply(frame,2200);assert.equal(writes,3);
+ apply(frame,2202);assert.equal(writes,3);
+ apply(frame,2197);assert.equal(writes,3);
  apply(frame,2240);assert.equal(writes,6);
 });

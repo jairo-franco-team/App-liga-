@@ -120,7 +120,11 @@ let pcHomeObserver=null,pcHomeObservedFrame=null,pcHomeObservedRoot=null,pcHomeM
 function applyPCFrameHeight(frame,height){
  if(!Number.isFinite(height)||height<300||height>=30000)return;
  const target=Math.ceil(height),value=target+'px';
- if(frame.style.getPropertyValue('height')===value&&frame.style.getPropertyPriority('height')==='important'&&frame.style.getPropertyValue('min-height')===value)return;
+ const prior=parseFloat(frame.style.getPropertyValue('height'))||0;
+ const minPrior=parseFloat(frame.style.getPropertyValue('min-height'))||0;
+ // Keep the previously tested hysteresis; subpixel/toolbar fluctuations
+ // must not resize the document or interrupt native scroll momentum.
+ if(!(Math.abs(target-prior)>4)&&frame.style.getPropertyPriority('height')==='important'&&Math.abs(target-minPrior)<=4)return;
  frame.style.setProperty('height',target+'px','important');
  frame.style.setProperty('min-height',height+'px','important');
  frame.style.setProperty('max-height','none','important');
@@ -168,7 +172,7 @@ function render(){
  if(window.LJR_PC_NATIVE_ROUTES?.has(r))return;
  if(r==='home'){
   if(!pcExactFrame()){
-   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v5" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none;touch-action:pan-x pan-y;overscroll-behavior-y:auto" referrerpolicy="same-origin"></iframe>';
+   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v6" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none;touch-action:pan-x pan-y;overscroll-behavior-y:auto" referrerpolicy="same-origin"></iframe>';
    const frame=pcExactFrame();
    if(frame)frame.addEventListener('load',()=>{syncPCExactFixtures();observePCVisibleHome(frame)});
   }else {syncPCExactFixtures();schedulePCVisibleHome(pcExactFrame());}

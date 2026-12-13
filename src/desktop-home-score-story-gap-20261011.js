@@ -85,7 +85,11 @@
      if(e.data.kind==='height'||e.data.kind==='ready')schedule();
    });
    window.addEventListener('hashchange',schedule);
-   window.addEventListener('resize',schedule);
+   let lastGapWidth=window.innerWidth;
+   window.addEventListener('resize',()=>{
+     if(lastGapWidth===window.innerWidth)return;
+     lastGapWidth=window.innerWidth;schedule();
+   });
    schedule();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});

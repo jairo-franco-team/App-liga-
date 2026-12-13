@@ -45,4 +45,25 @@ try {
   await page.screenshot({path:'pc-audit/home-'+width+'.png',fullPage:true});
   await page.close();
  }
+ // Exercise native touch input on a desktop-mode phone-sized viewport.
+ const touch=await browser.newPage({viewport:{width:980,height:900},hasTouch:true,deviceScaleFactor:1});
+ await touch.goto('http://127.0.0.1:4173/App-liga-/?mode=desktop#/home',{waitUntil:'domcontentloaded'});
+ await touch.waitForFunction(()=>{
+  const f=document.querySelector('#ljpc-exact-html-home');
+  const end=f?.contentDocument?.querySelector('[data-name="spotlight videos section"]');
+  return !!end&&f.getBoundingClientRect().height>=end.getBoundingClientRect().bottom-3;
+ },{},{timeout:30000});
+ const client=await touch.context().newCDPSession(touch);
+ await touch.evaluate(()=>window.scrollTo(0,0));
+ const box=await touch.locator('#ljpc-exact-html-home').boundingBox();
+ const x=Math.round(box.x+box.width/2),y=Math.min(820,Math.round(box.y+320));
+ await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ for(let i=1;i<=8;i++){
+  await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-i*30}]});
+  await touch.waitForTimeout(20);
+ }
+ await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await touch.waitForFunction(()=>window.scrollY>60,{},{timeout:5000});
+ await touch.screenshot({path:'pc-audit/home-touch-scroll.png'});
+ await touch.close();
 }finally{await browser?.close();server.kill()}
