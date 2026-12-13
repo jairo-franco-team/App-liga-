@@ -21,3 +21,10 @@ test('Web PC editorial: portada visible y altura natural',()=>{
  assert.ok(shell.includes("frame.style.setProperty('height',target+'px','important')"));
  assert.ok(nav.includes('LIGA<br>JUVENTINO ROSAS'));
 });
+
+test('PC stylesheet is actual CSS, not JSON-escaped text',()=>{
+ const css=read('src/pc-home-uefa-colors-scroll-fast-20261012.css');
+ assert.ok(css.includes('data-name="spotlight videos section"'));
+ assert.ok(!css.includes('\\n'));
+ assert.ok(!css.includes('\\\"'));
+});
