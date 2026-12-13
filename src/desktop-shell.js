@@ -170,7 +170,7 @@ function mountNativePCHome(h){
  mount.setAttribute('aria-label','Inicio PC de Liga Juventino Rosas');
  mount.style.cssText='display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;touch-action:auto!important';
  h.replaceChildren(mount);
- fetch('./pc-home-native.html?rev=20261213v7',{cache:'no-cache'}).then(response=>{
+ fetch('./pc-home-native.html?rev=20261213v8',{cache:'no-cache'}).then(response=>{
   if(!response.ok)throw Error('Portada PC no disponible');
   return response.text();
  }).then(markup=>{
@@ -228,7 +228,7 @@ function mountNativePCHome(h){
  });
 }
 function mountLegacyPCHome(h){
-h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v7" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none;touch-action:pan-x pan-y;overscroll-behavior-y:auto" referrerpolicy="same-origin"></iframe>';
+h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v8" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none;touch-action:pan-x pan-y;overscroll-behavior-y:auto" referrerpolicy="same-origin"></iframe>';
    const frame=pcExactFrame();
    if(frame)frame.addEventListener('load',()=>{syncPCExactFixtures();observePCVisibleHome(frame)});
 }

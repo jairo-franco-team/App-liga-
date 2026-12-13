@@ -30,6 +30,16 @@ try {
   });
   assert.ok(bounds.footer>=bounds.end-3,'Footer overlaps complete home');
   assert.equal(await page.locator('iframe#ljpc-exact-html-home').count(),0,'No iframe in native PC home');
+  const geometry=await page.evaluate(()=>{
+   const host=document.querySelector('#ljpc-exact-html-home');
+   const header=document.querySelector('#ljpc-unified-pc-header');
+   const score=header.querySelector('.ljpc-u-scorebar').getBoundingClientRect();
+   const ring=host.shadowRoot.querySelector('[data-name="story ring"]').getBoundingClientRect();
+   const stories=host.shadowRoot.querySelector('[data-name="stories list container"]').getBoundingClientRect();
+   return {ring:ring.width, gap:stories.top-score.bottom, score:score.height};
+  });
+  assert.ok(Math.abs(geometry.ring-100)<=2,'Story ring width: '+JSON.stringify(geometry));
+  assert.ok(geometry.gap<=12,'Unexpected space after fixtures: '+JSON.stringify(geometry));
   // Real browser input: scroll while the pointer is over the iframe.
   await page.evaluate(()=>window.scrollTo(0,0));
   const iframeBox=await page.locator('#ljpc-exact-html-home').boundingBox();
