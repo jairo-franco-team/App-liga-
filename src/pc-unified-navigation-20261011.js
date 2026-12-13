@@ -136,7 +136,7 @@ function navMarkup(){
  }).join('');
  return '<div id="ljpc-unified-pc-header" role="banner" aria-label="Cabecera universal de escritorio">'+
  '<div class="ljpc-u-nav"><div class="ljpc-u-wrap">'+
- '<button class="ljpc-u-brand" type="button" data-ljpc-u-go="home" aria-label="Liga Juventino Rosas: ir al Inicio"><img alt="" src="'+logo+'"><span>LIGA<br>JUVENTINO</span></button>'+
+ '<button class="ljpc-u-brand" type="button" data-ljpc-u-go="home" aria-label="Liga Juventino Rosas: ir al Inicio"><img alt="" src="'+logo+'"><span>LIGA<br>JUVENTINO ROSAS</span></button>'+
  '<nav class="ljpc-u-links" aria-label="Navegación PC">'+items+'</nav>'+
  '<button class="ljpc-u-login" type="button" data-ljpc-u-go="accountLogin">Iniciar sesión <span aria-hidden="true">◉</span></button>'+
  '</div></div><div class="ljpc-u-scorebar"><div class="ljpc-u-wrap ljpc-u-score-wrap">'+
@@ -219,6 +219,7 @@ function hideIframeHeader(frame){
  if(!frame?.contentDocument)return;
  try{
   const doc=frame.contentDocument;
+  if(doc.getElementById('ljpc-local-editorial-20261213'))return;
   if(!doc.getElementById('ljpc-u-iframe-hide')){
    const style=doc.createElement('style');style.id='ljpc-u-iframe-hide';
    style.textContent='[data-name="top bar wrapper"],[data-name="header navigation wrapper"],'+

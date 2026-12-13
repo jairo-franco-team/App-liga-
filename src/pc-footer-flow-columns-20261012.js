@@ -308,7 +308,7 @@ html.ljpc-unified-pc body.lj-desktop #screen#screen > :not(#ljpc-exact-html-home
 html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #screen#screen > #ljpc-exact-html-home{
   grid-column:1/-1!important;
   width:100%!important;
-  min-height:3300px!important;
+  min-height:0!important;max-height:none!important;flex:0 0 auto!important;align-self:stretch!important;
   display:block!important;
   visibility:visible!important;
   opacity:1!important;
@@ -475,10 +475,7 @@ function ensureMasterLock(){
    return;
  }
  document.documentElement.classList.remove('ljpc-forced-handset');
- const vp=document.querySelector?.('meta[name="viewport"]');
- if(vp&&mode()==='desktop'){
-   vp.setAttribute('content','width=1280');
- }
+ // Mantener el viewport elegido por el modo PC, sin forzar 1280px.
  let style=document.getElementById('ljpc-rea-uefa-master-lock');
  if(!style){
    style=document.createElement('style');
@@ -493,9 +490,11 @@ function ensureMasterLock(){
  try{
    const doc=frame?.contentDocument;
    if(doc?.head){
-     doc.getElementById('ljpc-forced-handset-iframe-style')?.remove();
-     doc.getElementById('ljpc-handset-iframe-styles')?.remove();
-     if(!doc.getElementById('ljpc-rea-iframe-home-lock')){
+     if(doc.getElementById('ljpc-local-editorial-20261213')){
+       doc.getElementById('ljpc-rea-iframe-home-lock')?.remove();
+       doc.getElementById('ljpc-handset-iframe-styles')?.remove();
+       doc.getElementById('ljpc-forced-handset-iframe-style')?.remove();
+     }else if(!doc.getElementById('ljpc-rea-iframe-home-lock')){
        const s=doc.createElement('style');
        s.id='ljpc-rea-iframe-home-lock';
        s.textContent=IFRAME_HOME_UEFA_CSS;

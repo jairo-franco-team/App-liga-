@@ -162,7 +162,7 @@ function fixFrame(frame){
  if(!handset()||!frame?.contentDocument)return;
  try{
   const doc=frame.contentDocument;
-  if(!doc.head||doc.getElementById('ljpc-handset-iframe-styles'))return;
+  if(!doc.head||doc.getElementById('ljpc-local-editorial-20261213')||doc.getElementById('ljpc-handset-iframe-styles'))return;
   const view=doc.querySelector('meta[name="viewport"]')||doc.createElement('meta');
   view.setAttribute('name','viewport');
   view.setAttribute('content','width=device-width,initial-scale=1');

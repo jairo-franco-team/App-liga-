@@ -125,7 +125,7 @@ function render(){
  if(window.LJR_PC_NATIVE_ROUTES?.has(r))return;
  if(r==='home'){
   if(!pcExactFrame()){
-   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261013v1" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none" referrerpolicy="same-origin"></iframe>';
+   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v2" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none" referrerpolicy="same-origin"></iframe>';
    const frame=pcExactFrame();
    if(frame)frame.addEventListener('load',syncPCExactFixtures,{once:true});
   }else syncPCExactFixtures();
@@ -176,7 +176,10 @@ window.addEventListener('message',e=>{
    // extra pixels on each resize or create an unbounded feedback loop.
    const target=Math.ceil(height);
    const prior=parseFloat(frame.style.height)||0;
-   if(Math.abs(target-prior)>4)frame.style.height=target+'px';
+   if(Math.abs(target-prior)>4 || frame.style.getPropertyPriority('height')!=='important'){
+    frame.style.height=target+'px';
+    frame.style.setProperty('height',target+'px','important');
+   }
   }
  }else if(e.data.kind==='ready')syncPCExactFixtures();
  else if(e.data.kind==='pan'){
