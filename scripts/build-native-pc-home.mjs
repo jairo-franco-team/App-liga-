@@ -43,5 +43,7 @@ export async function buildNativePCHome(){
   optimized=optimized.replaceAll('src="./'+asset+'"','src="./'+dest+'"');
  }
  const stable=':host{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;touch-action:auto!important;contain:none!important;}\n#root{display:contents} .ucl{height:auto!important;min-height:0!important;overflow:visible!important;} .ucl img{max-width:100%;} .ucl [data-name="hero and content section"]{overflow:visible!important;}';
- writeFileSync(resolve('dist/pc-home-native.html'),'<style>'+utilityCSS+'\n'+css+'\n'+stable+'</style>'+optimized);
+ // Preserve the original controls without downloading the icon webfont.
+ const icons='.ucl .ti{display:inline-block;font-style:normal;line-height:1}.ucl .ti-chevron-left::before{content:"‹"}.ucl .ti-chevron-right::before{content:"›"}.ucl .ti-chevron-down::before{content:"⌄"}.ucl .ti-player-play-filled::before{content:"▶"}.ucl .ti-user-circle::before{content:"●"}.ucl .ti-calendar-event::before{content:"▦"}.ucl .ti-brand-x::before{content:"X"}.ucl .ti-brand-facebook::before{content:"f"}.ucl .ti-brand-youtube::before{content:"▶"}.ucl .ti-brand-instagram::before{content:"◎"}.ucl .ti-brand-apple::before{content:"●"}.ucl .ti-brand-google-play::before{content:"▷"}';
+ writeFileSync(resolve('dist/pc-home-native.html'),'<style>'+utilityCSS+'\n'+css+'\n'+stable+'\n'+icons+'</style>'+optimized);
 }

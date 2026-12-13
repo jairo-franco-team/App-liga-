@@ -6,6 +6,7 @@ on:
     paths:
       - 'pc-exact-original-20261011.html'
       - 'src/desktop-shell.js'
+      - 'scripts/build-native-pc-home.mjs'
       - 'src/pc-home-uefa-colors-scroll-fast-20261012.css'
       - '.github/workflows/pc-editorial-rea-audit.yml'
 permissions:
