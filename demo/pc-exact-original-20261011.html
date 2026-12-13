@@ -244,6 +244,18 @@ html.ljpc-embedded-home #root .ucl :is([data-name="view all videos link"],[data-
  html.ljpc-embedded-home #root .ucl [data-name="news section container"] :is([data-name="news card bottom container"],[data-name="news card content"]){padding:8px!important}
 }
 </style>
+<style id="ljpc-native-scroll-20261213">
+/* Only the embedded desktop home: browser owns vertical movement. */
+html.ljpc-embedded-home,html.ljpc-embedded-home body{
+ overscroll-behavior-y:auto!important;touch-action:pan-x pan-y!important;
+ scroll-behavior:auto!important;
+}
+html.ljpc-embedded-home #root .ucl[data-name="page layout container"]{overflow:visible!important;touch-action:pan-x pan-y!important}
+html.ljpc-embedded-home #root .ucl :is([data-name="stories wrapper"],[data-name="match cards list"],[data-name="moments grid container"],[data-name="video highlights grid"],[data-name="spotlight videos grid"]){touch-action:pan-x pan-y!important;overscroll-behavior-y:auto!important;overscroll-behavior-x:contain!important}
+html.ljpc-embedded-home #root .ucl :is(a,button,img){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.ljpc-embedded-home #root .ucl img{transition:none!important;will-change:auto!important}
+html.ljpc-embedded-home #root .ucl a:hover img{transform:none!important}
+</style>
 </head><body>
   <div id="root"><style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -1619,45 +1631,9 @@ function setupRail(config){
  status();
 }
 rails.forEach(setupRail);
-// Chrome Android en "Sitio para computadora": el iframe está ajustado a su
-// altura, así que reenviamos el gesto vertical al documento PC exterior.
-let contact=null,pendingPan=0,panScheduled=false;
-function queueVerticalPan(value){
- if(window.parent===window||!Number.isFinite(value))return;
- pendingPan+=value;
- if(panScheduled)return;
- panScheduled=true;
- requestAnimationFrame(()=>{
-  panScheduled=false;
-  const dy=pendingPan;pendingPan=0;
-  // One parent message per animation frame rather than each pixel of touch.
-  if(Math.abs(dy)>0.1)window.parent.postMessage({ljpcExact:true,kind:'pan',dy:Math.max(-300,Math.min(300,dy))},origin);
- });
-}
-document.addEventListener('touchstart',e=>{
- if(e.touches.length!==1)return;
- const t=e.touches[0];contact={x:t.clientX,y:t.clientY,vertical:false};
-},{passive:true});
-document.addEventListener('touchmove',e=>{
- if(!contact||e.touches.length!==1||window.parent===window)return;
- const t=e.touches[0],dx=t.clientX-contact.x,dy=t.clientY-contact.y;
- if(!contact.vertical&&Math.abs(dy)<5)return;
- if(contact.vertical||Math.abs(dy)>Math.abs(dx)*1.15){
-  contact.vertical=true;e.preventDefault();
-  queueVerticalPan(-dy);
-  contact.x=t.clientX;contact.y=t.clientY;
- }
-},{passive:false});
-document.addEventListener('touchend',()=>{contact=null},{passive:true});
-document.addEventListener('touchcancel',()=>{contact=null},{passive:true});
-document.addEventListener('wheel',e=>{
- if(window.parent===window)return;
- if(e.shiftKey&&Math.abs(e.deltaX)>0)return;
- if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
-  e.preventDefault();
-  queueVerticalPan(e.deltaY);
- }
-},{passive:false});
+// Native vertical scroll chaining: the document owns the gesture and inertia.
+ // Do not cancel touchmove or wheel and do not synthesize vertical pan.
+
 })();
 </script>
 </body></html>

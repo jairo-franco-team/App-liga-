@@ -474,7 +474,7 @@ function ensureMasterLock(){
    document.getElementById('ljpc-contextual-sec-bar')?.remove();
    return;
  }
- document.documentElement.classList.remove('ljpc-forced-handset');
+ if(route()!=='home')document.documentElement.classList.remove('ljpc-forced-handset');
  // Mantener el viewport elegido por el modo PC, sin forzar 1280px.
  let style=document.getElementById('ljpc-rea-uefa-master-lock');
  if(!style){
@@ -482,7 +482,7 @@ function ensureMasterLock(){
    style.id='ljpc-rea-uefa-master-lock';
    style.textContent=MASTER_LOCK_CSS;
    document.head?.appendChild(style);
- }else if(style!==document.head?.lastElementChild){
+ }else if(route()!=='home'&&style!==document.head?.lastElementChild){
    document.head?.appendChild(style);
  }
  ensureContextualSubnav();
@@ -512,7 +512,7 @@ function adjust(){
  if(!pc()){if(footer)footer.style.removeProperty('--ljpc-footer-clearance');return}
  const screen=document.getElementById('screen');
  if(!footer||!screen)return;
- footer.style.setProperty('--ljpc-footer-clearance','0px');
+ if(footer.style.getPropertyValue('--ljpc-footer-clearance')!=='0px')footer.style.setProperty('--ljpc-footer-clearance','0px');
  if(footer.parentElement!==document.body||footer!==document.body.lastElementChild){
    document.body.appendChild(footer);
  }
@@ -534,7 +534,11 @@ function start(){
   const app=document.getElementById('app');
   if(app)ro.observe(app);
  }
- window.addEventListener('resize',schedule);
+ let lastViewportWidth=window.innerWidth;
+ window.addEventListener('resize',()=>{
+  if(route()==='home'&&lastViewportWidth===window.innerWidth)return;
+  lastViewportWidth=window.innerWidth;schedule();
+ });
  window.addEventListener('load',schedule);
  window.addEventListener('hashchange',schedule);
  document.addEventListener('load',e=>{if(e.target?.id==='ljpc-exact-html-home')schedule()},true);
