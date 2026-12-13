@@ -231,10 +231,12 @@ function tiebreakerTable(rows){
   const n=norm(r[1]),known=recorded.get(n)||0,pj=num(r[2])||0,full=pj>0&&known>=pj;
   const road=away.get(n)||{goals:0,wins:0};
   const values=[r[9],r[8],r[6],full?road.goals:'—',r[3],full?road.wins:'—'];
-  const equalPoints=(rows[i-1]&&num(rows[i-1][9])===num(r[9]))||(rows[i+1]&&num(rows[i+1][9])===num(r[9]));
+  const peers=rows.filter(other=>other!==r&&num(other[9])===num(r[9]));
+  let highlight=0;
+  if(peers.length){highlight=-1;for(const [column,field] of [[1,8],[2,6]]){if(peers.some(other=>num(other[field])!==num(r[field]))){highlight=column;break;}}}
   const zone=i===0||i===8?'<tr class="u18-criteria-zone"><th colspan="8" scope="rowgroup">POSICIONES '+(i+1)+' A '+Math.min(i===0?8:rows.length,rows.length)+' · '+escape(CAT[state.cat])+'</th></tr>':'';
   return zone+'<tr><td class="u18-place">'+(i+1)+'</td><td class="u18-team"><button type="button" class="u18-team-open" data-u18-team="'+escape(r[1])+'">'+crest(r[1])+'<b>'+escape(r[1])+'</b></button></td>'+
-  values.map(v=>'<td'+(equalPoints&&v!=='—'?' class="u18-tie-highlight"':'')+'><span>'+escape(v??'—')+'</span></td>').join('')+'</tr>';
+  values.map((v,j)=>'<td'+(j===highlight&&v!=='—'?' class="u18-tie-highlight"':'')+'><span>'+escape(v??'—')+'</span></td>').join('')+'</tr>';
  }).join('');
  return '<div class="u18-criteria-description">Estadísticas para comparar posiciones e igualdad de puntos. La resolución oficial de empates corresponde al reglamento de la Liga.</div>'+
   '<div class="u18-tablewrap u18-criteria-wrap"><table class="u18-table u18-criteria-table"><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+html+'</tbody></table></div>'+
@@ -275,7 +277,7 @@ function standingsPage(){
 function drawsPage(){
  const rows=tableRows(),squads=rows.filter(r=>r[1]).map(r=>r[1]);
  const potSize=Math.max(1,Math.ceil(squads.length/4));
- const potsSection=squads.length?'<section class="u18-draw-pots-section" aria-label="Bombos de clasificación"><div class="u18-draw-pots-head"><h2>Bombos oficiales por clasificación ('+escape(CAT[state.cat])+')</h2><button type="button" class="u18-button" data-u18-go="bracketBuilder">Simular cruces</button></div><div class="u18-draw-pots-grid">'+[0,1,2,3].map(p=>{
+ const potsSection=squads.length?'<section class="u18-draw-pots-section" aria-label="Bombos de clasificación"><div class="u18-draw-pots-head"><h2>Bombos orientativos por clasificación ('+escape(CAT[state.cat])+')</h2><button type="button" class="u18-button" data-u18-go="bracketBuilder">Simular cruces</button></div><div class="u18-draw-pots-grid">'+[0,1,2,3].map(p=>{
   const slice=squads.slice(p*potSize,(p+1)*potSize);
   return '<div class="u18-draw-pot-card"><div class="u18-draw-pot-title"><span>Bombo '+(p+1)+'</span><small>'+slice.length+' clubes</small></div><div class="u18-draw-pot-list">'+(slice.length?slice.map((n,idx)=>'<div class="u18-draw-pot-item"><b>#'+(p*potSize+idx+1)+'</b>'+crest(n)+'<span>'+escape(n)+'</span></div>').join(''):'<div class="u18-draw-pot-item"><span>Por definir</span></div>')+'</div></div>';
  }).join('')+'</div></section>':'';
