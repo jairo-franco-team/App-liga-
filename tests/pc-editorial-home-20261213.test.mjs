@@ -39,8 +39,8 @@ test('PC full editorial layout includes both lower bands, real carousel controls
  assert.ok(h.includes('background:#f1f2f5!important'));
  assert.ok(shell.includes('function measurePCVisibleHome(frame)'));
  assert.ok(shell.includes("frame.style.setProperty('min-height',height+'px','important')"));
- assert.ok(shell.includes('railstatus=20261213v6'));
- assert.ok(index.includes('&scrollrev=20261213v6'));
+ assert.ok(shell.includes('railstatus=20261213v7'));
+ assert.ok(index.includes('&scrollrev=20261213v7'));
  for(const script of h.matchAll(/<script id="[^"]+">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new vm.Script(script[1]));
 });
 
@@ -55,4 +55,14 @@ test('PC frame writes its dimensions only when they change',()=>{
  apply(frame,2202);assert.equal(writes,3);
  apply(frame,2197);assert.equal(writes,3);
  apply(frame,2240);assert.equal(writes,6);
+});
+
+test('Native PC home uses static scoped markup without cross-document scrolling',()=>{
+ const shell=read('src/desktop-shell.js');
+ const build=read('scripts/build-native-pc-home.mjs');
+ assert.ok(shell.includes("mount.attachShadow({mode:'open'})"));
+ assert.ok(shell.includes("fetch('./pc-home-native.html?rev=20261213v7'"));
+ assert.ok(build.includes('compiler.build(candidates)'));
+ assert.ok(build.includes('withoutEnlargement:true'));
+ assert.ok(build.includes("dist/pc-home-native.html"));
 });

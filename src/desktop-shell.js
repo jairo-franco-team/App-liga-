@@ -135,7 +135,7 @@ function schedulePCVisibleHome(frame){
  requestAnimationFrame(()=>{pcHomeMeasurePending=false;measurePCVisibleHome(frame)});
 }
 function measurePCVisibleHome(frame){
- if(!desktop()||route()!=='home'||frame!==pcExactFrame())return;
+ if(!desktop()||route()!=='home'||frame!==pcExactFrame()||frame.dataset.pcNativeHome)return;
  try{
   const doc=frame.contentDocument;
   const root=doc?.querySelector('#root .ucl[data-name="page layout container"]');
@@ -161,6 +161,77 @@ function observePCVisibleHome(frame){
   frame.contentDocument?.fonts?.ready.then(()=>schedulePCVisibleHome(frame));
  }catch(_){}
 }
+// Web PC editorial content is mounted in this document, isolated with
+// Shadow DOM. Native scrolling no longer crosses an iframe boundary.
+function mountNativePCHome(h){
+ const mount=document.createElement('div');
+ mount.id='ljpc-exact-html-home';
+ mount.dataset.pcNativeHome='loading';
+ mount.setAttribute('aria-label','Inicio PC de Liga Juventino Rosas');
+ mount.style.cssText='display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;touch-action:auto!important';
+ h.replaceChildren(mount);
+ fetch('./pc-home-native.html?rev=20261213v7',{cache:'no-cache'}).then(response=>{
+  if(!response.ok)throw Error('Portada PC no disponible');
+  return response.text();
+ }).then(markup=>{
+  if(!mount.isConnected||route()!=='home')return;
+  if(!markup.includes('data-name="page layout container"'))throw Error('Portada PC inválida');
+  const shadow=mount.attachShadow({mode:'open'});
+  shadow.innerHTML=markup;
+  mount.dataset.pcNativeHome='ready';
+  const byName=(name,scope=shadow)=>scope.querySelector('[data-name="'+name+'"]');
+  shadow.addEventListener('click',event=>{
+   const node=event.target.closest?.('[data-pc-route]');
+   if(node){event.preventDefault();const r=node.dataset.pcRoute;if(/^[a-zA-Z0-9_-]+$/.test(r||''))go(r);}
+   else if(event.target.closest?.('a[href="#"]'))event.preventDefault();
+  });
+  shadow.addEventListener('keydown',event=>{
+   if((event.key==='Enter'||event.key===' ')&&event.target.matches?.('[role="button"][data-pc-route]')){
+    event.preventDefault();const r=event.target.dataset.pcRoute;if(/^[a-zA-Z0-9_-]+$/.test(r||''))go(r);
+   }
+  });
+  for(const [listName,sectionName,prevName,nextName] of [
+   ['stories wrapper',null,'previous story button','next story button'],
+   ['video highlights grid','video highlights section','previous video button','next video button'],
+   ['spotlight videos grid','spotlight videos section','previous video button','next video button']
+  ]){
+   const list=byName(listName),scope=sectionName?byName(sectionName):shadow;
+   if(!list||!scope)continue;
+   const prev=byName(prevName,scope),next=byName(nextName,scope);
+   if(!prev||!next)continue;
+   let pending=false;
+   const update=()=>{
+    if(pending)return;pending=true;
+    requestAnimationFrame(()=>{
+     pending=false;
+     const max=Math.max(0,list.scrollWidth-list.clientWidth);
+     prev.disabled=list.scrollLeft<=2;next.disabled=list.scrollLeft>=max-2;
+    });
+   };
+   const move=dir=>{list.scrollBy({left:dir*Math.max(60,list.clientWidth*.72),behavior:'smooth'});update()};
+   prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+   list.addEventListener('scroll',update,{passive:true});
+   let pointer=null,draggedUntil=0;
+   list.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button===0)pointer={x:event.clientX,initial:list.scrollLeft,moved:false}});
+   list.addEventListener('pointermove',event=>{if(!pointer)return;const dx=event.clientX-pointer.x;if(Math.abs(dx)>5)pointer.moved=true;if(pointer.moved){list.scrollLeft=pointer.initial-dx;event.preventDefault()}});
+   const stop=()=>{if(pointer?.moved)draggedUntil=performance.now()+350;pointer=null};
+   for(const type of ['pointerup','pointercancel','pointerleave'])list.addEventListener(type,stop);
+   list.addEventListener('click',event=>{if(performance.now()<draggedUntil){event.preventDefault();event.stopImmediatePropagation()}},true);
+   if(window.ResizeObserver){
+    const observer=new ResizeObserver(()=>{if(!mount.isConnected){observer.disconnect();return}update()});
+    observer.observe(list);
+   }
+   update();
+  }
+ }).catch(()=>{
+  if(mount.isConnected&&route()==='home')mountLegacyPCHome(h);
+ });
+}
+function mountLegacyPCHome(h){
+h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v7" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none;touch-action:pan-x pan-y;overscroll-behavior-y:auto" referrerpolicy="same-origin"></iframe>';
+   const frame=pcExactFrame();
+   if(frame)frame.addEventListener('load',()=>{syncPCExactFixtures();observePCVisibleHome(frame)});
+}
 function render(){
  if(!desktop())return;
  document.body.classList.add('lj-desktop');
@@ -172,10 +243,8 @@ function render(){
  if(window.LJR_PC_NATIVE_ROUTES?.has(r))return;
  if(r==='home'){
   if(!pcExactFrame()){
-   h.innerHTML='<iframe id="ljpc-exact-html-home" title="Inicio PC de Liga Juventino Rosas" loading="eager" scrolling="no" src="./pc-exact-original-20261011.html?v=20261012-tight-layout-v3&stableheight=v5&railstatus=20261213v6" style="display:block;width:100%;height:900px;min-height:0;border:0;outline:0;background:#040c1c;overflow-anchor:none;touch-action:pan-x pan-y;overscroll-behavior-y:auto" referrerpolicy="same-origin"></iframe>';
-   const frame=pcExactFrame();
-   if(frame)frame.addEventListener('load',()=>{syncPCExactFixtures();observePCVisibleHome(frame)});
-  }else {syncPCExactFixtures();schedulePCVisibleHome(pcExactFrame());}
+   mountNativePCHome(h);
+  }else if(!pcExactFrame().dataset.pcNativeHome){syncPCExactFixtures();schedulePCVisibleHome(pcExactFrame());}
   return;
  }
  pcHomeObserver?.disconnect();pcHomeObserver=null;pcHomeObservedFrame=null;pcHomeObservedRoot=null;

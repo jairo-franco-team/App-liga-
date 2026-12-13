@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite';
 import { copyFileSync, mkdirSync, existsSync, cpSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { buildNativePCHome } from './scripts/build-native-pc-home.mjs';
 
 function copyStaticReferences() {
   return {
     name: 'copy-static-references',
-    closeBundle() {
+    async closeBundle() {
       const files = [
         ['src/v606-control-registro-tools.js', 'dist/src/v606-control-registro-tools.js'],
         ['docs/Reglamento_Liga_Juventino_Rosas_2026_2027.pdf', 'dist/docs/Reglamento_Liga_Juventino_Rosas_2026_2027.pdf'],
@@ -131,6 +132,7 @@ function copyStaticReferences() {
       }
 
       // Bust stale Service Worker cache for classic scripts in dist/index.html
+      await buildNativePCHome();
       const indexBuilt = resolve('dist/index.html');
       if (existsSync(indexBuilt)) {
         let html = readFileSync(indexBuilt, 'utf8');

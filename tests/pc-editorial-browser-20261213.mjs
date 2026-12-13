@@ -14,20 +14,22 @@ try {
  for(const width of [980,1440]){
   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
   await page.goto('http://127.0.0.1:4173/App-liga-/?mode=desktop#/home',{waitUntil:'domcontentloaded'});
-  const frame=page.frameLocator('#ljpc-exact-html-home');
+  const frame=page.locator('#ljpc-exact-html-home[data-pc-native-home="ready"]');
+  await frame.waitFor({state:'visible',timeout:30000});
   for(const name of ['featured hero article card','highlighted articles sidebar','moments section container','news section container','video highlights section','spotlight videos section']){
    await frame.locator('[data-name="'+name+'"]').waitFor({state:'visible',timeout:30000});
   }
   await page.waitForFunction(()=>{
    const f=document.querySelector('#ljpc-exact-html-home');
-   const end=f?.contentDocument?.querySelector('[data-name="spotlight videos section"]');
-   return !!end&&f.getBoundingClientRect().height>=end.getBoundingClientRect().bottom-3;
+   const end=f?.shadowRoot?.querySelector('[data-name="spotlight videos section"]');
+   return !!end&&f.getBoundingClientRect().bottom>=end.getBoundingClientRect().bottom-3;
   },{},{timeout:30000});
   const bounds=await page.evaluate(()=>{
    const f=document.querySelector('#ljpc-exact-html-home'),footer=document.getElementById('ljpc-unified-pc-footer');
    return {end:f.getBoundingClientRect().bottom,footer:footer.getBoundingClientRect().top};
   });
   assert.ok(bounds.footer>=bounds.end-3,'Footer overlaps complete home');
+  assert.equal(await page.locator('iframe#ljpc-exact-html-home').count(),0,'No iframe in native PC home');
   // Real browser input: scroll while the pointer is over the iframe.
   await page.evaluate(()=>window.scrollTo(0,0));
   const iframeBox=await page.locator('#ljpc-exact-html-home').boundingBox();
@@ -48,10 +50,11 @@ try {
  // Exercise native touch input on a desktop-mode phone-sized viewport.
  const touch=await browser.newPage({viewport:{width:980,height:900},hasTouch:true,deviceScaleFactor:1});
  await touch.goto('http://127.0.0.1:4173/App-liga-/?mode=desktop#/home',{waitUntil:'domcontentloaded'});
+ await touch.locator('#ljpc-exact-html-home[data-pc-native-home="ready"]').waitFor({state:'visible',timeout:30000});
  await touch.waitForFunction(()=>{
   const f=document.querySelector('#ljpc-exact-html-home');
-  const end=f?.contentDocument?.querySelector('[data-name="spotlight videos section"]');
-  return !!end&&f.getBoundingClientRect().height>=end.getBoundingClientRect().bottom-3;
+  const end=f?.shadowRoot?.querySelector('[data-name="spotlight videos section"]');
+  return !!end&&f.getBoundingClientRect().bottom>=end.getBoundingClientRect().bottom-3;
  },{},{timeout:30000});
  const client=await touch.context().newCDPSession(touch);
  await touch.evaluate(()=>window.scrollTo(0,0));
