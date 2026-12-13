@@ -121,3 +121,17 @@ test('Gaming, Datos y Más abren en top-layer cuando Chrome PC recorta el menú 
   assert.equal(panel.open,false,label+' dismissed');
  }
 });
+
+test('Fixture arrow clicks move the official match rail independently of navigation menus',()=>{
+ const handlers=[];const movements=[];
+ const rail={clientWidth:320,scrollBy:options=>movements.push(options)};
+ const document={readyState:'loading',addEventListener:(name,fn)=>{if(name==='click')handlers.push(fn)},getElementById:id=>id==='ljpc-unified-pc-matches'?rail:null};
+ const context={document,window:{addEventListener:()=>{}},location:{search:'?mode=desktop',hash:'#/home'},innerWidth:980,URLSearchParams,requestAnimationFrame:()=>{}};
+ vm.runInNewContext(script,context);
+ const handler=handlers.find(fn=>fn.name==='handleFixtureArrow');
+ assert.ok(handler);
+ for(const step of ['1','-1'])handler({target:{closest:selector=>selector==='[data-ljpc-fixture-step]'?{dataset:{ljpcFixtureStep:step}}:null}});
+ assert.equal(movements.length,2);
+ assert.ok(movements[0].left>0);
+ assert.equal(movements[1].left,-movements[0].left);
+});

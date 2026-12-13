@@ -323,12 +323,12 @@ function bindFixtureArrows(){
  if(window.ResizeObserver)new ResizeObserver(schedule).observe(el);
  schedule();
 }
-document.addEventListener('click',e=>{
+function handleFixtureArrow(e){
  const button=e.target.closest?.('[data-ljpc-fixture-step]');
  if(!desktop()||!button)return;
  const rail=document.getElementById('ljpc-unified-pc-matches');
  if(rail)rail.scrollBy({left:Number(button.dataset.ljpcFixtureStep)*Math.max(100,rail.clientWidth*.76),behavior:'smooth'});
-});
+}
 function refreshFixtures(){
  const el=document.getElementById('ljpc-unified-pc-matches');
  if(!el||!desktop())return;
@@ -392,6 +392,8 @@ document.addEventListener('click',e=>{
  if(r==='gamingPortal'){location.assign('./gaming/index.html');return;}
  if(/^[a-z][a-zA-Z0-9_-]*$/.test(r||''))go(r);
 },true);
+// Preserve primary menu capture handlers before the independent fixture rail.
+document.addEventListener('click',handleFixtureArrow);
 document.addEventListener('toggle',e=>{
  if(e.target?.matches?.('#ljpc-unified-pc-header details[open]'))
   document.querySelectorAll('#ljpc-unified-pc-header details[open]').forEach(x=>{if(x!==e.target)closeNavGroup(x);});
