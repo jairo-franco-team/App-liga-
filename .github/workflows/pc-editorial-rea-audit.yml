@@ -1,0 +1,50 @@
+name: Auditoría Web PC y REA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pc-exact-original-20261011.html'
+      - 'src/desktop-shell.js'
+      - 'src/pc-home-uefa-colors-scroll-fast-20261012.css'
+      - '.github/workflows/pc-editorial-rea-audit.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build -- --base=/App-liga-/
+      - run: npm install --no-save playwright --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Verify full PC home and capture screenshots
+        run: node tests/pc-editorial-browser-20261213.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-pc-editorial
+          path: pc-audit/
+  rea:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Inspect public reference with existing REA bridge
+        run: node --input-type=module -e "import {runReaBridge} from './scripts/rea-bridge.mjs'; await runReaBridge()"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rea-public-reference
+          path: |
+            /tmp/rea-inspect.json
+            /tmp/rea-bundle.json
+          if-no-files-found: warn

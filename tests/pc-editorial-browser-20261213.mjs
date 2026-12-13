@@ -1,0 +1,42 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4173','--strictPort','--base=/App-liga-/'],{stdio:'inherit'});
+let browser;
+try {
+ for(let i=0;i<50;i++){
+  try{if((await fetch('http://127.0.0.1:4173/App-liga-/')).ok)break}catch{}
+  await new Promise(r=>setTimeout(r,200));
+ }
+ await mkdir('pc-audit',{recursive:true});
+ browser=await chromium.launch({headless:true});
+ for(const width of [980,1440]){
+  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+  await page.goto('http://127.0.0.1:4173/App-liga-/?mode=desktop#/home',{waitUntil:'domcontentloaded'});
+  const frame=page.frameLocator('#ljpc-exact-html-home');
+  for(const name of ['featured hero article card','highlighted articles sidebar','moments section container','news section container','video highlights section','spotlight videos section']){
+   await frame.locator('[data-name="'+name+'"]').waitFor({state:'visible',timeout:30000});
+  }
+  await page.waitForFunction(()=>{
+   const f=document.querySelector('#ljpc-exact-html-home');
+   const end=f?.contentDocument?.querySelector('[data-name="spotlight videos section"]');
+   return !!end&&f.getBoundingClientRect().height>=end.getBoundingClientRect().bottom-3;
+  },{},{timeout:30000});
+  const bounds=await page.evaluate(()=>{
+   const f=document.querySelector('#ljpc-exact-html-home'),footer=document.getElementById('ljpc-unified-pc-footer');
+   return {end:f.getBoundingClientRect().bottom,footer:footer.getBoundingClientRect().top};
+  });
+  assert.ok(bounds.footer>=bounds.end-3,'Footer overlaps complete home');
+  const rail=frame.locator('[data-name="video highlights grid"]');
+  const next=frame.locator('[data-name="video highlights section"] [data-name="next video button"]');
+  if(await next.isEnabled()){
+   const before=await rail.evaluate(el=>el.scrollLeft);
+   await next.click();
+   await rail.evaluate(el=>new Promise((resolve,reject)=>{let i=0;const t=setInterval(()=>{if(el.scrollLeft>0||++i>30){clearInterval(t);resolve()}},50)}));
+   assert.ok(await rail.evaluate(el=>el.scrollLeft)>before,'Video arrow must scroll');
+  }
+  await page.screenshot({path:'pc-audit/home-'+width+'.png',fullPage:true});
+  await page.close();
+ }
+}finally{await browser?.close();server.kill()}
