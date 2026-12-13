@@ -75,11 +75,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-22.04
     needs: build
-    timeout-minutes: 5
+    timeout-minutes: 25
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000
 
   verify-public:
     runs-on: ubuntu-22.04
