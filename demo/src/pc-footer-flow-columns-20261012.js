@@ -397,7 +397,49 @@ html.ljpc-unified-pc body.lj-desktop #screen#screen #v105-bottom .v105-motion-co
 }
 `;
 
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES} }\n${CORE_RULES}`;
+const PC_REFERENCE_V8=`
+/* REA reference + user screenshot: PC editorial geometry only (v8).
+   Original league logo and actual fixture routes are retained. */
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header{background:#0b0c60!important;margin:0!important;padding:0!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header::before{height:40px!important;min-height:40px!important;font:500 14px/1 Arial,sans-serif!important;padding-inline:max(24px,calc((100% - 1392px)/2))!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-login{height:40px!important;min-height:40px!important;font:500 14px/1 Arial,sans-serif!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav{height:80px!important;min-height:80px!important;border-bottom:0!important;background:linear-gradient(100deg,#0639f5 0%,#061a9c 52%,#0a0b59 100%)!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav>.ljpc-u-wrap{width:min(1392px,calc(100% - 48px))!important;height:80px!important;min-height:80px!important;gap:clamp(14px,2vw,38px)!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand{flex:0 0 auto!important;gap:6px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand img{width:40px!important;height:40px!important;min-width:40px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand span{font:700 10px/1.12 Arial,sans-serif!important;letter-spacing:.025em!important;white-space:nowrap!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links{justify-content:space-between!important;gap:clamp(5px,1.25vw,24px)!important;padding:0!important;overflow-x:auto!important;scrollbar-width:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>button,html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details>summary{font:400 clamp(12px,1.63vw,16px)/1.2 Arial,sans-serif!important;padding:0 3px!important;min-height:38px!important;height:38px!important;gap:4px!important;border-radius:4px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-scorebar{background:linear-gradient(100deg,#0639f5 0%,#061a9c 52%,#0a0b59 100%)!important;border-bottom:1px solid #5365b5!important;margin:0!important;padding:0!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-score-wrap{display:flex!important;width:min(1392px,calc(100% - 48px))!important;gap:14px!important;min-height:120px!important;height:120px!important;padding:12px 0!important;align-items:center!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-matchlist{display:flex!important;gap:13px!important;flex:1 1 0!important;min-width:0!important;overflow-x:auto!important;scrollbar-width:none!important;touch-action:pan-x pan-y!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match{box-sizing:border-box!important;flex:0 0 160px!important;width:160px!important;min-width:160px!important;height:96px!important;min-height:96px!important;background:#0d115c!important;border:1px solid #273c91!important;border-radius:8px!important;box-shadow:none!important;gap:4px!important;padding:10px 11px!important;justify-content:flex-start!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match small{font:400 11px/1.2 Arial,sans-serif!important;color:#a5add8!important;margin:0 0 12px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match>span{gap:5px!important;font:400 15px/1.15 Arial,sans-serif!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match>span>b{font:400 15px/1.15 Arial,sans-serif!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match em{font:600 14px/1 Arial,sans-serif!important;color:white!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-team-logo,html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-team-fallback{width:16px!important;height:16px!important;flex:0 0 16px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-fixture-arrow{display:grid!important;place-items:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;min-height:24px!important;padding:0!important;background:transparent!important;color:#48d8ff!important;border:1.5px solid #48d8ff!important;border-radius:50%!important;font:400 25px/1 Arial,sans-serif!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-fixture-arrow:disabled{opacity:.35!important;cursor:default!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-all{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:0 0 auto!important;width:228px!important;min-width:0!important;height:48px!important;min-height:48px!important;font:500 16px/1 Arial,sans-serif!important;background:transparent!important;color:#40d9ff!important;border:1.5px solid #40d9ff!important;border-radius:8px!important;box-shadow:none!important;padding:0 12px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #screen#screen:has(>#ljpc-exact-html-home){padding:0!important;margin:0!important;gap:0!important;min-height:0!important;background:#0b0c60!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #screen#screen>#ljpc-exact-html-home{margin:0!important;padding:0!important;align-self:stretch!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #screen#screen>#ljpc-exact-html-home[data-pc-native-home]{height:auto!important;min-height:0!important;max-height:none!important}
+@media(max-width:820px){
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav>.ljpc-u-wrap{width:calc(100% - 20px)!important;gap:8px!important;height:58px!important;min-height:58px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav{height:58px!important;min-height:58px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand img{width:30px!important;height:30px!important;min-width:30px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand span{font-size:8px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>button,html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details>summary{font-size:12px!important;padding:0 4px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-score-wrap{width:calc(100% - 20px)!important;gap:6px!important;height:96px!important;min-height:96px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match{flex-basis:132px!important;width:132px!important;min-width:132px!important;height:76px!important;min-height:76px!important;padding:7px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match small{font-size:9px!important;margin-bottom:5px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match>span,html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-match>span>b{font-size:12px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-all{width:136px!important;height:34px!important;min-height:34px!important;font-size:10px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-fixture-arrow{flex-basis:18px!important;width:18px!important;height:18px!important;min-height:18px!important;font-size:17px!important}
+}
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8} }\n${CORE_RULES}\n${PC_REFERENCE_V8}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{

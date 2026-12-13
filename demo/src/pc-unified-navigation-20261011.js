@@ -103,13 +103,29 @@ function crest(n){
  if(u)return '<img class="ljpc-u-team-logo" src="'+escapeHtml(u)+'" alt="" loading="lazy">';
  return '<span class="ljpc-u-team-fallback" aria-hidden="true">⚽</span>';
 }
+function recentResults(){
+ const db=window.LJR_OFFICIAL_DATA||window.LJR_OFFICIAL_API?.getData?.();
+ const matches=[];
+ for(const [id,c] of Object.entries(db?.categories||{})){
+  for(const g of c.fixtures||[])for(const r of g.rows||[]){
+   if(!Array.isArray(r)||!r[2]||!r[6]||c.fixture_decisions?.[String(r[0])])continue;
+   const date=String(r[8]||'').match(/^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}:\d{2}))?$/);
+   if(!date||!/^\d+$/.test(String(r[3]))||!/^\d+$/.test(String(r[5])))continue;
+   const key=date[3]+'-'+date[2]+'-'+date[1]+'T'+(date[4]||'00:00')+':00';
+   if(new Date(key).getTime()>Date.now())continue;
+   matches.push({key,cat:id,round:r[1],home:r[2],away:r[6],homeScore:r[3],awayScore:r[5],day:date[1]+'/'+date[2]+'/'+date[3]});
+  }
+ }
+ return matches.sort((a,b)=>b.key.localeCompare(a.key)).slice(0,8);
+}
 function fixturesHTML(){
- const matches=upcoming();
+ const upcomingGames=upcoming();
+ const matches=upcomingGames.length?upcomingGames:recentResults();
  return matches.length?matches.map(m=>
   '<button class="ljpc-u-match" type="button" data-ljpc-u-go="pc-fixtures" aria-label="'+escapeHtml(m.home+' contra '+m.away)+'">'+
-  '<small>Jornada '+escapeHtml(m.round)+' · '+escapeHtml(m.day)+' · '+escapeHtml(m.time)+'</small>'+
-  '<span>'+crest(m.home)+'<b>'+escapeHtml(m.home)+'</b></span>'+
-  '<span>'+crest(m.away)+'<b>'+escapeHtml(m.away)+'</b></span></button>'
+  '<small>'+(upcomingGames.length?escapeHtml(m.day)+' · '+escapeHtml(m.time):'Final · '+escapeHtml(m.day))+'</small>'+
+  '<span>'+crest(m.home)+'<b>'+escapeHtml(m.home)+'</b>'+(upcomingGames.length?'':'<em>'+escapeHtml(m.homeScore)+'</em>')+'</span>'+
+  '<span>'+crest(m.away)+'<b>'+escapeHtml(m.away)+'</b>'+(upcomingGames.length?'':'<em>'+escapeHtml(m.awayScore)+'</em>')+'</span></button>'
  ).join(''):'<button class="ljpc-u-match ljpc-u-empty" type="button" data-ljpc-u-go="pc-fixtures">'+
  '<small>Calendario oficial</small><span>Consultar próximos partidos</span></button>';
 }
@@ -140,8 +156,10 @@ function navMarkup(){
  '<nav class="ljpc-u-links" aria-label="Navegación PC">'+items+'</nav>'+
  '<button class="ljpc-u-login" type="button" data-ljpc-u-go="accountLogin">Iniciar sesión <span aria-hidden="true">◉</span></button>'+
  '</div></div><div class="ljpc-u-scorebar"><div class="ljpc-u-wrap ljpc-u-score-wrap">'+
+ '<button type="button" class="ljpc-u-fixture-arrow" data-ljpc-fixture-step="-1" aria-label="Partidos anteriores">‹</button>'+
  '<div id="ljpc-unified-pc-matches" class="ljpc-u-matchlist">'+fixturesHTML()+'</div>'+
- '<button class="ljpc-u-all" type="button" data-ljpc-u-go="pc-fixtures">▣ Ver todos los partidos</button>'+
+ '<button type="button" class="ljpc-u-fixture-arrow" data-ljpc-fixture-step="1" aria-label="Partidos siguientes">›</button>'+
+ '<button class="ljpc-u-all" type="button" data-ljpc-u-go="pc-fixtures"><span aria-hidden="true">▣</span> Ver todos los partidos</button>'+
  '</div></div></div>';
 }
 function footerMarkup(){
@@ -284,12 +302,39 @@ function sync(){
  }
  selectNav();
  updateFrame();
+ bindFixtureArrows();
 }
 function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;sync()});}
+function updateFixtureArrows(){
+ const el=document.getElementById('ljpc-unified-pc-matches');
+ if(!el)return;
+ const prev=document.querySelector('[data-ljpc-fixture-step="-1"]');
+ const next=document.querySelector('[data-ljpc-fixture-step="1"]');
+ if(prev)prev.disabled=el.scrollLeft<=2;
+ if(next)next.disabled=el.scrollLeft>=el.scrollWidth-el.clientWidth-2;
+}
+function bindFixtureArrows(){
+ const el=document.getElementById('ljpc-unified-pc-matches');
+ if(!el||el.dataset.ljpcBound==='1')return;
+ el.dataset.ljpcBound='1';
+ let pending=false;
+ const schedule=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;updateFixtureArrows()})};
+ el.addEventListener('scroll',schedule,{passive:true});
+ if(window.ResizeObserver)new ResizeObserver(schedule).observe(el);
+ schedule();
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest?.('[data-ljpc-fixture-step]');
+ if(!desktop()||!button)return;
+ const rail=document.getElementById('ljpc-unified-pc-matches');
+ if(rail)rail.scrollBy({left:Number(button.dataset.ljpcFixtureStep)*Math.max(100,rail.clientWidth*.76),behavior:'smooth'});
+});
 function refreshFixtures(){
  const el=document.getElementById('ljpc-unified-pc-matches');
  if(!el||!desktop())return;
- el.innerHTML=fixturesHTML();
+ const markup=fixturesHTML();
+ if(el.dataset.ljpcFixturesMarkup!==markup){el.dataset.ljpcFixturesMarkup=markup;el.innerHTML=markup;}
+ bindFixtureArrows();requestAnimationFrame(updateFixtureArrows);
 }
 document.addEventListener('click',e=>{
  if(!desktop()||!(e.target instanceof Element))return;
