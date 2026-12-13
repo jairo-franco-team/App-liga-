@@ -500,7 +500,33 @@ html.ljpc-unified-pc.ljpc18-active body.lj-desktop #screen#screen :is(.u18fx-car
 }
 @media(max-width:470px){html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-fixtures"] body.lj-desktop #screen#screen .u18fx-grid{grid-template-columns:1fr!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop #screen#screen .u18-drawstage{grid-template-columns:1fr!important}}
 `;
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}`;
+const PC_SIMULATOR_V10=`
+/* PC v10: simulator and draw screenshot reference; no APK selectors */
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simpage{width:100%!important;margin:18px auto 40px!important;color:#26343a!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simpage>h2{font:500 30px/1.3 Arial,sans-serif!important;padding:0 24px 24px!important;border-bottom:1px solid #e2e4e8!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simlayout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:36px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simleft{min-width:0!important;background:#fff!important;border:1px solid #e7e8ec!important;border-radius:16px!important;padding:16px!important;box-shadow:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simhead{display:flex!important;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #eee!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simhead h3{font:400 15px/1.3 Arial,sans-serif!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simrow{display:grid!important;grid-template-columns:minmax(0,1fr) 32px 24px 32px minmax(0,1fr)!important;gap:9px!important;min-height:110px!important;align-items:center!important;border:0!important;border-bottom:1px solid #eceef1!important;padding:8px 0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simteam{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:5px!important;min-width:0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simteam b{font:400 14px/1.2 Arial,sans-serif!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simteam .u18-crest{width:32px!important;height:32px!important;object-fit:contain!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-scorestep{display:flex!important;flex-direction:column!important;align-items:stretch!important;background:#e5e6ef!important;border-radius:12px!important;overflow:hidden!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-scorestep :is(button,input){box-sizing:border-box!important;width:100%!important;min-width:0!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#30365a!important;text-align:center!important;font:400 15px/1 Arial,sans-serif!important;appearance:textfield!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-scorestep input::-webkit-inner-spin-button{appearance:none}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simright{min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simtable{min-width:360px!important;table-layout:fixed!important;background:transparent!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simtable :is(th,td){background:transparent!important;padding:4px!important;font-size:12px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simtable th:nth-child(2){width:34%!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simtable th:last-child{width:auto!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simtable .u18-team-open b{white-space:normal!important;font-size:12px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop #screen#screen .u18-draw-pot-item .u18-crest{width:24px!important;height:24px!important;object-fit:contain!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop #screen#screen .u18-drawtabs button{flex:0 0 auto!important;white-space:nowrap!important;font-weight:400!important}
+@media(max-width:700px){html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simlayout{gap:12px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simrow{grid-template-columns:minmax(0,1fr) 23px 10px 23px minmax(0,1fr)!important;gap:3px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simteam b{font-size:11px!important}}
+@media(max-width:480px){html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-standings"] body.lj-desktop #screen#screen .u18-simlayout{grid-template-columns:1fr!important}}
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{
