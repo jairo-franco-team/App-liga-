@@ -7,7 +7,7 @@ window.__LJPC_UEFA_18_REFERENCE__=true;
 const CAT={'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'};
 const BASE='https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/';
 const allowed=new Set(['pc-fixtures','pc-standings','pc-draws','video','teams','about']);
-const state={cat:'3',fixturesTab:'matches',fixtureType:'all',filterOpen:false,calendarOpen:false,chosenDays:[],standTab:'league',standMode:'table',drawTab:'results',videoTab:'all',scoreOverrides:{},showClassic:false,teamsQuery:'',teamsCat:'all'};
+const state={cat:'3',fixturesTab:'matches',fixtureType:'all',filterOpen:false,calendarOpen:false,chosenDays:[],standTab:'league',standMode:'table',drawTab:'results',videoTab:'all',scoreOverrides:{},simRound:'',simView:'league',showClassic:false,teamsQuery:'',teamsCat:'all'};
 let db=null,loading=false,pending=false,currentRoute='',lastRef=null;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -36,11 +36,10 @@ function keepCat(v){
 function category(){return source()?.categories?.[state.cat]||{};}
 function imgOf(team){
  let v='';
- try{v=window.LJR_OFFICIAL_API?.getLogo?.(team)||'';
- if(!v){const e=Object.entries(source()?.team_logos||{}).find(([t])=>norm(t)===norm(team));v=e?.[1]||'';}
- if(typeof v==='object')v=v.app||v.local||v.source||v.url||'';
+ try{const e=Object.entries(source()?.team_logos||{}).find(([t])=>norm(t)===norm(team));v=e?.[1]||window.LJR_OFFICIAL_API?.getLogo?.(team)||'';
+ if(typeof v==='object')v=v.local||v.app||v.source||v.url||'';
  v=String(v).trim();
- if(/^(?:\.\/)?assets\//.test(v))v=BASE+v.replace(/^\.\//,'');
+ if(/^(?:\.\/)?assets\//.test(v))v='./'+v.replace(/^\.\//,'');
  if(!/^https:\/\//.test(v)&&!v.startsWith('./'))v='';
  }catch(_){v='';}
  return v;
@@ -193,7 +192,7 @@ function formForTeam(team, playedMatches){
   Array(Math.max(0,5-badges.length)).fill('<span class="u18-form-result u18-result-empty" aria-hidden="true"></span>').join('')+
   badges.join('')+'</div>';
 }
-function standingsTable(rows,simulated=false){
+function simulatedRows(rows,simulated=false){
  let data=rows.slice();
  if(simulated){
   const delta=new Map();
@@ -209,6 +208,10 @@ function standingsTable(rows,simulated=false){
   data=data.map(r=>{const d=delta.get(norm(r[1]));if(!d)return r;const c=r.slice();for(const [j,v] of [[2,d.pj],[3,d.win],[4,d.draw],[5,d.loss],[6,d.gf],[7,d.gc],[8,d.gf-d.gc],[9,d.pts]])c[j]=(num(c[j])||0)+v;return c;});
   data.sort((a,b)=>(num(b[9])||0)-(num(a[9])||0)||(num(b[8])||0)-(num(a[8])||0)||(num(b[6])||0)-(num(a[6])||0));
  }
+ return data;
+}
+function standingsTable(rows,simulated=false){
+ const data=simulatedRows(rows,simulated);
  const playedMatches=fixtures().filter(m=>m.played&&m.hs!==null&&m.as!==null);
  return '<div class="u18-tablewrap"><table class="u18-table"><thead><tr>'+
  ['#','Equipo','PJ','PG','PE','PP','GF','GC','DG','PTS','Últimos resultados'].map(x=>'<th scope="col">'+x+'</th>').join('')+
@@ -242,20 +245,41 @@ function tiebreakerTable(rows){
   '<div class="u18-tablewrap u18-criteria-wrap"><table class="u18-table u18-criteria-table"><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+html+'</tbody></table></div>'+
   '<div class="u18-criteria-legal"><p>Las clasificaciones son provisionales hasta que la Liga valide los partidos. «—» indica que no se dispone de todos los marcadores necesarios para comprobar los datos de visitante; no significa cero.</p><p>Consulta el <a href="#/rulebook">reglamento vigente de la Liga Juventino Rosas</a> para conocer los criterios y decisiones administrativas aplicables.</p></div>';
 }
+function simulationRounds(){return [...new Set(fixtures().filter(m=>!m.played&&!m.decision?.winner).map(m=>m.round||'—'))];}
+function simulationOutput(){
+ const rows=simulatedRows(tableRows(),true);
+ if(state.simView==='bracket'){
+  const ko=window.LJR_KNOCKOUT,cat=category();
+  let board='';
+  try{board=ko?.render?.({category:{...cat,standings:[{...cat.standings?.[0],rows}]},categoryId:state.cat,showEntrants:true,logoFor:imgOf,stage:state.knockoutStage||'playoff',signature:'simulation|'+state.cat})||'';}catch(_){}
+  return '<section class="u18fx-mobile-knockout u18-standings-bracket" aria-label="Cuadro de simulación"><p>Proyección orientativa; los cruces oficiales no cambian.</p>'+(board||'<p>Cuadro por confirmar.</p>')+'</section>';
+ }
+ const heads=['#','Equipo','PJ','Pts','DG','GF','V'];
+ return '<h3>Clasificación de la fase liga</h3><div class="u18-tablewrap"><table class="u18-table u18-simtable"><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td class="u18-team"><button type="button" class="u18-team-open" data-u18-team="'+escape(r[1])+'">'+crest(r[1])+'<b>'+escape(r[1])+'</b></button></td>'+[2,9,8,6,3].map(k=>'<td>'+escape(r[k]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
 function simulation(){
- const matches=fixtures().filter(m=>!m.played&&!m.decision?.winner).slice(0,24);
+ const rounds=simulationRounds();
+ if(!rounds.includes(state.simRound))state.simRound=rounds[0]||'';
+ const at=rounds.indexOf(state.simRound);
+ const matches=fixtures().filter(m=>!m.played&&!m.decision?.winner&&(m.round||'—')===state.simRound);
+ const rank=new Map(tableRows().map((r,i)=>[norm(r[1]),i+1]));
+ const team=name=>'<span class="u18-simteam"><small>'+(rank.has(norm(name))?'#'+rank.get(norm(name)):'')+'</small>'+crest(name)+'<b>'+escape(name)+'</b></span>';
  const matchInputs=matches.map(m=>{
  const val=state.scoreOverrides[m.id]||['',''];
- return '<div class="u18-simrow"><span>'+crest(m.home)+escape(m.home)+'</span>'+
- '<input type="number" min="0" max="99" inputmode="numeric" aria-label="Goles '+escape(m.home)+' contra '+escape(m.away)+'" data-u18-score="'+escape(m.id)+'" data-side="0" value="'+escape(val[0])+'">'+
- '<i>:</i><input type="number" min="0" max="99" inputmode="numeric" aria-label="Goles '+escape(m.away)+' contra '+escape(m.home)+'" data-u18-score="'+escape(m.id)+'" data-side="1" value="'+escape(val[1])+'">'+
- '<span class="u18-simaway">'+escape(m.away)+crest(m.away)+'</span></div>';
+ const control=(side,name)=>'<div class="u18-scorestep"><button type="button" data-u18-step="1" data-id="'+escape(m.id)+'" data-side="'+side+'" aria-label="Añadir gol a '+escape(name)+'">+</button><input type="number" min="0" max="99" inputmode="numeric" aria-label="Goles '+escape(name)+'" data-u18-score="'+escape(m.id)+'" data-side="'+side+'" value="'+escape(val[side])+'"><button type="button" data-u18-step="-1" data-id="'+escape(m.id)+'" data-side="'+side+'" aria-label="Restar gol a '+escape(name)+'">−</button></div>';
+ return '<div class="u18-simrow">'+team(m.home)+control(0,m.home)+'<i>–</i>'+control(1,m.away)+team(m.away)+'</div>';
  }).join('');
- return '<div class="u18-simlayout"><div class="u18-simleft"><div class="u18-simhead"><h3>Simulador de resultados</h3>'+
- '<button data-u18-reset>Restablecer</button></div><p>Introduce marcadores hipotéticos. No se guardan como oficiales.</p>'+
- (matchInputs||'<p>No hay partidos pendientes publicados para simular.</p>')+'</div>'+
- '<div class="u18-simright"><h3>Clasificación simulada</h3><p>Los puntos provisionales cambian al introducir un marcador.</p>'+
- '<div data-u18-sim-table>'+standingsTable(tableRows(),true)+'</div></div></div>';
+ return '<section class="u18-simpage"><h2>Simulador</h2><div class="u18-simlayout"><div class="u18-simleft"><div class="u18-simhead"><button type="button" data-u18-round="-1" aria-label="Jornada anterior" '+(at<=0?'disabled':'')+'>‹</button><h3>Jornada '+escape(state.simRound||'—')+'</h3><button type="button" data-u18-round="1" aria-label="Jornada siguiente" '+(at>=rounds.length-1?'disabled':'')+'>›</button></div>'+
+ (matchInputs||'<p>No hay partidos pendientes publicados para simular.</p>')+'<button type="button" data-u18-reset>Restablecer</button><p>Marcadores hipotéticos, no oficiales.</p></div>'+
+ '<div class="u18-simright"><div class="u18-viewtabs">'+pills([['league','Fase liga'],['bracket','Ver cuadro']],state.simView,'data-u18-sim-view')+'</div><div data-u18-sim-table>'+simulationOutput()+'</div></div></div></section>';
+}
+function refreshSimulationOutput(){
+ const box=document.querySelector('#screen > .u18-root [data-u18-sim-table]');
+ if(!box)return;
+ box.innerHTML=simulationOutput();
+ const ko=box.querySelector('.ljr-knockout');
+ if(ko&&window.LJR_KNOCKOUT?.init)window.LJR_KNOCKOUT.init(ko);
+ paintPcStandingsBracket(box.closest('.u18-root'));
 }
 function standingsPage(){
  const categoryOptions=catSelect();
@@ -454,6 +478,7 @@ function sync(){
  }
  if(currentRoute!==route()){
   currentRoute=route();state.showClassic=false;state.chosenDays=[];chooseCat();
+  if(currentRoute==='pc-standings'&&window.__LJPC_OPEN_SIMULATOR__){state.standTab='simulator';window.__LJPC_OPEN_SIMULATOR__=false;}else if(currentRoute==='pc-standings')state.standTab='league';
   if(currentRoute==='pc-fixtures')try{window.scrollTo({top:0,behavior:'instant'});}catch(_){}
   screen.querySelector(':scope > .u18-root')?.classList.remove('u18-show-classic');
  }
@@ -515,6 +540,9 @@ function localClick(e){
   }));}catch(_){}
   go('match');return;
  }
+ if(d.u18Round!==undefined){const rounds=simulationRounds();const next=rounds.indexOf(state.simRound)+Number(d.u18Round);if(rounds[next]){state.simRound=rounds[next];repaint();}return;}
+ if(d.u18SimView){state.simView=d.u18SimView;repaint();return;}
+ if(d.u18Step!==undefined){const id=d.id,side=Number(d.side);if(!fixtures().some(m=>m.id===id&&!m.played&&!m.decision?.winner)||![0,1].includes(side))return;const pair=state.scoreOverrides[id]||['',''];pair[side]=String(Math.max(0,Math.min(99,(num(pair[side])||0)+Number(d.u18Step))));if(pair[1-side]==='')pair[1-side]='0';state.scoreOverrides[id]=pair;for(const input of document.querySelectorAll('[data-u18-score]'))if(input.dataset.u18Score===id)input.value=pair[Number(input.dataset.side)];refreshSimulationOutput();return;}
  if(d.u18StandTab){state.standTab=d.u18StandTab;repaint();return;}
  if(d.u18StandView){state.standMode=d.u18StandView==='criteria'?'criteria':'table';repaint();return;}
  if(d.u18DrawTab){state.drawTab=d.u18DrawTab;repaint();return;}
@@ -547,14 +575,14 @@ function localInput(e){
  if(e.target.matches?.('[data-u18-cat]')){keepCat(e.target.value);state.scoreOverrides={};repaint();return;}
  if(e.target.matches?.('[data-u18-score]')){
   const id=e.target.dataset.u18Score,s=+e.target.dataset.side;
-  const pair=state.scoreOverrides[id]||['',''];pair[s]=e.target.value;state.scoreOverrides[id]=pair;
-  const box=document.querySelector('#screen > .u18-root [data-u18-sim-table]');
-  if(box)box.innerHTML=standingsTable(tableRows(),true);
+  const pair=state.scoreOverrides[id]||['',''];pair[s]=e.target.value===''?'':String(Math.max(0,Math.min(99,Math.floor(Number(e.target.value)||0))));e.target.value=pair[s];state.scoreOverrides[id]=pair;
+  refreshSimulationOutput();
  }
 }
 document.addEventListener('click',e=>{if(!active()||!e.target.closest?.('.u18-root'))return;localClick(e);});
 document.addEventListener('change',e=>{if(active())localInput(e)});
 document.addEventListener('input',e=>{if(active()&&e.target.matches?.('[data-u18-score],[data-u18-team-query]'))localInput(e)});
+window.addEventListener('ljpc:open-simulator',()=>{if(active()&&route()==='pc-standings'){state.standTab='simulator';repaint();}});
 window.addEventListener('hashchange',schedule);
 window.addEventListener('resize',schedule);
 window.addEventListener('ljr:official-data',()=>{db=null;lastRef=null;schedule();});

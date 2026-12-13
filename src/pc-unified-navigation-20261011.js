@@ -7,7 +7,7 @@ if(window.__LJPC_SHARED_SHELL_OCT11__)return;
 window.__LJPC_SHARED_SHELL_OCT11__=true;
 const NAV=[
  ['Partidos','pc-fixtures'],['Clasificación','pc-standings'],
- ['Liga TV','video'],['Sorteos','pc-draws'],['Gaming','gamingPortal'],
+ ['Liga TV','video'],['Sorteos','pc-draws'],['Simulador','pc-simulator'],['Gaming','gamingPortal'],
  ['Datos','pc-data'],['Más','pc-tools']
 ];
 const MENUS={
@@ -34,8 +34,8 @@ const MENUS={
   ['Estadísticas históricas','history','history-link'],
   ['Performance Zone','safe-performance']
  ],
- Más:[['Historia','historia','history-toggle'],
- ['Equipos','equipos','history-child'],['Noticias','noticias','history-child'],
+ Más:[['Equipos','teams'],['Noticias','news'],['Historia','historia','history-toggle'],
+ ['Equipos históricos de la liga','equipos','history-child'],['Noticias históricas','noticias','history-child'],
  ['Historia de la liga','historia','history-child'],
  ['Temporadas','temporadas','history-child'],['Estadísticas históricas','estadisticas','history-child'],
  ['Vídeos','videos','history-child'],['Equipos históricos','historicos','history-child'],
@@ -389,6 +389,7 @@ document.addEventListener('click',e=>{
   }
   const r=b.dataset.ljpcUGo;
  closeNavGroup(b.closest('details'));
+ if(r==='pc-simulator'){if(route()==='pc-standings')window.dispatchEvent(new CustomEvent('ljpc:open-simulator'));else{window.__LJPC_OPEN_SIMULATOR__=true;go('pc-standings');}return;}
  if(r==='gamingPortal'){location.assign('./gaming/index.html');return;}
  if(/^[a-z][a-zA-Z0-9_-]*$/.test(r||''))go(r);
 },true);

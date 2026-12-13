@@ -9,6 +9,10 @@ on:
       - 'scripts/build-native-pc-home.mjs'
       - 'src/pc-home-uefa-colors-scroll-fast-20261012.css'
       - '.github/workflows/pc-editorial-rea-audit.yml'
+      - 'src/pc-uefa-18-references-20261012.js'
+      - 'src/pc-footer-flow-columns-20261012.js'
+      - 'src/pc-unified-navigation-20261011.js'
+      - 'tests/pc-simulator-browser-20261213.mjs'
 permissions:
   contents: read
 jobs:
@@ -25,7 +29,9 @@ jobs:
       - run: npm install --no-save playwright --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Verify full PC home and capture screenshots
-        run: node tests/pc-editorial-browser-20261213.mjs
+        run: |
+          node tests/pc-editorial-browser-20261213.mjs
+          node tests/pc-simulator-browser-20261213.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
