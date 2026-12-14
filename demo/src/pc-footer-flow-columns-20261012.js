@@ -961,7 +961,13 @@ html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop #screen#screen .ljpc-mas-
 html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop #screen#screen .ljpc-mas-uefa :is(.ljpc-mas-quick,.ljpc-mas-main){box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-inline:0!important}
 
 `;
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}`;
+const PC_MORE_NATIVE_V23B=`
+
+html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop #screen#screen>section[data-ljpc-more-uefa]{box-sizing:border-box!important;display:block!important;position:relative!important;float:none!important;clear:both!important;margin:16px auto 28px!important;padding:0!important;flex:0 0 auto!important;align-self:center!important}
+html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop #screen#screen>section[data-ljpc-more-uefa] :is(.ljpc-mas-quick,.ljpc-mas-main){box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-inline:0!important}
+
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{

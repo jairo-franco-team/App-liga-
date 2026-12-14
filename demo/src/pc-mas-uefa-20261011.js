@@ -226,16 +226,25 @@ function refresh(){
  document.documentElement.classList.add('ljpc-more-uefa-pc');
  const screen=document.getElementById('screen');
  if(!screen)return;
- const hub=screen.querySelector('[data-pc-tools-hub]');
- const host=hub?.parentElement||screen.querySelector('.ds-content > .ds-wrap')||screen;
- if(!host)return;
- let root=host.querySelector(':scope > [data-ljpc-more-uefa]');
+ // Native desktop panel owns a direct screen slot, not the inset legacy tools wrapper.
+ let root=screen.querySelector('[data-ljpc-more-uefa]');
  if(!root){
   root=document.createElement('div');root.innerHTML=baseHTML();
   root=root.firstElementChild;
-  if(hub)host.insertBefore(root,hub);else host.prepend(root);
+  screen.prepend(root);
   paint(root);
- }else if(previousData!==source()){paint(root)}
+ }else{
+  if(root.parentElement!==screen)screen.prepend(root);
+  if(previousData!==source())paint(root);
+ }
+ // Set the owned panel geometry from the actual screen, not nested percentages.
+ const width=Math.min(1392,Math.max(0,screen.clientWidth-32));
+ if(width>0&&root.style.getPropertyValue('width')!==width+'px'){
+  root.style.setProperty('width',width+'px','important');
+  root.style.setProperty('max-width',width+'px','important');
+  root.style.setProperty('min-width','0','important');
+  root.style.setProperty('flex','0 0 auto','important');
+ }
  previousData=source();
  if(!previousData)loadData();
 }
