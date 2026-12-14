@@ -985,7 +985,21 @@ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-hea
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details>summary .ljpc-u-chevron{display:block!important;width:12px!important;height:12px!important}
 
 `;
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}`;
+const PC_LEGACY_SURFACES_V24A=`
+
+/* V24a: PC owns the navigation even on legacy full-screen game routes. */
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header{position:relative!important;z-index:2147483000!important;pointer-events:auto!important}
+html.ljpc-unified-pc body.lj-desktop #ljr-route-loader{pointer-events:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="quizArena"] #v612-quiz-portal#v612-quiz-portal,html.ljpc-unified-pc body.lj-desktop[data-app-route="quiz"] #v612-quiz-portal#v612-quiz-portal{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;z-index:1!important;width:min(1392px,100%)!important;max-width:1392px!important;height:auto!important;min-height:650px!important;margin:0 auto!important;overflow:visible!important;flex:0 0 auto!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="quizArena"] #v612-quiz-portal#v612-quiz-portal>[data-v531-view="splash"]{height:clamp(650px,82vh,950px)!important;min-height:650px!important;max-height:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="quizArena"],html.ljpc-unified-pc body.lj-desktop[data-app-route="quiz"]{height:auto!important;max-height:none!important;overflow-y:auto!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="fantasyTeam"],html.ljpc-unified-pc body.lj-desktop.v587-fantasy-team-open{height:auto!important;min-height:100vh!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:auto!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="fantasyTeam"] #app#app,html.ljpc-unified-pc body.lj-desktop[data-app-route="fantasyTeam"] #screen#screen{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;transform:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:0 0 auto!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="fantasyTeam"] #screen#screen:has(#ljpc-fantasy-uefa){min-height:400px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="fantasyTeam"] #ljpc-fantasy-uefa#ljpc-fantasy-uefa{display:block!important;visibility:visible!important;height:auto!important;max-height:none!important}
+
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_LEGACY_SURFACES_V24A} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_LEGACY_SURFACES_V24A}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{

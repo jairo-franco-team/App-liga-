@@ -28,9 +28,10 @@ try{
    await page.goto(target,{waitUntil:'domcontentloaded'});
    const header=page.locator('#ljpc-unified-pc-header'),footer=page.locator('#ljpc-unified-pc-footer');
    await header.waitFor();await footer.waitFor();
+   await page.locator('#ljr-route-loader').waitFor({state:'hidden',timeout:20000}).catch(()=>{});
    const group=header.locator('details[data-ljpc-u-group="Más"]'),summary=group.locator('summary'),panel=group.locator('.ljpc-u-dropdown');
    if(await group.evaluate(el=>el.open))await summary.click();
-   await summary.click();await panel.waitFor();
+   await summary.click({timeout:20000,noWaitAfter:true});await panel.waitFor();
    assert.deepEqual((await panel.locator(':scope>button').allTextContents()).map(s=>s.trim()),['Gaming','Datos','Equipos','Noticias','Historia','Sobre','Tienda (clubes)']);
    await panel.locator('[data-ljpc-u-history-toggle]').click();
    assert.equal(await panel.locator('.ljpc-u-history-submenu button').count(),5);
@@ -38,8 +39,8 @@ try{
    assert.ok(box&&Math.abs(box.width-Math.max(208,Math.min(320,width*.3025)))<3&&box.x>=0&&box.x+box.width<=width+1,JSON.stringify(box));
    assert.ok(bar&&Math.abs(bar.height-(width<=820?58:80))<2,'Shared header height '+JSON.stringify(bar));
    await page.keyboard.press('Escape');assert.equal(await panel.isVisible(),false);
-   const surface=standalone?page.locator('main').first():page.locator('#screen');
-   await surface.waitFor();
+   const surface=standalone?page.locator('main').first():['quizArena','quiz'].includes(key)?page.locator('#v612-quiz-portal'):key==='fantasyTeam'?page.locator('#ljpc-fantasy-uefa'):page.locator('#screen');
+   await surface.waitFor({timeout:20000});
    const layout=await surface.evaluate(el=>({width:el.getBoundingClientRect().width,children:el.childElementCount,text:el.innerText.trim().length}));
    assert.ok(layout.width>0&&layout.children>0,'Empty surface '+JSON.stringify(layout));
    assert.equal(await header.count(),1);assert.equal(await footer.count(),1);

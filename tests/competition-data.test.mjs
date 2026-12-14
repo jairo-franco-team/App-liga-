@@ -18,7 +18,16 @@ test('category statistics use only complete category results',()=>{
 test('unpublished scorers and stages remain empty; no fabricated form',()=>{
  const empty=normalizeCompetition({categories:{'3':{scorers:[],fixtures:[],standings:[]}}})[0];
  assert.deepEqual(empty.scorers,[]);assert.deepEqual(empty.stages,[]);
- for(const c of categories){assert.equal(c.stages.length,0);for(const t of c.standings)if(!c.matches.length)assert.deepEqual(t.form,[])}
+ for(const c of categories){
+  const official=db.categories[c.id].fixtures.flatMap(b=>b.rows||[]);
+  const expected=[...new Set(official.map(r=>String(r[1]??'')).filter(r=>/play.?off|octavos|cuartos|semifinal|^final\b/i.test(r)))];
+  assert.deepEqual(c.stages.map(s=>s.id).sort(),expected.sort(),'Only published knockout stages');
+  for(const stage of c.stages)for(const m of stage.matches){
+   assert.ok(official.some(r=>String(r[0])===String(m.raw[0])&&String(r[1])===stage.id));
+   if(number(m.raw[3])===null||number(m.raw[5])===null)assert.equal(m.complete,false);
+  }
+  for(const t of c.standings)if(!c.matches.length)assert.deepEqual(t.form,[]);
+ }
 });
 test('multiple fixture blocks deduplicate official match IDs without crossing category',()=>{
  const row=['1','1','A','0','vs','0','B','','01/01/2026 12:00'];
