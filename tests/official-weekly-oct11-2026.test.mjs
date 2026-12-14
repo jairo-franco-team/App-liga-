@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
-const season=JSON.parse(readFileSync(new URL('../public/data/temporada-actual-2026.json',import.meta.url),'utf8'));
-const official=JSON.parse(readFileSync(new URL('../public/data/official-live.json',import.meta.url),'utf8'));
+const historic=JSON.parse(readFileSync(new URL('./fixtures/adminfut-october-2026.json',import.meta.url),'utf8'));
+const season=historic.season;
+const official=historic;
 const weekly=main.slice(main.indexOf('function v38WeeklyView(){'),main.indexOf('  const titles={primera:',main.indexOf('function v38WeeklyView(){')));
 
 const expected=[

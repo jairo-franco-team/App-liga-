@@ -14,14 +14,15 @@ const v62=read('src/v62-official-league-data.js');
 test('cinco categorías usan los mismos registros oficiales publicables, sin perder el rol 05–11 octubre',()=>{
  assert.deepEqual(official,working);
  assert.deepEqual(Object.keys(official.categories).sort(),['1','2','3','4','5']);
+ const historic=JSON.parse(read('tests/fixtures/adminfut-october-2026.json'));
  const expected={'3':[5,'7','11/10/2026'],'5':[6,'7','11/10/2026'],'4':[6,'7','11/10/2026'],'1':[3,'8','10/10/2026']};
  for(const [id,[count,jornada,date]] of Object.entries(expected)){
-   const list=official.categories[id].fixtures.flatMap(g=>g.rows||[]).filter(r=>r[1]===jornada&&String(r[8]).startsWith(date));
+   const list=historic.categories[id].fixtures.flatMap(g=>g.rows||[]).filter(r=>r[1]===jornada&&String(r[8]).startsWith(date));
    assert.equal(list.length,count,official.categories[id].name);
    assert.ok(list.every(r=>r[3]==='-'&&r[5]==='-'));
  }
- assert.equal(season.categories['Segunda Fuerza'].rounds.J7.length,6);
- assert.ok(season.categories['Segunda Fuerza'].rounds.J7.every(m=>m.date==='2026-10-11'));
+ assert.equal(historic.season.categories['Segunda Fuerza'].rounds.J7.length,6);
+ assert.ok(historic.season.categories['Segunda Fuerza'].rounds.J7.every(m=>m.date==='2026-10-11'));
  assert.equal(official.categories['3'].dashboard.counts.Jugadores,292);
 });
 

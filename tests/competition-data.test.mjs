@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {normalizeCompetition,statistics,number,leaguePoints,DEFAULT_LOSS_PENALTY,defaultDefeatedTeam} from '../src/competition-data.js';
 const db=JSON.parse(fs.readFileSync(new URL('../public/data/official-live.json',import.meta.url)));
 const categories=normalizeCompetition(db);
+const historic=normalizeCompetition(JSON.parse(fs.readFileSync(new URL('./fixtures/adminfut-october-2026.json',import.meta.url))));
 test('all published categories and standings values survive normalization',()=>{
  assert.equal(categories.length,Object.keys(db.categories).length);
  for(const c of categories){const source=db.categories[c.id].standings.flatMap(b=>b.rows);assert.equal(c.standings.length,source.length);c.standings.forEach((r,i)=>{assert.equal(r.pts,number(source[i][9]));assert.equal(r.classified,false)})}
@@ -39,7 +40,7 @@ test('J7/J8 rol: las victorias administrativas no inventan marcadores',()=>{
  const primera=categories.find(c=>c.id==='3').matches.find(m=>m.round==='7'&&m.home==='GALACTICOS'&&m.away==='LINCES');
  const veteranos=categories.find(c=>c.id==='1').matches.find(m=>m.round==='8'&&m.home==='BOAVISTA'&&m.away==='BOCA JRS');
  for(const m of [primera,veteranos]){assert.ok(m);assert.equal(m.status,'AWARDED');assert.equal(m.complete,false);assert.equal(m.homeScore,null);assert.equal(m.awayScore,null);assert.ok(m.decision?.winner)}
- const j8=categories.find(c=>c.id==='1').matches.filter(m=>m.round==='8');
+ const j8=historic.find(c=>c.id==='1').matches.filter(m=>m.round==='8');
  assert.equal(j8.length,3);
  assert.equal(j8.find(m=>m.home==='LA ESPERANZA'&&m.away==='MANCHESTER').time,'15:30');
  assert.equal(j8.find(m=>m.home==='TOROS DE CUENDA').time,'17:00');
@@ -90,12 +91,12 @@ test('puntos oficiales: negativos conservados en todas las categorías, nunca de
   const source=db.categories[c.id].standings.flatMap(b=>b.rows);
   c.standings.forEach((row,i)=>assert.equal(row.pts,number(source[i][9])));
  }
- const boca=categories.find(c=>c.id==='1').standings.find(r=>r.name==='BOCA JRS');
+ const boca=historic.find(c=>c.id==='1').standings.find(r=>r.name==='BOCA JRS');
  assert.ok(boca);assert.equal(boca.pts,-21);
 });
 
 test('Segunda Fuerza: fechas de la jornada 7 y tabla verificadas en AdminFut',()=>{
- const segunda=categories.find(c=>c.id==='4');
+ const segunda=historic.find(c=>c.id==='4');
  assert.ok(segunda);
  const round7=segunda.matches.filter(m=>m.round==='7');
  assert.equal(round7.length,6);

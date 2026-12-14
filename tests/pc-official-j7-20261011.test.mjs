@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-const official=JSON.parse(readFileSync(new URL('../data/official-live.json',import.meta.url),'utf8'));
+const official=JSON.parse(readFileSync(new URL('./fixtures/adminfut-october-2026.json',import.meta.url),'utf8'));
 const load=p=>readFileSync(new URL('../src/'+p,import.meta.url),'utf8');
 function loadPC(){
  const code=load('desktop-mobile-function-bridge.js').replace(/\}\)\(\);\s*$/, 'window.__pcTest={loadDb,fixtures,desktopFixtureRows};\n})();');
