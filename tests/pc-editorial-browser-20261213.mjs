@@ -107,6 +107,33 @@ try {
    assert.equal(await page.locator('#ljpc-unified-pc-footer').count(),1,route+' footer unique');
    console.log('[Footer V21 '+width+'px] '+route+' document bottom verified');
   };
+  // V30: tall desktop viewport, complete global menu and real category navigation.
+  await page.goto(root+'accountLogin',{waitUntil:'domcontentloaded'});
+  await checkFooter('accountLogin');
+  await page.locator('[data-v26-open-menu]').click();
+  const menu=page.locator('#v26-global-menu');
+  await menu.waitFor({state:'visible'});
+  const dimensions=await menu.evaluate(el=>{const r=el.getBoundingClientRect();return {top:r.top,left:r.left,bottom:r.bottom,right:r.right,w:innerWidth,h:innerHeight,overflow:el.scrollWidth-el.clientWidth,bg:getComputedStyle(el).backgroundImage,columns:getComputedStyle(el.querySelector('.v26-menu-grid')).gridTemplateColumns.split(' ').length}});
+  assert.ok(Math.abs(dimensions.top)<=2&&Math.abs(dimensions.left)<=2&&Math.abs(dimensions.right-dimensions.w)<=2&&Math.abs(dimensions.bottom-dimensions.h)<=2&&dimensions.overflow<=2&&dimensions.bg==='none'&&dimensions.columns===2,JSON.stringify(dimensions));
+  const badges=menu.locator('.v26-menu-cats img');
+  assert.equal(await badges.count(),5);
+  await page.waitForFunction(()=>[...document.querySelectorAll('#v26-global-menu .v26-menu-cats img')].every(img=>img.complete&&img.naturalWidth>0));
+  assert.equal(new Set(await badges.evaluateAll(imgs=>imgs.map(img=>img.src))).size,5);
+  assert.equal(await menu.locator('.v26-menu-utilities button svg').count(),6);
+  assert.equal(await menu.locator('.v26-menu-services button svg').count(),4);
+  await page.screenshot({path:'pc-audit/global-menu-v30-'+width+'.png'});
+  await menu.locator('[data-v26-close]').click();
+  assert.equal(await menu.isVisible(),false);
+  await page.screenshot({path:'pc-audit/account-login-footer-v30-'+width+'.png',fullPage:true});
+  await page.locator('[data-v26-open-menu]').click();
+  await menu.locator('[data-v26-category-go="4"]').click();
+  await page.waitForURL('**#/pc-standings');
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem('ljpc-selected-category')),'4');
+  assert.equal(await menu.isVisible(),false);
+  await page.locator('[data-v26-open-menu]').click();
+  await menu.locator('[data-v26-go="pc-tools"]').click();
+  await page.waitForURL('**#/pc-tools');
+  assert.equal(await menu.isVisible(),false);
   for(const route of ['pc-tools','pc-notifications','ligaQR','rulebook','search','venues','weatherFields','teams','news','history','about','pc-fixtures','pc-standings','pc-draws','video','fantasy']){
    await page.goto(root+route,{waitUntil:'domcontentloaded'});
    await checkFooter(route);
