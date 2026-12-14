@@ -89,4 +89,41 @@ try {
  assert.ok(await phone.evaluate(()=>getComputedStyle(document.querySelector('#ljpc-unified-pc-header')).backgroundColor!=='rgba(0, 0, 0, 0)'),'PC header has styles');
  await phone.screenshot({path:'pc-audit/home-phone-loadfix.png'});
  await phone.close();
+
+ // V21: the common footer must end the document on short and long routes.
+ // Test the desktop mode on a phone width, tablet and full desktop.
+ for(const width of [691,980,1440]){
+  const page=await browser.newPage({viewport:{width,height:1250},hasTouch:width===691});
+  const root='http://127.0.0.1:4173/App-liga-/?mode=desktop#/';
+  const checkFooter=async route=>{
+   await page.locator('#ljpc-unified-pc-footer').waitFor({state:'visible',timeout:30000});
+   await page.waitForFunction(()=>document.getElementById('ljpc-rea-uefa-master-lock')?.textContent.includes('V21: one document footer'));
+   await page.waitForFunction(()=>{
+    const f=document.getElementById('ljpc-unified-pc-footer'),s=document.getElementById('screen');
+    if(!f||!s)return false;
+    const a=f.getBoundingClientRect(),b=s.getBoundingClientRect();
+    return a.top>=b.bottom-3&&a.bottom+scrollY>=innerHeight-3&&document.documentElement.scrollHeight-(a.bottom+scrollY)<=5;
+   },{},{timeout:15000});
+   assert.equal(await page.locator('#ljpc-unified-pc-footer').count(),1,route+' footer unique');
+   console.log('[Footer V21 '+width+'px] '+route+' document bottom verified');
+  };
+  for(const route of ['pc-tools','pc-notifications','ligaQR','rulebook','search','venues','weatherFields','teams','news','history','about','pc-fixtures','pc-standings','pc-draws','video','fantasy']){
+   await page.goto(root+route,{waitUntil:'domcontentloaded'});
+   await checkFooter(route);
+   if(['pc-notifications','ligaQR'].includes(route))await page.screenshot({path:'pc-audit/footer-'+route+'-'+width+'.png',fullPage:true});
+  }
+  await page.goto(root+'club-store',{waitUntil:'domcontentloaded'});
+  await checkFooter('club-store directory');
+  await page.waitForFunction(()=>typeof window.LJR_V431_STORE_API?.open==='function');
+  await page.evaluate(()=>window.LJR_V431_STORE_API.open('SAN JOSE FC','3'));
+  await page.locator('#screen [data-v431-store]').waitFor({state:'visible',timeout:30000});
+  await checkFooter('club-store detail');
+  const store=await page.evaluate(()=>{
+   const s=document.querySelector('#screen'),p=s.querySelector('[data-v431-store]'),r=p.getBoundingClientRect(),b=s.getBoundingClientRect();
+   return {width:r.width,screen:b.width,viewport:document.documentElement.clientWidth,nav:[...document.querySelectorAll('#app>.bottom-nav,.app-shell>.bottom-nav')].every(n=>getComputedStyle(n).display==='none'),add:!!p.querySelector('.v431-add')};
+  });
+  assert.ok(store.width>=store.screen*.97&&store.screen>=store.viewport*.97&&store.nav&&store.add,JSON.stringify(store));
+  await page.screenshot({path:'pc-audit/footer-store-'+width+'.png',fullPage:true});
+  await page.close();
+ }
 }finally{await browser?.close();server.kill()}
