@@ -7463,6 +7463,42 @@
               "Pozos",
               "08/11/2026 12:00",
               "---"
+            ],
+            [
+              "619",
+              "Semifinales",
+              "LINCES",
+              "7",
+              "vs",
+              "3",
+              "FRANCO FC",
+              "Cuenda",
+              "22/11/2026 08:00",
+              "---"
+            ],
+            [
+              "620",
+              "Semifinales",
+              "HERMANOS",
+              "2",
+              "vs",
+              "3",
+              "SAN JOSE FC",
+              "Campo 1 (Empastado)",
+              "22/11/2026 08:00",
+              "---"
+            ],
+            [
+              "copa-2026-primera-final",
+              "Final",
+              "SAN JOSE FC",
+              "-",
+              "vs",
+              "-",
+              "LINCES",
+              "Campo 1 (Empastado)",
+              "06/12/2026 10:00",
+              "---"
             ]
           ]
         }
@@ -11357,6 +11393,56 @@
           "source": "Rol de partidos compartido por la Liga",
           "round": "7"
         }
+      },
+      "official_public_partial_20261214": {
+        "source": "https://www.juventinorosasliga.com/",
+        "reviewed_on": "2026-12-14",
+        "scope": "Partial public snapshots, not a complete current-season export",
+        "standings_source": "https://juventinorosasliga.com/tabla-posiciones/",
+        "standings_scope": "Intermediate table: 8–9 PJ, not final standings",
+        "fixtures_scope": "Semifinal scores from public recent results; semifinal times from earlier schedule; final listed without confirmed result",
+        "final_status": "Resultado y campeón pendientes de confirmación oficial",
+        "official_dashboard_counts": {
+          "Equipos": 11,
+          "Partidos Jugados": 57,
+          "Partidos Pendientes": 1,
+          "Jugadores": 292
+        },
+        "scorers_scope": "Five league-phase leaders updated; remaining scorers retain prior values; playoff goals not combined",
+        "playoff_goals": [
+          [
+            "ADRIAN VALADEZ RANGEL",
+            "LINCES",
+            3
+          ],
+          [
+            "ANGEL DE JESUS PIZANO TORRES",
+            "LINCES",
+            3
+          ],
+          [
+            "Emiliano Gamez Ramirez",
+            "FRANCO FC",
+            1
+          ],
+          [
+            "Zuriel Adrian Gutierrez Valdez",
+            "SAN JOSE FC",
+            1
+          ],
+          [
+            "Rafael Perez Nava",
+            "SAN JOSE FC",
+            1
+          ]
+        ],
+        "discipline_scope": "Public dashboard snapshot lists two one-match sanctions following HERMANOS vs SAN JOSE FC; active status as of today not independently verified",
+        "unverified": [
+          "full recent fixtures and all other categories",
+          "registered player changes and missing photos",
+          "final champions",
+          "current active sanctions"
+        ]
       }
     },
     "4": {
