@@ -104,8 +104,9 @@ try {
    return {left:b.left,right:b.right,topRight:t.right,w,docWidth:document.documentElement.scrollWidth,navPaint:edge===n||n.contains(edge),topPaint:topEdge===top||top.contains(topEdge),gradient:getComputedStyle(n).backgroundImage,topColor:getComputedStyle(top).backgroundColor,moreColor:getComputedStyle(more).color,moreBackground:getComputedStyle(more).backgroundColor,moreActive:more.classList.contains('active')};
   });
   assert.ok(Math.abs(m.left)<=2&&m.right>=m.w-2&&m.topRight>=m.w-2&&m.docWidth<=m.w+2&&m.navPaint&&m.topPaint,'V31 uncovered header edge '+JSON.stringify(m));
-  assert.match(m.gradient,/rgb\(3, 48, 245\)/);
-  assert.match(m.gradient,/rgb\(0, 2, 85\)/);
+  assert.match(m.gradient,/rgb\(3, 48, 247\)/);
+  assert.match(m.gradient,/rgb\(0, 24, 169\)/);
+  assert.match(m.gradient,/rgb\(1, 1, 84\)/);
   assert.equal(m.topColor,'rgb(0, 0, 0)');
   assert.equal(m.moreColor,'rgb(255, 255, 255)');
   assert.equal(m.moreBackground,'rgba(0, 0, 0, 0)');
