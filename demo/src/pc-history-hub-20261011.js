@@ -622,9 +622,14 @@ function repaintHub(){
 
 let pending=false;
 function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;mount()})}
-document.addEventListener('click',e=>{
+// Own the history disclosure before legacy document-level summary handlers.
+window.addEventListener('click',e=>{
  if(!pc()||!['history','teams','news','about'].includes(route())||!(e.target instanceof Element))return;
  const honour=e.target.closest('#ljpc-pc-history-hub .ljpc-uh-honour-row summary');if(honour){e.preventDefault();e.stopImmediatePropagation();const row=honour.parentElement;const i=[...document.querySelectorAll('#ljpc-pc-history-hub .ljpc-uh-honour-row')].indexOf(row);row.open=!row.open;if(row.open)openHonours.add(i);else openHonours.delete(i);return;}
+},true);
+document.addEventListener('click',e=>{
+ if(!pc()||!['history','teams','news','about'].includes(route())||!(e.target instanceof Element))return;
+
  const clubCatBtn=e.target.closest('#ljpc-pc-history-hub [data-ljpc-club-cat]');
  if(clubCatBtn){
   e.preventDefault();
