@@ -18,11 +18,13 @@ test('PC Sorteos preserves four functional tabs and draw categories',()=>{
  assert.ok(js.includes('data-u18-open-draw-original'),'Original management panel remains accessible');
 });
 test('Local images are real existing league assets, never UEFA sponsors',()=>{
- for(const file of ['assets/liga-logo.webp','assets/home-players-user.png','public/home-header-original-v775.jpg','public/final-trophy-drive.png'])
-   assert.ok(existsSync(new URL('../'+file,import.meta.url)),'Missing local Liga asset '+file);
- for(const url of ['./assets/liga-logo.webp','./assets/home-players-user.png','./home-header-original-v775.jpg','./final-trophy-drive.png'])
-   assert.ok(js.includes(url),'Missing correct website asset URL '+url);
- const portion=js.slice(js.indexOf('function drawsPage()'),js.indexOf('\nconst vids=[',js.indexOf('function drawsPage()')));
+ const portion=js.slice(js.indexOf('function drawsPage()'),js.indexOf('// Liga TV PC:',js.indexOf('function drawsPage()')));
+ const urls=['./assets/liga-logo.webp','./assets/home-players-user.png','./deportiva-sur-partido.jpg','./assets/history/enhanced-v326/archive-v132/linces-campeon-primera-2026.jpg'];
+ for(const url of urls){
+  assert.ok(portion.includes('src="'+url+'"'),'Missing correct website asset URL '+url);
+  const file=url.slice(2);
+  assert.ok(existsSync(new URL('../'+file,import.meta.url))||existsSync(new URL('../public/'+file,import.meta.url)),'Missing local Liga asset '+file);
+ }
  assert.doesNotMatch(portion,/hyundai|uefa\.com|source\.unsplash|PS5|crypto\.com/i);
 });
 test('Pixel geometry styles only PC draw route; mobile final CSS is preserved',()=>{
