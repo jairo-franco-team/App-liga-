@@ -24,6 +24,30 @@ try {
   assert.equal(await bg(page.locator('#ljpc-unified-pc-header .ljpc-u-links > button[data-ljpc-u-go="pc-simulator"]')),'rgb(0, 217, 255)','active simulator navigation cyan');
   const left=await page.locator('.u18-simleft').boundingBox(),right=await page.locator('.u18-simright').boundingBox();
   assert.ok(right.x>=left.x+left.width-2,'two-column simulator');
+  const prev=page.locator('[data-u18-round="-1"]'),next=page.locator('[data-u18-round="1"]');
+  for(const arrow of [prev,next]){
+   await arrow.locator('svg path').waitFor({state:'visible'});
+   assert.equal(await bg(arrow),'rgb(255, 255, 255)','round arrow white even at boundary');
+   const style=await arrow.locator('svg path').evaluate(el=>{const c=getComputedStyle(el);return {stroke:c.stroke,fill:c.fill,opacity:c.opacity}});
+   assert.notEqual(style.stroke,'none','visible chevron stroke');
+   assert.equal(style.fill,'none','outline chevron');
+   assert.equal(style.opacity,'1','chevron not hidden');
+   const bounds=await arrow.locator('svg').boundingBox();assert.ok(bounds.width>=16&&bounds.height>=16,'legible arrow');
+  }
+  const round=page.locator('.u18-simhead h3'),initial=await round.textContent();
+  if(await next.isEnabled()){
+   await next.click();
+   await page.waitForFunction(before=>document.querySelector('.u18-simhead h3')?.textContent!==before,initial);
+   assert.ok(await prev.isEnabled());await prev.click();
+   await page.waitForFunction(before=>document.querySelector('.u18-simhead h3')?.textContent===before,initial);
+  }
+  assert.equal(await bg(page.locator('.u18-simright .u18-viewtabs')),'rgb(255, 255, 255)','tab track white');
+  assert.equal(await bg(page.locator('[data-u18-sim-view="bracket"]')),'rgb(255, 255, 255)','inactive tab white');
+  const capsule=page.locator('.u18-scorestep').first();
+  if(await capsule.count()){
+   const border=await capsule.evaluate(el=>{const c=getComputedStyle(el);return {width:c.borderTopWidth,style:c.borderTopStyle,radius:c.borderTopLeftRadius}});
+   assert.equal(border.width,'1px');assert.equal(border.style,'solid');assert.equal(border.radius,'15px');
+  }
   const plus=page.locator('[data-u18-step="1"]').first();
   if(await plus.count()){assert.equal(await bg(plus),'rgb(255, 255, 255)','score control white');await plus.hover();assert.equal(await bg(plus),'rgb(255, 255, 255)','score hover white');await plus.click();assert.ok(Number(await page.locator('[data-u18-score]').first().inputValue())>=1)}
   await page.screenshot({path:'pc-audit/simulator-'+width+'.png'});
