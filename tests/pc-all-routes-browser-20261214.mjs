@@ -39,13 +39,18 @@ try{
    if(key==='quiz')await page.waitForFunction(()=>location.hash.split('?')[0]==='#/quizArena',{},{timeout:20000});
    const header=page.locator('#ljpc-unified-pc-header'),footer=page.locator('#ljpc-unified-pc-footer');
    await header.waitFor();await footer.waitFor();
+   if(!standalone)await header.locator(':scope>.v26-global-bar').waitFor({timeout:30000});
    await page.locator('#ljr-route-loader').waitFor({state:'hidden',timeout:20000}).catch(()=>{});
    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+   if(!standalone){
+    const top=await header.evaluate(h=>{const rows=h.querySelectorAll(':scope>.v26-global-bar'),r=rows[0],n=h.querySelector('.ljpc-u-nav'),b=r.getBoundingClientRect();return {rows:rows.length,buttons:r.querySelectorAll('[data-v26-open-menu]').length,logins:h.querySelectorAll('.ljpc-u-login').length,loginInRow:!!r.querySelector('.ljpc-u-login'),pseudo:getComputedStyle(h,'::before').display,height:b.height,gap:n.getBoundingClientRect().top-b.bottom};});
+    assert.equal(top.rows,1);assert.equal(top.buttons,1);assert.equal(top.logins,1);assert.equal(top.loginInRow,true);assert.equal(top.pseudo,'none','Duplicate CSS topbar on '+key);assert.ok(Math.abs(top.height-36)<1&&Math.abs(top.gap)<1,'Topbar geometry '+JSON.stringify(top));
+   }
    const metrics=await navMetrics(page);
    if(!referenceNav)referenceNav=metrics;
    assert.deepEqual(metrics,referenceNav,'Navigation geometry/type drift on '+key);
    const group=header.locator('details[data-ljpc-u-group="Más"]'),summary=group.locator('summary'),panel=group.locator('.ljpc-u-dropdown');
-   if(await group.evaluate(el=>el.open))await summary.click();
+   if(await group.evaluate(el=>el.open,undefined,{timeout:30000}))await summary.click();
    await summary.click({timeout:20000,noWaitAfter:true});await panel.waitFor();
    assert.deepEqual((await panel.locator(':scope>button').allTextContents()).map(s=>s.trim()),['Gaming','Datos','Equipos','Noticias','Historia','Sobre','Tienda (clubes)']);
    const history=panel.locator('[data-ljpc-u-history-toggle]');
