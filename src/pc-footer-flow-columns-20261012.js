@@ -1223,6 +1223,7 @@ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-footer:not([data-ljpc-fo
 
 const PC_HEADER_EDGE_V31=`
 /* V31: viewport edge coverage and UEFA reference colors, PC only.
+   V31a: 11 gradient stops sampled from the supplied UEFA JPEG, black utility bar retained.
    Account content stays light; only its header is full-bleed. */
 html.ljpc-unified-pc:has(body.lj-desktop[data-app-route^="account"]),
 html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"]{
@@ -1234,14 +1235,14 @@ html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"] :is(#app#app,.ap
 html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"] :is(#app#app,.app-shell){padding-inline:0!important;overflow:visible!important}
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header{
  box-sizing:border-box!important;width:max(100%,100vw)!important;max-width:none!important;min-width:0!important;align-self:stretch!important;
- margin-inline:0!important;padding-inline:0!important;inset-inline:auto!important;transform:none!important;background:#000255!important;background-image:none!important;
+ margin-inline:0!important;padding-inline:0!important;inset-inline:auto!important;transform:none!important;background:#010154!important;background-image:none!important;
 }
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav{
  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;
- background:#000255!important;background-image:linear-gradient(90deg,#0330f5 0%,#0229df 15%,#0220be 35%,#0217a0 55%,#020c7f 75%,#000255 100%)!important;
+ background:#010154!important;background-image:linear-gradient(90deg,#0330f7 0%,#022de9 10%,#0127d7 20%,#0222c6 30%,#031eb9 40%,#0018a9 50%,#021398 60%,#021187 70%,#010a77 80%,#020767 90%,#010154 100%)!important;
  border:0!important;box-shadow:none!important;
 }
-html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-scorebar{background:#000255!important;background-image:linear-gradient(90deg,#0330f5 0%,#0229df 15%,#0220be 35%,#0217a0 55%,#020c7f 75%,#000255 100%)!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-scorebar{background:#010154!important;background-image:linear-gradient(90deg,#0330f7 0%,#022de9 10%,#0127d7 20%,#0222c6 30%,#031eb9 40%,#0018a9 50%,#021398 60%,#021187 70%,#010a77 80%,#020767 90%,#010154 100%)!important}
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header>.v26-global-bar{background:#000!important;background-image:none!important;width:100%!important;max-width:none!important}
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>button:not(.active),html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details:not([open])>summary:not(.active){
  background:transparent!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
