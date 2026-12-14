@@ -201,7 +201,8 @@ function enhance(){
  host.querySelector('.ljr-uefa-root')?.remove();host.dataset.ljrUefaEnhanced='1';
  if(state.cat!==cat){state={cat,view:'team',metric:'pj'}}
   if(!pendingMenuView){try{pendingMenuView=sessionStorage.getItem('ljpc-pending-data-view')}catch(_){}}
-  if(pendingMenuView){
+  if(['team','player'].includes(pendingMenuView)){
+   try{sessionStorage.removeItem('ljpc-pending-data-view')}catch(_){}
    state.view=pendingMenuView;
    state.metric=state.view==='team'?'pj':'key';
    pendingMenuView=null;
@@ -215,8 +216,8 @@ function enhance(){
  enrichEightReferences(dashboard,d);
  const cats=host.querySelector('.ljpc-categories');
  if(cats)cats.after(dashboard);else host.prepend(dashboard);
- const details=document.createElement('details');details.className='ljr-uefa-official-details';
- details.innerHTML='<summary>Consultar las tablas oficiales completas, filtros y exportaciones</summary>';
+ const details=host.querySelector('.ljr-uefa-official-details')||document.createElement('details');details.className='ljr-uefa-official-details';
+ if(!details.querySelector('summary'))details.innerHTML='<summary>Consultar las tablas oficiales completas, filtros y exportaciones</summary>';
  ['.ljpc-data-head','.ljpc-tabs','.ljpc-data-tablebox','.ljpc-empty','.ljpc-data-footer'].forEach(sel=>{const el=host.querySelector(':scope > '+sel);if(el)details.append(el)});
  if(!host.querySelector('.ljr-uefa-official-details'))host.append(details);
 }

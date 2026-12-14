@@ -347,7 +347,10 @@ function renderEstadisticas(){
   {title:'Más puntos · temporada',rows:rank(9),target:'clubes'}
  ];
  const score=players.sort((a,b)=>b[2]-a[2]);
- const playerCards=[{title:'Máximos goleadores',rows:score}];
+ const categoryRecord=db()?.categories?.[currentCategory()]||{};
+ const usage=Object.values(categoryRecord.player_usage||{}).filter(p=>p?.name&&p.team&&p.cedulas!=null&&String(p.cedulas).trim()!==''&&Number.isFinite(Number(p.cedulas))).map(p=>[p.name,p.team,Number(p.cedulas)]).sort((a,b)=>b[2]-a[2]);
+ const cardRows=type=>(categoryRecord.cards?.[0]?.rows||[]).filter(r=>Array.isArray(r)&&norm(r[0]).includes(type)&&r[1]&&r[2]&&r[3]!=null&&String(r[3]).trim()!==''&&Number.isFinite(Number(r[3]))).map(r=>[r[1],r[2],Number(r[3])]).sort((a,b)=>b[2]-a[2]);
+ const playerCards=[{title:'Máximos goleadores',rows:score},{title:'Cédulas registradas',rows:usage},{title:'Tarjetas amarillas',rows:cardRows('amar')},{title:'Tarjetas rojas',rows:cardRows('roja')}];
  const renderCard=(card,player)=>'<article class="ljpc-uh-rank-card"><header class="ljpc-uh-rank-head"><small>'+esc(card.title)+'</small>'+
  (card.rows.length?'<div class="ljpc-uh-rank-top1"><span>1</span>'+crest(player?card.rows[0][1]:card.rows[0][0],'ljpc-uh-rank-top1-crest')+'<div class="ljpc-uh-rank-top1-info"><b>'+esc(card.rows[0][0])+'</b><span>'+esc(card.rows[0][1])+'</span></div><strong>'+esc(card.rows[0][2])+'</strong></div>':'')+'</header>'+
  '<div class="ljpc-uh-rank-body">'+(card.rows.length?card.rows.slice(1,6).map((r,i)=>'<div class="ljpc-uh-rank-row"><span class="ljpc-uh-rank-num">'+(i+2)+'</span>'+crest(player?r[1]:r[0],'ljpc-uh-rank-mini')+'<div class="ljpc-uh-rank-txt"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div><strong>'+esc(r[2])+'</strong></div>').join(''):'<p>Sin datos publicados.</p>')+

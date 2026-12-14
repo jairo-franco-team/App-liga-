@@ -156,6 +156,7 @@ function renderWeeklyOfficial(root){
  root.appendChild(section);
 }
 function renderTable(root){
+ cat=getCategory();
  const snapshot=official();
  const category=snapshot?.categories?.[cat]?.name||FALLBACK[cat];
  const {headers,rows}=rowsFiltered();
