@@ -110,6 +110,27 @@ try {
   for(const route of ['pc-tools','pc-notifications','ligaQR','rulebook','search','venues','weatherFields','teams','news','history','about','pc-fixtures','pc-standings','pc-draws','video','fantasy']){
    await page.goto(root+route,{waitUntil:'domcontentloaded'});
    await checkFooter(route);
+   if(route==='pc-tools'){
+    const more=page.locator('[data-ljpc-more-uefa]');
+    await more.waitFor({state:'visible',timeout:30000});
+    const quick=more.locator('.ljpc-mas-quick-card');
+    assert.equal(await quick.count(),4,'four functional shortcuts');
+    for(const dest of ['pc-data','news','history','rulebook']){
+     const card=quick.filter({has:page.locator('svg.ljpc-mas-quick-arrow')}).and(more.locator('[data-ljpc-mas-go="'+dest+'"].ljpc-mas-quick-card'));
+     await card.waitFor();assert.ok(await card.locator('.ljpc-mas-quick-icon svg').isVisible());
+    }
+    const legacy=page.locator('#screen .ds-about-grid');
+    for(const old of await legacy.all())assert.equal(await old.isVisible(),false,'legacy placeholders hidden');
+    const geo=await more.evaluate(el=>({root:el.getBoundingClientRect().width,screen:document.getElementById('screen').getBoundingClientRect().width,quick:el.querySelector('.ljpc-mas-quick').getBoundingClientRect().width,main:el.querySelector('.ljpc-mas-main').getBoundingClientRect().width}));
+    assert.ok(geo.root>=Math.min(1392,geo.screen)*.93&&Math.abs(geo.quick-geo.main)<=2,'expanded aligned panel '+JSON.stringify(geo));
+    await page.screenshot({path:'pc-audit/mas-'+width+'.png',fullPage:true});
+    for(const dest of ['pc-data','news','history','rulebook']){
+     await more.locator('.ljpc-mas-quick-card[data-ljpc-mas-go="'+dest+'"]').click();
+     await page.waitForURL('**#/'+dest);
+     await page.evaluate(()=>{location.hash='#/pc-tools'});
+     await more.locator('.ljpc-mas-quick-card').first().waitFor({state:'visible'});
+    }
+   }
    if(['pc-notifications','ligaQR'].includes(route))await page.screenshot({path:'pc-audit/footer-'+route+'-'+width+'.png',fullPage:true});
   }
   await page.goto(root+'club-store',{waitUntil:'domcontentloaded'});
