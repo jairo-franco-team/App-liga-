@@ -11,12 +11,12 @@ try {
  for(const width of [691,980,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   await page.goto('http://127.0.0.1:4175/App-liga-/?mode=desktop#/pc-standings');
-  await page.locator('#ljpc-unified-pc-header [data-ljpc-u-go="pc-simulator"]').waitFor({timeout:30000});
-  await page.locator('#ljpc-unified-pc-header [data-ljpc-u-go="pc-simulator"]').click();
+  await page.locator('#ljpc-unified-pc-header .ljpc-u-links > button[data-ljpc-u-go="pc-simulator"]').waitFor({timeout:30000});
+  await page.locator('#ljpc-unified-pc-header .ljpc-u-links > button[data-ljpc-u-go="pc-simulator"]').click();
   await page.locator('.u18-simpage').waitFor();
   await page.waitForFunction(()=>document.documentElement.dataset.ljpc18Route==='pc-simulator');
   assert.ok(page.url().includes('simulator=1'),'direct simulator route');
-  await page.locator('#ljpc-unified-pc-header [data-ljpc-u-go="pc-simulator"][aria-current="page"]').waitFor();
+  await page.locator('#ljpc-unified-pc-header .ljpc-u-links > button[data-ljpc-u-go="pc-simulator"][aria-current="page"]').waitFor();
   const left=await page.locator('.u18-simleft').boundingBox(),right=await page.locator('.u18-simright').boundingBox();
   assert.ok(right.x>=left.x+left.width-2,'two-column simulator');
   const plus=page.locator('[data-u18-step="1"]').first();
