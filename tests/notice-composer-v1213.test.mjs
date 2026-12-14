@@ -51,6 +51,9 @@ test('autocompletado local: partido único y sin sobrescribir valores existentes
   extract(' function matchingGames(){',' function matchHint(){')+';return matchingGames')(form,categoryGames,normalizeName);
  assert.equal(matcher().length,1);
  assert.equal(matcher()[0].away,'LOBOS CDG');
+ // The December complete source corrected the live fixture; do not revert it to the October snapshot.
+ assert.equal(matcher()[0].date,'2026-10-18');
+ assert.equal(official.categories['3'].public_sync_fields.fixtures.retrieved_on,'2026-12-14');
  const fieldInput={options:[{value:'Campo 3'}],add(x){this.options.push(x)}};
  const messages=[];
  const fill=new Function('matchingGames','form','fieldInput','updatePreview','checkNotice','matchHint','status','modal',
@@ -58,7 +61,7 @@ test('autocompletado local: partido único y sin sobrescribir valores existentes
   (matcher,form,fieldInput,()=>{},()=>{},()=>{},(_,msg)=>messages.push(msg),{});
  fill();
  assert.deepEqual([form.elements.field.value,form.elements.date.value,form.elements.time.value],
-  ['Campo 3','2026-10-11','10:00']);
+  ['Campo 3','2026-10-18','10:00']);
  form.elements.field.value='Campo elegido manualmente';
  fill();
  assert.equal(form.elements.field.value,'Campo elegido manualmente');

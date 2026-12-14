@@ -11,6 +11,28 @@ const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const keys={'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'};
 const count=Object.values(season.categories).reduce((sum,c)=>sum+c.teams.length,0);
 
+/* The season/store directory is a historical participation registry (53).
+   The December official feed is a separate live source (52; La Trinidad
+   is not present in its standings, rosters or fixtures). Keep both contracts. */
+const expectedLive=Object.fromEntries(Object.entries(official.categories).map(([id,c])=>[
+ id,[...new Set([
+  ...Object.keys(c.rosters||{}),
+  ...(c.standings?.[0]?.rows||[]).map(r=>r[1]),
+  ...(c.fixtures||[]).flatMap(g=>(g.rows||[]).flatMap(r=>[r[2],r[6]]))
+ ].filter(Boolean).map(normalize))].sort()
+]));
+const liveKeys=Object.entries(expectedLive).flatMap(([id,names])=>names.map(name=>id+':'+name)).sort();
+test('el registro historico y el reporte oficial vigente conservan sus propios participantes',()=>{
+ assert.equal(count,53);
+ assert.equal(liveKeys.length,52);
+ assert.deepEqual(Object.fromEntries(Object.entries(expectedLive).map(([id,names])=>[id,names.length])),{'1':6,'2':10,'3':11,'4':12,'5':13});
+ assert.ok(season.categories['Veteranos 35+'].teams.some(t=>normalize(t)==='la trinidad'));
+ assert.ok(!expectedLive['2'].includes('la trinidad'));
+ assert.equal(official.categories['2'].counts.Equipos,10);
+ assert.equal(official.categories['2'].public_sync_fields.standings.retrieved_on,'2026-12-14');
+});
+
+
 test('las 5 categorias registran 53 participaciones y 51 clubes, sin inventar dos faltantes',()=>{
  assert.equal(count,53);
  assert.equal(new Set(Object.values(season.categories).flatMap(c=>c.teams).map(normalize)).size,51);
@@ -34,14 +56,14 @@ test('Tienda conserva las 53 participaciones y permite los clubes repetidos en d
  assert.equal(cards.filter(x=>normalize(x.name)==='boavista').length,2);
  assert.equal(cards.filter(x=>normalize(x.name)==='pozos fc'&&x.cat==='2').length,1);
 });
-test('Equipos incluye las 53 fichas asociadas a categoria sin colapsar los duplicados',()=>{
+test('Equipos resuelve todos los participantes del reporte oficial sin colapsar categorias',()=>{
  const src=read('src/v41-teams-master.js'),m=src.match(/function currentTeams\(\)\{[\s\S]*?\n  \}\n\n  function route/);
  assert.ok(m,'parser de directorio de equipos');
  const fnSource=m[0].slice(0,-'\n\n  function route'.length);
  const context={window:{LJR_OFFICIAL_API:{getData:()=>official,getLogo:()=>''},LJR_TEAM_LOGOS:{get:()=>''}},FALLBACK_TEAMS:[],norm:normalize,abbr:x=>x.slice(0,3)};
  const clubs=vm.runInNewContext('('+fnSource+')',context)();
- assert.equal(clubs.length,53);
- assert.equal(new Set(clubs.map(x=>x.cat+':'+normalize(x.name))).size,53);
+ assert.equal(clubs.length,52);
+ assert.deepEqual(Array.from(clubs,x=>x.cat+':'+normalize(x.name)).sort(),liveKeys);
  assert.ok(clubs.some(x=>normalize(x.name)==='pozos fc'&&x.cat==='2'));
 });
 test('escudos de perfiles, tablas e Historia resuelven el archivo local de Pozos FC',()=>{
@@ -72,11 +94,12 @@ test('la pantalla visible de Equipos muestra los 53 registros con escudos y cate
  assert.match(src,/localStorage\.setItem\('v62-category',String\(t\.catId\)\)/);
 });
 
-test('las fichas conservan categoria para Juventus y Boavista y resuelven los 53 participantes',()=>{
+test('las fichas conservan categoria para Juventus y Boavista y resuelven los participantes oficiales',()=>{
  const src=read('src/v42-team-detail-master.js');
  const fn=src.slice(src.indexOf('function allTeams(){'),src.indexOf('function selectedName(){'));
  const clubs=vm.runInNewContext(fn+';allTeams();',{db:official,norm:normalize});
- assert.equal(clubs.length,53);
+ assert.equal(clubs.length,52);
+ assert.deepEqual(Array.from(clubs,x=>x.catId+':'+normalize(x.name)).sort(),liveKeys);
  assert.deepEqual(Array.from(clubs.filter(x=>normalize(x.name)==='juventus'),x=>x.catId).sort(),['2','3']);
  assert.deepEqual(Array.from(clubs.filter(x=>normalize(x.name)==='boavista'),x=>x.catId).sort(),['1','2']);
 });
