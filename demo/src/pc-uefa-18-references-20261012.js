@@ -336,26 +336,39 @@ function drawsPage(){
     '<p>Los controles originales siguen disponibles debajo de la nueva presentación.</p>',
     '<p>El diseño clásico se conserva para administración.</p><button type="button" data-u18-open-draw-original>Mostrar herramientas anteriores</button>');
 }
+// Liga TV PC: real local archive imagery; no fabricated video lengths or results.
+const tvArchive='./assets/history/enhanced-v326/archive-v132/';
 const vids=[
- ['Destacados','./video-hero-reference.webp','video','Clips y transmisiones de la Liga'],
- ['Momentos de la Liga','./assets/moments/moments-original-a.png','moments','Recuerdos y celebraciones'],
- ['Partidos clásicos','./home-feature-reference.webp','history','Archivo histórico de encuentros'],
- ['Finales','./assets/home-players-user.png','history','Campeones y partidos decisivos'],
- ['Goles destacados','./assets/moments/moments-original-b.png','moments','Momentos de fútbol local'],
- ['Noticias en vídeo','./video-hero-reference.webp','news','Publicaciones y avisos de la Liga']
+ ['Destacados','./home-header-original-v775.jpg','video','Clips y transmisiones de la Liga'],
+ ['Momentos de la Liga',tvArchive+'linces-campeon-primera-2026.jpg','moments','Recuerdos y celebraciones'],
+ ['Partidos clásicos','./assets/history/enhanced-v326/archive-v260/universidad-vs-dinamo-final-veteranos-09-mar-2013.webp','history','Archivo histórico de encuentros'],
+ ['Finales',tvArchive+'franco-fc-campeon-de-campeones-2026.jpg','history','Campeones y partidos decisivos'],
+ ['Goles destacados','./deportiva-sur-partido.jpg','moments','Momentos de fútbol local'],
+ ['Noticias en vídeo',tvArchive+'canchita-deportes-campeon-segunda-2026.jpg','news','Publicaciones y avisos de la Liga']
 ];
+const tvSlides=[
+ ['Los mejores momentos','Partidos, finales e historias de Juventino Rosas','./home-header-original-v775.jpg','video'],
+ ['Grandes goles','Revive los momentos del fútbol local','./deportiva-sur-partido.jpg','moments'],
+ ['Finales de la Liga','Campeones y recuerdos de nuestras competiciones',tvArchive+'linces-campeon-primera-2026.jpg','history'],
+ ['Partidos clásicos','Explora el archivo histórico de la Liga',vids[2][1],'history'],
+ ['Nuestra Liga','Noticias y publicaciones de Juventino Rosas',vids[5][1],'news']
+];
+function tvHero(){
+ const at=state.tvSlide||0,v=tvSlides[at];
+ const action=v[3]==='video'?'data-u18-show-original':'data-u18-go="'+v[3]+'"';
+ return '<img loading="eager" fetchpriority="high" src="'+v[2]+'" alt=""><div class="u18-tv-hero-copy"><h1>'+escape(v[0])+'</h1><p>'+escape(v[1])+'</p><div class="u18-tv-actions"><button type="button" '+action+'><span aria-hidden="true">▶</span> Ver ahora</button><button type="button" class="u18-tv-secondary" data-u18-go="history">Jornadas anteriores</button></div><div class="u18-tv-hero-dots" role="group" aria-label="Destacados">'+tvSlides.map((slide,i)=>'<button type="button" data-u18-tv-slide="'+i+'" aria-label="'+escape(slide[0])+'" aria-pressed="'+(at===i)+'" class="'+(at===i?'active':'')+'"></button>').join('')+'</div></div>';
+}
 function videoPage(){
  const rows=[
-  {title:'Selección del editor',cards:vids.slice(0,5)},
-  {title:'Previa de los partidos',cards:[vids[2],vids[3],vids[0],vids[4]]},
-  {title:'Partidos completos',cards:[vids[3],vids[2],vids[1],vids[0]]},
-  {title:'Grandes goles',cards:[vids[4],vids[1],vids[0],vids[5]]}
+  {title:'Selección del editor',cards:[vids[0],vids[1],vids[3],vids[5]]},
+  {title:'Grandes goles de la Liga',cards:[vids[4],vids[1],vids[0],vids[5]]},
+  {title:'Resúmenes ampliados',cards:[vids[3],vids[2],vids[0],vids[1]]},
+  {title:'Partidos completos',cards:[vids[2],vids[3],vids[0],vids[1]]}
  ];
  const action=v=>v[2]==='video'?'data-u18-show-original':'data-u18-go="'+v[2]+'"';
- const card=v=>'<button class="u18-videocard" type="button" '+action(v)+' aria-label="'+escape(v[0])+'"><span class="u18-poster"><img loading="lazy" src="'+v[1]+'" alt="" onerror="this.style.display=\'none\'"><span class="u18-poster-play" aria-hidden="true">▶</span></span><b>'+escape(v[0])+'</b><small>'+escape(v[3])+'</small></button>';
+ const card=v=>'<button class="u18-videocard" type="button" '+action(v)+' aria-label="'+escape(v[0]+': '+v[3])+'"><span class="u18-poster"><img loading="lazy" decoding="async" src="'+v[1]+'" alt=""><span class="u18-tv-poster-title"><b>'+escape(v[0])+'</b><small>LIGA JUVENTINO ROSAS</small></span><span class="u18-poster-play" aria-hidden="true">▶</span></span></button>';
  const rail=(section,i)=>'<section class="u18-tv-rail" data-u18-tv-rail="'+i+'"><div class="u18-video-title"><h2>'+section.title+'</h2></div><div class="u18-tv-carousel"><button type="button" class="u18-tv-arrow" data-u18-tv-shift="-1" data-u18-tv-target="'+i+'" aria-label="Desplazar hacia atrás">‹</button><div class="u18-video-grid" id="u18-tv-row-'+i+'">'+section.cards.map(card).join('')+'</div><button type="button" class="u18-tv-arrow" data-u18-tv-shift="1" data-u18-tv-target="'+i+'" aria-label="Desplazar hacia adelante">›</button></div></section>';
- return '<section class="u18-video u18-tv-uefa"><div class="u18-videohero"><img loading="eager" src="./deportiva-sur-partido.jpg" alt=""><div><small>LIGA TV · JUVENTINO ROSAS</small><h1>Los mejores momentos de la Liga</h1><p>Partidos, finales, historias y momentos del fútbol de Juventino Rosas</p><button type="button" data-u18-show-original><span aria-hidden="true">▶</span> Ver Liga TV</button><div class="u18-tv-hero-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i></div></div></div>'+
- '<div class="u18-bound">'+rows.map(rail).join('')+'<button type="button" class="u18-video-archive" data-u18-show-original>Abrir reproductor y archivo original de Liga TV ↗</button></div></section>';
+ return '<section class="u18-video u18-tv-uefa"><div class="u18-videohero">'+tvHero()+'</div><div class="u18-bound">'+rows.map(rail).join('')+'<button type="button" class="u18-video-archive" data-u18-show-original>Abrir reproductor y archivo original de Liga TV ↗</button><nav class="u18-tv-related" aria-label="Multimedia de la Liga"><button type="button" data-u18-go="moments">Momentos y galería</button><button type="button" data-u18-go="matchday">Jornada animada</button><button type="button" data-u18-go="history">Vídeos históricos</button></nav></div></section>';
 }
 function teamsData(){
  const all=new Map();
@@ -519,6 +532,7 @@ function localClick(e){
   state.showClassic=true;
   const root=document.querySelector('#screen > .u18-root');
   root?.classList.add('u18-show-classic');
+  if(route()==='video'){const legacy=Array.from(root?.parentElement?.children||[]).find(el=>el!==root&&el.getBoundingClientRect().height>0);if(legacy){legacy.scrollIntoView({behavior:'smooth',block:'start'});return;}}
   root?.scrollIntoView({behavior:'smooth',block:'start'});
   return;
  }
@@ -547,6 +561,7 @@ function localClick(e){
  if(d.u18StandView){state.standMode=d.u18StandView==='criteria'?'criteria':'table';repaint();return;}
  if(d.u18DrawTab){state.drawTab=d.u18DrawTab;repaint();return;}
  if(d.u18OpenDrawOriginal!==undefined&&route()==='pc-draws'){state.showClassic=true;isolateFixturesLegacy(document.getElementById('screen'),false);return;}
+ if(d.u18TvSlide!==undefined){const i=Number(d.u18TvSlide);if(Number.isInteger(i)&&tvSlides[i]){state.tvSlide=i;const hero=document.querySelector('#screen > .u18-root .u18-videohero');if(hero){hero.innerHTML=tvHero();hero.querySelector('[data-u18-tv-slide="'+i+'"]')?.focus({preventScroll:true});}}return;}
  if(d.u18TvShift){const row=document.getElementById('u18-tv-row-'+String(d.u18TvTarget||''));if(row){row.scrollBy({left:Number(d.u18TvShift)*Math.max(240,row.clientWidth*.76),behavior:'smooth'});}return;}
  if(d.u18VideoTab){state.videoTab=d.u18VideoTab;repaint();return;}
  if(d.u18Modal){state.filterOpen=d.u18Modal==='filter';state.calendarOpen=d.u18Modal==='calendar';repaint();return;}
