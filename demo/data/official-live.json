@@ -7891,14 +7891,8 @@
             [
               "Alejandro Moreno Banda",
               "HERMANOS",
-              "1 Jornadas",
-              ""
-            ],
-            [
-              "Jose Rosas Cardenas",
-              "SAN JOSE FC",
-              "1 Jornadas",
-              ""
+              "1 Jornada",
+              "1"
             ]
           ]
         }
@@ -12599,8 +12593,8 @@
         },
         "suspensions": {
           "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+          "source": "https://www.juventinorosasliga.com/tabla-castigados/?categoria=3",
+          "note": "Listado público vigente: una jornada pendiente para próxima temporada. No modifica tarjetas históricas."
         },
         "fixtures": {
           "retrieved_on": "2026-12-14",
