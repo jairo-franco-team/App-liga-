@@ -193,10 +193,10 @@ function shop(){
 const panels={inicio:intro,estadisticas:statistics,rankings,equipos:clubs,videos,titulos:titles,sobre:about,tienda:shop};
 // Four functional PC shortcuts replace the generic legacy cards.
 const MAS_QUICK=[
- ['Información principal','Consulta los datos actualizados de esta sección.','pc-data','M4 19h16M6 16v-5m6 5V5m6 11V8'],
- ['Últimos movimientos','Revisa novedades y cambios recientes.','news','M4 5h16v14H4z M7 9h4v4H7z M14 9h3m-3 4h3M7 16h10'],
- ['Historial','Accede al registro de jornadas anteriores.','history','M3 12a9 9 0 1 1 3 6.7M3 6v6h6m3-5v5l3 2'],
- ['Ayuda','Consulta reglas y preguntas frecuentes.','rulebook','M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.1-2.9 4m0 3h.01']
+ ['Estadísticas de la Liga','Consulta datos, clasificaciones y goleadores.','pc-data','M4 19h16M6 16v-5m6 5V5m6 11V8'],
+ ['Noticias y comunicados','Consulta los avisos y novedades de la Liga.','news','M4 5h16v14H4z M7 9h4v4H7z M14 9h3m-3 4h3M7 16h10'],
+ ['Historia y palmarés','Consulta campeones, finales y temporadas.','history','M3 12a9 9 0 1 1 3 6.7M3 6v6h6m3-5v5l3 2'],
+ ['Reglamento oficial','Consulta las normas vigentes de la competición.','rulebook','M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.1-2.9 4m0 3h.01']
 ];
 function quickHTML(){
  return '<nav class="ljpc-mas-quick" aria-label="Accesos rápidos de Más">'+MAS_QUICK.map(([title,detail,destination,path])=>
