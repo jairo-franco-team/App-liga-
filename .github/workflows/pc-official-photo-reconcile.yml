@@ -1,0 +1,91 @@
+name: Conciliar fotografías oficiales (solo lectura)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pc-official-photo-reconcile.yml'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare public registration report with existing profiles
+        run: |
+          mkdir -p pc-audit/photos
+          node --input-type=module <<'JS'
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {teamOptions,parsePlayers} from './scripts/sync-adminfut-public-players.mjs';
+          const d=JSON.parse(await readFile('public/data/official-live.json','utf8'));
+          const origin='https://www.juventinorosasliga.com';
+          const key=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+          const pause=ms=>new Promise(r=>setTimeout(r,ms));
+          const report={categories:{},candidateCount:0,verifiedImageResponses:0,unavailable:[],stopped:false};
+          let stopped=false;
+          async function read(params){
+            const url=origin+'/reportes/registro/?'+new URLSearchParams(params);
+            const r=await fetch(url,{signal:AbortSignal.timeout(20000),redirect:'manual'});
+            if([401,403,429].includes(r.status)){stopped=true;throw Error('HTTP '+r.status+'; access or rate limit, stopping');}
+            if(!r.ok)throw Error('HTTP '+r.status);
+            return r.text();
+          }
+          const candidates=[];
+          for(const [id,c] of Object.entries(d.categories||{})){
+            if(stopped)break;
+            const s=report.categories[id]={name:c.name,teams:0,matched:0,missingCandidates:0,changedCandidates:0};
+            const params={categoria:id,temporada:String(c.season_id)};
+            try{
+              const options=teamOptions(await read(params));
+              if(!options.length)throw Error('No public team options');
+              for(const t of options){
+                if(stopped)break;
+                const entries=Object.entries(c.player_profiles||{}).filter(([team])=>key(team)===key(t.team));
+                if(entries.length!==1)continue;
+                await pause(1000);
+                try{
+                  const players=parsePlayers(await read({...params,equipo:t.id}));
+                  s.teams++;
+                  for(const p of players){
+                    const matched=entries[0][1].filter(q=>key(q.name)===key(p.name));
+                    if(matched.length!==1)continue;
+                    s.matched++;
+                    if(!p.photo||p.photo===matched[0].photo)continue;
+                    const url=new URL(p.photo);
+                    if(url.protocol!=='https:'||url.hostname!=='res.cloudinary.com'||!url.pathname.includes('/jugadores/'))continue;
+                    s[matched[0].photo?'changedCandidates':'missingCandidates']++;
+                    candidates.push(url.href);
+                  }
+                }catch(e){report.unavailable.push({category:id,error:e.message});}
+              }
+            }catch(e){report.unavailable.push({category:id,error:e.message});}
+          }
+          report.candidateCount=candidates.length;
+          const statuses={};
+          if(!stopped){
+            for(const url of [...new Set(candidates)]){
+              await pause(500);
+              try{
+                const r=await fetch(url,{signal:AbortSignal.timeout(15000),redirect:'manual'});
+                const k=String(r.status);statuses[k]=(statuses[k]||0)+1;
+                if(r.ok&&r.headers.get('content-type')?.startsWith('image/'))report.verifiedImageResponses++;
+                await r.body?.cancel();
+                if([401,403,429].includes(r.status)){stopped=true;break;}
+              }catch(e){statuses.error=(statuses.error||0)+1;}
+            }
+          }
+          report.imageStatuses=statuses;report.stopped=stopped;
+          await writeFile('pc-audit/photos/reconcile.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          if(stopped||report.unavailable.length)process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-photo-reconcile
+          path: pc-audit/photos/reconcile.json
