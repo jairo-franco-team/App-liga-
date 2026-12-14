@@ -176,6 +176,19 @@ function footerMarkup(){
  group('HERRAMIENTAS',[['Calendario','pc-calendar'],['Match Day','matchday'],['Buscador','search'],['Descargar App','ligaQR']])+
  '</div><div class="ljpc-u-wrap ljpc-u-footnote">© 2026 Liga Juventino Rosas · Sitio en español</div></footer></div>';
 }
+function tvFooterMarkup(){
+ const link=(label,r)=>'<button type="button" data-ljpc-u-go="'+r+'">'+escapeHtml(label)+'</button>';
+ return '<div id="ljpc-unified-pc-footer" data-ljpc-footer-variant="tv" role="group">'+
+ '<div class="ljpc-tv-support"><span>Comunidad y colaboradores de la Liga</span><div><img src="'+logo+'" alt="Liga Juventino Rosas"><button type="button" data-ljpc-u-go="teams">Equipos participantes</button><button type="button" data-ljpc-u-go="about">Conoce la Liga</button></div></div>'+
+ '<footer class="ljpc-tv-footer"><div class="ljpc-tv-footer-grid">'+
+ '<section class="ljpc-tv-footer-logo"><button type="button" data-ljpc-u-go="home" aria-label="Inicio"><img src="'+logo+'" alt="Liga Juventino Rosas"></button></section>'+
+ '<section><h3>DESCUBRE</h3><div class="ljpc-tv-discover">'+
+ '<div>'+[['Partidos','pc-fixtures'],['Clasificación','pc-standings'],['Liga TV','video'],['Sorteos','pc-draws'],['Simulador','pc-simulator'],['Gaming','gamingPortal']].map(([a,b])=>link(a,b)).join('')+'</div>'+
+ '<div>'+[['Datos','pc-data'],['Equipos','teams'],['Noticias','news'],['Historia','history'],['Sobre','about'],['Tienda (clubes)','club-store']].map(([a,b])=>link(a,b)).join('')+'</div></div></section>'+
+ '<section><h3>VISITE TAMBIÉN</h3><a href="https://www.juventinorosasliga.com/" target="_blank" rel="noopener noreferrer">Portal de la Liga</a>'+link('Reglamento','rulebook')+link('Sedes y campos','venues')+'</section>'+
+ '<section class="ljpc-tv-footer-actions"><h3>IDIOMA</h3><span class="ljpc-tv-language" lang="es">Español</span><h3>SÍGANOS EN</h3><div class="ljpc-tv-social"><a href="https://www.facebook.com/share/19SsGuzsRi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de la Liga"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M14 21v-8h3l.5-3H14V8.3c0-.9.3-1.3 1.5-1.3H18V4.2C17.4 4.1 16.3 4 15 4c-3 0-5 1.8-5 5v1H7v3h3v8z"/></svg></a></div><h3>Descarga la app de la Liga</h3>'+link('Descargar / instalar app','ligaQR')+'</section>'+
+ '</div><div class="ljpc-tv-legal"><nav aria-label="Información legal">'+link('Privacidad','privacy')+link('Reglamento','rulebook')+link('Ajustes de privacidad','privacy')+'</nav><p>© 2026 Liga Juventino Rosas. Todos los derechos reservados.</p><p>Portal de información, resultados y archivo de la Liga Juventino Rosas, Guanajuato.</p><button type="button" data-ljpc-tv-top aria-label="Volver arriba">⌃<small>Arriba</small></button></div></footer></div>';
+}
 let previousRoute=null;
 function selectNav(){
  const root=document.getElementById('ljpc-unified-pc-header');if(!root)return;
@@ -295,8 +308,11 @@ function sync(){
   const anchor=nativeTop?.parentNode===screen.parentNode?nativeTop:screen;
   anchor.insertAdjacentHTML('beforebegin',navMarkup());
  }
+ const tvFooter=route()==='video';
+ const oldFooter=document.getElementById('ljpc-unified-pc-footer');
+ if(oldFooter&&((oldFooter.dataset.ljpcFooterVariant==='tv')!==tvFooter))oldFooter.remove();
  if(!document.getElementById('ljpc-unified-pc-footer'))
-  screen.insertAdjacentHTML('afterend',footerMarkup());
+  screen.insertAdjacentHTML('afterend',tvFooter?tvFooterMarkup():footerMarkup());
  const footer=document.getElementById('ljpc-unified-pc-footer');
  if(footer&&(footer.parentElement!==document.body||footer!==document.body.lastElementChild)){
    document.body.appendChild(footer);
@@ -396,6 +412,7 @@ document.addEventListener('click',e=>{
 },true);
 // Preserve primary menu capture handlers before the independent fixture rail.
 document.addEventListener('click',handleFixtureArrow);
+document.addEventListener('click',e=>{if(desktop()&&e.target.closest?.('[data-ljpc-tv-top]'))window.scrollTo({top:0,behavior:'smooth'});});
 document.addEventListener('toggle',e=>{
  if(e.target?.matches?.('#ljpc-unified-pc-header details[open]'))
   document.querySelectorAll('#ljpc-unified-pc-header details[open]').forEach(x=>{if(x!==e.target)closeNavGroup(x);});
