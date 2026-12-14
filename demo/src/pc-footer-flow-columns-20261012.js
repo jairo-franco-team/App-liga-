@@ -528,6 +528,10 @@ html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop
 `;
 const PC_TV_REA_V12=`
 html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #ljpc-contextual-sec-bar{display:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #ljpc-pc-top{display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #ljpc-unified-pc-header .ljpc-u-scorebar{display:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen .u18-tv-uefa .u18-video-grid .u18-videocard:focus-visible{outline:2px solid #fff!important;outline-offset:-3px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen .u18-tv-uefa .u18-tv-hero-dots button:focus-visible{outline:2px solid #00e5ff!important;outline-offset:3px!important}
 html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen{padding:0!important;margin:0!important;gap:0!important;background:#05043f!important}
 html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen > .u18-root{padding:0!important;margin:0!important}
 html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen .u18-tv-uefa{background:#05043f!important;color:white!important;padding:0 0 70px!important}
