@@ -212,12 +212,27 @@ function scorerRows(catId){
   const rows=(groups[0]?.rows||[]).filter(r=>Array.isArray(r)&&r[1]&&r[2]&&/^\d+$/.test(String(r[3]||'')));
   return rows.map((r,i)=>({rank:Number(r[0])||i+1,name:String(r[1]).trim(),team:String(r[2]).trim(),goals:Number(r[3])||0})).sort((a,b)=>b.goals-a.goals||a.rank-b.rank);
 }
+function scorerPortrait(name,team,catId){
+  // Same public sports portrait used by the blue app. Never borrow another
+  // player's photo or fall back to a name-only match.
+  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const profiles=db?.categories?.[String(catId)]?.player_profiles||{};
+  const hits=Object.entries(profiles).filter(([club])=>norm(club)===norm(team)).flatMap(([,rows])=>Array.isArray(rows)?rows:[]).filter(row=>norm(row?.name)===norm(name));
+  const url=hits.length===1?String(hits[0]?.photo||'').trim():'';
+  if(!/^https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\//i.test(url))return '';
+  return '<span class="ljpc-logo" data-ljpc-scorer-photo><img src="'+esc(url)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
+}
+document.addEventListener('error',e=>{
+  const img=e.target;
+  if(!isDesktop()||route()!=='pc-scorers'||!img?.matches?.('[data-ljpc-function-route="pc-scorers"] [data-ljpc-scorer-photo] img'))return;
+  img.parentElement?.remove();
+},true);
 function renderScorers(catId=savedCat()){
  activeCat=catId;calendarCat=catId;
   const wrap=ensureOwnHost('Máximos goleadores','Tabla oficial de goleadores por categoría, presentada en el diseño PC.');
   if(!wrap)return;
   const rows=scorerRows(catId);
-  wrap.innerHTML='<div class="ljpc-function-root" data-ljpc-function-route="pc-scorers"><div class="ljpc-toolbar"><div class="ljpc-cat-tabs">'+CAT_ORDER.map(id=>'<button class="ljpc-chip '+(id===catId?'active':'')+'" data-ljpc-scorer-cat="'+id+'">'+esc(categoryName(id))+'</button>').join('')+'</div><button class="ljpc-btn primary" data-ljpc-data>Datos oficiales</button></div><section class="ljpc-panel" style="padding:0;overflow:hidden">'+(rows.length?'<table class="ljpc-table"><thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Goles</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="ljpc-rank">'+(i+1)+'</td><td><b>'+esc(x.name)+'</b></td><td><span class="ljpc-team">'+crest(x.team)+'<span>'+esc(pretty(x.team))+'</span></span></td><td><b>'+x.goals+'</b></td></tr>').join('')+'</tbody></table>':'<div style="padding:18px" class="ljpc-muted">No hay tabla oficial de goleo publicada para esta categoría.</div>')+'</section></div>';
+  wrap.innerHTML='<div class="ljpc-function-root" data-ljpc-function-route="pc-scorers"><div class="ljpc-toolbar"><div class="ljpc-cat-tabs">'+CAT_ORDER.map(id=>'<button class="ljpc-chip '+(id===catId?'active':'')+'" data-ljpc-scorer-cat="'+id+'">'+esc(categoryName(id))+'</button>').join('')+'</div><button class="ljpc-btn primary" data-ljpc-data>Datos oficiales</button></div><section class="ljpc-panel" style="padding:0;overflow:hidden">'+(rows.length?'<table class="ljpc-table"><thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Goles</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td class="ljpc-rank">'+(i+1)+'</td><td><span class="ljpc-team">'+scorerPortrait(x.name,x.team,catId)+'<b>'+esc(x.name)+'</b></span></td><td><span class="ljpc-team">'+crest(x.team)+'<span>'+esc(pretty(x.team))+'</span></span></td><td><b>'+x.goals+'</b></td></tr>').join('')+'</tbody></table>':'<div style="padding:18px" class="ljpc-muted">No hay tabla oficial de goleo publicada para esta categoría.</div>')+'</section></div>';
   wrap.querySelectorAll('[data-ljpc-scorer-cat]').forEach(b=>b.addEventListener('click',()=>renderScorers(rememberCat(b.dataset.ljpcScorerCat))));
   wrap.querySelector('[data-ljpc-data]')?.addEventListener('click',()=>go('safe-data'));
 }
