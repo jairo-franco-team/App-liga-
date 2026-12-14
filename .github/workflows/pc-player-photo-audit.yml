@@ -1,0 +1,93 @@
+name: Auditoría de fotografías Web PC
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pc-player-photo-audit.yml'
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Decode registered public portrait URLs in Chromium
+        run: |
+          mkdir -p pc-audit/photos
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import {readFile,writeFile} from 'node:fs/promises';
+          const data=JSON.parse(await readFile('public/data/official-live.json','utf8'));
+          const categories={};
+          const urls=new Map();
+          for(const [id,cat] of Object.entries(data.categories||{})){
+            const stats=categories[id]={name:cat.name,total:0,missing:0,invalid:0,loaded:0,failed:0};
+            for(const list of Object.values(cat.player_profiles||{})){
+              if(!Array.isArray(list))continue;
+              for(const player of list){
+                stats.total++;
+                const url=String(player?.photo||'').trim();
+                if(!url){stats.missing++;continue;}
+                if(!/^https:\/\//i.test(url)){stats.invalid++;continue;}
+                if(!urls.has(url))urls.set(url,[]);
+                urls.get(url).push(id);
+              }
+            }
+          }
+          const browser=await chromium.launch({headless:true});
+          let results=[];
+          try{
+            const page=await browser.newPage();
+            results=await page.evaluate(async links=>{
+              const result=new Array(links.length);
+              let next=0;
+              function probe(url){
+                return new Promise(resolve=>{
+                  const img=new Image();
+                  let timer;
+                  const finish=(status)=>{
+                    clearTimeout(timer);
+                    img.onload=img.onerror=null;
+                    resolve({status,width:img.naturalWidth,height:img.naturalHeight});
+                  };
+                  img.referrerPolicy='no-referrer';
+                  img.onload=()=>finish(img.naturalWidth>0?'loaded':'error');
+                  img.onerror=()=>finish('error');
+                  timer=setTimeout(()=>{finish('timeout');img.removeAttribute('src')},10000);
+                  img.src=url;
+                });
+              }
+              await Promise.all(Array.from({length:6},async()=>{
+                while(next<links.length){
+                  const i=next++;
+                  let value=await probe(links[i]);
+                  if(value.status!=='loaded')value=await probe(links[i]);
+                  result[i]=value;
+                }
+              }));
+              return result;
+            },[...urls.keys()]);
+          }finally{await browser.close();}
+          const failures=[];
+          [...urls.entries()].forEach(([url,ids],i)=>{
+            const result=results[i];
+            for(const id of ids)categories[id][result.status==='loaded'?'loaded':'failed']++;
+            if(result.status!=='loaded')failures.push({url,status:result.status,categories:[...new Set(ids)]});
+          });
+          const report={categories,uniqueUrls:urls.size,uniqueFailed:failures.length,failures};
+          await writeFile('pc-audit/photos/report.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify({categories,uniqueUrls:urls.size,uniqueFailed:failures.length},null,2));
+          if(failures.length)process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pc-player-photo-audit
+          path: pc-audit/photos/report.json
