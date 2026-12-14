@@ -358,6 +358,17 @@ function tvHero(){
  const action=v[3]==='video'?'data-u18-show-original':'data-u18-go="'+v[3]+'"';
  return '<img loading="eager" fetchpriority="high" src="'+v[2]+'" alt=""><div class="u18-tv-hero-copy"><h1>'+escape(v[0])+'</h1><p>'+escape(v[1])+'</p><div class="u18-tv-actions"><button type="button" '+action+'><span aria-hidden="true">▶</span> Ver ahora</button><button type="button" class="u18-tv-secondary" data-u18-go="history">Jornadas anteriores</button></div><div class="u18-tv-hero-dots" role="group" aria-label="Destacados">'+tvSlides.map((slide,i)=>'<button type="button" data-u18-tv-slide="'+i+'" aria-label="'+escape(slide[0])+'" aria-pressed="'+(at===i)+'" class="'+(at===i?'active':'')+'"></button>').join('')+'</div></div>';
 }
+const tvCollections=[
+ ['Lo mejor de 2026','Revive las finales, campeones y momentos de las competiciones de la Liga.',[['Linces · Primera Fuerza',tvArchive+'linces-campeon-primera-2026.jpg'],['Franco FC · Campeón de campeones',tvArchive+'franco-fc-campeon-de-campeones-2026.jpg'],['Canchita Deportes · Segunda Fuerza',tvArchive+'canchita-deportes-campeon-segunda-2026.jpg']]],
+ ['Lo mejor de 2025','Recuerdos de los equipos y campeonatos del archivo histórico de Juventino Rosas.',[['Boavista FC · Campeón','./assets/history/enhanced-v326/archive-v120/boavista-fc-campeon-2025.jpg'],['Galácticos Pozos · Copa','./assets/history/enhanced-v326/archive-v120/galacticos-pozos-campeon-copa-2025.jpg'],['Juventus · Veteranos 35+','./assets/history/enhanced-v326/archive-v120/juventus-campeon-liga-veteranos-35-2025.jpg']]],
+ ['Lo mejor de 2024','Explora los recuerdos de las finales y los protagonistas de aquel año.',[['Promesas · Campeón','./assets/history/enhanced-v326/archive-v117/promesas-campeon-2024.webp'],['Mineros · Finalista','./assets/history/enhanced-v326/archive-v117/mineros-finalista-2024.webp'],['Linces · Copa','./assets/history/enhanced-v326/archive-v202/linces-campeon-copa-04-mar-2024.webp']]]
+];
+function tvCollectionsMarkup(){
+ return '<div class="u18-tv-collections" aria-label="Colecciones históricas">'+tvCollections.map((v,i)=>{
+ const id='archive-'+i;
+ return '<section class="u18-tv-collection"><div class="u18-tv-collection-intro"><h2>'+escape(v[0])+'</h2><p>'+escape(v[1])+'</p></div><div class="u18-tv-collection-rail" id="u18-tv-row-'+id+'">'+v[2].map(([title,src])=>'<button type="button" class="u18-tv-collection-card" data-u18-go="history" aria-label="'+escape(title)+' · Archivo histórico"><img loading="lazy" decoding="async" src="'+src+'" alt=""><span class="u18-tv-collection-tag">Archivo histórico</span><strong>'+escape(title)+'</strong></button>').join('')+'</div><button type="button" class="u18-tv-arrow u18-tv-collection-prev" data-u18-tv-shift="-1" data-u18-tv-target="'+id+'" aria-label="Colección anterior">‹</button><button type="button" class="u18-tv-arrow u18-tv-collection-next" data-u18-tv-shift="1" data-u18-tv-target="'+id+'" aria-label="Colección siguiente">›</button></section>';
+ }).join('')+'</div>';
+}
 function videoPage(){
  const rows=[
   {title:'Selección del editor',cards:[vids[0],vids[1],vids[3],vids[5]]},
@@ -368,7 +379,7 @@ function videoPage(){
  const action=v=>v[2]==='video'?'data-u18-show-original':'data-u18-go="'+v[2]+'"';
  const card=v=>'<button class="u18-videocard" type="button" '+action(v)+' aria-label="'+escape(v[0]+': '+v[3])+'"><span class="u18-poster"><img loading="lazy" decoding="async" src="'+v[1]+'" alt=""><span class="u18-tv-poster-title"><b>'+escape(v[0])+'</b><small>LIGA JUVENTINO ROSAS</small></span><span class="u18-poster-play" aria-hidden="true">▶</span></span></button>';
  const rail=(section,i)=>'<section class="u18-tv-rail" data-u18-tv-rail="'+i+'"><div class="u18-video-title"><h2>'+section.title+'</h2></div><div class="u18-tv-carousel"><button type="button" class="u18-tv-arrow" data-u18-tv-shift="-1" data-u18-tv-target="'+i+'" aria-label="Desplazar hacia atrás">‹</button><div class="u18-video-grid" id="u18-tv-row-'+i+'">'+section.cards.map(card).join('')+'</div><button type="button" class="u18-tv-arrow" data-u18-tv-shift="1" data-u18-tv-target="'+i+'" aria-label="Desplazar hacia adelante">›</button></div></section>';
- return '<section class="u18-video u18-tv-uefa"><div class="u18-videohero">'+tvHero()+'</div><div class="u18-bound">'+rows.map(rail).join('')+'<button type="button" class="u18-video-archive" data-u18-show-original>Abrir reproductor y archivo original de Liga TV ↗</button><nav class="u18-tv-related" aria-label="Multimedia de la Liga"><button type="button" data-u18-go="moments">Momentos y galería</button><button type="button" data-u18-go="matchday">Jornada animada</button><button type="button" data-u18-go="history">Vídeos históricos</button></nav></div></section>';
+ return '<section class="u18-video u18-tv-uefa"><div class="u18-videohero">'+tvHero()+'</div><div class="u18-bound">'+rows.map(rail).join('')+tvCollectionsMarkup()+'<button type="button" class="u18-video-archive" data-u18-toggle-archive aria-expanded="'+state.showClassic+'">'+(state.showClassic?'Ocultar reproductor':'Ver archivo de vídeos')+' <span aria-hidden="true">›</span></button><nav class="u18-tv-related" aria-label="Multimedia de la Liga"><button type="button" data-u18-go="moments">Momentos y galería</button><button type="button" data-u18-go="matchday">Jornada animada</button><button type="button" data-u18-go="history">Vídeos históricos</button></nav></div></section>';
 }
 function teamsData(){
  const all=new Map();
@@ -500,7 +511,7 @@ function sync(){
  let root=screen.querySelector(':scope > .u18-root');
  if(!root){root=document.createElement('div');root.className='u18-root';screen.prepend(root);lastRef=null;}
  if(route()==='pc-fixtures'&&screen.firstElementChild!==root)screen.prepend(root);
- isolateFixturesLegacy(screen,route()==='pc-fixtures'||route()==='pc-standings'||(route()==='pc-draws'&&!state.showClassic));
+ isolateFixturesLegacy(screen,route()==='pc-fixtures'||route()==='pc-standings'||(['pc-draws','video'].includes(route())&&!state.showClassic));
  const signature=route()+'|'+state.cat+'|'+(source()?'loaded':'missing');
  if(lastRef!==root.dataset.loaded||root.children.length===0||root.dataset.signature!==signature){
   root.dataset.signature=signature;root.dataset.loaded=source()?'loaded':'missing';
@@ -528,6 +539,17 @@ function localClick(e){
  const d=command.dataset;
  if(d.u18Go){go(d.u18Go);return;}
  if(d.u18Team){const team=d.u18Team;try{if(typeof window.LJR_OFFICIAL_API?.openTeam==='function'){window.LJR_OFFICIAL_API.openTeam(team);return;}localStorage.setItem('v62-team-name',team);}catch(_){}go('teamDetail');return;}
+ if(d.u18ToggleArchive!==undefined||d.u18ShowOriginal!==undefined&&route()==='video'){
+  const root=document.querySelector('#screen > .u18-root');
+  if(!root)return;
+  state.showClassic=d.u18ToggleArchive!==undefined?!state.showClassic:true;
+  root.classList.toggle('u18-show-classic',state.showClassic);
+  isolateFixturesLegacy(root.parentElement,!state.showClassic);
+  const toggle=root.querySelector('[data-u18-toggle-archive]');
+  if(toggle){toggle.setAttribute('aria-expanded',String(state.showClassic));toggle.innerHTML=(state.showClassic?'Ocultar reproductor':'Ver archivo de vídeos')+' <span aria-hidden="true">›</span>';}
+  if(state.showClassic){const legacy=root.parentElement.querySelector('#v105-bottom[data-v105-route="video"]')||Array.from(root.parentElement.children).find(el=>el!==root&&el.getBoundingClientRect().height>0);legacy?.scrollIntoView({behavior:'smooth',block:'start'});}
+  return;
+ }
  if(d.u18ShowOriginal!==undefined){
   state.showClassic=true;
   const root=document.querySelector('#screen > .u18-root');
