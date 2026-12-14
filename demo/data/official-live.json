@@ -700,18 +700,6 @@
               "---"
             ],
             [
-              "13",
-              "5",
-              "BOCA JRS",
-              "-",
-              "vs",
-              "1",
-              "LA ESPERANZA",
-              "",
-              "05/09/2026 15:30",
-              "---"
-            ],
-            [
               "14",
               "5",
               "TOROS DE CUENDA",
@@ -720,6 +708,18 @@
               "2",
               "BOAVISTA",
               "Campo 1 (Empastado)",
+              "05/09/2026 15:30",
+              "---"
+            ],
+            [
+              "13",
+              "5",
+              "BOCA JRS",
+              "-",
+              "vs",
+              "1",
+              "LA ESPERANZA",
+              "",
               "05/09/2026 15:30",
               "---"
             ],
@@ -772,18 +772,6 @@
               "---"
             ],
             [
-              "19",
-              "7",
-              "DYNAMO",
-              "2",
-              "vs",
-              "1",
-              "BOAVISTA",
-              "",
-              "03/10/2026 15:30",
-              "---"
-            ],
-            [
               "20",
               "7",
               "MANCHESTER",
@@ -796,6 +784,18 @@
               "MANUEL AGOSTADERO"
             ],
             [
+              "19",
+              "7",
+              "DYNAMO",
+              "2",
+              "vs",
+              "1",
+              "BOAVISTA",
+              "",
+              "03/10/2026 15:30",
+              "---"
+            ],
+            [
               "21",
               "7",
               "TOROS DE CUENDA",
@@ -805,18 +805,6 @@
               "LA ESPERANZA",
               "",
               "03/10/2026 17:00",
-              "---"
-            ],
-            [
-              "22",
-              "8",
-              "BOAVISTA",
-              "-",
-              "vs",
-              "-",
-              "BOCA JRS",
-              "Campo 3",
-              "10/10/2026 15:30",
               "---"
             ],
             [
@@ -832,6 +820,18 @@
               "---"
             ],
             [
+              "22",
+              "8",
+              "BOAVISTA",
+              "-",
+              "vs",
+              "-",
+              "BOCA JRS",
+              "Campo 3",
+              "10/10/2026 15:30",
+              "---"
+            ],
+            [
               "24",
               "8",
               "TOROS DE CUENDA",
@@ -841,18 +841,6 @@
               "DYNAMO",
               "",
               "10/10/2026 17:00",
-              "---"
-            ],
-            [
-              "25",
-              "9",
-              "BOCA JRS",
-              "-",
-              "vs",
-              "1",
-              "DYNAMO",
-              "",
-              "17/10/2026 15:30",
               "---"
             ],
             [
@@ -880,15 +868,15 @@
               "---"
             ],
             [
-              "28",
-              "10",
-              "LA ESPERANZA",
-              "1",
-              "vs",
-              "-",
+              "25",
+              "9",
               "BOCA JRS",
+              "-",
+              "vs",
+              "1",
+              "DYNAMO",
               "",
-              "24/10/2026 15:30",
+              "17/10/2026 15:30",
               "---"
             ],
             [
@@ -916,15 +904,27 @@
               "---"
             ],
             [
-              "31",
-              "11",
-              "TOROS DE CUENDA",
+              "28",
+              "10",
+              "LA ESPERANZA",
               "1",
               "vs",
               "-",
               "BOCA JRS",
               "",
-              "31/10/2026 15:30",
+              "24/10/2026 15:30",
+              "---"
+            ],
+            [
+              "33",
+              "11",
+              "MANCHESTER",
+              "3",
+              "vs",
+              "1",
+              "BOAVISTA",
+              "Campo 2",
+              "31/10/2026 15:00",
               "---"
             ],
             [
@@ -940,15 +940,27 @@
               "---"
             ],
             [
-              "33",
+              "31",
               "11",
-              "MANCHESTER",
-              "3",
+              "TOROS DE CUENDA",
+              "1",
+              "vs",
+              "-",
+              "BOCA JRS",
+              "",
+              "31/10/2026 15:30",
+              "---"
+            ],
+            [
+              "36",
+              "12",
+              "BOAVISTA",
+              "2",
               "vs",
               "1",
-              "BOAVISTA",
-              "Campo 2",
-              "31/10/2026 15:00",
+              "DYNAMO",
+              "Campo 3",
+              "07/11/2026 15:00",
               "---"
             ],
             [
@@ -976,27 +988,15 @@
               "---"
             ],
             [
-              "36",
-              "12",
-              "BOAVISTA",
-              "2",
-              "vs",
-              "1",
-              "DYNAMO",
-              "Campo 3",
-              "07/11/2026 15:00",
-              "---"
-            ],
-            [
-              "37",
+              "39",
               "13",
-              "BOCA JRS",
+              "MANCHESTER",
               "-",
               "vs",
-              "1",
-              "BOAVISTA",
-              "",
-              "14/11/2026 15:30",
+              "3",
+              "LA ESPERANZA",
+              "Campo 1 (Empastado)",
+              "14/11/2026 15:00",
               "---"
             ],
             [
@@ -1012,27 +1012,15 @@
               "---"
             ],
             [
-              "39",
+              "37",
               "13",
-              "MANCHESTER",
+              "BOCA JRS",
               "-",
               "vs",
-              "3",
-              "LA ESPERANZA",
-              "Campo 1 (Empastado)",
-              "14/11/2026 15:00",
-              "---"
-            ],
-            [
-              "40",
-              "14",
+              "1",
               "BOAVISTA",
-              "-",
-              "vs",
-              "4",
-              "LA ESPERANZA",
-              "Campo 1 (Empastado)",
-              "21/11/2026 14:30",
+              "",
+              "14/11/2026 15:30",
               "---"
             ],
             [
@@ -1048,6 +1036,18 @@
               "---"
             ],
             [
+              "40",
+              "14",
+              "BOAVISTA",
+              "-",
+              "vs",
+              "4",
+              "LA ESPERANZA",
+              "Campo 1 (Empastado)",
+              "21/11/2026 14:30",
+              "---"
+            ],
+            [
               "42",
               "14",
               "TOROS DE CUENDA",
@@ -1057,18 +1057,6 @@
               "MANCHESTER",
               "Campo 2",
               "21/11/2026 14:30",
-              "---"
-            ],
-            [
-              "43",
-              "15",
-              "BOCA JRS",
-              "-",
-              "vs",
-              "-",
-              "LA ESPERANZA",
-              "Campo 1 (Empastado)",
-              "05/12/2026 15:30",
               "---"
             ],
             [
@@ -1093,6 +1081,18 @@
               "DYNAMO",
               "Campo 1 (Empastado)",
               "05/12/2026 14:30",
+              "---"
+            ],
+            [
+              "43",
+              "15",
+              "BOCA JRS",
+              "-",
+              "vs",
+              "-",
+              "LA ESPERANZA",
+              "Campo 1 (Empastado)",
+              "05/12/2026 15:30",
               "---"
             ]
           ]
@@ -1156,7 +1156,10 @@
           "Jose Aguilar Gonzalez",
           "Fabian Gutierrez",
           "ANTONIO GRANGENO RODRIGUEZ",
-          "J. CRUZ PRESA PIZANO"
+          "J. CRUZ PRESA PIZANO",
+          "JUAN JOSE DE LA ROSA LEPE",
+          "LUIS FELIPE MONDRAGON RANGEL",
+          "JOSE GUADALUPE ZAPATA CRUZ"
         ],
         "BOAVISTA": [
           "Alfredo Gonzalez Medina",
@@ -1206,7 +1209,8 @@
           "Jose Luis Belman Olivares",
           "Armando Muñiz Bañales",
           "GERARDO GARCIA CASTRO",
-          "JOSE MANUEL RICO REYES"
+          "JOSE MANUEL RICO REYES",
+          "JOEL MARTINEZ RAMIREZ"
         ],
         "LA ESPERANZA": [
           "Juan Carlos Quevedo Estrada",
@@ -2094,6 +2098,12 @@
             "position": "Defensa",
             "dorsal": "—",
             "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/WhatsApp_Image_2026-10-24_at_10.33.08_AM_q26puj"
+          },
+          {
+            "name": "JOEL MARTINEZ RAMIREZ",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-05_at_9.12.17_PM_1_hw7oyi"
           }
         ],
         "LA ESPERANZA": [
@@ -2146,7 +2156,8 @@
           {
             "name": "Jose Guadalupe Lopez Martinez",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-31_at_8.17.29_AM_khi55i"
           },
           {
             "name": "Miguel ANgel Lopez Zarazua",
@@ -2161,7 +2172,8 @@
           {
             "name": "Roberto Martinez Silva",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-31_at_8.17.28_AM_amafj4"
           },
           {
             "name": "Jose Mendoza Pescador",
@@ -2226,7 +2238,8 @@
           {
             "name": "Bernardo Zarazua Agostadero",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-31_at_8.17.28_AM_1_h7tiiq"
           },
           {
             "name": "Ricardo Aparicio Madrid",
@@ -2236,7 +2249,8 @@
           {
             "name": "CARLOS PRESA ARREGUIN",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-31_at_9.28.51_AM_r71usd"
           },
           {
             "name": "BERNARDO VARGAS RODRIGUEZ",
@@ -2417,6 +2431,24 @@
             "position": "Defensa",
             "dorsal": "—",
             "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/WhatsApp_Image_2026-10-23_at_12.10.01_PM_xgbtzr"
+          },
+          {
+            "name": "JUAN JOSE DE LA ROSA LEPE",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-05_at_9.02.30_PM_rhjgaj"
+          },
+          {
+            "name": "LUIS FELIPE MONDRAGON RANGEL",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-05_at_8.59.00_PM_nhqtag"
+          },
+          {
+            "name": "JOSE GUADALUPE ZAPATA CRUZ",
+            "position": "Portero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-05_at_11.56.27_PM_qsknzu"
           }
         ],
         "TOROS DE CUENDA": [
@@ -2891,13 +2923,62 @@
         "standings": {
           "retrieved_on": "2026-12-14",
           "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=1&temporada=2",
-          "note": "Tabla completa leída directamente de AdminFut por GitHub Actions 49247286282, sin recalcular puntos."
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         },
         "fixtures": {
           "retrieved_on": "2026-12-14",
           "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=2",
-          "note": "45 filas oficiales; resultados completos previos y decisiones protegidos. Guiones permanecen sin convertir."
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         }
+      },
+      "superseded_schedule": [],
+      "fixture_annotations": {},
+      "official_fixture_source_ids": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "14",
+        "14": "13",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "20",
+        "20": "19",
+        "21": "21",
+        "22": "23",
+        "23": "22",
+        "24": "24",
+        "25": "27",
+        "26": "25",
+        "27": "26",
+        "28": "30",
+        "29": "28",
+        "30": "29",
+        "31": "33",
+        "32": "32",
+        "33": "31",
+        "34": "35",
+        "35": "36",
+        "36": "34",
+        "37": "39",
+        "38": "38",
+        "39": "37",
+        "40": "41",
+        "41": "40",
+        "42": "42",
+        "43": "45",
+        "44": "43",
+        "45": "44"
       }
     },
     "2": {
@@ -3081,110 +3162,122 @@
             [
               "1",
               "JUVENTUS",
-              "2",
-              "2",
+              "6",
+              "6",
               "0",
               "0",
-              "9",
-              "2",
-              "+7",
-              "6"
+              "24",
+              "6",
+              "+18",
+              "18"
             ],
             [
               "2",
               "PSV",
+              "6",
+              "3",
               "2",
-              "2",
-              "0",
-              "0",
-              "9",
-              "4",
-              "+5",
-              "6"
+              "1",
+              "18",
+              "10",
+              "+8",
+              "11"
             ],
             [
               "3",
-              "AGUILARES",
-              "1",
-              "1",
-              "0",
-              "0",
-              "4",
-              "1",
-              "+3",
-              "3"
-            ],
-            [
-              "4",
               "POZOS FC",
-              "2",
-              "1",
-              "0",
-              "1",
-              "7",
-              "5",
-              "+2",
-              "3"
-            ],
-            [
-              "5",
-              "AMERICA",
-              "2",
-              "1",
-              "0",
-              "1",
+              "6",
               "3",
+              "0",
+              "3",
+              "20",
+              "13",
+              "+7",
+              "9"
+            ],
+            [
               "4",
-              "-1",
-              "3"
+              "BOAVISTA",
+              "5",
+              "3",
+              "0",
+              "2",
+              "10",
+              "7",
+              "+3",
+              "9"
+            ],
+            [
+              "5",
+              "CUENDA",
+              "6",
+              "2",
+              "3",
+              "1",
+              "14",
+              "14",
+              "0",
+              "9"
             ],
             [
               "6",
-              "CUENDA",
+              "AGUILARES",
+              "5",
+              "2",
               "2",
               "1",
-              "0",
-              "1",
-              "6",
-              "8",
-              "-2",
-              "3"
+              "14",
+              "9",
+              "+5",
+              "8"
             ],
             [
               "7",
-              "FRANCO-TAVERA-JR",
-              "1",
-              "0",
-              "0",
-              "1",
+              "AMERICA",
+              "6",
               "2",
-              "4",
-              "-2",
-              "0"
+              "2",
+              "2",
+              "8",
+              "11",
+              "-3",
+              "8"
             ],
             [
               "8",
               "HURACAN",
-              "2",
-              "0",
-              "0",
-              "2",
-              "5",
-              "10",
-              "-5",
-              "0"
+              "6",
+              "1",
+              "1",
+              "4",
+              "16",
+              "30",
+              "-14",
+              "4"
             ],
             [
               "9",
+              "FRANCO-TAVERA-JR",
+              "6",
+              "0",
+              "2",
+              "4",
+              "8",
+              "19",
+              "-11",
+              "2"
+            ],
+            [
+              "10",
               "LEYENDAS FC",
+              "6",
+              "0",
               "2",
-              "0",
-              "0",
-              "2",
-              "0",
-              "7",
-              "-7",
-              "0"
+              "4",
+              "8",
+              "21",
+              "-13",
+              "2"
             ]
           ]
         }
@@ -3433,30 +3526,6 @@
           ],
           "rows": [
             [
-              "1",
-              "1",
-              "BOAVISTA",
-              "-",
-              "vs",
-              "-",
-              "FRANCO-TAVERA-JR",
-              "Campo 1 (Empastado)",
-              "17/10/2026 00:00",
-              "---"
-            ],
-            [
-              "2",
-              "1",
-              "JUVENTUS",
-              "-",
-              "vs",
-              "-",
-              "LEYENDAS FC",
-              "Campo 3",
-              "17/10/2026 15:30",
-              "---"
-            ],
-            [
               "3",
               "1",
               "HURACAN",
@@ -3465,7 +3534,7 @@
               "5",
               "CUENDA",
               "Campo 1 (Empastado)",
-              "17/10/2026 15:30",
+              "17/10/2026 15:00",
               "---"
             ],
             [
@@ -3477,583 +3546,403 @@
               "4",
               "AGUILARES",
               "Campo 1 (Empastado)",
-              "17/10/2026 15:30",
+              "17/10/2026 16:30",
               "---"
             ],
             [
+              "2",
+              "1",
+              "JUVENTUS",
               "5",
+              "vs",
+              "-",
+              "LEYENDAS FC",
+              "Campo 3",
+              "17/10/2026 16:30",
+              "---"
+            ],
+            [
+              "1",
+              "1",
+              "BOAVISTA",
+              "4",
+              "vs",
+              "2",
+              "FRANCO-TAVERA-JR",
+              "Fraccionamiento",
+              "17/10/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-5",
               "1",
               "PSV",
+              "4",
+              "vs",
+              "2",
+              "POZOS FC",
+              "Campo 2",
+              "17/10/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-6",
+              "2",
+              "PSV",
+              "5",
+              "vs",
+              "2",
+              "HURACAN",
+              "Campo 1 (Empastado)",
+              "24/10/2026 15:00",
+              "---"
+            ],
+            [
+              "adminfut-2-7",
+              "2",
+              "POZOS FC",
+              "5",
+              "vs",
+              "1",
+              "CUENDA",
+              "Fraccionamiento",
+              "24/10/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-8",
+              "2",
+              "AGUILARES",
               "-",
               "vs",
               "-",
-              "LA TRINIDAD",
-              "Campo 4",
-              "17/10/2026 17:00",
+              "BOAVISTA",
+              "Campo 2",
+              "24/10/2026 16:30",
               "---"
             ],
             [
-              "6",
+              "adminfut-2-9",
               "2",
               "LEYENDAS FC",
               "-",
               "vs",
-              "-",
-              "POZOS FC",
-              "San Jose  de la Montaña",
-              "24/10/2026 15:30",
+              "2",
+              "AMERICA",
+              "Campo 3",
+              "24/10/2026 16:30",
               "---"
             ],
             [
-              "7",
+              "adminfut-2-10",
               "2",
               "FRANCO-TAVERA-JR",
-              "-",
+              "2",
               "vs",
-              "-",
-              "PSV",
-              "Campo 2",
-              "24/10/2026 15:30",
+              "4",
+              "JUVENTUS",
+              "Campo 1 (Empastado)",
+              "24/10/2026 16:30",
               "---"
             ],
             [
+              "adminfut-2-11",
+              "3",
+              "BOAVISTA",
+              "4",
+              "vs",
+              "1",
+              "LEYENDAS FC",
+              "Campo 1 (Empastado)",
+              "31/10/2026 15:00",
+              "---"
+            ],
+            [
+              "adminfut-2-12",
+              "3",
+              "HURACAN",
+              "2",
+              "vs",
+              "2",
+              "AMERICA",
+              "Campo 2",
+              "31/10/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-13",
+              "3",
+              "AGUILARES",
+              "1",
+              "vs",
+              "1",
+              "PSV",
+              "Campo 3",
+              "31/10/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-14",
+              "3",
+              "POZOS FC",
+              "1",
+              "vs",
+              "4",
+              "JUVENTUS",
+              "Campo 1 (Empastado)",
+              "31/10/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-15",
+              "3",
+              "CUENDA",
+              "3",
+              "vs",
+              "1",
+              "FRANCO-TAVERA-JR",
+              "Fraccionamiento",
+              "31/10/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-16",
+              "4",
+              "LEYENDAS FC",
+              "2",
+              "vs",
+              "2",
+              "FRANCO-TAVERA-JR",
+              "Campo 1 (Empastado)",
+              "07/11/2026 15:00",
+              "---"
+            ],
+            [
+              "adminfut-2-17",
+              "4",
+              "AMERICA",
+              "1",
+              "vs",
+              "-",
+              "BOAVISTA",
+              "Campo 3",
+              "07/11/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-18",
+              "4",
+              "JUVENTUS",
+              "3",
+              "vs",
+              "1",
+              "PSV",
+              "Campo 2",
+              "07/11/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-19",
+              "4",
+              "AGUILARES",
+              "1",
+              "vs",
+              "1",
+              "CUENDA",
+              "Campo 1 (Empastado)",
+              "07/11/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-20",
+              "4",
+              "POZOS FC",
               "8",
+              "vs",
               "2",
               "HURACAN",
-              "-",
-              "vs",
-              "-",
-              "BOAVISTA",
               "Fraccionamiento",
-              "24/10/2026 15:30",
+              "07/11/2026 16:30",
               "---"
             ],
             [
-              "9",
+              "adminfut-2-21",
+              "5",
+              "PSV",
+              "5",
+              "vs",
+              "-",
+              "FRANCO-TAVERA-JR",
+              "Campo 3",
+              "14/11/2026 15:00",
+              "---"
+            ],
+            [
+              "adminfut-2-22",
+              "5",
+              "JUVENTUS",
+              "3",
+              "vs",
+              "1",
+              "BOAVISTA",
+              "Campo 3",
+              "14/11/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-23",
+              "5",
+              "HURACAN",
+              "1",
+              "vs",
+              "7",
+              "AGUILARES",
+              "Campo 2",
+              "14/11/2026 16:30",
+              "---"
+            ],
+            [
+              "adminfut-2-24",
+              "5",
+              "CUENDA",
               "2",
-              "AGUILARES",
-              "-",
               "vs",
-              "-",
-              "JUVENTUS",
-              "AGUILARES",
-              "24/10/2026 17:00",
-              "---"
-            ],
-            [
-              "10",
               "2",
-              "CUENDA",
-              "-",
-              "vs",
-              "-",
-              "AMERICA",
-              "Cuenda",
-              "24/10/2026 17:00",
-              "---"
-            ],
-            [
-              "11",
-              "3",
-              "AMERICA",
-              "-",
-              "vs",
-              "-",
-              "BOAVISTA",
-              "Campo 3",
-              "31/10/2026 15:30",
-              "---"
-            ],
-            [
-              "12",
-              "3",
-              "POZOS FC",
-              "-",
-              "vs",
-              "-",
-              "LA TRINIDAD",
-              "Pozos",
-              "31/10/2026 15:30",
-              "---"
-            ],
-            [
-              "13",
-              "3",
-              "JUVENTUS",
-              "-",
-              "vs",
-              "-",
-              "CUENDA",
-              "Campo 2",
-              "31/10/2026 15:30",
-              "---"
-            ],
-            [
-              "14",
-              "3",
-              "PSV",
-              "-",
-              "vs",
-              "-",
-              "HURACAN",
-              "Campo 1 (Empastado)",
-              "31/10/2026 17:00",
-              "---"
-            ],
-            [
-              "15",
-              "3",
-              "LEYENDAS FC",
-              "-",
-              "vs",
-              "-",
-              "AGUILARES",
-              "San Jose  de la Montaña",
-              "31/10/2026 17:00",
-              "---"
-            ],
-            [
-              "16",
-              "4",
-              "AMERICA",
-              "-",
-              "vs",
-              "-",
-              "PSV",
-              "Campo 2",
-              "07/11/2026 15:30",
-              "---"
-            ],
-            [
-              "17",
-              "4",
-              "AGUILARES",
-              "-",
-              "vs",
-              "-",
-              "POZOS FC",
-              "AGUILARES",
-              "07/11/2026 15:30",
-              "---"
-            ],
-            [
-              "18",
-              "4",
-              "CUENDA",
-              "-",
-              "vs",
-              "-",
-              "LEYENDAS FC",
-              "Cuenda",
-              "07/11/2026 15:30",
-              "---"
-            ],
-            [
-              "19",
-              "4",
-              "BOAVISTA",
-              "-",
-              "vs",
-              "-",
-              "JUVENTUS",
-              "Campo 4",
-              "07/11/2026 17:00",
-              "---"
-            ],
-            [
-              "20",
-              "4",
-              "FRANCO-TAVERA-JR",
-              "-",
-              "vs",
-              "-",
-              "LA TRINIDAD",
-              "Campo 3",
-              "07/11/2026 17:00",
-              "---"
-            ],
-            [
-              "21",
-              "5",
-              "LA TRINIDAD",
-              "-",
-              "vs",
-              "-",
-              "HURACAN",
-              "La Trinidad",
-              "14/11/2026 15:30",
-              "---"
-            ],
-            [
-              "22",
-              "5",
-              "POZOS FC",
-              "-",
-              "vs",
-              "-",
-              "FRANCO-TAVERA-JR",
-              "Pozos",
-              "14/11/2026 15:30",
-              "---"
-            ],
-            [
-              "23",
-              "5",
-              "JUVENTUS",
-              "-",
-              "vs",
-              "-",
-              "PSV",
-              "Fraccionamiento",
-              "14/11/2026 15:30",
-              "---"
-            ],
-            [
-              "24",
-              "5",
-              "LEYENDAS FC",
-              "-",
-              "vs",
-              "-",
-              "BOAVISTA",
-              "San Jose  de la Montaña",
-              "14/11/2026 17:00",
-              "---"
-            ],
-            [
-              "25",
-              "5",
-              "AGUILARES",
-              "-",
-              "vs",
-              "-",
-              "CUENDA",
-              "AGUILARES",
-              "14/11/2026 17:00",
-              "---"
-            ],
-            [
-              "26",
-              "6",
-              "PSV",
-              "-",
-              "vs",
-              "-",
               "LEYENDAS FC",
               "Fraccionamiento",
-              "21/11/2026 15:30",
+              "14/11/2026 16:30",
               "---"
             ],
             [
-              "27",
-              "6",
-              "CUENDA",
-              "-",
-              "vs",
-              "-",
+              "adminfut-2-25",
+              "5",
               "POZOS FC",
-              "Cuenda",
-              "21/11/2026 15:30",
-              "---"
-            ],
-            [
-              "28",
-              "6",
-              "BOAVISTA",
-              "-",
+              "4",
               "vs",
-              "-",
-              "AGUILARES",
-              "Campo 4",
-              "21/11/2026 15:30",
-              "---"
-            ],
-            [
-              "29",
-              "6",
+              "1",
               "AMERICA",
-              "-",
-              "vs",
-              "-",
-              "LA TRINIDAD",
               "Campo 1 (Empastado)",
-              "21/11/2026 17:00",
+              "14/11/2026 16:30",
               "---"
             ],
             [
-              "30",
+              "adminfut-2-26",
+              "6",
+              "CUENDA",
+              "2",
+              "vs",
+              "2",
+              "PSV",
+              "Campo 3",
+              "21/11/2026 14:30",
+              "---"
+            ],
+            [
+              "adminfut-2-27",
+              "6",
+              "LEYENDAS FC",
+              "3",
+              "vs",
               "6",
               "HURACAN",
-              "-",
-              "vs",
-              "-",
-              "FRANCO-TAVERA-JR",
-              "Campo 3",
-              "21/11/2026 17:00",
-              "---"
-            ],
-            [
-              "31",
-              "7",
-              "LA TRINIDAD",
-              "-",
-              "vs",
-              "-",
-              "JUVENTUS",
-              "La Trinidad",
-              "28/11/2026 15:30",
-              "---"
-            ],
-            [
-              "32",
-              "7",
-              "POZOS FC",
-              "-",
-              "vs",
-              "-",
-              "HURACAN",
-              "Pozos",
-              "28/11/2026 15:30",
-              "---"
-            ],
-            [
-              "33",
-              "7",
-              "FRANCO-TAVERA-JR",
-              "-",
-              "vs",
-              "-",
-              "AMERICA",
-              "Campo 4",
-              "28/11/2026 15:30",
-              "---"
-            ],
-            [
-              "34",
-              "7",
-              "AGUILARES",
-              "-",
-              "vs",
-              "-",
-              "PSV",
-              "AGUILARES",
-              "28/11/2026 17:00",
-              "---"
-            ],
-            [
-              "35",
-              "7",
-              "CUENDA",
-              "-",
-              "vs",
-              "-",
-              "BOAVISTA",
-              "Cuenda",
-              "28/11/2026 17:00",
-              "---"
-            ],
-            [
-              "41",
-              "9",
-              "AGUILARES",
-              "-",
-              "vs",
-              "-",
-              "LA TRINIDAD",
-              "AGUILARES",
-              "Fecha por confirmar",
-              "---"
-            ],
-            [
-              "42",
-              "9",
-              "POZOS FC",
-              "-",
-              "vs",
-              "-",
-              "AMERICA",
-              "Pozos",
-              "Fecha por confirmar",
-              "---"
-            ],
-            [
-              "43",
-              "9",
-              "HURACAN",
-              "-",
-              "vs",
-              "-",
-              "JUVENTUS",
               "Fraccionamiento",
-              "Fecha por confirmar",
+              "21/11/2026 16:00",
               "---"
             ],
             [
-              "44",
-              "9",
+              "adminfut-2-28",
+              "6",
               "FRANCO-TAVERA-JR",
-              "-",
+              "1",
               "vs",
-              "-",
-              "LEYENDAS FC",
+              "1",
+              "AMERICA",
+              "Campo 2",
+              "21/11/2026 16:00",
+              "---"
+            ],
+            [
+              "adminfut-2-29",
+              "6",
+              "JUVENTUS",
+              "5",
+              "vs",
+              "1",
+              "AGUILARES",
               "Campo 1 (Empastado)",
-              "Fecha por confirmar",
+              "21/11/2026 16:00",
               "---"
             ],
             [
-              "45",
-              "9",
+              "adminfut-2-30",
+              "6",
+              "POZOS FC",
+              "-",
+              "vs",
+              "1",
+              "BOAVISTA",
+              "Campo 3",
+              "21/11/2026 16:00",
+              "---"
+            ],
+            [
+              "adminfut-2-31",
+              "7",
               "BOAVISTA",
               "-",
               "vs",
               "-",
-              "PSV",
-              "Campo 2",
-              "Fecha por confirmar",
+              "HURACAN",
+              "Fraccionamiento",
+              "05/12/2026 14:30",
               "---"
             ],
             [
-              "46",
-              "10",
-              "AGUILARES",
-              "-",
-              "vs",
-              "-",
-              "FRANCO-TAVERA-JR",
-              "AGUILARES",
-              "19/12/2026 15:30",
-              "---"
-            ],
-            [
-              "47",
-              "10",
+              "adminfut-2-32",
+              "7",
               "PSV",
               "-",
               "vs",
               "-",
-              "POZOS FC",
-              "Campo 3",
-              "19/12/2026 15:30",
+              "AMERICA",
+              "Campo 1 (Empastado)",
+              "05/12/2026 16:00",
               "---"
             ],
             [
-              "48",
-              "10",
-              "LEYENDAS FC",
-              "-",
-              "vs",
-              "-",
-              "HURACAN",
-              "San Jose  de la Montaña",
-              "19/12/2026 15:30",
-              "---"
-            ],
-            [
-              "49",
-              "10",
-              "LA TRINIDAD",
-              "-",
-              "vs",
-              "-",
-              "CUENDA",
-              "La Trinidad",
-              "19/12/2026 17:00",
-              "---"
-            ],
-            [
-              "50",
-              "10",
+              "adminfut-2-33",
+              "7",
               "JUVENTUS",
               "-",
               "vs",
               "-",
-              "AMERICA",
-              "Campo 2",
-              "19/12/2026 17:00",
-              "---"
-            ],
-            [
-              "51",
-              "11",
-              "BOAVISTA",
-              "-",
-              "vs",
-              "-",
-              "LA TRINIDAD",
-              "Campo 3",
-              "26/12/2026 15:30",
-              "---"
-            ],
-            [
-              "52",
-              "11",
-              "POZOS FC",
-              "-",
-              "vs",
-              "-",
-              "JUVENTUS",
-              "Pozos",
-              "26/12/2026 15:30",
-              "---"
-            ],
-            [
-              "53",
-              "11",
               "CUENDA",
-              "-",
-              "vs",
-              "-",
-              "FRANCO-TAVERA-JR",
-              "Cuenda",
-              "26/12/2026 15:30",
-              "---"
-            ],
-            [
-              "54",
-              "11",
-              "HURACAN",
-              "-",
-              "vs",
-              "-",
-              "AGUILARES",
-              "Campo 2",
-              "26/12/2026 17:00",
-              "---"
-            ],
-            [
-              "55",
-              "11",
-              "AMERICA",
-              "-",
-              "vs",
-              "-",
-              "LEYENDAS FC",
               "Campo 4",
-              "26/12/2026 17:00",
+              "05/12/2026 16:00",
               "---"
             ],
             [
-              "amistoso-huracan-franco-tavera",
-              "AMISTOSO",
-              "HURACAN",
-              "-",
-              "vs",
-              "-",
-              "FRANCO-TAVERA-JR",
-              "Campo 3",
-              "Fecha por confirmar 04:30",
-              "---"
-            ],
-            [
-              "v35-j8-20261212-1",
-              "8",
-              "POZOS FC",
+              "adminfut-2-34",
+              "7",
+              "AGUILARES",
               "-",
               "vs",
               "-",
               "LEYENDAS FC",
-              "Pozos",
-              "12/12/2026 15:30",
+              "Campo 2",
+              "05/12/2026 16:00",
+              "---"
+            ],
+            [
+              "adminfut-2-35",
+              "7",
+              "POZOS FC",
+              "-",
+              "vs",
+              "-",
+              "FRANCO-TAVERA-JR",
+              "Fraccionamiento",
+              "05/12/2026 16:00",
               "---"
             ],
             [
@@ -4081,15 +3970,15 @@
               "---"
             ],
             [
-              "v35-j8-20261212-4",
+              "v35-j8-20261212-1",
               "8",
-              "FRANCO-TAVERA-JR",
+              "POZOS FC",
               "-",
               "vs",
               "-",
-              "AGUILARES",
-              "Campo 1 (Empastado)",
-              "12/12/2026 17:00",
+              "LEYENDAS FC",
+              "Pozos",
+              "12/12/2026 15:30",
               "---"
             ],
             [
@@ -4102,6 +3991,90 @@
               "JUVENTUS",
               "Campo 2",
               "12/12/2026 17:00",
+              "---"
+            ],
+            [
+              "v35-j8-20261212-4",
+              "8",
+              "FRANCO-TAVERA-JR",
+              "-",
+              "vs",
+              "-",
+              "AGUILARES",
+              "Campo 1 (Empastado)",
+              "12/12/2026 17:00",
+              "---"
+            ],
+            [
+              "adminfut-2-41",
+              "9",
+              "CUENDA",
+              "-",
+              "vs",
+              "-",
+              "BOAVISTA",
+              "Cuenda",
+              "19/12/2026 15:30",
+              "---"
+            ],
+            [
+              "adminfut-2-42",
+              "9",
+              "PSV",
+              "-",
+              "vs",
+              "-",
+              "LEYENDAS FC",
+              "Campo 1 (Empastado)",
+              "19/12/2026 15:30",
+              "---"
+            ],
+            [
+              "adminfut-2-43",
+              "9",
+              "POZOS FC",
+              "-",
+              "vs",
+              "-",
+              "AGUILARES",
+              "Pozos",
+              "19/12/2026 15:30",
+              "---"
+            ],
+            [
+              "adminfut-2-44",
+              "9",
+              "FRANCO-TAVERA-JR",
+              "-",
+              "vs",
+              "-",
+              "HURACAN",
+              "Campo 4",
+              "19/12/2026 17:00",
+              "---"
+            ],
+            [
+              "adminfut-2-45",
+              "9",
+              "AMERICA",
+              "-",
+              "vs",
+              "-",
+              "JUVENTUS",
+              "Campo 3",
+              "19/12/2026 17:00",
+              "---"
+            ],
+            [
+              "amistoso-huracan-franco-tavera",
+              "AMISTOSO",
+              "HURACAN",
+              "-",
+              "vs",
+              "-",
+              "FRANCO-TAVERA-JR",
+              "Campo 3",
+              "Fecha por confirmar 04:30",
               "---"
             ]
           ]
@@ -4140,7 +4113,12 @@
           "DIEGO RICO AVILA",
           "Jose Alfredo Rubi Garcia",
           "RENE SIERRA VIDAL",
-          "OSCAR VARGAS TOVAR"
+          "OSCAR VARGAS TOVAR",
+          "JUAN LUIS GARCIA CORRALES",
+          "HUMBERTO PRIETO RAMIREZ",
+          "ROLANDO RAMIREZ GAMEZ",
+          "VICTOR DANIEL SANJUANICO GASCA",
+          "JOSE MANUEL TORRES RODRIGUEZ"
         ],
         "HURACAN": [
           "Martin Hortelano Luna",
@@ -4198,7 +4176,9 @@
           "Elfego Robles Leon",
           "Jose Antonio Rubi Perez",
           "Jaime Yañez Rangel",
-          "Gerardo Zuñiga Vega"
+          "Gerardo Zuñiga Vega",
+          "ROBERTO ARGUELLO ZAVALA",
+          "JAVIER GONZALEZ LOPEZ"
         ],
         "AGUILARES": [
           "ROBERTO AGUILAR CERRITO",
@@ -4290,7 +4270,10 @@
           "JAVIER RAMIREZ RICO",
           "EBERTO RAMIREZ ROJAS",
           "JUAN NOE SIERRA GUERRERO",
-          "Rogelio Serrano Castro"
+          "Rogelio Serrano Castro",
+          "CARLOS JOAO FLORES LIRA",
+          "MANUEL GERARDO LAGO BONILLA",
+          "ALBERTO RAMIREZ ROJAS"
         ],
         "FRANCO-TAVERA-JR": [
           "AGUSTIN AGOSTADERO PEREZ",
@@ -4352,7 +4335,10 @@
           "Jorge Alberto Sanchez Mendoza",
           "RICARDO VALENZUELA RANGEL",
           "JAIME ARTURO VELASQUEZ HERNANDEZ",
-          "Salvador Fernando Valenzuela Rangel"
+          "Salvador Fernando Valenzuela Rangel",
+          "ROMAN ULISES ARELLANO VALADEZ",
+          "JAVIER ANTONIO MORENO MENDOZA",
+          "CARLOS NEFTALI SERRANO LERMA"
         ],
         "LEYENDAS FC": [
           "Efren Alberto Montoya",
@@ -4404,7 +4390,14 @@
           "Jonathan Michael Angel Ramirez Hernandez",
           "Jorge Ramirez Huerta",
           "JOSE JESUS SAUCEDO RODRIGUEZ",
-          "ALBERTO VILLAGOMEZ MANCERA"
+          "ALBERTO VILLAGOMEZ MANCERA",
+          "MIGUEL ANGEL CALDERON MANCERA",
+          "JESUS ALBERTO ANTONIO CASTRO OSPINO",
+          "KEVIN FAVELA GOMEZ",
+          "ANDRES GARCIA HERNANDEZ",
+          "RAUL HERNANDEZ VELAZQUEZ",
+          "ANTONIO DE JESUS RAMIREZ CARMONA",
+          "FRANCISCO VAZQUEZ PAREDES"
         ]
       },
       "player_usage": {},
@@ -4601,6 +4594,36 @@
             "position": "Mediocampista",
             "dorsal": "—",
             "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/WhatsApp_Image_2026-10-13_at_2.39.44_PM_1_mkuali"
+          },
+          {
+            "name": "JUAN LUIS GARCIA CORRALES",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-19_at_9.00.14_AM_aqsvd2"
+          },
+          {
+            "name": "HUMBERTO PRIETO RAMIREZ",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_1.39.22_PM_agakwp"
+          },
+          {
+            "name": "ROLANDO RAMIREZ GAMEZ",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-05_at_3.50.17_PM_mid7z5"
+          },
+          {
+            "name": "VICTOR DANIEL SANJUANICO GASCA",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-20_at_4.36.18_PM_y7yrie"
+          },
+          {
+            "name": "JOSE MANUEL TORRES RODRIGUEZ",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-05_at_3.05.02_PM_lbdydl"
           }
         ],
         "HURACAN": [
@@ -4635,7 +4658,8 @@
           {
             "name": "FRANCISCO CONTRERAS MORENO",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-02_at_11.06.21_AM_kts8jv"
           },
           {
             "name": "Jose Guadalupe Delgado Lemus",
@@ -4722,7 +4746,8 @@
           {
             "name": "JULIO CESAR SILLERO RODRIGUEZ",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-03_at_7.04.53_PM_vqjql2"
           },
           {
             "name": "FRANCISCO VALENZUELA OLIVARES",
@@ -4769,7 +4794,8 @@
           {
             "name": "LUIS FERNANDO GARCIDUEÑAS CAMACHO",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/garcis_dmhmod"
           },
           {
             "name": "OMAR GUERRERO DAMIAN",
@@ -4834,7 +4860,8 @@
           {
             "name": "JOSE LUIS ORNELAS RAMIREZ",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/pepe_oztq1j"
           },
           {
             "name": "Francisco Javier Solache Franco",
@@ -4912,6 +4939,18 @@
             "position": "Mediocampista",
             "dorsal": "—",
             "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/WhatsApp_Image_2026-09-07_at_2.44.05_PM_rltg2i"
+          },
+          {
+            "name": "ROBERTO ARGUELLO ZAVALA",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-01_at_10.24.24_AM_hwi2cl"
+          },
+          {
+            "name": "JAVIER GONZALEZ LOPEZ",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/Javi_zo0jo0"
           }
         ],
         "AGUILARES": [
@@ -4924,7 +4963,8 @@
           {
             "name": "EDUARDO AGUILAR RAMIREZ",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_7.45.00_PM_zetsoj"
           },
           {
             "name": "JORGE ARMANDO AGUIRRE BELMAN",
@@ -4958,12 +4998,14 @@
           {
             "name": "ANGEL ANTONIO GARCIA VILLAFUERTE",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-27_at_7.52.19_PM_cvi3xj"
           },
           {
             "name": "JORGE ANTONIO GASCA LINARES",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_10.21.27_AM_d61hcs"
           },
           {
             "name": "Jose de Jesus Garcia Villafuerte",
@@ -5033,7 +5075,8 @@
           {
             "name": "OCTAVIO PEREZ MENDOZA",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.11.24_PM_dtbq7g"
           },
           {
             "name": "JHONNY ALBERTO SALINAS SANCHEZ",
@@ -5084,12 +5127,14 @@
           {
             "name": "EDUARDO FLORES RUIZ",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-27_at_4.42.10_PM_d4fnky"
           },
           {
             "name": "JOSE MIGUEL RAMIREZ PEREZ",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-27_at_4.38.55_PM_ggtnle"
           }
         ],
         "BOAVISTA": [
@@ -5193,7 +5238,8 @@
           {
             "name": "HUBERT MADO MANZO",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-26_at_3.41.16_PM_do5ooc"
           },
           {
             "name": "PABLO MENDOZA TOVAR",
@@ -5267,7 +5313,8 @@
           {
             "name": "OSCAR ARCIA CALERO",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_12.23.48_PM_rmt9ya"
           },
           {
             "name": "MARTIN ARCIA MARTINEZ",
@@ -5288,17 +5335,20 @@
           {
             "name": "JUAN CERRITO CAMPOS",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_12.50.18_PM_eepa6g"
           },
           {
             "name": "BRAULIO ALBERTO CERRITO MATINEZ",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_12.51.16_PM_bb6x4r"
           },
           {
             "name": "ANTONIO CERRITO PERU",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_12.18.45_PM_t5u14e"
           },
           {
             "name": "Fernando Alonso Calero Cerrito",
@@ -5309,7 +5359,8 @@
           {
             "name": "SALVADOR GALLARDO PRIETO",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_12.21.58_PM_hufi1f"
           },
           {
             "name": "ALEJANDRO GARCIA CAMPOS",
@@ -5399,6 +5450,24 @@
             "position": "Defensa",
             "dorsal": "—",
             "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.56_PM_5_nuhh5f"
+          },
+          {
+            "name": "CARLOS JOAO FLORES LIRA",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-05_at_5.45.17_PM_snrql6"
+          },
+          {
+            "name": "MANUEL GERARDO LAGO BONILLA",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-05_at_5.43.38_PM_n4k2kh"
+          },
+          {
+            "name": "ALBERTO RAMIREZ ROJAS",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-07_at_12.38.51_PM_u6y2p1"
           }
         ],
         "FRANCO-TAVERA-JR": [
@@ -5465,12 +5534,14 @@
           {
             "name": "JHONATAN ALEJANDRO JUAREZ DUARTE",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_1.53.15_PM_kpxagx"
           },
           {
             "name": "HECTOR HUGO MANCERA DAMIAN",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_1.52.02_PM_wpwf1k"
           },
           {
             "name": "ARTURO MENDOZA GARCIA",
@@ -5503,7 +5574,8 @@
           {
             "name": "FERNANDO OLIVARES DELGADO",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_11.51.05_AM_sgsdvq"
           },
           {
             "name": "VICTOR PALACIOS QUINTANILLA",
@@ -5519,7 +5591,8 @@
           {
             "name": "LUIS RAMIREZ SALINAS",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_11.50.27_AM_sb9p4s"
           },
           {
             "name": "JOSE JESUS RAMIREZ SANTANA",
@@ -5552,7 +5625,8 @@
           {
             "name": "JUAN CARLOS VARGAS JARALILLO",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_12.27.53_PM_fs7290"
           },
           {
             "name": "JOSE TRINIDAD VERA MARTINEZ",
@@ -5718,13 +5792,32 @@
             "name": "Salvador Fernando Valenzuela Rangel",
             "position": "Defensa",
             "dorsal": "—"
+          },
+          {
+            "name": "ROMAN ULISES ARELLANO VALADEZ",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-17_at_3.02.36_PM_kblxvx"
+          },
+          {
+            "name": "JAVIER ANTONIO MORENO MENDOZA",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_3.49.05_PM_1_riwrjw"
+          },
+          {
+            "name": "CARLOS NEFTALI SERRANO LERMA",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_3.49.05_PM_ab2kkw"
           }
         ],
         "LEYENDAS FC": [
           {
             "name": "Efren Alberto Montoya",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-23_at_2.15.53_PM_eexjik"
           },
           {
             "name": "Jose Eduardo Bravo Sandoval",
@@ -5735,47 +5828,56 @@
           {
             "name": "GUSTAVO ALEJANDRO FARFAN IZAGUIRRE",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_10.42.26_AM_jvgmdu"
           },
           {
             "name": "OMAR FLORES SARABIA",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_5.09.55_PM_iub3bo"
           },
           {
             "name": "FABIAN GRANADOS ALVAREZ",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.14.34_PM_mbpajq"
           },
           {
             "name": "Alberto Gasca Cuevas",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-23_at_9.46.15_AM_sbsjrw"
           },
           {
             "name": "JORGE ISLAS YAÑEZ",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.18.34_PM_e7etni"
           },
           {
             "name": "JONATHAN JAIR MIRAMONTES AGUILAR",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_5.14.17_PM_am6yvl"
           },
           {
             "name": "FELIPE DE JESUS MONTAÑEZ QUINTANA",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_5.16.00_PM_gcr1yf"
           },
           {
             "name": "SERGIO ALEJANDRO MONTAÑEZ QUINTANA",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.12.06_PM_gug0fj"
           },
           {
             "name": "SANTIAGO MOSQUEDA ORTEGA",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-28_at_5.15.14_PM_sowowc"
           },
           {
             "name": "David Gonzalo Oñates Noria",
@@ -5786,7 +5888,8 @@
           {
             "name": "MIGUEL ALEJANDRO PEREZCAMPOS HERNANDEZ",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.21.59_PM_uaepzg"
           },
           {
             "name": "Jose Juan Perez Ortega",
@@ -5797,22 +5900,26 @@
           {
             "name": "FRANCISCO JAVIER RAMIREZ ALBERTO",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.24.01_PM_jmxot0"
           },
           {
             "name": "SERGIO RAMIREZ SIERRA",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.20.05_PM_pjevqi"
           },
           {
             "name": "JULIO CESAR RAZO PEREZ",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.11.08_PM_pnvdfw"
           },
           {
             "name": "Hector Manuel Ramirez Tovar",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.36.52_PM_m7kv5q"
           },
           {
             "name": "Jose Roberto Ramirez Tovar",
@@ -5829,12 +5936,14 @@
           {
             "name": "ROMAN TELLEZ ALBERTO",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_12.53.02_PM_eerb9q"
           },
           {
             "name": "BENIGNO TOVAR AGREDA",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.25.37_PM_adpxmr"
           },
           {
             "name": "ADRIAN TOVAR MIRANDA",
@@ -5850,12 +5959,14 @@
           {
             "name": "MARCO ANTONIO YAÑEZ MIRANDA",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.22.58_PM_gsyn0i"
           },
           {
             "name": "SALVADOR Yañez Miranda",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.16.48_PM_rbrhju"
           }
         ],
         "POZOS FC": [
@@ -5895,7 +6006,8 @@
           {
             "name": "MELCHOR CERDA OROZCO",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-07_at_11.49.01_AM_vgazef"
           },
           {
             "name": "OCTAVIO SAUL JIMENEZ JUAREZ",
@@ -5915,7 +6027,8 @@
           {
             "name": "JUAN RAMON MORENO SANCHEZ",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-20_at_12.53.40_PM_e1ylie"
           },
           {
             "name": "Armando Muñiz Bañales",
@@ -5952,7 +6065,8 @@
           {
             "name": "Eric Peña Luna",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-20_at_12.53.40_PM_1_qsv5sv"
           },
           {
             "name": "Jonathan Michael Angel Ramirez Hernandez",
@@ -5969,12 +6083,53 @@
           {
             "name": "JOSE JESUS SAUCEDO RODRIGUEZ",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-20_at_12.53.39_PM_gn0cub"
           },
           {
             "name": "ALBERTO VILLAGOMEZ MANCERA",
             "position": "Defensa",
             "dorsal": "—"
+          },
+          {
+            "name": "MIGUEL ANGEL CALDERON MANCERA",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-07_at_11.54.18_AM_m8i8y9"
+          },
+          {
+            "name": "JESUS ALBERTO ANTONIO CASTRO OSPINO",
+            "position": "Delantero",
+            "dorsal": "—"
+          },
+          {
+            "name": "KEVIN FAVELA GOMEZ",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-29_at_2.06.30_PM_sjv2d0"
+          },
+          {
+            "name": "ANDRES GARCIA HERNANDEZ",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-07_at_12.51.12_PM_oa18ja"
+          },
+          {
+            "name": "RAUL HERNANDEZ VELAZQUEZ",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-29_at_2.07.07_PM_eueu8j"
+          },
+          {
+            "name": "ANTONIO DE JESUS RAMIREZ CARMONA",
+            "position": "Defensa",
+            "dorsal": "—"
+          },
+          {
+            "name": "FRANCISCO VAZQUEZ PAREDES",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-07_at_11.46.18_AM_utcmte"
           }
         ]
       },
@@ -6074,36 +6229,6 @@
       "cedulas_scanned": [],
       "public_player_count_scraped": 45,
       "fixture_annotations": {
-        "41": {
-          "status": "UNCONFIRMED",
-          "date_confirmed": false,
-          "previous_date": "12/12/2026 15:30",
-          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
-        },
-        "42": {
-          "status": "UNCONFIRMED",
-          "date_confirmed": false,
-          "previous_date": "12/12/2026 15:30",
-          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
-        },
-        "43": {
-          "status": "UNCONFIRMED",
-          "date_confirmed": false,
-          "previous_date": "12/12/2026 15:30",
-          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
-        },
-        "44": {
-          "status": "UNCONFIRMED",
-          "date_confirmed": false,
-          "previous_date": "12/12/2026 17:00",
-          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
-        },
-        "45": {
-          "status": "UNCONFIRMED",
-          "date_confirmed": false,
-          "previous_date": "12/12/2026 17:00",
-          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
-        },
         "amistoso-huracan-franco-tavera": {
           "status": "SUSPENDED",
           "label": "SUSPENDIDO",
@@ -6186,14 +6311,757 @@
             "---"
           ],
           "reason": "Rol J8 reemplazado por reporte semanal oficial 07–13/12"
+        },
+        {
+          "row": [
+            "5",
+            "1",
+            "PSV",
+            "-",
+            "vs",
+            "-",
+            "LA TRINIDAD",
+            "Campo 4",
+            "17/10/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "6",
+            "2",
+            "LEYENDAS FC",
+            "-",
+            "vs",
+            "-",
+            "POZOS FC",
+            "San Jose  de la Montaña",
+            "24/10/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "7",
+            "2",
+            "FRANCO-TAVERA-JR",
+            "-",
+            "vs",
+            "-",
+            "PSV",
+            "Campo 2",
+            "24/10/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "8",
+            "2",
+            "HURACAN",
+            "-",
+            "vs",
+            "-",
+            "BOAVISTA",
+            "Fraccionamiento",
+            "24/10/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "9",
+            "2",
+            "AGUILARES",
+            "-",
+            "vs",
+            "-",
+            "JUVENTUS",
+            "AGUILARES",
+            "24/10/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "10",
+            "2",
+            "CUENDA",
+            "-",
+            "vs",
+            "-",
+            "AMERICA",
+            "Cuenda",
+            "24/10/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "11",
+            "3",
+            "AMERICA",
+            "-",
+            "vs",
+            "-",
+            "BOAVISTA",
+            "Campo 3",
+            "31/10/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "12",
+            "3",
+            "POZOS FC",
+            "-",
+            "vs",
+            "-",
+            "LA TRINIDAD",
+            "Pozos",
+            "31/10/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "13",
+            "3",
+            "JUVENTUS",
+            "-",
+            "vs",
+            "-",
+            "CUENDA",
+            "Campo 2",
+            "31/10/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "14",
+            "3",
+            "PSV",
+            "-",
+            "vs",
+            "-",
+            "HURACAN",
+            "Campo 1 (Empastado)",
+            "31/10/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "15",
+            "3",
+            "LEYENDAS FC",
+            "-",
+            "vs",
+            "-",
+            "AGUILARES",
+            "San Jose  de la Montaña",
+            "31/10/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "16",
+            "4",
+            "AMERICA",
+            "-",
+            "vs",
+            "-",
+            "PSV",
+            "Campo 2",
+            "07/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "17",
+            "4",
+            "AGUILARES",
+            "-",
+            "vs",
+            "-",
+            "POZOS FC",
+            "AGUILARES",
+            "07/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "18",
+            "4",
+            "CUENDA",
+            "-",
+            "vs",
+            "-",
+            "LEYENDAS FC",
+            "Cuenda",
+            "07/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "19",
+            "4",
+            "BOAVISTA",
+            "-",
+            "vs",
+            "-",
+            "JUVENTUS",
+            "Campo 4",
+            "07/11/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "20",
+            "4",
+            "FRANCO-TAVERA-JR",
+            "-",
+            "vs",
+            "-",
+            "LA TRINIDAD",
+            "Campo 3",
+            "07/11/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "21",
+            "5",
+            "LA TRINIDAD",
+            "-",
+            "vs",
+            "-",
+            "HURACAN",
+            "La Trinidad",
+            "14/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "22",
+            "5",
+            "POZOS FC",
+            "-",
+            "vs",
+            "-",
+            "FRANCO-TAVERA-JR",
+            "Pozos",
+            "14/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "23",
+            "5",
+            "JUVENTUS",
+            "-",
+            "vs",
+            "-",
+            "PSV",
+            "Fraccionamiento",
+            "14/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "24",
+            "5",
+            "LEYENDAS FC",
+            "-",
+            "vs",
+            "-",
+            "BOAVISTA",
+            "San Jose  de la Montaña",
+            "14/11/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "25",
+            "5",
+            "AGUILARES",
+            "-",
+            "vs",
+            "-",
+            "CUENDA",
+            "AGUILARES",
+            "14/11/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "26",
+            "6",
+            "PSV",
+            "-",
+            "vs",
+            "-",
+            "LEYENDAS FC",
+            "Fraccionamiento",
+            "21/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "27",
+            "6",
+            "CUENDA",
+            "-",
+            "vs",
+            "-",
+            "POZOS FC",
+            "Cuenda",
+            "21/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "28",
+            "6",
+            "BOAVISTA",
+            "-",
+            "vs",
+            "-",
+            "AGUILARES",
+            "Campo 4",
+            "21/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "29",
+            "6",
+            "AMERICA",
+            "-",
+            "vs",
+            "-",
+            "LA TRINIDAD",
+            "Campo 1 (Empastado)",
+            "21/11/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "30",
+            "6",
+            "HURACAN",
+            "-",
+            "vs",
+            "-",
+            "FRANCO-TAVERA-JR",
+            "Campo 3",
+            "21/11/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "31",
+            "7",
+            "LA TRINIDAD",
+            "-",
+            "vs",
+            "-",
+            "JUVENTUS",
+            "La Trinidad",
+            "28/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "32",
+            "7",
+            "POZOS FC",
+            "-",
+            "vs",
+            "-",
+            "HURACAN",
+            "Pozos",
+            "28/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "33",
+            "7",
+            "FRANCO-TAVERA-JR",
+            "-",
+            "vs",
+            "-",
+            "AMERICA",
+            "Campo 4",
+            "28/11/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "34",
+            "7",
+            "AGUILARES",
+            "-",
+            "vs",
+            "-",
+            "PSV",
+            "AGUILARES",
+            "28/11/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "35",
+            "7",
+            "CUENDA",
+            "-",
+            "vs",
+            "-",
+            "BOAVISTA",
+            "Cuenda",
+            "28/11/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "41",
+            "9",
+            "AGUILARES",
+            "-",
+            "vs",
+            "-",
+            "LA TRINIDAD",
+            "AGUILARES",
+            "Fecha por confirmar",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "42",
+            "9",
+            "POZOS FC",
+            "-",
+            "vs",
+            "-",
+            "AMERICA",
+            "Pozos",
+            "Fecha por confirmar",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "43",
+            "9",
+            "HURACAN",
+            "-",
+            "vs",
+            "-",
+            "JUVENTUS",
+            "Fraccionamiento",
+            "Fecha por confirmar",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "44",
+            "9",
+            "FRANCO-TAVERA-JR",
+            "-",
+            "vs",
+            "-",
+            "LEYENDAS FC",
+            "Campo 1 (Empastado)",
+            "Fecha por confirmar",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "45",
+            "9",
+            "BOAVISTA",
+            "-",
+            "vs",
+            "-",
+            "PSV",
+            "Campo 2",
+            "Fecha por confirmar",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "46",
+            "10",
+            "AGUILARES",
+            "-",
+            "vs",
+            "-",
+            "FRANCO-TAVERA-JR",
+            "AGUILARES",
+            "19/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "47",
+            "10",
+            "PSV",
+            "-",
+            "vs",
+            "-",
+            "POZOS FC",
+            "Campo 3",
+            "19/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "48",
+            "10",
+            "LEYENDAS FC",
+            "-",
+            "vs",
+            "-",
+            "HURACAN",
+            "San Jose  de la Montaña",
+            "19/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "49",
+            "10",
+            "LA TRINIDAD",
+            "-",
+            "vs",
+            "-",
+            "CUENDA",
+            "La Trinidad",
+            "19/12/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "50",
+            "10",
+            "JUVENTUS",
+            "-",
+            "vs",
+            "-",
+            "AMERICA",
+            "Campo 2",
+            "19/12/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "51",
+            "11",
+            "BOAVISTA",
+            "-",
+            "vs",
+            "-",
+            "LA TRINIDAD",
+            "Campo 3",
+            "26/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "52",
+            "11",
+            "POZOS FC",
+            "-",
+            "vs",
+            "-",
+            "JUVENTUS",
+            "Pozos",
+            "26/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "53",
+            "11",
+            "CUENDA",
+            "-",
+            "vs",
+            "-",
+            "FRANCO-TAVERA-JR",
+            "Cuenda",
+            "26/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "54",
+            "11",
+            "HURACAN",
+            "-",
+            "vs",
+            "-",
+            "AGUILARES",
+            "Campo 2",
+            "26/12/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "55",
+            "11",
+            "AMERICA",
+            "-",
+            "vs",
+            "-",
+            "LEYENDAS FC",
+            "Campo 4",
+            "26/12/2026 17:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
         }
       ],
       "public_sync_fields": {
         "fixtures": {
           "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/reporte-semanal/",
-          "note": "Cinco partidos de Jornada 8 publicados para 12/12; marcadores y nueva fecha de J9 sin confirmar."
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=6",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "standings": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=2&temporada=6",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         }
+      },
+      "fixture_decisions": {},
+      "official_fixture_source_ids": {
+        "1": "4",
+        "2": "3",
+        "3": "1",
+        "4": "2",
+        "adminfut-2-5": "5",
+        "adminfut-2-6": "6",
+        "adminfut-2-7": "7",
+        "adminfut-2-8": "8",
+        "adminfut-2-9": "9",
+        "adminfut-2-10": "10",
+        "adminfut-2-11": "11",
+        "adminfut-2-12": "12",
+        "adminfut-2-13": "13",
+        "adminfut-2-14": "14",
+        "adminfut-2-15": "15",
+        "adminfut-2-16": "16",
+        "adminfut-2-17": "17",
+        "adminfut-2-18": "18",
+        "adminfut-2-19": "19",
+        "adminfut-2-20": "20",
+        "adminfut-2-21": "21",
+        "adminfut-2-22": "22",
+        "adminfut-2-23": "23",
+        "adminfut-2-24": "24",
+        "adminfut-2-25": "25",
+        "adminfut-2-26": "26",
+        "adminfut-2-27": "27",
+        "adminfut-2-28": "28",
+        "adminfut-2-29": "29",
+        "adminfut-2-30": "30",
+        "adminfut-2-31": "31",
+        "adminfut-2-32": "32",
+        "adminfut-2-33": "33",
+        "adminfut-2-34": "34",
+        "adminfut-2-35": "35",
+        "v35-j8-20261212-2": "36",
+        "v35-j8-20261212-3": "37",
+        "v35-j8-20261212-1": "38",
+        "v35-j8-20261212-5": "39",
+        "v35-j8-20261212-4": "40",
+        "adminfut-2-41": "41",
+        "adminfut-2-42": "42",
+        "adminfut-2-43": "43",
+        "adminfut-2-44": "44",
+        "adminfut-2-45": "45"
       }
     },
     "3": {
@@ -6841,18 +7709,6 @@
               "---"
             ],
             [
-              "3",
-              "1",
-              "GALACTICOS",
-              "-",
-              "vs",
-              "1",
-              "SAN JOSE FC",
-              "",
-              "26/07/2026 10:00",
-              "---"
-            ],
-            [
               "4",
               "1",
               "NAPOLI",
@@ -6861,6 +7717,18 @@
               "-",
               "HERRERAS FC",
               "Campo 2",
+              "26/07/2026 10:00",
+              "---"
+            ],
+            [
+              "3",
+              "1",
+              "GALACTICOS",
+              "-",
+              "vs",
+              "1",
+              "SAN JOSE FC",
+              "",
               "26/07/2026 10:00",
               "---"
             ],
@@ -6877,18 +7745,6 @@
               "---"
             ],
             [
-              "6",
-              "2",
-              "JUVENTUS",
-              "4",
-              "vs",
-              "2",
-              "NAPOLI",
-              "Fraccionamiento",
-              "09/08/2026 08:00",
-              "---"
-            ],
-            [
               "7",
               "2",
               "LOBOS CDG",
@@ -6897,6 +7753,18 @@
               "4",
               "SAN JOSE FC",
               "Cerrito de Gasca",
+              "09/08/2026 08:00",
+              "---"
+            ],
+            [
+              "6",
+              "2",
+              "JUVENTUS",
+              "4",
+              "vs",
+              "2",
+              "NAPOLI",
+              "Fraccionamiento",
               "09/08/2026 08:00",
               "---"
             ],
@@ -6937,18 +7805,6 @@
               "---"
             ],
             [
-              "11",
-              "3",
-              "HERMANOS",
-              "3",
-              "vs",
-              "3",
-              "HERRERAS FC",
-              "Campo 1 (Empastado)",
-              "30/08/2026 08:00",
-              "---"
-            ],
-            [
               "12",
               "3",
               "TERRICOLAS",
@@ -6961,6 +7817,18 @@
               "---"
             ],
             [
+              "11",
+              "3",
+              "HERMANOS",
+              "3",
+              "vs",
+              "3",
+              "HERRERAS FC",
+              "Campo 1 (Empastado)",
+              "30/08/2026 08:00",
+              "---"
+            ],
+            [
               "13",
               "3",
               "NAPOLI",
@@ -6968,7 +7836,7 @@
               "vs",
               "3",
               "SAN JOSE FC",
-              "San Jose  de la Montaña",
+              "San Jose de la Montaña",
               "30/08/2026 10:00",
               "---"
             ],
@@ -7028,7 +7896,7 @@
               "vs",
               "1",
               "TERRICOLAS",
-              "San Jose  de la Montaña",
+              "San Jose de la Montaña",
               "06/09/2026 10:00",
               "---"
             ],
@@ -7057,14 +7925,14 @@
               "---"
             ],
             [
-              "21",
+              "23",
               "5",
-              "TERRICOLAS",
+              "FRANCO FC",
               "1",
               "vs",
               "0",
-              "GALACTICOS",
-              "",
+              "HERRERAS FC",
+              "Romerillo",
               "20/09/2026 08:00",
               "---"
             ],
@@ -7081,14 +7949,14 @@
               "FCO. ARMANDO ELIZALDE REYES"
             ],
             [
-              "23",
+              "21",
               "5",
-              "FRANCO FC",
+              "TERRICOLAS",
               "1",
               "vs",
               "0",
-              "HERRERAS FC",
-              "Romerillo",
+              "GALACTICOS",
+              "",
               "20/09/2026 08:00",
               "---"
             ],
@@ -7129,18 +7997,6 @@
               "---"
             ],
             [
-              "27",
-              "6",
-              "FRANCO FC",
-              "1",
-              "vs",
-              "2",
-              "JUVENTUS",
-              "Romerillo",
-              "27/09/2026 08:00",
-              "---"
-            ],
-            [
               "28",
               "6",
               "NAPOLI",
@@ -7149,6 +8005,18 @@
               "3",
               "ABEJAS",
               "Campo 1 (Empastado)",
+              "27/09/2026 08:00",
+              "---"
+            ],
+            [
+              "27",
+              "6",
+              "FRANCO FC",
+              "1",
+              "vs",
+              "2",
+              "JUVENTUS",
+              "Romerillo",
               "27/09/2026 08:00",
               "---"
             ],
@@ -7172,7 +8040,7 @@
               "vs",
               "1",
               "SAN JOSE FC",
-              "San Jose  de la Montaña",
+              "San Jose de la Montaña",
               "27/09/2026 12:00",
               "---"
             ],
@@ -7185,7 +8053,7 @@
               "-",
               "NAPOLI",
               "Campo 3",
-              "11/10/2026 08:00",
+              "18/10/2026 08:00",
               "---"
             ],
             [
@@ -7197,19 +8065,7 @@
               "-",
               "LINCES",
               "Pozos",
-              "11/10/2026 09:00",
-              "---"
-            ],
-            [
-              "33",
-              "7",
-              "HERMANOS",
-              "-",
-              "vs",
-              "-",
-              "LOBOS CDG",
-              "Campo 3",
-              "11/10/2026 10:00",
+              "18/10/2026 09:00",
               "---"
             ],
             [
@@ -7218,10 +8074,22 @@
               "ABEJAS",
               "-",
               "vs",
-              "-",
+              "4",
               "HERRERAS FC",
               "Pozos",
-              "11/10/2026 10:00",
+              "18/10/2026 10:00",
+              "---"
+            ],
+            [
+              "33",
+              "7",
+              "HERMANOS",
+              "5",
+              "vs",
+              "2",
+              "LOBOS CDG",
+              "Campo 3",
+              "18/10/2026 10:00",
               "---"
             ],
             [
@@ -7233,19 +8101,7 @@
               "-",
               "FRANCO FC",
               "San Jose  de la Montaña",
-              "11/10/2026 12:00",
-              "---"
-            ],
-            [
-              "36",
-              "8",
-              "TERRICOLAS",
-              "-",
-              "vs",
-              "-",
-              "LINCES",
-              "Campo 3",
-              "18/10/2026 08:00",
+              "18/10/2026 12:00",
               "---"
             ],
             [
@@ -7254,22 +8110,22 @@
               "GALACTICOS",
               "-",
               "vs",
-              "-",
+              "1",
               "FRANCO FC",
               "Pozos",
-              "18/10/2026 08:00",
+              "25/10/2026 08:00",
               "---"
             ],
             [
-              "38",
+              "adminfut-3-37",
               "8",
-              "HERMANOS",
+              "LOBOS CDG",
               "-",
               "vs",
-              "-",
-              "LOBOS CDG",
-              "Campo 3",
-              "18/10/2026 10:00",
+              "1",
+              "LINCES",
+              "",
+              "25/10/2026 08:00",
               "---"
             ],
             [
@@ -7281,19 +8137,31 @@
               "3",
               "HERRERAS FC",
               "Campo 1 (Empastado)",
-              "18/10/2026 10:00",
+              "25/10/2026 08:00",
               "---"
             ],
             [
-              "40",
+              "adminfut-3-39",
               "8",
-              "NAPOLI",
-              "-",
+              "TERRICOLAS",
+              "1",
               "vs",
-              "-",
+              "1",
               "ABEJAS",
               "Campo 3",
-              "18/10/2026 12:00",
+              "25/10/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-3-40",
+              "8",
+              "HERMANOS",
+              "2",
+              "vs",
+              "-",
+              "NAPOLI",
+              "Campo 1 (Empastado)",
+              "25/10/2026 10:00",
               "---"
             ],
             [
@@ -7302,22 +8170,10 @@
               "LOBOS CDG",
               "-",
               "vs",
-              "-",
+              "1",
               "FRANCO FC",
               "Cerrito de Gasca",
-              "25/10/2026 08:00",
-              "---"
-            ],
-            [
-              "42",
-              "9",
-              "HERMANOS",
-              "-",
-              "vs",
-              "-",
-              "TERRICOLAS",
-              "Campo 4",
-              "25/10/2026 08:00",
+              "01/11/2026 07:00",
               "---"
             ],
             [
@@ -7326,154 +8182,166 @@
               "ABEJAS",
               "-",
               "vs",
-              "-",
+              "3",
               "JUVENTUS",
-              "Pozos",
-              "25/10/2026 10:00",
-              "---"
-            ],
-            [
-              "44",
-              "9",
-              "SAN JOSE FC",
-              "-",
-              "vs",
-              "-",
-              "HERRERAS FC",
-              "San Jose  de la Montaña",
-              "25/10/2026 10:00",
+              "Campo 3",
+              "01/11/2026 08:00",
               "---"
             ],
             [
               "45",
               "9",
               "NAPOLI",
-              "-",
+              "1",
               "vs",
-              "-",
+              "5",
               "LINCES",
-              "Campo 4",
-              "25/10/2026 12:00",
-              "---"
-            ],
-            [
-              "46",
-              "10",
-              "ABEJAS",
-              "-",
-              "vs",
-              "-",
-              "SAN JOSE FC",
-              "Campo 4",
+              "Campo 1 (Empastado)",
               "01/11/2026 08:00",
               "---"
             ],
             [
-              "47",
-              "10",
-              "GALACTICOS",
-              "-",
-              "vs",
-              "-",
-              "LINCES",
-              "Pozos",
-              "01/11/2026 08:00",
-              "---"
-            ],
-            [
-              "48",
-              "10",
+              "42",
+              "9",
               "HERMANOS",
-              "-",
+              "6",
               "vs",
-              "-",
-              "NAPOLI",
-              "Fraccionamiento",
-              "01/11/2026 10:00",
-              "---"
-            ],
-            [
-              "49",
-              "10",
-              "FRANCO FC",
-              "-",
-              "vs",
-              "-",
-              "JUVENTUS",
-              "Tavera",
-              "01/11/2026 10:00",
-              "---"
-            ],
-            [
-              "50",
-              "10",
-              "LOBOS CDG",
-              "-",
-              "vs",
-              "-",
+              "3",
               "TERRICOLAS",
-              "Cerrito de Gasca",
+              "Campo 4",
+              "01/11/2026 10:00",
+              "---"
+            ],
+            [
+              "44",
+              "9",
+              "SAN JOSE FC",
+              "5",
+              "vs",
+              "1",
+              "HERRERAS FC",
+              "San Jose de la Montaña",
               "01/11/2026 12:00",
               "---"
             ],
             [
-              "51",
-              "11",
-              "NAPOLI",
-              "-",
+              "adminfut-3-46",
+              "10",
+              "FRANCO FC",
+              "1",
               "vs",
-              "-",
-              "TERRICOLAS",
-              "Campo 1 (Empastado)",
+              "4",
+              "NAPOLI",
+              "Romerillo",
               "08/11/2026 08:00",
               "---"
             ],
             [
-              "52",
+              "adminfut-3-47",
+              "10",
+              "GALACTICOS",
+              "-",
+              "vs",
+              "1",
+              "HERRERAS FC",
+              "",
+              "08/11/2026 08:00",
+              "---"
+            ],
+            [
+              "adminfut-3-48",
+              "10",
+              "HERMANOS",
+              "1",
+              "vs",
+              "1",
+              "ABEJAS",
+              "Campo 1 (Empastado)",
+              "08/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-3-49",
+              "10",
+              "LINCES",
+              "8",
+              "vs",
+              "1",
+              "TERRICOLAS",
+              "Campo 3",
+              "08/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-3-50",
+              "10",
+              "SAN JOSE FC",
+              "1",
+              "vs",
+              "-",
+              "JUVENTUS",
+              "",
+              "08/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-3-51",
               "11",
               "FRANCO FC",
-              "-",
+              "3",
               "vs",
-              "-",
-              "SAN JOSE FC",
-              "Tavera",
-              "08/11/2026 08:00",
+              "2",
+              "TERRICOLAS",
+              "Romerillo",
+              "15/11/2026 08:00",
               "---"
             ],
             [
-              "53",
+              "adminfut-3-52",
+              "11",
+              "HERMANOS",
+              "3",
+              "vs",
+              "1",
+              "LINCES",
+              "",
+              "15/11/2026 08:00",
+              "---"
+            ],
+            [
+              "adminfut-3-53",
               "11",
               "GALACTICOS",
               "-",
               "vs",
-              "-",
-              "HERMANOS",
-              "Pozos",
-              "08/11/2026 10:00",
+              "1",
+              "JUVENTUS",
+              "",
+              "15/11/2026 10:00",
               "---"
             ],
             [
-              "54",
+              "adminfut-3-54",
               "11",
               "LOBOS CDG",
               "-",
               "vs",
-              "-",
-              "LINCES",
-              "Cerrito de Gasca",
-              "08/11/2026 10:00",
+              "1",
+              "HERRERAS FC",
+              "",
+              "15/11/2026 10:00",
               "---"
             ],
             [
-              "55",
+              "adminfut-3-55",
               "11",
               "ABEJAS",
-              "-",
+              "1",
               "vs",
               "-",
-              "HERRERAS FC",
-              "Pozos",
-              "08/11/2026 12:00",
+              "SAN JOSE FC",
+              "",
+              "15/11/2026 10:00",
               "---"
             ],
             [
@@ -7504,9 +8372,9 @@
               "copa-2026-primera-final",
               "Final",
               "SAN JOSE FC",
-              "-",
+              "3",
               "vs",
-              "-",
+              "6",
               "LINCES",
               "Campo 1 (Empastado)",
               "06/12/2026 10:00",
@@ -9408,7 +10276,8 @@
           {
             "name": "Eric Peña Luna",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-20_at_12.53.40_PM_1_qsv5sv"
           },
           {
             "name": "MARCO FERNANDO RIVERA RAMIREZ",
@@ -10167,7 +11036,8 @@
           {
             "name": "JAVIER GONZALEZ LOPEZ",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/Javi_zo0jo0"
           },
           {
             "name": "MOISES GONZALEZ MADO",
@@ -10778,7 +11648,8 @@
           {
             "name": "Hector Manuel Ramirez Tovar",
             "position": "Delantero",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-22_at_2.36.52_PM_m7kv5q"
           },
           {
             "name": "Jose Rosas Cardenas",
@@ -11460,7 +12331,7 @@
         "standings": {
           "retrieved_on": "2026-12-14",
           "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=3&temporada=3",
-          "note": "Tabla completa leída directamente de AdminFut por GitHub Actions 49247286282, sin recalcular puntos."
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         },
         "counts": {
           "retrieved_on": "2026-12-14",
@@ -11499,8 +12370,8 @@
         },
         "fixtures": {
           "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=3",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         }
       },
       "knockout_scorers": [
@@ -11582,7 +12453,275 @@
             ]
           ]
         }
-      ]
+      ],
+      "superseded_schedule": [
+        {
+          "row": [
+            "36",
+            "8",
+            "TERRICOLAS",
+            "-",
+            "vs",
+            "-",
+            "LINCES",
+            "Campo 3",
+            "18/10/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "38",
+            "8",
+            "HERMANOS",
+            "-",
+            "vs",
+            "-",
+            "LOBOS CDG",
+            "Campo 3",
+            "18/10/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "40",
+            "8",
+            "NAPOLI",
+            "-",
+            "vs",
+            "-",
+            "ABEJAS",
+            "Campo 3",
+            "18/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "46",
+            "10",
+            "ABEJAS",
+            "-",
+            "vs",
+            "-",
+            "SAN JOSE FC",
+            "Campo 4",
+            "01/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "47",
+            "10",
+            "GALACTICOS",
+            "-",
+            "vs",
+            "-",
+            "LINCES",
+            "Pozos",
+            "01/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "48",
+            "10",
+            "HERMANOS",
+            "-",
+            "vs",
+            "-",
+            "NAPOLI",
+            "Fraccionamiento",
+            "01/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "49",
+            "10",
+            "FRANCO FC",
+            "-",
+            "vs",
+            "-",
+            "JUVENTUS",
+            "Tavera",
+            "01/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "50",
+            "10",
+            "LOBOS CDG",
+            "-",
+            "vs",
+            "-",
+            "TERRICOLAS",
+            "Cerrito de Gasca",
+            "01/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "51",
+            "11",
+            "NAPOLI",
+            "-",
+            "vs",
+            "-",
+            "TERRICOLAS",
+            "Campo 1 (Empastado)",
+            "08/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "52",
+            "11",
+            "FRANCO FC",
+            "-",
+            "vs",
+            "-",
+            "SAN JOSE FC",
+            "Tavera",
+            "08/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "53",
+            "11",
+            "GALACTICOS",
+            "-",
+            "vs",
+            "-",
+            "HERMANOS",
+            "Pozos",
+            "08/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "54",
+            "11",
+            "LOBOS CDG",
+            "-",
+            "vs",
+            "-",
+            "LINCES",
+            "Cerrito de Gasca",
+            "08/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "55",
+            "11",
+            "ABEJAS",
+            "-",
+            "vs",
+            "-",
+            "HERRERAS FC",
+            "Pozos",
+            "08/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        }
+      ],
+      "fixture_annotations": {},
+      "official_fixture_source_ids": {
+        "1": "1",
+        "2": "2",
+        "3": "4",
+        "4": "3",
+        "5": "5",
+        "6": "7",
+        "7": "6",
+        "8": "8",
+        "9": "9",
+        "10": "10",
+        "11": "12",
+        "12": "11",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "23",
+        "22": "22",
+        "23": "21",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "28",
+        "28": "27",
+        "29": "29",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "34",
+        "34": "33",
+        "35": "35",
+        "37": "36",
+        "39": "38",
+        "41": "41",
+        "42": "44",
+        "43": "42",
+        "44": "45",
+        "45": "43",
+        "619": "56",
+        "620": "57",
+        "adminfut-3-37": "37",
+        "adminfut-3-39": "39",
+        "adminfut-3-40": "40",
+        "adminfut-3-46": "46",
+        "adminfut-3-47": "47",
+        "adminfut-3-48": "48",
+        "adminfut-3-49": "49",
+        "adminfut-3-50": "50",
+        "adminfut-3-51": "51",
+        "adminfut-3-52": "52",
+        "adminfut-3-53": "53",
+        "adminfut-3-54": "54",
+        "adminfut-3-55": "55",
+        "copa-2026-primera-final": "58"
+      },
+      "champion": {
+        "team": "LINCES",
+        "runner_up": "SAN JOSE FC",
+        "fixture_id": "copa-2026-primera-final",
+        "score": [
+          3,
+          6
+        ],
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=3"
+      }
     },
     "4": {
       "id": 4,
@@ -12505,18 +13644,6 @@
           ],
           "rows": [
             [
-              "1",
-              "1",
-              "DEP. ZAPATA",
-              "1",
-              "vs",
-              "1",
-              "SAN JULIAN",
-              "Campo 1 (Empastado)",
-              "26/07/2026 08:00",
-              "---"
-            ],
-            [
               "2",
               "1",
               "DEP. NOPALERO",
@@ -12524,6 +13651,18 @@
               "vs",
               "3",
               "TAPATIO",
+              "Campo 1 (Empastado)",
+              "26/07/2026 08:00",
+              "---"
+            ],
+            [
+              "1",
+              "1",
+              "DEP. ZAPATA",
+              "1",
+              "vs",
+              "1",
+              "SAN JULIAN",
               "Campo 1 (Empastado)",
               "26/07/2026 08:00",
               "---"
@@ -12541,15 +13680,15 @@
               "---"
             ],
             [
-              "4",
+              "6",
               "1",
-              "SAN ANTONIO FC",
-              "2",
+              "DEP. LA LUZ",
+              "-",
               "vs",
-              "12",
-              "TAVERA FC",
-              "Campo 1 (Empastado)",
-              "10/10/2026 12:00",
+              "1",
+              "PACHANGAS FC",
+              "",
+              "26/07/2026 12:00",
               "---"
             ],
             [
@@ -12565,27 +13704,15 @@
               "---"
             ],
             [
-              "6",
+              "4",
               "1",
-              "DEP. LA LUZ",
-              "-",
-              "vs",
-              "1",
-              "PACHANGAS FC",
-              "",
-              "26/07/2026 12:00",
-              "---"
-            ],
-            [
-              "7",
-              "2",
-              "TAPATIO",
-              "1",
-              "vs",
-              "10",
               "SAN ANTONIO FC",
-              "Campo 3",
-              "09/08/2026 08:00",
+              "2",
+              "vs",
+              "12",
+              "TAVERA FC",
+              "Campo 1 (Empastado)",
+              "10/10/2026 12:00",
               "---"
             ],
             [
@@ -12597,6 +13724,18 @@
               "5",
               "CELTICOS",
               "Campo 2",
+              "09/08/2026 08:00",
+              "---"
+            ],
+            [
+              "7",
+              "2",
+              "TAPATIO",
+              "1",
+              "vs",
+              "10",
+              "SAN ANTONIO FC",
+              "Campo 3",
               "09/08/2026 08:00",
               "---"
             ],
@@ -12788,7 +13927,7 @@
               "vs",
               "-",
               "SAN ANTONIO FC",
-              "San Jose  de la Montaña",
+              "San Jose de la Montaña",
               "06/09/2026 12:00",
               "---"
             ],
@@ -12860,21 +13999,9 @@
               "vs",
               "-",
               "BARZA",
-              "San Jose  de la Montaña",
+              "San Jose de la Montaña",
               "20/09/2026 12:00",
               "JORGE HUICHAPAN LOPEZ"
-            ],
-            [
-              "31",
-              "6",
-              "SAN JULIAN",
-              "1",
-              "vs",
-              "1",
-              "SAN JUAN FC",
-              "San Juan de la Cruz",
-              "27/09/2026 08:00",
-              "---"
             ],
             [
               "32",
@@ -12889,6 +14016,18 @@
               "---"
             ],
             [
+              "31",
+              "6",
+              "SAN JULIAN",
+              "1",
+              "vs",
+              "1",
+              "SAN JUAN FC",
+              "San Juan de la Cruz",
+              "27/09/2026 08:00",
+              "---"
+            ],
+            [
               "33",
               "6",
               "DEP. LA LUZ",
@@ -12896,20 +14035,8 @@
               "vs",
               "5",
               "SAN JOSE JRS",
-              "San Jose  de la Montaña",
+              "San Jose de la Montaña",
               "27/09/2026 10:00",
-              "---"
-            ],
-            [
-              "34",
-              "6",
-              "DEP. ZAPATA",
-              "2",
-              "vs",
-              "5",
-              "SAN ANTONIO FC",
-              "Campo 1 (Empastado)",
-              "27/09/2026 12:00",
               "---"
             ],
             [
@@ -12921,6 +14048,18 @@
               "1",
               "BARZA",
               "Campo 3",
+              "27/09/2026 12:00",
+              "---"
+            ],
+            [
+              "34",
+              "6",
+              "DEP. ZAPATA",
+              "2",
+              "vs",
+              "5",
+              "SAN ANTONIO FC",
+              "Campo 1 (Empastado)",
               "27/09/2026 12:00",
               "---"
             ],
@@ -12940,60 +14079,48 @@
               "37",
               "7",
               "PACHANGAS FC",
-              "-",
+              "1",
               "vs",
               "-",
               "TAPATIO",
               "Campo 2",
-              "11/10/2026 08:00",
+              "18/10/2026 07:00",
               "---"
             ],
             [
               "38",
               "7",
               "SAN JOSE JRS",
-              "-",
+              "2",
               "vs",
-              "-",
+              "1",
               "SAN JUAN FC",
-              "San Jose  de la Montaña",
-              "11/10/2026 10:00",
-              "---"
-            ],
-            [
-              "39",
-              "7",
-              "TAVERA FC",
-              "-",
-              "vs",
-              "-",
-              "SAN JULIAN",
-              "San Julian",
-              "11/10/2026 10:00",
+              "San Jose de la Montaña",
+              "18/10/2026 10:00",
               "---"
             ],
             [
               "40",
               "7",
               "DEP. NOPALERO",
-              "-",
+              "4",
               "vs",
-              "-",
+              "1",
               "SAN ANTONIO FC",
               "Campo 2",
-              "11/10/2026 10:00",
+              "18/10/2026 10:00",
               "---"
             ],
             [
-              "41",
+              "39",
               "7",
-              "CELTICOS",
-              "-",
+              "TAVERA FC",
+              "1",
               "vs",
-              "-",
-              "DEP. LA LUZ",
-              "Campo 1 (Empastado)",
-              "11/10/2026 12:00",
+              "1",
+              "SAN JULIAN",
+              "San Julian",
+              "18/10/2026 10:00",
               "---"
             ],
             [
@@ -13002,298 +14129,346 @@
               "BARZA",
               "-",
               "vs",
-              "-",
+              "4",
               "DEP. ZAPATA",
               "Campo 2",
-              "11/10/2026 12:00",
+              "18/10/2026 12:00",
               "---"
             ],
             [
-              "43",
-              "8",
-              "DEP. LA LUZ",
-              "-",
-              "vs",
-              "-",
-              "SAN ANTONIO FC",
-              "Campo 2",
-              "18/10/2026 08:00",
-              "---"
-            ],
-            [
-              "44",
-              "8",
-              "SAN JULIAN",
-              "-",
-              "vs",
-              "-",
-              "TAVERA FC",
-              "San Julian",
-              "18/10/2026 08:00",
-              "---"
-            ],
-            [
-              "45",
-              "8",
-              "BARZA",
-              "-",
-              "vs",
-              "-",
-              "DEP. ZAPATA",
-              "Campo 2",
-              "18/10/2026 10:00",
-              "---"
-            ],
-            [
-              "46",
-              "8",
-              "DEP. NOPALERO",
-              "-",
-              "vs",
-              "-",
-              "SAN JUAN FC",
-              "Campo 4",
-              "18/10/2026 10:00",
-              "---"
-            ],
-            [
-              "47",
-              "8",
+              "41",
+              "7",
               "CELTICOS",
-              "-",
+              "7",
               "vs",
-              "-",
-              "TAPATIO",
+              "3",
+              "DEP. LA LUZ",
               "Campo 1 (Empastado)",
               "18/10/2026 12:00",
               "---"
             ],
             [
-              "48",
+              "adminfut-4-43",
               "8",
-              "SAN JOSE JRS",
-              "-",
+              "SAN ANTONIO FC",
+              "4",
               "vs",
-              "-",
+              "2",
               "PACHANGAS FC",
-              "San Jose  de la Montaña",
-              "18/10/2026 12:00",
+              "Campo 3",
+              "25/10/2026 08:00",
               "---"
             ],
             [
-              "49",
-              "9",
-              "CELTICOS",
-              "-",
+              "adminfut-4-44",
+              "8",
+              "SAN JULIAN",
+              "1",
               "vs",
               "-",
+              "TAPATIO",
+              "",
+              "25/10/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-4-45",
+              "8",
+              "CELTICOS",
+              "3",
+              "vs",
+              "1",
               "SAN JUAN FC",
               "Fraccionamiento",
-              "25/10/2026 08:00",
+              "25/10/2026 10:00",
               "---"
             ],
             [
-              "50",
+              "adminfut-4-46",
+              "8",
+              "DEP. LA LUZ",
+              "1",
+              "vs",
+              "2",
+              "DEP. ZAPATA",
+              "Campo 2",
+              "25/10/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-47",
+              "8",
+              "BARZA",
+              "2",
+              "vs",
+              "6",
+              "DEP. NOPALERO",
+              "Campo 1 (Empastado)",
+              "25/10/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-48",
+              "8",
+              "SAN JOSE JRS",
+              "1",
+              "vs",
+              "3",
+              "TAVERA FC",
+              "Tavera",
+              "25/10/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-49",
+              "9",
+              "CELTICOS",
+              "-",
+              "vs",
+              "3",
+              "TAVERA FC",
+              "Campo 3",
+              "01/11/2026 06:00",
+              "---"
+            ],
+            [
+              "adminfut-4-50",
+              "9",
+              "SAN JULIAN",
+              "5",
+              "vs",
+              "4",
+              "PACHANGAS FC",
+              "Fraccionamiento",
+              "01/11/2026 08:00",
+              "---"
+            ],
+            [
+              "adminfut-4-51",
+              "9",
+              "SAN JUAN FC",
+              "-",
+              "vs",
+              "3",
+              "DEP. ZAPATA",
+              "Fraccionamiento",
+              "01/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-4-52",
+              "9",
+              "SAN JOSE JRS",
+              "1",
+              "vs",
+              "-",
+              "TAPATIO",
+              "",
+              "01/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-4-53",
               "9",
               "BARZA",
               "-",
               "vs",
-              "-",
-              "DEP. LA LUZ",
-              "Campo 1 (Empastado)",
-              "25/10/2026 08:00",
-              "---"
-            ],
-            [
-              "51",
-              "9",
-              "TAVERA FC",
-              "-",
-              "vs",
-              "-",
-              "DEP. ZAPATA",
-              "Tavera",
-              "25/10/2026 10:00",
-              "---"
-            ],
-            [
-              "52",
-              "9",
-              "SAN JULIAN",
-              "-",
-              "vs",
-              "-",
-              "SAN JOSE JRS",
-              "San Julian",
-              "25/10/2026 10:00",
-              "---"
-            ],
-            [
-              "53",
-              "9",
-              "DEP. NOPALERO",
-              "-",
-              "vs",
-              "-",
+              "4",
               "SAN ANTONIO FC",
-              "Campo 1 (Empastado)",
-              "25/10/2026 12:00",
-              "---"
-            ],
-            [
-              "54",
-              "9",
-              "PACHANGAS FC",
-              "-",
-              "vs",
-              "-",
-              "TAPATIO",
               "Campo 3",
-              "25/10/2026 12:00",
+              "01/11/2026 12:00",
               "---"
             ],
             [
-              "55",
-              "10",
-              "TAVERA FC",
-              "-",
-              "vs",
-              "-",
+              "adminfut-4-54",
+              "9",
               "DEP. NOPALERO",
-              "Tavera",
-              "01/11/2026 08:00",
-              "---"
-            ],
-            [
-              "56",
-              "10",
-              "CELTICOS",
-              "-",
+              "4",
               "vs",
-              "-",
-              "SAN JULIAN",
+              "5",
+              "DEP. LA LUZ",
               "Campo 2",
-              "01/11/2026 08:00",
-              "---"
-            ],
-            [
-              "57",
-              "10",
-              "SAN JUAN FC",
-              "-",
-              "vs",
-              "-",
-              "SAN ANTONIO FC",
-              "San Juan de la Cruz",
-              "01/11/2026 10:00",
+              "01/11/2026 12:00",
               "---"
             ],
             [
               "58",
               "10",
               "BARZA",
-              "-",
+              "1",
               "vs",
               "-",
               "PACHANGAS FC",
               "Campo 2",
-              "01/11/2026 10:00",
+              "08/11/2026 08:00",
               "---"
             ],
             [
-              "59",
+              "adminfut-4-56",
               "10",
-              "DEP. ZAPATA",
-              "-",
+              "SAN ANTONIO FC",
+              "3",
               "vs",
-              "-",
+              "1",
               "DEP. LA LUZ",
               "Fraccionamiento",
-              "01/11/2026 12:00",
+              "08/11/2026 08:00",
               "---"
             ],
             [
-              "60",
+              "adminfut-4-57",
               "10",
-              "TAPATIO",
-              "-",
-              "vs",
-              "-",
-              "SAN JOSE JRS",
-              "Campo 2",
-              "01/11/2026 12:00",
-              "---"
-            ],
-            [
-              "61",
-              "11",
-              "TAPATIO",
-              "-",
-              "vs",
-              "-",
-              "SAN JULIAN",
-              "Fraccionamiento",
-              "08/11/2026 08:00",
-              "---"
-            ],
-            [
-              "62",
-              "11",
-              "SAN ANTONIO FC",
-              "-",
-              "vs",
-              "-",
-              "BARZA",
-              "Romerillo",
-              "08/11/2026 08:00",
-              "---"
-            ],
-            [
-              "63",
-              "11",
-              "PACHANGAS FC",
-              "-",
+              "SAN JUAN FC",
+              "1",
               "vs",
               "-",
               "DEP. NOPALERO",
-              "Campo 2",
+              "",
               "08/11/2026 10:00",
               "---"
             ],
             [
-              "64",
-              "11",
-              "DEP. LA LUZ",
-              "-",
+              "adminfut-4-58",
+              "10",
+              "CELTICOS",
+              "1",
               "vs",
               "-",
+              "TAPATIO",
+              "",
+              "08/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-59",
+              "10",
+              "TAVERA FC",
+              "4",
+              "vs",
+              "1",
+              "DEP. ZAPATA",
+              "Tavera",
+              "08/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-60",
+              "10",
+              "SAN JULIAN",
+              "2",
+              "vs",
+              "2",
+              "SAN JOSE JRS",
+              "San Jose de la Montaña",
+              "08/11/2026 14:00",
+              "---"
+            ],
+            [
+              "adminfut-4-61",
+              "11",
+              "PACHANGAS FC",
+              "-",
+              "vs",
+              "5",
               "SAN JOSE JRS",
               "Campo 3",
-              "08/11/2026 10:00",
+              "15/11/2026 08:00",
               "---"
             ],
             [
-              "65",
+              "adminfut-4-62",
+              "11",
+              "DEP. LA LUZ",
+              "1",
+              "vs",
+              "2",
+              "BARZA",
+              "Fraccionamiento",
+              "15/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-4-63",
               "11",
               "CELTICOS",
-              "-",
+              "1",
               "vs",
               "-",
-              "TAVERA FC",
-              "Campo 3",
-              "08/11/2026 12:00",
+              "SAN JULIAN",
+              "San Julian",
+              "15/11/2026 10:00",
               "---"
             ],
             [
-              "66",
+              "adminfut-4-64",
               "11",
-              "DEP. ZAPATA",
+              "TAPATIO",
               "-",
               "vs",
-              "-",
+              "1",
+              "DEP. ZAPATA",
+              "",
+              "15/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-65",
+              "11",
+              "SAN ANTONIO FC",
+              "4",
+              "vs",
+              "3",
               "SAN JUAN FC",
+              "Campo 2",
+              "15/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-66",
+              "11",
+              "DEP. NOPALERO",
+              "-",
+              "vs",
+              "1",
+              "TAVERA FC",
+              "",
+              "15/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-67",
+              "Semifinales",
+              "TAVERA FC",
+              "2",
+              "vs",
+              "1",
+              "SAN JULIAN",
               "Campo 1 (Empastado)",
-              "08/11/2026 12:00",
+              "22/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-4-68",
+              "Semifinales",
+              "CELTICOS",
+              "2",
+              "vs",
+              "3",
+              "SAN JOSE JRS",
+              "Campo 1 (Empastado)",
+              "22/11/2026 14:00",
+              "---"
+            ],
+            [
+              "adminfut-4-69",
+              "Final",
+              "SAN JOSE JRS",
+              "2",
+              "vs",
+              "4",
+              "TAVERA FC",
+              "Campo 1 (Empastado)",
+              "06/12/2026 12:00",
               "---"
             ]
           ]
@@ -15530,7 +16705,8 @@
           {
             "name": "Jonathan David Calderon Lopez",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-29_at_2.14.04_PM_weqclm"
           },
           {
             "name": "Juan Carlos Calderon Lopez",
@@ -17758,8 +18934,443 @@
         "standings": {
           "retrieved_on": "2026-12-14",
           "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=4&temporada=5",
-          "note": "Tabla completa leída directamente de AdminFut por GitHub Actions 49247286282, sin recalcular puntos."
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         }
+      },
+      "superseded_schedule": [
+        {
+          "row": [
+            "43",
+            "8",
+            "DEP. LA LUZ",
+            "-",
+            "vs",
+            "-",
+            "SAN ANTONIO FC",
+            "Campo 2",
+            "18/10/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "44",
+            "8",
+            "SAN JULIAN",
+            "-",
+            "vs",
+            "-",
+            "TAVERA FC",
+            "San Julian",
+            "18/10/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "45",
+            "8",
+            "BARZA",
+            "-",
+            "vs",
+            "-",
+            "DEP. ZAPATA",
+            "Campo 2",
+            "18/10/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "46",
+            "8",
+            "DEP. NOPALERO",
+            "-",
+            "vs",
+            "-",
+            "SAN JUAN FC",
+            "Campo 4",
+            "18/10/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "47",
+            "8",
+            "CELTICOS",
+            "-",
+            "vs",
+            "-",
+            "TAPATIO",
+            "Campo 1 (Empastado)",
+            "18/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "48",
+            "8",
+            "SAN JOSE JRS",
+            "-",
+            "vs",
+            "-",
+            "PACHANGAS FC",
+            "San Jose  de la Montaña",
+            "18/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "49",
+            "9",
+            "CELTICOS",
+            "-",
+            "vs",
+            "-",
+            "SAN JUAN FC",
+            "Fraccionamiento",
+            "25/10/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "50",
+            "9",
+            "BARZA",
+            "-",
+            "vs",
+            "-",
+            "DEP. LA LUZ",
+            "Campo 1 (Empastado)",
+            "25/10/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "51",
+            "9",
+            "TAVERA FC",
+            "-",
+            "vs",
+            "-",
+            "DEP. ZAPATA",
+            "Tavera",
+            "25/10/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "52",
+            "9",
+            "SAN JULIAN",
+            "-",
+            "vs",
+            "-",
+            "SAN JOSE JRS",
+            "San Julian",
+            "25/10/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "53",
+            "9",
+            "DEP. NOPALERO",
+            "-",
+            "vs",
+            "-",
+            "SAN ANTONIO FC",
+            "Campo 1 (Empastado)",
+            "25/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "54",
+            "9",
+            "PACHANGAS FC",
+            "-",
+            "vs",
+            "-",
+            "TAPATIO",
+            "Campo 3",
+            "25/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "55",
+            "10",
+            "TAVERA FC",
+            "-",
+            "vs",
+            "-",
+            "DEP. NOPALERO",
+            "Tavera",
+            "01/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "56",
+            "10",
+            "CELTICOS",
+            "-",
+            "vs",
+            "-",
+            "SAN JULIAN",
+            "Campo 2",
+            "01/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "57",
+            "10",
+            "SAN JUAN FC",
+            "-",
+            "vs",
+            "-",
+            "SAN ANTONIO FC",
+            "San Juan de la Cruz",
+            "01/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "59",
+            "10",
+            "DEP. ZAPATA",
+            "-",
+            "vs",
+            "-",
+            "DEP. LA LUZ",
+            "Fraccionamiento",
+            "01/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "60",
+            "10",
+            "TAPATIO",
+            "-",
+            "vs",
+            "-",
+            "SAN JOSE JRS",
+            "Campo 2",
+            "01/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "61",
+            "11",
+            "TAPATIO",
+            "-",
+            "vs",
+            "-",
+            "SAN JULIAN",
+            "Fraccionamiento",
+            "08/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "62",
+            "11",
+            "SAN ANTONIO FC",
+            "-",
+            "vs",
+            "-",
+            "BARZA",
+            "Romerillo",
+            "08/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "63",
+            "11",
+            "PACHANGAS FC",
+            "-",
+            "vs",
+            "-",
+            "DEP. NOPALERO",
+            "Campo 2",
+            "08/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "64",
+            "11",
+            "DEP. LA LUZ",
+            "-",
+            "vs",
+            "-",
+            "SAN JOSE JRS",
+            "Campo 3",
+            "08/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "65",
+            "11",
+            "CELTICOS",
+            "-",
+            "vs",
+            "-",
+            "TAVERA FC",
+            "Campo 3",
+            "08/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "66",
+            "11",
+            "DEP. ZAPATA",
+            "-",
+            "vs",
+            "-",
+            "SAN JUAN FC",
+            "Campo 1 (Empastado)",
+            "08/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        }
+      ],
+      "fixture_decisions": {},
+      "fixture_annotations": {},
+      "official_fixture_source_ids": {
+        "1": "2",
+        "2": "1",
+        "3": "3",
+        "4": "6",
+        "5": "5",
+        "6": "4",
+        "7": "8",
+        "8": "7",
+        "9": "9",
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "20": "20",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24",
+        "25": "25",
+        "26": "26",
+        "27": "27",
+        "28": "28",
+        "29": "29",
+        "30": "30",
+        "31": "32",
+        "32": "31",
+        "33": "33",
+        "34": "35",
+        "35": "34",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "40",
+        "40": "39",
+        "41": "42",
+        "42": "41",
+        "58": "55",
+        "adminfut-4-43": "43",
+        "adminfut-4-44": "44",
+        "adminfut-4-45": "45",
+        "adminfut-4-46": "46",
+        "adminfut-4-47": "47",
+        "adminfut-4-48": "48",
+        "adminfut-4-49": "49",
+        "adminfut-4-50": "50",
+        "adminfut-4-51": "51",
+        "adminfut-4-52": "52",
+        "adminfut-4-53": "53",
+        "adminfut-4-54": "54",
+        "adminfut-4-56": "56",
+        "adminfut-4-57": "57",
+        "adminfut-4-58": "58",
+        "adminfut-4-59": "59",
+        "adminfut-4-60": "60",
+        "adminfut-4-61": "61",
+        "adminfut-4-62": "62",
+        "adminfut-4-63": "63",
+        "adminfut-4-64": "64",
+        "adminfut-4-65": "65",
+        "adminfut-4-66": "66",
+        "adminfut-4-67": "67",
+        "adminfut-4-68": "68",
+        "adminfut-4-69": "69"
+      },
+      "champion": {
+        "team": "TAVERA FC",
+        "runner_up": "SAN JOSE JRS",
+        "fixture_id": "adminfut-4-69",
+        "score": [
+          2,
+          4
+        ],
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5"
       }
     },
     "5": {
@@ -18828,18 +20439,6 @@
           ],
           "rows": [
             [
-              "1",
-              "1",
-              "ALDAMA FC",
-              "-",
-              "vs",
-              "-",
-              "ATL. GALEANA",
-              "Campo 1 (Empastado)",
-              "10/10/2026 08:00",
-              "---"
-            ],
-            [
               "2",
               "1",
               "POPULARES",
@@ -18876,18 +20475,6 @@
               "---"
             ],
             [
-              "5",
-              "1",
-              "OSASUNA",
-              "-",
-              "vs",
-              "-",
-              "DEP. MARAVILLAS",
-              "Campo 1 (Empastado)",
-              "10/10/2026 10:00",
-              "---"
-            ],
-            [
               "6",
               "1",
               "LA HUERTA",
@@ -18900,15 +20487,27 @@
               "---"
             ],
             [
-              "7",
-              "2",
-              "LA CUADRILLA",
-              "3",
-              "vs",
               "1",
-              "POPULARES",
+              "1",
+              "ALDAMA FC",
+              "5",
+              "vs",
+              "-",
+              "ATL. GALEANA",
               "Campo 1 (Empastado)",
-              "09/08/2026 08:00",
+              "10/10/2026 08:00",
+              "---"
+            ],
+            [
+              "5",
+              "1",
+              "OSASUNA",
+              "-",
+              "vs",
+              "2",
+              "DEP. MARAVILLAS",
+              "Campo 1 (Empastado)",
+              "10/10/2026 10:00",
               "---"
             ],
             [
@@ -18920,6 +20519,18 @@
               "1",
               "SAN ANTONIO JRS",
               "Campo 3",
+              "09/08/2026 08:00",
+              "---"
+            ],
+            [
+              "7",
+              "2",
+              "LA CUADRILLA",
+              "3",
+              "vs",
+              "1",
+              "POPULARES",
+              "Campo 1 (Empastado)",
               "09/08/2026 08:00",
               "---"
             ],
@@ -18948,18 +20559,6 @@
               "---"
             ],
             [
-              "11",
-              "2",
-              "LA CANCHITA DEPORTES",
-              "5",
-              "vs",
-              "-",
-              "CAPIBARAS",
-              "Campo 1 (Empastado)",
-              "09/08/2026 12:00",
-              "---"
-            ],
-            [
               "12",
               "2",
               "MAZACOTES FC",
@@ -18972,15 +20571,15 @@
               "---"
             ],
             [
-              "13",
-              "3",
-              "ALDAMA FC",
-              "3",
-              "vs",
-              "6",
+              "11",
+              "2",
               "LA CANCHITA DEPORTES",
-              "Fraccionamiento",
-              "30/08/2026 08:00",
+              "5",
+              "vs",
+              "-",
+              "CAPIBARAS",
+              "Campo 1 (Empastado)",
+              "09/08/2026 12:00",
               "---"
             ],
             [
@@ -18996,15 +20595,15 @@
               "---"
             ],
             [
-              "15",
+              "13",
               "3",
-              "OSASUNA",
-              "-",
+              "ALDAMA FC",
+              "3",
               "vs",
-              "1",
-              "LA CUADRILLA",
-              "",
-              "30/08/2026 10:00",
+              "6",
+              "LA CANCHITA DEPORTES",
+              "Fraccionamiento",
+              "30/08/2026 08:00",
               "---"
             ],
             [
@@ -19016,6 +20615,18 @@
               "-",
               "DEP. MARAVILLAS",
               "Tavera",
+              "30/08/2026 10:00",
+              "---"
+            ],
+            [
+              "15",
+              "3",
+              "OSASUNA",
+              "-",
+              "vs",
+              "1",
+              "LA CUADRILLA",
+              "",
               "30/08/2026 10:00",
               "---"
             ],
@@ -19044,18 +20655,6 @@
               "---"
             ],
             [
-              "19",
-              "4",
-              "LA CUADRILLA",
-              "1",
-              "vs",
-              "2",
-              "LA HUERTA",
-              "Campo 2",
-              "06/09/2026 08:00",
-              "---"
-            ],
-            [
               "20",
               "4",
               "LA CANCHITA DEPORTES",
@@ -19068,15 +20667,15 @@
               "---"
             ],
             [
-              "21",
+              "19",
               "4",
-              "DEP. MARAVILLAS",
-              "-",
+              "LA CUADRILLA",
+              "1",
               "vs",
               "2",
-              "ALDAMA FC",
-              "Fraccionamiento",
-              "06/09/2026 10:00",
+              "LA HUERTA",
+              "Campo 2",
+              "06/09/2026 08:00",
               "---"
             ],
             [
@@ -19088,6 +20687,18 @@
               "5",
               "PROMESAS FC",
               "Campo 4",
+              "06/09/2026 10:00",
+              "---"
+            ],
+            [
+              "21",
+              "4",
+              "DEP. MARAVILLAS",
+              "-",
+              "vs",
+              "2",
+              "ALDAMA FC",
+              "Fraccionamiento",
               "06/09/2026 10:00",
               "---"
             ],
@@ -19116,18 +20727,6 @@
               "---"
             ],
             [
-              "25",
-              "5",
-              "POPULARES",
-              "3",
-              "vs",
-              "2",
-              "PROMESAS FC",
-              "Fraccionamiento",
-              "20/09/2026 08:00",
-              "---"
-            ],
-            [
               "26",
               "5",
               "MAZACOTES FC",
@@ -19138,6 +20737,18 @@
               "Campo 1 (Empastado)",
               "20/09/2026 08:00",
               "RAUL GARCIA"
+            ],
+            [
+              "25",
+              "5",
+              "POPULARES",
+              "3",
+              "vs",
+              "2",
+              "PROMESAS FC",
+              "Fraccionamiento",
+              "20/09/2026 08:00",
+              "---"
             ],
             [
               "27",
@@ -19152,18 +20763,6 @@
               "FCO. ARMANDO ELIZALDE REYES"
             ],
             [
-              "28",
-              "5",
-              "CAPIBARAS",
-              "5",
-              "vs",
-              "3",
-              "LA CUADRILLA",
-              "Tavera",
-              "20/09/2026 10:00",
-              "---"
-            ],
-            [
               "29",
               "5",
               "ALDAMA FC",
@@ -19172,6 +20771,18 @@
               "1",
               "MALVINAS",
               "Campo 1 (Empastado)",
+              "20/09/2026 10:00",
+              "---"
+            ],
+            [
+              "28",
+              "5",
+              "CAPIBARAS",
+              "5",
+              "vs",
+              "3",
+              "LA CUADRILLA",
+              "Tavera",
               "20/09/2026 10:00",
               "---"
             ],
@@ -19224,18 +20835,6 @@
               "---"
             ],
             [
-              "34",
-              "6",
-              "OSASUNA",
-              "4",
-              "vs",
-              "4",
-              "PROMESAS FC",
-              "Fraccionamiento",
-              "27/09/2026 10:00",
-              "---"
-            ],
-            [
               "35",
               "6",
               "DEP. MARAVILLAS",
@@ -19244,6 +20843,18 @@
               "4",
               "LA CANCHITA DEPORTES",
               "Campo 3",
+              "27/09/2026 10:00",
+              "---"
+            ],
+            [
+              "34",
+              "6",
+              "OSASUNA",
+              "4",
+              "vs",
+              "4",
+              "PROMESAS FC",
+              "Fraccionamiento",
               "27/09/2026 10:00",
               "---"
             ],
@@ -19263,48 +20874,48 @@
               "37",
               "7",
               "OSASUNA",
-              "-",
+              "1",
               "vs",
-              "-",
+              "1",
               "POPULARES",
               "Campo 1 (Empastado)",
-              "11/10/2026 08:00",
+              "18/10/2026 08:00",
               "---"
             ],
             [
               "38",
               "7",
               "LA CUADRILLA",
-              "-",
+              "2",
               "vs",
-              "-",
+              "2",
               "MAZACOTES FC",
               "Fraccionamiento",
-              "11/10/2026 08:00",
-              "---"
-            ],
-            [
-              "39",
-              "7",
-              "MALVINAS",
-              "-",
-              "vs",
-              "-",
-              "LA CANCHITA DEPORTES",
-              "Campo 1 (Empastado)",
-              "11/10/2026 10:00",
+              "18/10/2026 08:00",
               "---"
             ],
             [
               "40",
               "7",
               "SAN ANTONIO JRS",
-              "-",
+              "2",
               "vs",
-              "-",
+              "5",
               "CAPIBARAS",
               "Romerillo",
-              "11/10/2026 10:00",
+              "18/10/2026 10:00",
+              "---"
+            ],
+            [
+              "39",
+              "7",
+              "MALVINAS",
+              "1",
+              "vs",
+              "8",
+              "LA CANCHITA DEPORTES",
+              "Campo 1 (Empastado)",
+              "18/10/2026 10:00",
               "---"
             ],
             [
@@ -19313,166 +20924,166 @@
               "PROMESAS FC",
               "-",
               "vs",
-              "-",
+              "1",
               "LA HUERTA",
               "Fraccionamiento",
-              "11/10/2026 10:00",
+              "18/10/2026 10:00",
               "---"
             ],
             [
               "42",
               "7",
               "DEP. MARAVILLAS",
-              "-",
+              "1",
               "vs",
-              "-",
+              "4",
               "ATL. GALEANA",
               "Campo 3",
-              "11/10/2026 12:00",
+              "18/10/2026 12:00",
               "---"
             ],
             [
-              "43",
+              "adminfut-5-43",
               "8",
-              "OSASUNA",
-              "-",
+              "POPULARES",
+              "6",
               "vs",
-              "-",
-              "ATL. GALEANA",
-              "Campo 4",
-              "18/10/2026 08:00",
-              "---"
-            ],
-            [
-              "44",
-              "8",
-              "ALDAMA FC",
-              "-",
-              "vs",
-              "-",
-              "SAN ANTONIO JRS",
-              "Campo 1 (Empastado)",
-              "18/10/2026 08:00",
+              "3",
+              "LA HUERTA",
+              "",
+              "25/10/2026 08:00",
               "---"
             ],
             [
               "45",
               "8",
               "LA CUADRILLA",
-              "-",
+              "1",
               "vs",
-              "-",
+              "5",
               "LA CANCHITA DEPORTES",
               "Rincón de Centeno",
-              "18/10/2026 10:00",
+              "25/10/2026 09:00",
               "---"
             ],
             [
-              "46",
+              "adminfut-5-45",
               "8",
               "DEP. MARAVILLAS",
-              "-",
+              "3",
               "vs",
-              "-",
-              "PROMESAS FC",
-              "Maravillas",
-              "18/10/2026 10:00",
-              "---"
-            ],
-            [
-              "47",
-              "8",
-              "POPULARES",
-              "-",
-              "vs",
-              "-",
-              "CAPIBARAS",
-              "Fraccionamiento",
-              "18/10/2026 12:00",
-              "---"
-            ],
-            [
-              "48",
-              "8",
-              "MAZACOTES FC",
-              "-",
-              "vs",
-              "-",
-              "LA HUERTA",
-              "Campo 4",
-              "18/10/2026 12:00",
-              "---"
-            ],
-            [
-              "49",
-              "9",
-              "MAZACOTES FC",
-              "-",
-              "vs",
-              "-",
-              "POPULARES",
+              "1",
+              "MALVINAS",
               "Campo 2",
-              "25/10/2026 08:00",
+              "25/10/2026 10:00",
               "---"
             ],
             [
-              "50",
-              "9",
-              "LA HUERTA",
-              "-",
+              "44",
+              "8",
+              "ALDAMA FC",
+              "1",
               "vs",
               "-",
-              "ALDAMA FC",
-              "Campo 3",
-              "25/10/2026 08:00",
+              "SAN ANTONIO JRS",
+              "Romerillo",
+              "25/10/2026 10:00",
               "---"
             ],
             [
-              "51",
-              "9",
+              "adminfut-5-47",
+              "8",
+              "CAPIBARAS",
+              "3",
+              "vs",
+              "1",
+              "PROMESAS FC",
+              "Tavera",
+              "25/10/2026 10:00",
+              "---"
+            ],
+            [
+              "43",
+              "8",
               "OSASUNA",
-              "-",
+              "2",
+              "vs",
+              "5",
+              "ATL. GALEANA",
+              "Campo 3",
+              "25/10/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-5-49",
+              "9",
+              "ALDAMA FC",
+              "1",
               "vs",
               "-",
               "PROMESAS FC",
-              "Fraccionamiento",
-              "25/10/2026 10:00",
+              "",
+              "01/11/2026 08:00",
               "---"
             ],
             [
               "52",
               "9",
               "LA CUADRILLA",
-              "-",
+              "2",
               "vs",
               "-",
               "DEP. MARAVILLAS",
               "Rincón de Centeno",
-              "25/10/2026 10:00",
+              "01/11/2026 09:00",
               "---"
             ],
             [
-              "53",
+              "adminfut-5-51",
               "9",
               "SAN ANTONIO JRS",
-              "-",
+              "1",
               "vs",
-              "-",
-              "CAPIBARAS",
+              "1",
+              "MAZACOTES FC",
               "Romerillo",
-              "25/10/2026 12:00",
+              "01/11/2026 10:00",
               "---"
             ],
             [
-              "54",
+              "adminfut-5-52",
               "9",
-              "LA CANCHITA DEPORTES",
-              "-",
+              "CAPIBARAS",
+              "4",
               "vs",
               "-",
+              "POPULARES",
+              "Tavera",
+              "01/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-5-53",
+              "9",
               "MALVINAS",
+              "2",
+              "vs",
+              "2",
+              "ATL. GALEANA",
               "Campo 2",
-              "25/10/2026 12:00",
+              "01/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-5-54",
+              "9",
+              "LA HUERTA",
+              "6",
+              "vs",
+              "3",
+              "OSASUNA",
+              "Campo 1 (Empastado)",
+              "01/11/2026 12:00",
               "---"
             ],
             [
@@ -19481,286 +21092,286 @@
               "POPULARES",
               "-",
               "vs",
-              "-",
+              "5",
               "ALDAMA FC",
-              "Campo 1 (Empastado)",
-              "01/11/2026 08:00",
-              "---"
-            ],
-            [
-              "56",
-              "10",
-              "MALVINAS",
-              "-",
-              "vs",
-              "-",
-              "SAN ANTONIO JRS",
               "Campo 3",
-              "01/11/2026 08:00",
-              "---"
-            ],
-            [
-              "57",
-              "10",
-              "OSASUNA",
-              "-",
-              "vs",
-              "-",
-              "LA HUERTA",
-              "Campo 1 (Empastado)",
-              "01/11/2026 10:00",
+              "08/11/2026 08:00",
               "---"
             ],
             [
               "58",
               "10",
               "PROMESAS FC",
-              "-",
+              "2",
               "vs",
-              "-",
+              "3",
               "MAZACOTES FC",
-              "Campo 3",
-              "01/11/2026 10:00",
-              "---"
-            ],
-            [
-              "59",
-              "10",
-              "LA CUADRILLA",
-              "-",
-              "vs",
-              "-",
-              "ATL. GALEANA",
-              "Rincón de Centeno",
-              "01/11/2026 12:00",
-              "---"
-            ],
-            [
-              "60",
-              "10",
-              "LA CANCHITA DEPORTES",
-              "-",
-              "vs",
-              "-",
-              "DEP. MARAVILLAS",
               "Campo 1 (Empastado)",
-              "01/11/2026 12:00",
-              "---"
-            ],
-            [
-              "61",
-              "11",
-              "LA HUERTA",
-              "-",
-              "vs",
-              "-",
-              "POPULARES",
-              "Campo 2",
               "08/11/2026 08:00",
               "---"
             ],
             [
-              "62",
-              "11",
-              "DEP. MARAVILLAS",
-              "-",
-              "vs",
-              "-",
-              "ATL. GALEANA",
-              "Maravillas",
-              "08/11/2026 08:00",
-              "---"
-            ],
-            [
-              "63",
-              "11",
-              "CAPIBARAS",
-              "-",
-              "vs",
-              "-",
+              "adminfut-5-57",
+              "10",
               "OSASUNA",
-              "Campo 1 (Empastado)",
-              "08/11/2026 10:00",
-              "---"
-            ],
-            [
-              "64",
-              "11",
-              "MAZACOTES FC",
-              "-",
+              "1",
               "vs",
-              "-",
-              "MALVINAS",
+              "8",
+              "CAPIBARAS",
               "Fraccionamiento",
               "08/11/2026 10:00",
               "---"
             ],
             [
-              "65",
-              "11",
-              "ALDAMA FC",
-              "-",
-              "vs",
-              "-",
-              "PROMESAS FC",
-              "Campo 4",
-              "08/11/2026 12:00",
-              "---"
-            ],
-            [
-              "66",
-              "11",
+              "adminfut-5-58",
+              "10",
               "LA CANCHITA DEPORTES",
-              "-",
+              "5",
               "vs",
               "-",
               "SAN ANTONIO JRS",
-              "Fraccionamiento",
+              "Romerillo",
+              "08/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-5-59",
+              "10",
+              "LA HUERTA",
+              "1",
+              "vs",
+              "1",
+              "ATL. GALEANA",
+              "Campo 1 (Empastado)",
               "08/11/2026 12:00",
               "---"
             ],
             [
-              "67",
-              "12",
-              "ALDAMA FC",
-              "-",
-              "vs",
-              "-",
-              "CAPIBARAS",
-              "Campo 2",
-              "15/11/2026 08:00",
-              "---"
-            ],
-            [
-              "68",
-              "12",
-              "OSASUNA",
-              "-",
-              "vs",
-              "-",
-              "POPULARES",
-              "Campo 3",
-              "15/11/2026 08:00",
-              "---"
-            ],
-            [
-              "69",
-              "12",
-              "ATL. GALEANA",
-              "-",
-              "vs",
-              "-",
+              "adminfut-5-60",
+              "10",
               "MALVINAS",
-              "Campo 1 (Empastado)",
-              "15/11/2026 10:00",
-              "---"
-            ],
-            [
-              "70",
-              "12",
+              "-",
+              "vs",
+              "9",
               "LA CUADRILLA",
-              "-",
+              "Campo 3",
+              "08/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-5-61",
+              "11",
+              "ALDAMA FC",
+              "3",
+              "vs",
+              "1",
+              "OSASUNA",
+              "",
+              "15/11/2026 08:00",
+              "---"
+            ],
+            [
+              "adminfut-5-62",
+              "11",
+              "MAZACOTES FC",
+              "3",
+              "vs",
+              "3",
+              "POPULARES",
+              "Fraccionamiento",
+              "15/11/2026 08:00",
+              "---"
+            ],
+            [
+              "adminfut-5-63",
+              "11",
+              "LA CANCHITA DEPORTES",
+              "1",
               "vs",
               "-",
-              "MAZACOTES FC",
-              "Rincón de Centeno",
+              "PROMESAS FC",
+              "",
               "15/11/2026 10:00",
               "---"
             ],
             [
-              "71",
-              "12",
-              "PROMESAS FC",
-              "-",
+              "adminfut-5-64",
+              "11",
+              "LA CUADRILLA",
+              "1",
               "vs",
-              "-",
-              "LA CANCHITA DEPORTES",
-              "Campo 1 (Empastado)",
-              "15/11/2026 12:00",
+              "2",
+              "ATL. GALEANA",
+              "Campo 3",
+              "15/11/2026 10:00",
               "---"
             ],
             [
-              "72",
-              "12",
+              "adminfut-5-65",
+              "11",
+              "DEP. MARAVILLAS",
+              "4",
+              "vs",
+              "2",
+              "SAN ANTONIO JRS",
+              "Romerillo",
+              "15/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-5-66",
+              "11",
               "LA HUERTA",
               "-",
               "vs",
-              "-",
-              "SAN ANTONIO JRS",
-              "Campo 3",
-              "15/11/2026 12:00",
+              "3",
+              "CAPIBARAS",
+              "Tavera",
+              "15/11/2026 10:00",
               "---"
             ],
             [
-              "73",
-              "13",
-              "POPULARES",
-              "-",
+              "adminfut-5-67",
+              "12",
+              "LA CANCHITA DEPORTES",
+              "10",
               "vs",
               "-",
-              "LA CANCHITA DEPORTES",
-              "Campo 4",
+              "POPULARES",
+              "Fraccionamiento",
               "22/11/2026 08:00",
               "---"
             ],
             [
-              "74",
-              "13",
+              "adminfut-5-68",
+              "12",
               "OSASUNA",
-              "-",
+              "1",
               "vs",
-              "-",
+              "4",
               "MAZACOTES FC",
               "Campo 2",
               "22/11/2026 08:00",
               "---"
             ],
             [
-              "75",
-              "13",
-              "PROMESAS FC",
-              "-",
+              "adminfut-5-69",
+              "12",
+              "ALDAMA FC",
+              "1",
               "vs",
               "-",
               "LA HUERTA",
-              "Campo 4",
+              "",
+              "22/11/2026 08:00",
+              "---"
+            ],
+            [
+              "adminfut-5-70",
+              "12",
+              "ATL. GALEANA",
+              "1",
+              "vs",
+              "3",
+              "CAPIBARAS",
+              "Tavera",
               "22/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-5-71",
+              "12",
+              "PROMESAS FC",
+              "-",
+              "vs",
+              "1",
+              "DEP. MARAVILLAS",
+              "",
+              "22/11/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-5-72",
+              "12",
+              "MALVINAS",
+              "3",
+              "vs",
+              "2",
+              "SAN ANTONIO JRS",
+              "Campo 2",
+              "22/11/2026 12:00",
+              "---"
+            ],
+            [
+              "adminfut-5-73",
+              "13",
+              "OSASUNA",
+              "-",
+              "vs",
+              "11",
+              "LA CANCHITA DEPORTES",
+              "Campo 2",
+              "06/12/2026 08:00",
+              "---"
+            ],
+            [
+              "adminfut-5-74",
+              "13",
+              "POPULARES",
+              "1",
+              "vs",
+              "4",
+              "DEP. MARAVILLAS",
+              "Campo 1 (Empastado)",
+              "06/12/2026 08:00",
+              "---"
+            ],
+            [
+              "adminfut-5-75",
+              "13",
+              "CAPIBARAS",
+              "1",
+              "vs",
+              "-",
+              "ALDAMA FC",
+              "",
+              "06/12/2026 08:00",
               "---"
             ],
             [
               "76",
               "13",
               "LA CUADRILLA",
-              "-",
+              "2",
               "vs",
               "-",
               "SAN ANTONIO JRS",
-              "Rincón de Centeno",
-              "22/11/2026 10:00",
+              "Romerillo",
+              "06/12/2026 10:00",
               "---"
             ],
             [
-              "77",
+              "adminfut-5-77",
               "13",
-              "CAPIBARAS",
-              "-",
+              "PROMESAS FC",
+              "5",
               "vs",
-              "-",
-              "ATL. GALEANA",
-              "Campo 3",
-              "22/11/2026 12:00",
-              "---"
-            ],
-            [
-              "78",
-              "13",
+              "5",
               "MALVINAS",
-              "-",
+              "",
+              "06/12/2026 10:00",
+              "---"
+            ],
+            [
+              "adminfut-5-78",
+              "13",
+              "MAZACOTES FC",
+              "4",
               "vs",
-              "-",
-              "DEP. MARAVILLAS",
-              "Campo 4",
-              "22/11/2026 12:00",
+              "4",
+              "LA HUERTA",
+              "Fraccionamiento",
+              "06/12/2026 10:00",
               "---"
             ],
             [
@@ -24351,14 +25962,535 @@
       "public_sync_fields": {
         "fixtures": {
           "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/reporte-semanal/",
-          "note": "Reporte semanal del 7 al 13 de diciembre; únicamente programación confirmada, sin marcadores."
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=4",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         },
         "standings": {
           "retrieved_on": "2026-12-14",
           "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=5&temporada=4",
-          "note": "Tabla completa leída directamente de AdminFut por GitHub Actions 49247286282, sin recalcular puntos."
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         }
+      },
+      "superseded_schedule": [
+        {
+          "row": [
+            "46",
+            "8",
+            "DEP. MARAVILLAS",
+            "-",
+            "vs",
+            "-",
+            "PROMESAS FC",
+            "Maravillas",
+            "18/10/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "47",
+            "8",
+            "POPULARES",
+            "-",
+            "vs",
+            "-",
+            "CAPIBARAS",
+            "Fraccionamiento",
+            "18/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "48",
+            "8",
+            "MAZACOTES FC",
+            "-",
+            "vs",
+            "-",
+            "LA HUERTA",
+            "Campo 4",
+            "18/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "49",
+            "9",
+            "MAZACOTES FC",
+            "-",
+            "vs",
+            "-",
+            "POPULARES",
+            "Campo 2",
+            "25/10/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "50",
+            "9",
+            "LA HUERTA",
+            "-",
+            "vs",
+            "-",
+            "ALDAMA FC",
+            "Campo 3",
+            "25/10/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "51",
+            "9",
+            "OSASUNA",
+            "-",
+            "vs",
+            "-",
+            "PROMESAS FC",
+            "Fraccionamiento",
+            "25/10/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "53",
+            "9",
+            "SAN ANTONIO JRS",
+            "-",
+            "vs",
+            "-",
+            "CAPIBARAS",
+            "Romerillo",
+            "25/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "54",
+            "9",
+            "LA CANCHITA DEPORTES",
+            "-",
+            "vs",
+            "-",
+            "MALVINAS",
+            "Campo 2",
+            "25/10/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "56",
+            "10",
+            "MALVINAS",
+            "-",
+            "vs",
+            "-",
+            "SAN ANTONIO JRS",
+            "Campo 3",
+            "01/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "57",
+            "10",
+            "OSASUNA",
+            "-",
+            "vs",
+            "-",
+            "LA HUERTA",
+            "Campo 1 (Empastado)",
+            "01/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "59",
+            "10",
+            "LA CUADRILLA",
+            "-",
+            "vs",
+            "-",
+            "ATL. GALEANA",
+            "Rincón de Centeno",
+            "01/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "60",
+            "10",
+            "LA CANCHITA DEPORTES",
+            "-",
+            "vs",
+            "-",
+            "DEP. MARAVILLAS",
+            "Campo 1 (Empastado)",
+            "01/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "61",
+            "11",
+            "LA HUERTA",
+            "-",
+            "vs",
+            "-",
+            "POPULARES",
+            "Campo 2",
+            "08/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "62",
+            "11",
+            "DEP. MARAVILLAS",
+            "-",
+            "vs",
+            "-",
+            "ATL. GALEANA",
+            "Maravillas",
+            "08/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "63",
+            "11",
+            "CAPIBARAS",
+            "-",
+            "vs",
+            "-",
+            "OSASUNA",
+            "Campo 1 (Empastado)",
+            "08/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "64",
+            "11",
+            "MAZACOTES FC",
+            "-",
+            "vs",
+            "-",
+            "MALVINAS",
+            "Fraccionamiento",
+            "08/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "65",
+            "11",
+            "ALDAMA FC",
+            "-",
+            "vs",
+            "-",
+            "PROMESAS FC",
+            "Campo 4",
+            "08/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "66",
+            "11",
+            "LA CANCHITA DEPORTES",
+            "-",
+            "vs",
+            "-",
+            "SAN ANTONIO JRS",
+            "Fraccionamiento",
+            "08/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "67",
+            "12",
+            "ALDAMA FC",
+            "-",
+            "vs",
+            "-",
+            "CAPIBARAS",
+            "Campo 2",
+            "15/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "68",
+            "12",
+            "OSASUNA",
+            "-",
+            "vs",
+            "-",
+            "POPULARES",
+            "Campo 3",
+            "15/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "69",
+            "12",
+            "ATL. GALEANA",
+            "-",
+            "vs",
+            "-",
+            "MALVINAS",
+            "Campo 1 (Empastado)",
+            "15/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "70",
+            "12",
+            "LA CUADRILLA",
+            "-",
+            "vs",
+            "-",
+            "MAZACOTES FC",
+            "Rincón de Centeno",
+            "15/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "71",
+            "12",
+            "PROMESAS FC",
+            "-",
+            "vs",
+            "-",
+            "LA CANCHITA DEPORTES",
+            "Campo 1 (Empastado)",
+            "15/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "72",
+            "12",
+            "LA HUERTA",
+            "-",
+            "vs",
+            "-",
+            "SAN ANTONIO JRS",
+            "Campo 3",
+            "15/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "73",
+            "13",
+            "POPULARES",
+            "-",
+            "vs",
+            "-",
+            "LA CANCHITA DEPORTES",
+            "Campo 4",
+            "22/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "74",
+            "13",
+            "OSASUNA",
+            "-",
+            "vs",
+            "-",
+            "MAZACOTES FC",
+            "Campo 2",
+            "22/11/2026 08:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "75",
+            "13",
+            "PROMESAS FC",
+            "-",
+            "vs",
+            "-",
+            "LA HUERTA",
+            "Campo 4",
+            "22/11/2026 10:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "77",
+            "13",
+            "CAPIBARAS",
+            "-",
+            "vs",
+            "-",
+            "ATL. GALEANA",
+            "Campo 3",
+            "22/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        },
+        {
+          "row": [
+            "78",
+            "13",
+            "MALVINAS",
+            "-",
+            "vs",
+            "-",
+            "DEP. MARAVILLAS",
+            "Campo 4",
+            "22/11/2026 12:00",
+            "---"
+          ],
+          "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
+        }
+      ],
+      "fixture_decisions": {},
+      "fixture_annotations": {},
+      "official_fixture_source_ids": {
+        "1": "5",
+        "2": "1",
+        "3": "2",
+        "4": "3",
+        "5": "6",
+        "6": "4",
+        "7": "8",
+        "8": "7",
+        "9": "9",
+        "10": "10",
+        "11": "12",
+        "12": "11",
+        "13": "14",
+        "14": "13",
+        "15": "16",
+        "16": "15",
+        "17": "17",
+        "18": "18",
+        "19": "20",
+        "20": "19",
+        "21": "22",
+        "22": "21",
+        "23": "23",
+        "24": "24",
+        "25": "26",
+        "26": "25",
+        "27": "27",
+        "28": "29",
+        "29": "28",
+        "30": "30",
+        "31": "31",
+        "32": "32",
+        "33": "33",
+        "34": "35",
+        "35": "34",
+        "36": "36",
+        "37": "37",
+        "38": "38",
+        "39": "40",
+        "40": "39",
+        "41": "41",
+        "42": "42",
+        "43": "48",
+        "44": "46",
+        "45": "44",
+        "52": "50",
+        "55": "55",
+        "58": "56",
+        "76": "76",
+        "adminfut-5-43": "43",
+        "adminfut-5-45": "45",
+        "adminfut-5-47": "47",
+        "adminfut-5-49": "49",
+        "adminfut-5-51": "51",
+        "adminfut-5-52": "52",
+        "adminfut-5-53": "53",
+        "adminfut-5-54": "54",
+        "adminfut-5-57": "57",
+        "adminfut-5-58": "58",
+        "adminfut-5-59": "59",
+        "adminfut-5-60": "60",
+        "adminfut-5-61": "61",
+        "adminfut-5-62": "62",
+        "adminfut-5-63": "63",
+        "adminfut-5-64": "64",
+        "adminfut-5-65": "65",
+        "adminfut-5-66": "66",
+        "adminfut-5-67": "67",
+        "adminfut-5-68": "68",
+        "adminfut-5-69": "69",
+        "adminfut-5-70": "70",
+        "adminfut-5-71": "71",
+        "adminfut-5-72": "72",
+        "adminfut-5-73": "73",
+        "adminfut-5-74": "74",
+        "adminfut-5-75": "75",
+        "adminfut-5-77": "77",
+        "adminfut-5-78": "78",
+        "copa-2026-intermedia-sf1": "79",
+        "copa-2026-intermedia-sf2": "80"
       }
     }
   },
@@ -24870,16 +27002,187 @@
     "removed_non_player_scorer_rows": 51,
     "direct_standings_categories": [
       "1",
-      "3",
-      "4",
-      "5"
-    ],
-    "direct_audit_run": 49247286282,
-    "fixture_reconciliation_pending": [
       "2",
       "3",
       "4",
       "5"
-    ]
+    ],
+    "direct_audit_run": 49247889604,
+    "fixture_reconciliation_pending": [],
+    "direct_fixture_categories": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "registry_partial": true,
+    "scorers_and_discipline_pending": true,
+    "reconciliation": {
+      "1": {
+        "sourceRows": 45,
+        "visibleRows": 45,
+        "archived": 0,
+        "protectedConflicts": [
+          {
+            "fixture": "9",
+            "previous": [
+              "3",
+              "0"
+            ],
+            "source": [
+              "3",
+              "-"
+            ]
+          },
+          {
+            "fixture": "18",
+            "previous": [
+              "2",
+              "0"
+            ],
+            "source": [
+              "2",
+              "-"
+            ]
+          },
+          {
+            "fixture": "21",
+            "previous": [
+              "0",
+              "2"
+            ],
+            "source": [
+              "-",
+              "2"
+            ]
+          }
+        ],
+        "champion": null
+      },
+      "2": {
+        "sourceRows": 45,
+        "visibleRows": 46,
+        "archived": 46,
+        "protectedConflicts": [],
+        "champion": null
+      },
+      "3": {
+        "sourceRows": 58,
+        "visibleRows": 58,
+        "archived": 13,
+        "protectedConflicts": [
+          {
+            "fixture": "23",
+            "previous": [
+              "1",
+              "0"
+            ],
+            "source": [
+              "1",
+              "-"
+            ]
+          },
+          {
+            "fixture": "21",
+            "previous": [
+              "1",
+              "0"
+            ],
+            "source": [
+              "1",
+              "-"
+            ]
+          },
+          {
+            "fixture": "26",
+            "previous": [
+              "1",
+              "0"
+            ],
+            "source": [
+              "1",
+              "-"
+            ]
+          },
+          {
+            "fixture": "29",
+            "previous": [
+              "3",
+              "0"
+            ],
+            "source": [
+              "3",
+              "-"
+            ]
+          }
+        ],
+        "champion": {
+          "team": "LINCES",
+          "runner_up": "SAN JOSE FC",
+          "fixture_id": "copa-2026-primera-final",
+          "score": [
+            3,
+            6
+          ],
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=3"
+        }
+      },
+      "4": {
+        "sourceRows": 69,
+        "visibleRows": 69,
+        "archived": 23,
+        "protectedConflicts": [
+          {
+            "fixture": "28",
+            "previous": [
+              "0",
+              "3"
+            ],
+            "source": [
+              "-",
+              "3"
+            ]
+          },
+          {
+            "fixture": "36",
+            "previous": [
+              "12",
+              "0"
+            ],
+            "source": [
+              "12",
+              "-"
+            ]
+          }
+        ],
+        "champion": {
+          "team": "TAVERA FC",
+          "runner_up": "SAN JOSE JRS",
+          "fixture_id": "adminfut-4-69",
+          "score": [
+            2,
+            4
+          ],
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5"
+        }
+      },
+      "5": {
+        "sourceRows": 80,
+        "visibleRows": 80,
+        "archived": 29,
+        "protectedConflicts": [],
+        "champion": null
+      }
+    },
+    "counters": {
+      "sourceRows": 297,
+      "oldRows": 305,
+      "changed": 149,
+      "addedPlayers": 24,
+      "filledPhotos": 74,
+      "protectedScores": 9,
+      "awarded": 2
+    }
   }
 }
