@@ -244,6 +244,8 @@
   }
   function patchImg(img){
     if(!(img instanceof HTMLImageElement))return;
+    // PC Sorteos owns these exact club images, including its optimized thumbnail and fallback.
+    if(img.matches('img.u18-crest[data-u18-crest-original]')&&img.closest('.u18-draw-pot-item,.u18-entrants')&&document.documentElement.dataset.ljpc18Route==='pc-draws')return;
     // V948: this emblem is controlled by the dedicated comparator resolver.
     // Do not overwrite its working source with a different category/logo.
     if(img.closest('.v944-crest'))return;
