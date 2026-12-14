@@ -10,6 +10,8 @@ const NAV=[
  ['Liga TV','video'],['Sorteos','pc-draws'],['Gaming','gamingPortal'],
  ['Datos','pc-data'],['Más','pc-tools']
 ];
+// Keep the seven-link legacy Gaming contract; the league portal now has the six visible reference tabs.
+const PC_NAV=[...NAV.filter(([label])=>!['Gaming','Datos','Más'].includes(label)),['Simulador','pc-simulator'],NAV.find(([label])=>label==='Más')];
 const MENUS={
  Gaming:[
   ['Todos los juegos','gamingPortal'],
@@ -53,8 +55,8 @@ const MENUS={
 const logo='./assets/branding/escudo-liga-azul-sin-fondo-v1007.png';
 const mode=()=>new URLSearchParams(location.search).get('mode')||'';
 const desktop=()=>!['mobile','apk'].includes(mode())&&(mode()==='desktop'||innerWidth>=1024);
-const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
-const go=r=>{location.hash='#/'+r;};
+const route=()=>{const [r,q='']=String(location.hash||'').replace(/^#\/?/,'').split('?');return r==='pc-standings'&&new URLSearchParams(q).get('simulator')==='1'?'pc-simulator':r||'home';};
+const go=r=>{location.hash='#/'+(r==='pc-simulator'?'pc-standings?simulator=1':r);};
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const active=r=>{
  if(['pc-fixtures','competition','match','matchCenter','v4-matchcenter','matchday','pc-calendar','venues','weatherFields','v38Weather','motionHub','v38Weekly'].includes(r))return 'pc-fixtures';
@@ -144,10 +146,11 @@ function fixturesHTML(){
  '<small>Calendario oficial</small><span>Consultar próximos partidos</span></button>';
 }
 function navMarkup(){
- const items=NAV.map(([label,r])=>{
+ const items=PC_NAV.map(([label,r])=>{
   const group=MENUS[label];
   return group?'<details class="ljpc-u-group" data-ljpc-u-group="'+label+'"><summary data-ljpc-u-highlight="'+r+'">'+
    label+' <span aria-hidden="true">⌄</span></summary><div class="ljpc-u-dropdown" role="group" aria-label="'+label+'">'+
+   (label==='Más'?['Gaming','Datos'].map(name=>'<button type="button" class="ljpc-u-extra-toggle" data-ljpc-u-extra-toggle="'+name+'" aria-expanded="false">'+name+' <span aria-hidden="true">⌄</span></button><div class="ljpc-u-extra-menu" data-ljpc-u-extra-menu="'+name+'" hidden>'+MENUS[name].map(([title,target,kind])=>kind==='history-link'?'<button type="button" data-ljpc-u-history-section="estadisticas">'+escapeHtml(title)+'</button>':'<button type="button" data-ljpc-u-go="'+target+'"'+(kind==='data-team'||kind==='data-player'?' data-ljpc-u-data-view="'+(kind==='data-team'?'team':'player')+'"':'')+'>'+escapeHtml(title)+'</button>').join('')+'</div>').join(''):'')+
    group.map(([name,to,kind])=>{
      if(kind==='history-child')return '';
      if(kind==='data-team'||kind==='data-player')
@@ -205,7 +208,7 @@ function tvFooterMarkup(variant='tv'){
 let previousRoute=null;
 function selectNav(){
  const root=document.getElementById('ljpc-unified-pc-header');if(!root)return;
- const r=route(),selected=active(r);
+ const r=route(),selected=r==='pc-simulator'?'pc-simulator':['gamingPortal','pc-data'].includes(active(r))?'pc-tools':active(r);
  root.querySelectorAll('[data-ljpc-u-highlight]').forEach(b=>{
   if(b.tagName==='SUMMARY')b.setAttribute('aria-expanded',String(!!b.parentElement?.open));
   const on=b.dataset.ljpcUHighlight===selected;
@@ -228,6 +231,8 @@ function closeNavGroup(details){
  details.querySelector('summary')?.setAttribute('aria-expanded','false');
  details.querySelector('.ljpc-u-history-submenu')?.setAttribute('hidden','');
  details.querySelector('[data-ljpc-u-history-toggle]')?.setAttribute('aria-expanded','false');
+ details.querySelectorAll('[data-ljpc-u-extra-menu]').forEach(x=>x.hidden=true);
+ details.querySelectorAll('[data-ljpc-u-extra-toggle]').forEach(x=>x.setAttribute('aria-expanded','false'));
 }
 function placeNavPanel(details){
  if(!desktop()||!details?.open)return;
@@ -390,6 +395,8 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('click',e=>{
  if(!desktop()||!(e.target instanceof Element))return;
+ const extra=e.target.closest('[data-ljpc-u-extra-toggle]');
+ if(extra){e.preventDefault();e.stopImmediatePropagation();const panel=extra.nextElementSibling;if(panel){panel.hidden=!panel.hidden;extra.setAttribute('aria-expanded',String(!panel.hidden));}return;}
  const b=e.target.closest('[data-ljpc-u-go],[data-ljpc-u-history-section],[data-ljpc-u-history-toggle]');
  if(!b)return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
@@ -424,7 +431,7 @@ document.addEventListener('click',e=>{
   }
   const r=b.dataset.ljpcUGo;
  closeNavGroup(b.closest('details'));
- if(r==='pc-simulator'){if(route()==='pc-standings')window.dispatchEvent(new CustomEvent('ljpc:open-simulator'));else{window.__LJPC_OPEN_SIMULATOR__=true;go('pc-standings');}return;}
+ if(r==='pc-simulator'){go('pc-simulator');return;}
  if(r==='gamingPortal'){location.assign('./gaming/index.html');return;}
  if(/^[a-z][a-zA-Z0-9_-]*$/.test(r||''))go(r);
 },true);

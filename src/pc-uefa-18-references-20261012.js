@@ -6,16 +6,16 @@ if(window.__LJPC_UEFA_18_REFERENCE__)return;
 window.__LJPC_UEFA_18_REFERENCE__=true;
 const CAT={'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'};
 const BASE='https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/';
-const allowed=new Set(['pc-fixtures','pc-standings','pc-draws','video','teams','about']);
+const allowed=new Set(['pc-fixtures','pc-standings','pc-simulator','pc-draws','video','teams','about']);
 const state={cat:'3',fixturesTab:'matches',fixtureType:'all',filterOpen:false,calendarOpen:false,chosenDays:[],standTab:'league',standMode:'table',drawTab:'results',videoTab:'all',scoreOverrides:{},simRound:'',simView:'league',showClassic:false,teamsQuery:'',teamsCat:'all'};
 let db=null,loading=false,pending=false,currentRoute='',lastRef=null;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const num=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&/^-?\d+(?:\.\d+)?$/.test(String(v).trim())?Number(v):null;
-const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
+const route=()=>{const [r,q='']=String(location.hash||'').replace(/^#\/?/,'').split('?');return r==='pc-standings'&&new URLSearchParams(q).get('simulator')==='1'?'pc-simulator':r||'home';};
 const desktop=()=>{const mode=new URLSearchParams(location.search).get('mode');return mode!=='mobile'&&mode!=='apk'&&(mode==='desktop'||innerWidth>=1024);};
 const active=()=>desktop()&&allowed.has(route());
-const go=r=>{location.hash='#/'+r;};
+const go=r=>{location.hash='#/'+(r==='pc-simulator'?'pc-standings?simulator=1':r);};
 function source(){const local=window.LJR_OFFICIAL_DATA;if(local?.categories)return local;const api=window.LJR_OFFICIAL_API?.getData?.();if(api?.categories)return api;return db?.categories?db:null;}
 function load(){
  if(source()||loading)return;
@@ -30,7 +30,7 @@ function chooseCat(){
 }
 function keepCat(v){
  if(!CAT[v])return;
- state.cat=v;state.chosenDays=[];
+ state.cat=v;state.chosenDays=[];state.simRound='';state.scoreOverrides={};
  try{sessionStorage.setItem('ljpc-selected-category',v);}catch(_){}
 }
 function category(){return source()?.categories?.[state.cat]||{};}
@@ -220,7 +220,7 @@ function simulatedRows(rows,simulated=false){
    const pair=state.scoreOverrides[m.id];
    if(!pair||pair[0]===''||pair[1]==='')continue;
    const a=num(pair[0]),b=num(pair[1]);
-   if(a===null||b===null||a<0||b<0||m.played)continue;
+   if(a===null||b===null||a<0||b<0||m.played||m.decision?.winner)continue;
    function inc(team,pts,gf,gc){const x=delta.get(norm(team))||{pts:0,gf:0,gc:0,pj:0,win:0,draw:0,loss:0};x.pts+=pts;x.gf+=gf;x.gc+=gc;x.pj++;x.win+=gf>gc?1:0;x.draw+=gf===gc?1:0;x.loss+=gf<gc?1:0;delta.set(norm(team),x);}
    inc(m.home,a>b?3:a===b?1:0,a,b);
    inc(m.away,b>a?3:a===b?1:0,b,a);
@@ -271,11 +271,11 @@ function simulationOutput(){
  if(state.simView==='bracket'){
   const ko=window.LJR_KNOCKOUT,cat=category();
   let board='';
-  try{board=ko?.render?.({category:{...cat,standings:[{...cat.standings?.[0],rows}]},categoryId:state.cat,showEntrants:true,logoFor:imgOf,stage:state.knockoutStage||'playoff',signature:'simulation|'+state.cat})||'';}catch(_){}
+  try{board=ko?.render?.({category:{...cat,standings:[{...cat.standings?.[0],rows}]},categoryId:state.cat,rows:rows.map((r,i)=>({name:r[1],pos:i+1})),simulate:true,showEntrants:true,logoFor:imgOf,stage:state.knockoutStage||'playoff',signature:'simulation|'+state.cat})||'';}catch(_){}
   return '<section class="u18fx-mobile-knockout u18-standings-bracket" aria-label="Cuadro de simulación"><p>Proyección orientativa; los cruces oficiales no cambian.</p>'+(board||'<p>Cuadro por confirmar.</p>')+'</section>';
  }
- const heads=['#','Equipo','PJ','Pts','DG','GF','V'];
- return '<h3>Clasificación de la fase liga</h3><div class="u18-tablewrap"><table class="u18-table u18-simtable"><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td class="u18-team"><button type="button" class="u18-team-open" data-u18-team="'+escape(r[1])+'">'+crest(r[1])+'<b>'+escape(r[1])+'</b></button></td>'+[2,9,8,6,3].map(k=>'<td>'+escape(r[k]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const heads=['#','Equipo','PJ','Pts','DG','GF','PG','PE'];
+ return '<h3>Clasificación de la fase liga</h3><div class="u18-tablewrap"><table class="u18-table u18-simtable"><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td class="u18-team"><button type="button" class="u18-team-open" data-u18-team="'+escape(r[1])+'">'+crest(r[1])+'<b>'+escape(r[1])+'</b></button></td>'+[2,9,8,6,3,4].map(k=>'<td'+(k===9?' class="u18-sim-points"':'')+'>'+escape(r[k]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 function simulation(){
  const rounds=simulationRounds();
@@ -289,7 +289,7 @@ function simulation(){
  const control=(side,name)=>'<div class="u18-scorestep"><button type="button" data-u18-step="1" data-id="'+escape(m.id)+'" data-side="'+side+'" aria-label="Añadir gol a '+escape(name)+'">+</button><input type="number" min="0" max="99" inputmode="numeric" aria-label="Goles '+escape(name)+'" data-u18-score="'+escape(m.id)+'" data-side="'+side+'" value="'+escape(val[side])+'"><button type="button" data-u18-step="-1" data-id="'+escape(m.id)+'" data-side="'+side+'" aria-label="Restar gol a '+escape(name)+'">−</button></div>';
  return '<div class="u18-simrow">'+team(m.home)+control(0,m.home)+'<i>–</i>'+control(1,m.away)+team(m.away)+'</div>';
  }).join('');
- return '<section class="u18-simpage"><h2>Simulador</h2><div class="u18-simlayout"><div class="u18-simleft"><div class="u18-simhead"><button type="button" data-u18-round="-1" aria-label="Jornada anterior" '+(at<=0?'disabled':'')+'>‹</button><h3>Jornada '+escape(state.simRound||'—')+'</h3><button type="button" data-u18-round="1" aria-label="Jornada siguiente" '+(at>=rounds.length-1?'disabled':'')+'>›</button></div>'+
+ return '<section class="u18-simpage"><div class="u18-sim-heading"><h2>Simulador</h2>'+catSelect()+'</div><div class="u18-simlayout"><div class="u18-simleft"><div class="u18-simhead"><button type="button" data-u18-round="-1" aria-label="Jornada anterior" '+(at<=0?'disabled':'')+'>‹</button><h3>Jornada '+escape(state.simRound||'—')+'</h3><button type="button" data-u18-round="1" aria-label="Jornada siguiente" '+(at>=rounds.length-1?'disabled':'')+'>›</button></div>'+
  (matchInputs||'<p>No hay partidos pendientes publicados para simular.</p>')+'<button type="button" data-u18-reset>Restablecer</button><p>Marcadores hipotéticos, no oficiales.</p></div>'+
  '<div class="u18-simright"><div class="u18-viewtabs">'+pills([['league','Fase liga'],['bracket','Ver cuadro']],state.simView,'data-u18-sim-view')+'</div><div data-u18-sim-table>'+simulationOutput()+'</div></div></div></section>';
 }
@@ -522,9 +522,9 @@ function aboutPage(){
  '<div class="u18-aboutgrid">'+cards.map(([title,detail,r,img])=>'<button type="button" data-u18-go="'+r+'" class="u18-aboutcard">'+
  '<img loading="lazy" src="'+img+'" alt=""><span><b>'+escape(title)+'</b><small>'+escape(detail)+'</small></span><em aria-hidden="true">›</em></button>').join('')+'</div>',false);
 }
-function markup(){return route()==='pc-fixtures'?fixturesPage():route()==='pc-standings'?standingsPage():route()==='pc-draws'?drawsPage():route()==='teams'?teamsPage():route()==='about'?aboutPage():videoPage();}
+function markup(){return route()==='pc-fixtures'?fixturesPage():route()==='pc-standings'?standingsPage():route()==='pc-simulator'?simulation():route()==='pc-draws'?drawsPage():route()==='teams'?teamsPage():route()==='about'?aboutPage():videoPage();}
 function paintPcStandingsBracket(root){
- if(route()!=='pc-standings'||!desktop()||!root)return;
+ if(!['pc-standings','pc-simulator'].includes(route())||!desktop()||!root)return;
  const bracket=root.querySelector('.u18-standings-bracket');
  if(!bracket)return;
  const apply=(nodes,properties)=>{
@@ -611,7 +611,7 @@ function sync(){
  let root=screen.querySelector(':scope > .u18-root');
  if(!root){root=document.createElement('div');root.className='u18-root';screen.prepend(root);lastRef=null;}
  if(route()==='pc-fixtures'&&screen.firstElementChild!==root)screen.prepend(root);
- isolateFixturesLegacy(screen,route()==='pc-fixtures'||route()==='pc-standings'||(route()==='pc-draws'&&!state.showClassic)||(route()==='video'&&!state.showClassic));
+ isolateFixturesLegacy(screen,route()==='pc-fixtures'||route()==='pc-standings'||route()==='pc-simulator'||(route()==='pc-draws'&&!state.showClassic)||(route()==='video'&&!state.showClassic));
  const signature=route()==='video'?'video|stable':route()+'|'+state.cat+'|'+(source()?'loaded':'missing');
  if((route()!=='video'&&lastRef!==root.dataset.loaded)||root.children.length===0||root.dataset.signature!==signature){
   root.dataset.signature=signature;root.dataset.loaded=source()?'loaded':'missing';
@@ -679,7 +679,7 @@ function localClick(e){
  if(d.u18Round!==undefined){const rounds=simulationRounds();const next=rounds.indexOf(state.simRound)+Number(d.u18Round);if(rounds[next]){state.simRound=rounds[next];repaint();}return;}
  if(d.u18SimView){state.simView=d.u18SimView;repaint();return;}
  if(d.u18Step!==undefined){const id=d.id,side=Number(d.side);if(!fixtures().some(m=>m.id===id&&!m.played&&!m.decision?.winner)||![0,1].includes(side))return;const pair=state.scoreOverrides[id]||['',''];pair[side]=String(Math.max(0,Math.min(99,(num(pair[side])||0)+Number(d.u18Step))));if(pair[1-side]==='')pair[1-side]='0';state.scoreOverrides[id]=pair;for(const input of document.querySelectorAll('[data-u18-score]'))if(input.dataset.u18Score===id)input.value=pair[Number(input.dataset.side)];refreshSimulationOutput();return;}
- if(d.u18StandTab){state.standTab=d.u18StandTab;repaint();return;}
+ if(d.u18StandTab){if(d.u18StandTab==='simulator'){go('pc-simulator');return;}state.standTab=d.u18StandTab;repaint();return;}
  if(d.u18StandView){state.standMode=d.u18StandView==='criteria'?'criteria':'table';repaint();return;}
  if(d.u18DrawTab){state.drawTab=d.u18DrawTab;repaint();return;}
  if(d.u18OpenDrawOriginal!==undefined&&route()==='pc-draws'){state.showClassic=true;isolateFixturesLegacy(document.getElementById('screen'),false);return;}
@@ -719,7 +719,7 @@ function localInput(e){
 document.addEventListener('click',e=>{if(!active()||!e.target.closest?.('.u18-root'))return;localClick(e);});
 document.addEventListener('change',e=>{if(active())localInput(e)});
 document.addEventListener('input',e=>{if(active()&&e.target.matches?.('[data-u18-score],[data-u18-team-query]'))localInput(e)});
-window.addEventListener('ljpc:open-simulator',()=>{if(active()&&route()==='pc-standings'){state.standTab='simulator';repaint();}});
+window.addEventListener('ljpc:open-simulator',()=>{if(active()&&route()==='pc-standings')go('pc-simulator');});
 window.addEventListener('hashchange',schedule);
 window.addEventListener('resize',schedule);
 window.addEventListener('ljr:official-data',()=>{db=null;lastRef=null;schedule();});

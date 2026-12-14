@@ -8,12 +8,15 @@ try {
  for(let i=0;i<60;i++){try{if((await fetch('http://127.0.0.1:4175/App-liga-/')).ok)break}catch{}await new Promise(r=>setTimeout(r,250))}
  await mkdir('pc-audit',{recursive:true});
  browser=await chromium.launch({headless:true});
- for(const width of [980,1440]){
+ for(const width of [691,980,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   await page.goto('http://127.0.0.1:4175/App-liga-/?mode=desktop#/pc-standings');
-  await page.locator('.u18-sim-launch').waitFor({timeout:30000});
-  await page.locator('.u18-sim-launch').click();
+  await page.locator('#ljpc-unified-pc-header [data-ljpc-u-go="pc-simulator"]').waitFor({timeout:30000});
+  await page.locator('#ljpc-unified-pc-header [data-ljpc-u-go="pc-simulator"]').click();
   await page.locator('.u18-simpage').waitFor();
+  await page.waitForFunction(()=>document.documentElement.dataset.ljpc18Route==='pc-simulator');
+  assert.ok(page.url().includes('simulator=1'),'direct simulator route');
+  await page.locator('#ljpc-unified-pc-header [data-ljpc-u-go="pc-simulator"][aria-current="page"]').waitFor();
   const left=await page.locator('.u18-simleft').boundingBox(),right=await page.locator('.u18-simright').boundingBox();
   assert.ok(right.x>=left.x+left.width-2,'two-column simulator');
   const plus=page.locator('[data-u18-step="1"]').first();
@@ -21,6 +24,8 @@ try {
   await page.screenshot({path:'pc-audit/simulator-'+width+'.png'});
   await page.locator('[data-u18-sim-view="bracket"]').click();
   await page.locator('.u18-standings-bracket').waitFor();
+  const ko=page.locator('.u18-standings-bracket .ljr-knockout');
+  if(await ko.count()){await ko.locator('[data-ko-stage="final"]').click();await page.waitForFunction(()=>document.querySelector('.u18-standings-bracket .ljr-knockout')?.dataset.koStage==='final');}
   await page.screenshot({path:'pc-audit/simulator-bracket-'+width+'.png'});
   await page.goto('http://127.0.0.1:4175/App-liga-/?mode=desktop#/pc-draws');
   await page.locator('.u18-drawstage').waitFor({timeout:30000});

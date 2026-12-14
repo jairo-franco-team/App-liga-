@@ -6,7 +6,7 @@
 if(window.__LJPC_FOOTER_FLOW_20261012__)return;
 window.__LJPC_FOOTER_FLOW_20261012__=true;
 const mode=()=>new URLSearchParams(location.search).get('mode')||'';
-const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
+const route=()=>{const [r,q='']=String(location.hash||'').replace(/^#\/?/,'').split('?');return r==='pc-standings'&&new URLSearchParams(q).get('simulator')==='1'?'pc-simulator':r||'home';};
 const pc=()=>!['mobile','apk'].includes(mode())&&
   document.documentElement.classList.contains('ljpc-unified-pc')&&
   document.body?.classList.contains('lj-desktop');
@@ -650,7 +650,72 @@ html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop
 @media(max-width:520px){html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop #screen#screen .u18-drawreccards{gap:8px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop #screen#screen .u18-drawreccards>:is(button,a)>span{padding:6px!important;font-size:10px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop > #ljpc-unified-pc-footer[data-ljpc-footer-variant="draws"] .ljpc-tv-footer-grid{grid-template-columns:1fr 1fr!important;gap:16px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop > #ljpc-unified-pc-footer[data-ljpc-footer-variant="draws"] .ljpc-tv-legal nav{gap:12px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop > #ljpc-unified-pc-footer[data-ljpc-footer-variant="draws"] .ljpc-tv-footer-grid h3{margin-bottom:10px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop > #ljpc-unified-pc-footer[data-ljpc-footer-variant="draws"] .ljpc-tv-footer-grid :is(button,a){margin-bottom:12px!important}}
 
 `;
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}`;
+const PC_SIMULATOR_V16=`
+
+/* PC v10: simulator and draw screenshot reference; no APK selectors */
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simpage{width:100%!important;margin:18px auto 40px!important;color:#26343a!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simpage>h2{font:500 30px/1.3 Arial,sans-serif!important;padding:0 24px 24px!important;border-bottom:1px solid #e2e4e8!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simlayout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:36px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simleft{min-width:0!important;background:#fff!important;border:1px solid #e7e8ec!important;border-radius:16px!important;padding:16px!important;box-shadow:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simhead{display:flex!important;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #eee!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simhead h3{font:400 15px/1.3 Arial,sans-serif!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simrow{display:grid!important;grid-template-columns:minmax(0,1fr) 32px 24px 32px minmax(0,1fr)!important;gap:9px!important;min-height:110px!important;align-items:center!important;border:0!important;border-bottom:1px solid #eceef1!important;padding:8px 0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simteam{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:5px!important;min-width:0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simteam b{font:400 14px/1.2 Arial,sans-serif!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simteam .u18-crest{width:32px!important;height:32px!important;object-fit:contain!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-scorestep{display:flex!important;flex-direction:column!important;align-items:stretch!important;background:#e5e6ef!important;border-radius:12px!important;overflow:hidden!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-scorestep :is(button,input){box-sizing:border-box!important;width:100%!important;min-width:0!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#30365a!important;text-align:center!important;font:400 15px/1 Arial,sans-serif!important;appearance:textfield!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-scorestep input::-webkit-inner-spin-button{appearance:none}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright{min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable{min-width:360px!important;table-layout:fixed!important;background:transparent!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable :is(th,td){background:transparent!important;padding:4px!important;font-size:12px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable th:nth-child(2){width:34%!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable th:last-child{width:auto!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable .u18-team-open b{white-space:normal!important;font-size:12px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop #screen#screen .u18-draw-pot-item .u18-crest{width:24px!important;height:24px!important;object-fit:contain!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-draws"] body.lj-desktop #screen#screen .u18-drawtabs button{flex:0 0 auto!important;white-space:nowrap!important;font-weight:400!important}
+@media(max-width:700px){html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simlayout{gap:12px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simrow{grid-template-columns:minmax(0,1fr) 23px 10px 23px minmax(0,1fr)!important;gap:3px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simteam b{font-size:11px!important}}
+@media(max-width:480px){html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simlayout{grid-template-columns:1fr!important}}
+
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #ljpc-pc-top{display:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #ljpc-contextual-sec-bar{display:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #ljpc-unified-pc-header .ljpc-u-scorebar{display:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen{background:#f0f1f5!important;padding:0!important;margin:0!important;gap:0!important;min-height:65vh!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen >.u18-root{background:#f0f1f5!important;padding:0!important;margin:0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simpage{width:100%!important;padding:3.7vw 2.45vw 5vw!important;margin:0!important;max-width:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-sim-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:0 2.45vw 2.6vw!important;margin-bottom:2.45vw!important;border-bottom:1px solid #dedfe5!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-sim-heading h2{font:500 clamp(23px,3.3vw,38px)/1.2 Arial,sans-serif!important;margin:0!important;color:#26343a!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-sim-heading .u18-cat-label{font-size:12px!important;display:flex!important;align-items:center!important;gap:6px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simlayout{grid-template-columns:46.5% minmax(0,1fr)!important;gap:4.7vw!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simleft{padding:12px 18px!important;border:0!important;border-radius:16px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simrow{min-height:clamp(88px,11.3vw,145px)!important;grid-template-columns:minmax(0,1fr) clamp(25px,3.1vw,42px) 20px clamp(25px,3.1vw,42px) minmax(0,1fr)!important;gap:10px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simteam{position:relative!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simteam small{position:absolute!important;left:0!important;top:20px!important;color:#8b909b!important;font-size:10px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-scorestep{background:#e4e5ed!important;border-radius:15px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-scorestep :is(button,input){height:clamp(23px,2.8vw,35px)!important;min-height:0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-scorestep button:first-child{border-bottom:1px solid #f6f6fa!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright{padding:2.5vw 0 0!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright .u18-viewtabs{width:82%!important;margin:0 auto 24px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;background:#d9dae5!important;border-radius:10px!important;padding:2px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright .u18-viewtabs button{font:400 clamp(11px,1.2vw,15px)/1.2 Arial,sans-serif!important;border:0!important;border-radius:9px!important;min-height:30px!important;background:transparent!important;color:#26343a!important;box-shadow:none!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright .u18-viewtabs button.selected{background:#fff!important;box-shadow:0 1px 4px #0002!important;color:#1447b5!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright h3{font:500 clamp(16px,2vw,24px)/1.25 Arial,sans-serif!important;margin:0 0 18px!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable{min-width:0!important;width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable th{font-size:11px!important;font-weight:400!important;color:#717782!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable td{height:clamp(46px,6.7vw,80px)!important;border-bottom:1px solid #dddfe5!important;font-size:clamp(11px,1.35vw,15px)!important;color:#26343a!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable th:nth-child(2){width:36%!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable .u18-sim-points{font-weight:600!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable .u18-team-open{display:flex!important;align-items:center!important;gap:6px!important;padding:0!important;background:transparent!important;border:0!important;text-align:left!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable .u18-team-open .u18-crest{width:clamp(19px,3.1vw,34px)!important;height:clamp(19px,3.1vw,34px)!important;flex-shrink:0!important;object-fit:contain!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright .u18-standings-bracket{min-width:0!important;max-width:100%!important;overflow:hidden!important;background:#f0f1f5!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright .ljr-knockout{min-width:0!important;max-width:100%!important;overflow:hidden!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright .ljr-ko-tabs{max-width:100%!important;overflow-x:auto!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simright .ljr-ko-scroll{min-width:0!important;max-width:100%!important;overflow-x:auto!important;touch-action:pan-x pan-y!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header .ljpc-u-extra-menu[hidden]{display:none!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header .ljpc-u-extra-menu:not([hidden]){display:flex!important;flex-direction:column!important;padding:0 10px 8px!important;background:#11134b!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header .ljpc-u-extra-menu button{display:block!important;text-align:left!important;white-space:normal!important;background:transparent!important;color:white!important;border:0!important;padding:10px 8px!important;font-size:13px!important}
+@media(max-width:720px){html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simlayout{gap:3vw!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simleft{padding:8px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simrow{gap:3px!important;grid-template-columns:minmax(0,1fr) 23px 10px 23px minmax(0,1fr)!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-sim-heading{flex-wrap:wrap!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simtable :is(td,th){padding:2px!important;font-size:10px!important}html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simteam small{position:static!important}}
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{
@@ -694,7 +759,7 @@ function ensureContextualSubnav(){
  if(!header)return;
  const r=route();
  /* En Inicio (home), Cuenta (account*) o Historia (que ya tiene su propia barra #ljpc-pc-history-hub), no mostrar sub-barra extra */
- if(r==='home'||r.startsWith('account')||['history','teams','news','about'].includes(r)){
+ if(r==='home'||r==='pc-simulator'||r.startsWith('account')||['history','teams','news','about'].includes(r)){
   document.getElementById('ljpc-contextual-sec-bar')?.remove();
   return;
  }
