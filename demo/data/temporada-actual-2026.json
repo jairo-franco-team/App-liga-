@@ -11,7 +11,7 @@
   "categories": {
     "Veteranos 35+": {
       "scope": "Categoría por edad",
-      "current_phase": "Jornada 1 · 17/10/2026",
+      "current_phase": "Jornada 8 · 12/12/2026",
       "teams": [
         "BOAVISTA",
         "FRANCO-TAVERA-JR",
@@ -443,79 +443,81 @@
         ],
         "J8": [
           {
-            "home": "BOAVISTA",
-            "away": "POZOS FC",
-            "date": "2026-12-05",
-            "time": "15:30",
-            "field": "Campo 2"
-          },
-          {
-            "home": "LEYENDAS FC",
-            "away": "LA TRINIDAD",
-            "date": "2026-12-05",
-            "time": "15:30",
-            "field": "San Jose de la Montaña"
-          },
-          {
-            "home": "PSV",
-            "away": "CUENDA",
-            "date": "2026-12-05",
-            "time": "15:30",
-            "field": "Campo 1 (Empastado)"
+            "home": "POZOS FC",
+            "away": "LEYENDAS FC",
+            "field": "Pozos",
+            "date": "2026-12-12",
+            "time": "15:30"
           },
           {
             "home": "AMERICA",
-            "away": "HURACAN",
-            "date": "2026-12-05",
-            "time": "17:00",
-            "field": "Campo 3"
+            "away": "CUENDA",
+            "field": "Campo 1 (Empastado)",
+            "date": "2026-12-12",
+            "time": "15:30"
           },
           {
-            "home": "JUVENTUS",
-            "away": "FRANCO-TAVERA-JR",
-            "date": "2026-12-05",
-            "time": "17:00",
-            "field": "Campo 4"
+            "home": "BOAVISTA",
+            "away": "PSV",
+            "field": "Campo 2",
+            "date": "2026-12-12",
+            "time": "15:30"
           },
           {
-            "rest": "AGUILARES"
+            "home": "FRANCO-TAVERA-JR",
+            "away": "AGUILARES",
+            "field": "Campo 1 (Empastado)",
+            "date": "2026-12-12",
+            "time": "17:00"
+          },
+          {
+            "home": "HURACAN",
+            "away": "JUVENTUS",
+            "field": "Campo 2",
+            "date": "2026-12-12",
+            "time": "17:00"
           }
         ],
         "J9": [
           {
             "home": "HURACAN",
             "away": "JUVENTUS",
-            "date": "2026-12-12",
-            "time": "15:30",
-            "field": "Fraccionamiento"
+            "date": "",
+            "time": "",
+            "field": "Fraccionamiento",
+            "date_confirmed": false
           },
           {
             "home": "POZOS FC",
             "away": "AMERICA",
-            "date": "2026-12-12",
-            "time": "15:30",
-            "field": "Pozos"
+            "date": "",
+            "time": "",
+            "field": "Pozos",
+            "date_confirmed": false
           },
           {
             "home": "AGUILARES",
             "away": "LA TRINIDAD",
-            "date": "2026-12-12",
-            "time": "15:30",
-            "field": "AGUILARES"
+            "date": "",
+            "time": "",
+            "field": "AGUILARES",
+            "date_confirmed": false
           },
           {
             "home": "BOAVISTA",
             "away": "PSV",
-            "date": "2026-12-12",
-            "time": "17:00",
-            "field": "Campo 2"
+            "date": "",
+            "time": "",
+            "field": "Campo 2",
+            "date_confirmed": false
           },
           {
             "home": "FRANCO-TAVERA-JR",
             "away": "LEYENDAS FC",
-            "date": "2026-12-12",
-            "time": "17:00",
-            "field": "Campo 1 (Empastado)"
+            "date": "",
+            "time": "",
+            "field": "Campo 1 (Empastado)",
+            "date_confirmed": false
           },
           {
             "rest": "CUENDA"
@@ -603,7 +605,14 @@
         ]
       },
       "source_page": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=6",
-      "updated_at_utc": "2026-10-08T00:23:45Z"
+      "updated_at_utc": "2026-10-08T00:23:45Z",
+      "public_sync_fields": {
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reporte-semanal/",
+          "note": "Cinco partidos de Jornada 8 publicados para 12/12; marcadores y nueva fecha de J9 sin confirmar."
+        }
+      }
     },
     "Veteranos 50+": {
       "scope": "Categoría por edad",
@@ -1014,7 +1023,7 @@
     },
     "Primera Fuerza": {
       "scope": "Categoría abierta por nivel",
-      "current_phase": "Torneo de Copa · J7 · 11/10/2026",
+      "current_phase": "Final · resultado por confirmar",
       "teams": [
         "San José FC",
         "Juventus",
@@ -1503,143 +1512,227 @@
       "standings": [
         {
           "pos": 1,
-          "team": "SAN JOSE FC",
-          "jj": 6,
-          "g": 5,
+          "team": "LINCES",
+          "jj": 9,
+          "g": 8,
           "e": 0,
           "p": 1,
-          "gf": 17,
-          "gc": 6,
-          "dg": 11,
-          "pts": 15
+          "gf": 32,
+          "gc": 12,
+          "dg": 20,
+          "pts": 24
         },
         {
           "pos": 2,
-          "team": "JUVENTUS",
-          "jj": 6,
-          "g": 4,
-          "e": 0,
-          "p": 2,
-          "gf": 24,
-          "gc": 12,
-          "dg": 12,
-          "pts": 12
+          "team": "SAN JOSE FC",
+          "jj": 9,
+          "g": 7,
+          "e": 1,
+          "p": 1,
+          "gf": 23,
+          "gc": 7,
+          "dg": 16,
+          "pts": 22
         },
         {
           "pos": 3,
-          "team": "LINCES",
-          "jj": 5,
-          "g": 4,
-          "e": 0,
+          "team": "HERMANOS",
+          "jj": 9,
+          "g": 6,
+          "e": 2,
           "p": 1,
-          "gf": 17,
-          "gc": 10,
-          "dg": 7,
-          "pts": 12
+          "gf": 24,
+          "gc": 13,
+          "dg": 11,
+          "pts": 20
         },
         {
           "pos": 4,
-          "team": "NAPOLI",
-          "jj": 6,
-          "g": 3,
+          "team": "HERRERAS FC",
+          "jj": 10,
+          "g": 5,
           "e": 1,
-          "p": 2,
-          "gf": 14,
-          "gc": 11,
-          "dg": 3,
-          "pts": 10
+          "p": 4,
+          "gf": 19,
+          "gc": 20,
+          "dg": -1,
+          "pts": 16
         },
         {
           "pos": 5,
-          "team": "HERMANOS",
-          "jj": 5,
-          "g": 3,
+          "team": "FRANCO FC",
+          "jj": 9,
+          "g": 5,
           "e": 1,
-          "p": 1,
-          "gf": 10,
-          "gc": 7,
-          "dg": 3,
-          "pts": 10
+          "p": 3,
+          "gf": 8,
+          "gc": 9,
+          "dg": -1,
+          "pts": 16
         },
         {
           "pos": 6,
-          "team": "FRANCO FC",
-          "jj": 5,
-          "g": 3,
-          "e": 0,
-          "p": 2,
-          "gf": 5,
-          "gc": 5,
+          "team": "NAPOLI",
+          "jj": 10,
+          "g": 4,
+          "e": 2,
+          "p": 4,
+          "gf": 19,
+          "gc": 19,
           "dg": 0,
-          "pts": 9
+          "pts": 14
         },
         {
           "pos": 7,
-          "team": "TERRICOLAS",
-          "jj": 5,
-          "g": 2,
+          "team": "JUVENTUS",
+          "jj": 9,
+          "g": 5,
           "e": 0,
-          "p": 3,
-          "gf": 8,
-          "gc": 14,
-          "dg": -6,
-          "pts": 6
+          "p": 4,
+          "gf": 29,
+          "gc": 16,
+          "dg": 13,
+          "pts": 12
         },
         {
           "pos": 8,
-          "team": "ABEJAS",
-          "jj": 5,
+          "team": "TERRICOLAS",
+          "jj": 9,
           "g": 2,
-          "e": 1,
-          "p": 2,
-          "gf": 10,
-          "gc": 10,
-          "dg": 0,
-          "pts": 4
+          "e": 2,
+          "p": 5,
+          "gf": 13,
+          "gc": 29,
+          "dg": -16,
+          "pts": 8
         },
         {
           "pos": 9,
-          "team": "HERRERAS FC",
-          "jj": 5,
-          "g": 1,
-          "e": 1,
-          "p": 3,
-          "gf": 9,
-          "gc": 13,
-          "dg": -4,
-          "pts": 4
+          "team": "ABEJAS",
+          "jj": 9,
+          "g": 2,
+          "e": 3,
+          "p": 4,
+          "gf": 12,
+          "gc": 19,
+          "dg": -7,
+          "pts": 6
         },
         {
           "pos": 10,
           "team": "LOBOS CDG",
-          "jj": 6,
+          "jj": 10,
           "g": 1,
           "e": 0,
-          "p": 5,
-          "gf": 3,
-          "gc": 23,
-          "dg": -20,
-          "pts": 3
+          "p": 9,
+          "gf": 5,
+          "gc": 31,
+          "dg": -26,
+          "pts": -6
         },
         {
           "pos": 11,
           "team": "GALACTICOS",
-          "jj": 6,
+          "jj": 9,
           "g": 0,
           "e": 0,
-          "p": 6,
+          "p": 9,
           "gf": 0,
-          "gc": 6,
-          "dg": -6,
-          "pts": -18
+          "gc": 9,
+          "dg": -9,
+          "pts": -27
         }
       ],
       "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
-      "updated_at_utc": "2026-10-08T00:23:45Z"
+      "updated_at_utc": "2026-10-08T00:23:45Z",
+      "knockout": {
+        "Semifinales": [
+          {
+            "home": "LINCES",
+            "away": "FRANCO FC",
+            "date": "2026-11-22",
+            "time": "08:00",
+            "field": "Cuenda",
+            "home_goals": 7,
+            "away_goals": 3,
+            "home_score": 7,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "HERMANOS",
+            "away": "SAN JOSE FC",
+            "date": "2026-11-22",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "away_goals": 3,
+            "home_score": 2,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "Final": [
+          {
+            "home": "SAN JOSE FC",
+            "away": "LINCES",
+            "date": "2026-12-06",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)"
+          }
+        ]
+      },
+      "public_sync_fields": {
+        "standings": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://juventinorosasliga.com/tabla-posiciones/",
+          "note": "Tabla indexada aproximadamente tres semanas antes del 14/12; no representa una tabla final confirmada."
+        },
+        "counts": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "dashboard": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "scorers": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "knockout_scorers": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "cards": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "knockout_cards": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "suspensions": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        }
+      }
     },
     "Intermedia": {
       "scope": "Categoría abierta por nivel",
-      "current_phase": "Torneo de Copa · J7 · 11/10/2026",
+      "current_phase": "Semifinales · resultados por confirmar",
       "teams": [
         "La Canchita Deportes",
         "Galeana",
@@ -2380,7 +2473,32 @@
         }
       ],
       "updated_at_utc": "2026-10-08T00:23:45Z",
-      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/"
+      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
+      "knockout": {
+        "Semifinales": [
+          {
+            "home": "CAPIBARAS",
+            "away": "ALDAMA FC",
+            "date": "2026-12-13",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)"
+          },
+          {
+            "home": "LA CANCHITA DEPORTES",
+            "away": "LA CUADRILLA",
+            "date": "2026-12-13",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)"
+          }
+        ]
+      },
+      "public_sync_fields": {
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reporte-semanal/",
+          "note": "Reporte semanal del 7 al 13 de diciembre; únicamente programación confirmada, sin marcadores."
+        }
+      }
     },
     "Segunda Fuerza": {
       "scope": "Categoría abierta por nivel",

@@ -452,42 +452,6 @@
               "Lazaro Ruvalcaba Almanza",
               "BOAVISTA",
               "1"
-            ],
-            [
-              "1",
-              "DYNAMO",
-              "20 goles en temporada",
-              "20"
-            ],
-            [
-              "2",
-              "MANCHESTER",
-              "18 goles en temporada",
-              "18"
-            ],
-            [
-              "3",
-              "LA ESPERANZA",
-              "15 goles en temporada",
-              "15"
-            ],
-            [
-              "4",
-              "TOROS DE CUENDA",
-              "10 goles en temporada",
-              "10"
-            ],
-            [
-              "5",
-              "BOAVISTA",
-              "9 goles en temporada",
-              "9"
-            ],
-            [
-              "6",
-              "BOCA JRS",
-              "0 goles en temporada",
-              "0"
             ]
           ]
         }
@@ -3389,60 +3353,6 @@
               "Jorge Ramirez Huerta",
               "POZOS FC",
               "1"
-            ],
-            [
-              "1",
-              "JUVENTUS",
-              "9 goles en temporada",
-              "9"
-            ],
-            [
-              "2",
-              "PSV",
-              "9 goles en temporada",
-              "9"
-            ],
-            [
-              "3",
-              "POZOS FC",
-              "7 goles en temporada",
-              "7"
-            ],
-            [
-              "4",
-              "CUENDA",
-              "6 goles en temporada",
-              "6"
-            ],
-            [
-              "5",
-              "HURACAN",
-              "5 goles en temporada",
-              "5"
-            ],
-            [
-              "6",
-              "AGUILARES",
-              "4 goles en temporada",
-              "4"
-            ],
-            [
-              "7",
-              "AMERICA",
-              "3 goles en temporada",
-              "3"
-            ],
-            [
-              "8",
-              "FRANCO-TAVERA-JR",
-              "2 goles en temporada",
-              "2"
-            ],
-            [
-              "9",
-              "LEYENDAS FC",
-              "0 goles en temporada",
-              "0"
             ]
           ]
         }
@@ -3931,66 +3841,6 @@
               "---"
             ],
             [
-              "36",
-              "8",
-              "LEYENDAS FC",
-              "-",
-              "vs",
-              "-",
-              "LA TRINIDAD",
-              "San Jose  de la Montaña",
-              "05/12/2026 15:30",
-              "---"
-            ],
-            [
-              "37",
-              "8",
-              "BOAVISTA",
-              "-",
-              "vs",
-              "-",
-              "POZOS FC",
-              "Campo 2",
-              "05/12/2026 15:30",
-              "---"
-            ],
-            [
-              "38",
-              "8",
-              "PSV",
-              "-",
-              "vs",
-              "-",
-              "CUENDA",
-              "Campo 1 (Empastado)",
-              "05/12/2026 15:30",
-              "---"
-            ],
-            [
-              "39",
-              "8",
-              "JUVENTUS",
-              "-",
-              "vs",
-              "-",
-              "FRANCO-TAVERA-JR",
-              "Campo 4",
-              "05/12/2026 17:00",
-              "---"
-            ],
-            [
-              "40",
-              "8",
-              "AMERICA",
-              "-",
-              "vs",
-              "-",
-              "HURACAN",
-              "Campo 3",
-              "05/12/2026 17:00",
-              "---"
-            ],
-            [
               "41",
               "9",
               "AGUILARES",
@@ -3999,7 +3849,7 @@
               "-",
               "LA TRINIDAD",
               "AGUILARES",
-              "12/12/2026 15:30",
+              "Fecha por confirmar",
               "---"
             ],
             [
@@ -4011,7 +3861,7 @@
               "-",
               "AMERICA",
               "Pozos",
-              "12/12/2026 15:30",
+              "Fecha por confirmar",
               "---"
             ],
             [
@@ -4023,7 +3873,7 @@
               "-",
               "JUVENTUS",
               "Fraccionamiento",
-              "12/12/2026 15:30",
+              "Fecha por confirmar",
               "---"
             ],
             [
@@ -4035,7 +3885,7 @@
               "-",
               "LEYENDAS FC",
               "Campo 1 (Empastado)",
-              "12/12/2026 17:00",
+              "Fecha por confirmar",
               "---"
             ],
             [
@@ -4047,7 +3897,7 @@
               "-",
               "PSV",
               "Campo 2",
-              "12/12/2026 17:00",
+              "Fecha por confirmar",
               "---"
             ],
             [
@@ -4180,6 +4030,66 @@
               "FRANCO-TAVERA-JR",
               "Campo 3",
               "Fecha por confirmar 04:30",
+              "---"
+            ],
+            [
+              "v35-j8-20261212-1",
+              "8",
+              "POZOS FC",
+              "-",
+              "vs",
+              "-",
+              "LEYENDAS FC",
+              "Pozos",
+              "12/12/2026 15:30",
+              "---"
+            ],
+            [
+              "v35-j8-20261212-2",
+              "8",
+              "AMERICA",
+              "-",
+              "vs",
+              "-",
+              "CUENDA",
+              "Campo 1 (Empastado)",
+              "12/12/2026 15:30",
+              "---"
+            ],
+            [
+              "v35-j8-20261212-3",
+              "8",
+              "BOAVISTA",
+              "-",
+              "vs",
+              "-",
+              "PSV",
+              "Campo 2",
+              "12/12/2026 15:30",
+              "---"
+            ],
+            [
+              "v35-j8-20261212-4",
+              "8",
+              "FRANCO-TAVERA-JR",
+              "-",
+              "vs",
+              "-",
+              "AGUILARES",
+              "Campo 1 (Empastado)",
+              "12/12/2026 17:00",
+              "---"
+            ],
+            [
+              "v35-j8-20261212-5",
+              "8",
+              "HURACAN",
+              "-",
+              "vs",
+              "-",
+              "JUVENTUS",
+              "Campo 2",
+              "12/12/2026 17:00",
               "---"
             ]
           ]
@@ -6152,11 +6062,125 @@
       "cedulas_scanned": [],
       "public_player_count_scraped": 45,
       "fixture_annotations": {
+        "41": {
+          "status": "UNCONFIRMED",
+          "date_confirmed": false,
+          "previous_date": "12/12/2026 15:30",
+          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
+        },
+        "42": {
+          "status": "UNCONFIRMED",
+          "date_confirmed": false,
+          "previous_date": "12/12/2026 15:30",
+          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
+        },
+        "43": {
+          "status": "UNCONFIRMED",
+          "date_confirmed": false,
+          "previous_date": "12/12/2026 15:30",
+          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
+        },
+        "44": {
+          "status": "UNCONFIRMED",
+          "date_confirmed": false,
+          "previous_date": "12/12/2026 17:00",
+          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
+        },
+        "45": {
+          "status": "UNCONFIRMED",
+          "date_confirmed": false,
+          "previous_date": "12/12/2026 17:00",
+          "reason": "Reporte oficial del 12/12 publica Jornada 8; nueva fecha de Jornada 9 no verificada"
+        },
         "amistoso-huracan-franco-tavera": {
           "status": "SUSPENDED",
           "label": "SUSPENDIDO",
           "reason": "Amistoso suspendido por aviso recibido",
           "date_confirmed": false
+        }
+      },
+      "superseded_schedule": [
+        {
+          "row": [
+            "36",
+            "8",
+            "LEYENDAS FC",
+            "-",
+            "vs",
+            "-",
+            "LA TRINIDAD",
+            "San Jose  de la Montaña",
+            "05/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Rol J8 reemplazado por reporte semanal oficial 07–13/12"
+        },
+        {
+          "row": [
+            "37",
+            "8",
+            "BOAVISTA",
+            "-",
+            "vs",
+            "-",
+            "POZOS FC",
+            "Campo 2",
+            "05/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Rol J8 reemplazado por reporte semanal oficial 07–13/12"
+        },
+        {
+          "row": [
+            "38",
+            "8",
+            "PSV",
+            "-",
+            "vs",
+            "-",
+            "CUENDA",
+            "Campo 1 (Empastado)",
+            "05/12/2026 15:30",
+            "---"
+          ],
+          "reason": "Rol J8 reemplazado por reporte semanal oficial 07–13/12"
+        },
+        {
+          "row": [
+            "39",
+            "8",
+            "JUVENTUS",
+            "-",
+            "vs",
+            "-",
+            "FRANCO-TAVERA-JR",
+            "Campo 4",
+            "05/12/2026 17:00",
+            "---"
+          ],
+          "reason": "Rol J8 reemplazado por reporte semanal oficial 07–13/12"
+        },
+        {
+          "row": [
+            "40",
+            "8",
+            "AMERICA",
+            "-",
+            "vs",
+            "-",
+            "HURACAN",
+            "Campo 3",
+            "05/12/2026 17:00",
+            "---"
+          ],
+          "reason": "Rol J8 reemplazado por reporte semanal oficial 07–13/12"
+        }
+      ],
+      "public_sync_fields": {
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reporte-semanal/",
+          "note": "Cinco partidos de Jornada 8 publicados para 12/12; marcadores y nueva fecha de J9 sin confirmar."
         }
       }
     },
@@ -6167,8 +6191,8 @@
       "dashboard": {
         "counts": {
           "Equipos": 11,
-          "Partidos Jugados": 40,
-          "Partidos Pendientes": 15,
+          "Partidos Jugados": 57,
+          "Partidos Pendientes": 1,
           "Jugadores": 292
         },
         "current_cedulas": [
@@ -6251,8 +6275,8 @@
       },
       "counts": {
         "Equipos": 11,
-        "Partidos Jugados": 40,
-        "Partidos Pendientes": 15,
+        "Partidos Jugados": 57,
+        "Partidos Pendientes": 1,
         "Jugadores": 292
       },
       "standings": [
@@ -6273,134 +6297,134 @@
             [
               "1",
               "LINCES",
-              "7",
-              "6",
+              "9",
+              "8",
               "0",
               "1",
-              "19",
-              "10",
-              "+9",
-              "18"
+              "32",
+              "12",
+              "+20",
+              "24"
             ],
             [
               "2",
               "SAN JOSE FC",
+              "9",
               "7",
-              "5",
               "1",
               "1",
-              "17",
-              "6",
-              "+11",
-              "16"
+              "23",
+              "7",
+              "+16",
+              "22"
             ],
             [
               "3",
               "HERMANOS",
-              "7",
+              "9",
+              "6",
+              "2",
+              "1",
+              "24",
+              "13",
+              "+11",
+              "20"
+            ],
+            [
+              "4",
+              "HERRERAS FC",
+              "10",
               "5",
               "1",
-              "1",
-              "17",
-              "9",
-              "+8",
+              "4",
+              "19",
+              "20",
+              "-1",
               "16"
             ],
             [
-              "4",
+              "5",
               "FRANCO FC",
-              "7",
-              "4",
+              "9",
+              "5",
               "1",
-              "2",
-              "6",
-              "5",
-              "+1",
-              "13"
-            ],
-            [
-              "5",
-              "JUVENTUS",
-              "7",
-              "4",
-              "0",
               "3",
-              "26",
-              "15",
-              "+11",
-              "12"
+              "8",
+              "9",
+              "-1",
+              "16"
             ],
             [
               "6",
               "NAPOLI",
-              "8",
-              "3",
+              "10",
+              "4",
               "2",
-              "3",
-              "14",
-              "13",
-              "+1",
-              "11"
+              "4",
+              "19",
+              "19",
+              "0",
+              "14"
             ],
             [
               "7",
-              "HERRERAS FC",
-              "7",
-              "3",
-              "1",
-              "3",
+              "JUVENTUS",
+              "9",
+              "5",
+              "0",
+              "4",
+              "29",
               "16",
-              "15",
-              "+1",
-              "10"
+              "+13",
+              "12"
             ],
             [
               "8",
               "TERRICOLAS",
-              "7",
-              "2",
-              "2",
-              "3",
               "9",
-              "15",
-              "-6",
+              "2",
+              "2",
+              "5",
+              "13",
+              "29",
+              "-16",
               "8"
             ],
             [
               "9",
               "ABEJAS",
-              "7",
-              "2",
+              "9",
               "2",
               "3",
-              "11",
-              "15",
-              "-4",
-              "5"
+              "4",
+              "12",
+              "19",
+              "-7",
+              "6"
             ],
             [
               "10",
               "LOBOS CDG",
-              "9",
+              "10",
               "1",
               "0",
-              "8",
+              "9",
               "5",
-              "30",
-              "-25",
-              "-3"
+              "31",
+              "-26",
+              "-6"
             ],
             [
               "11",
               "GALACTICOS",
-              "7",
+              "9",
               "0",
               "0",
-              "7",
+              "9",
               "0",
-              "7",
-              "-7",
-              "-21"
+              "9",
+              "-9",
+              "-27"
             ]
           ]
         }
@@ -6416,315 +6440,255 @@
           "rows": [
             [
               "1",
-              "ERNESTO BALTAZAR SOSA ARREDONDO",
+              "ISRAEL SOLORZANO LINARES",
               "LINCES",
-              "3"
+              "8"
             ],
             [
               "2",
+              "ERNESTO BALTAZAR SOSA ARREDONDO",
+              "LINCES",
+              "4"
+            ],
+            [
+              "3",
+              "Aldo Alberto Martinez Diaz",
+              "SAN JOSE FC",
+              "4"
+            ],
+            [
+              "4",
               "Alejandro Moreno Banda",
               "HERMANOS",
               "3"
             ],
             [
-              "3",
+              "5",
               "EDGAR OMAR REYES QUINTERO",
               "HERRERAS FC",
               "3"
             ],
             [
-              "4",
-              "ISRAEL SOLORZANO LINARES",
-              "LINCES",
-              "2"
-            ],
-            [
-              "5",
+              "6",
               "JESUS GERARDO RODRIGUEZ ALEJOS",
               "HERMANOS",
-              "2"
+              "3"
             ],
             [
-              "6",
+              "7",
+              "Gerardo Zuñiga Vega",
+              "NAPOLI",
+              "3"
+            ],
+            [
+              "8",
               "Emiliano Rubi Campos",
               "LOBOS CDG",
               "2"
             ],
             [
-              "7",
+              "9",
               "Mario Razo Miranda",
               "HERMANOS",
               "2"
             ],
             [
-              "8",
+              "10",
               "Emiliano Moreno Banda",
               "HERMANOS",
               "1"
             ],
             [
-              "9",
-              "Gerardo Zuñiga Vega",
-              "NAPOLI",
-              "1"
-            ],
-            [
-              "10",
+              "11",
               "BRANDON VALDES ARROYO",
               "HERRERAS FC",
               "1"
             ],
             [
-              "11",
+              "12",
               "Ivan Martinez Vasquez",
               "TERRICOLAS",
               "1"
             ],
             [
-              "12",
+              "13",
               "Enrique Alexis Castro Rivera",
               "JUVENTUS",
               "1"
             ],
             [
-              "13",
+              "14",
               "ANDRES AGUILLON TIERRABLANCA",
               "LINCES",
               "1"
             ],
             [
-              "14",
+              "15",
               "Oscar Monroy Camacho",
               "JUVENTUS",
               "1"
             ],
             [
-              "15",
+              "16",
               "Jose Ramon Negrete Ruiz",
               "JUVENTUS",
               "1"
             ],
             [
-              "16",
+              "17",
               "Jorge Luis Ramirez Conejo",
               "JUVENTUS",
               "1"
             ],
             [
-              "17",
+              "18",
               "Marco Antonio Gamez Ramirez",
               "ABEJAS",
               "1"
             ],
             [
-              "18",
+              "19",
               "Juan Pablo Mendoza Macias",
               "NAPOLI",
               "1"
             ],
             [
-              "19",
+              "20",
               "Juan Esteban Montecillo Solache",
               "NAPOLI",
               "1"
             ],
             [
-              "20",
+              "21",
               "Juan Angel Gonzalez Martinez",
               "NAPOLI",
               "1"
             ],
             [
-              "21",
+              "22",
               "Oswaldo Grande Valadez",
               "TERRICOLAS",
               "1"
             ],
             [
-              "22",
+              "23",
               "Jose Guadalupe Guerrero Lopez",
               "JUVENTUS",
               "1"
             ],
             [
-              "23",
+              "24",
               "Marco Cesar Saavedra Escoto",
               "SAN JOSE FC",
               "1"
             ],
             [
-              "24",
+              "25",
               "Rolando Rocha Sierra",
               "FRANCO FC",
               "1"
             ],
             [
-              "25",
+              "26",
               "Mario Eduardo Cardenas Ayala",
               "SAN JOSE FC",
               "1"
             ],
             [
-              "26",
+              "27",
               "ALEXIS USBALDO SILVA GARCIA",
               "HERRERAS FC",
               "1"
             ],
             [
-              "27",
+              "28",
               "FRANCISCO JAVIER HERRERA TIERRABLANCA",
               "HERRERAS FC",
               "1"
             ],
             [
-              "28",
+              "29",
               "Juan Carlos Acosta Zarate",
               "JUVENTUS",
               "1"
             ],
             [
-              "29",
+              "30",
               "Juan Pablo Muñoz Guerrero",
               "NAPOLI",
               "1"
             ],
             [
-              "30",
+              "31",
               "Victor Manuel Raul Muñoz Vasquez",
               "TERRICOLAS",
               "1"
             ],
             [
-              "31",
+              "32",
               "Lazaro Daniel Ruvalcaba Lerma",
               "TERRICOLAS",
               "1"
             ],
             [
-              "32",
+              "33",
               "Alejandro Alarcon Aguirre",
               "NAPOLI",
               "1"
             ],
             [
-              "33",
+              "34",
               "Fernando Gamez Reyes",
               "ABEJAS",
               "1"
             ],
             [
-              "34",
+              "35",
               "Juan Manuel Gamez Lopez",
               "ABEJAS",
               "1"
             ],
             [
-              "35",
+              "36",
               "NESTOR GUTIERREZ MENDOZA",
               "HERRERAS FC",
               "1"
             ],
             [
-              "36",
+              "37",
               "Angel Santiago Garcia",
               "SAN JOSE FC",
               "1"
             ],
             [
-              "37",
+              "38",
               "Kevin Orlando Lara Ruiz",
               "LOBOS CDG",
               "1"
             ],
             [
-              "38",
+              "39",
               "Gustavo Guadalupe Rico Huerta",
               "ABEJAS",
               "1"
             ],
             [
-              "39",
+              "40",
               "Jose Rosas Cardenas",
               "SAN JOSE FC",
               "1"
             ],
             [
-              "40",
+              "41",
               "JORGE LUIS ALMAGUER RUIZ",
               "LINCES",
               "1"
             ],
             [
-              "41",
+              "42",
               "Juan Jesus Beltran Garcia",
               "FRANCO FC",
               "1"
-            ],
-            [
-              "1",
-              "JUVENTUS",
-              "26 goles en temporada",
-              "26"
-            ],
-            [
-              "2",
-              "LINCES",
-              "19 goles en temporada",
-              "19"
-            ],
-            [
-              "3",
-              "HERMANOS",
-              "17 goles en temporada",
-              "17"
-            ],
-            [
-              "4",
-              "SAN JOSE FC",
-              "17 goles en temporada",
-              "17"
-            ],
-            [
-              "5",
-              "HERRERAS FC",
-              "16 goles en temporada",
-              "16"
-            ],
-            [
-              "6",
-              "NAPOLI",
-              "14 goles en temporada",
-              "14"
-            ],
-            [
-              "7",
-              "ABEJAS",
-              "11 goles en temporada",
-              "11"
-            ],
-            [
-              "8",
-              "TERRICOLAS",
-              "9 goles en temporada",
-              "9"
-            ],
-            [
-              "9",
-              "FRANCO FC",
-              "6 goles en temporada",
-              "6"
-            ],
-            [
-              "10",
-              "LOBOS CDG",
-              "5 goles en temporada",
-              "5"
-            ],
-            [
-              "11",
-              "GALACTICOS",
-              "0 goles en temporada",
-              "0"
             ]
           ]
         }
@@ -6773,6 +6737,30 @@
               "Daniel Montenegro Gutierrez",
               "JUVENTUS",
               "1"
+            ],
+            [
+              "Amarilla",
+              "Jose Rosas Cardenas",
+              "SAN JOSE FC",
+              "2"
+            ],
+            [
+              "Amarilla",
+              "Alejandro Moreno Banda",
+              "HERMANOS",
+              "2"
+            ],
+            [
+              "Roja",
+              "Jose Rosas Cardenas",
+              "SAN JOSE FC",
+              "1"
+            ],
+            [
+              "Roja",
+              "Alejandro Moreno Banda",
+              "HERMANOS",
+              "1"
             ]
           ]
         }
@@ -6780,11 +6768,23 @@
       "suspensions": [
         {
           "headers": [
-            "Estado"
+            "Jugador",
+            "Equipo",
+            "Castigo",
+            "Pendientes"
           ],
           "rows": [
             [
-              "No hay jugadores castigados."
+              "Alejandro Moreno Banda",
+              "HERMANOS",
+              "1 Jornadas",
+              ""
+            ],
+            [
+              "Jose Rosas Cardenas",
+              "SAN JOSE FC",
+              "1 Jornadas",
+              ""
             ]
           ]
         }
@@ -11443,7 +11443,134 @@
           "final champions",
           "current active sanctions"
         ]
-      }
+      },
+      "public_sync_fields": {
+        "standings": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://juventinorosasliga.com/tabla-posiciones/",
+          "note": "Tabla indexada aproximadamente tres semanas antes del 14/12; no representa una tabla final confirmada."
+        },
+        "counts": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "dashboard": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "scorers": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "knockout_scorers": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "cards": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "knockout_cards": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "suspensions": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        }
+      },
+      "knockout_scorers": [
+        {
+          "title": "Liguilla — máximos goleadores publicados",
+          "headers": [
+            "#",
+            "Jugador",
+            "Equipo",
+            "Goles"
+          ],
+          "rows": [
+            [
+              "1",
+              "ADRIAN VALADEZ RANGEL",
+              "LINCES",
+              "3"
+            ],
+            [
+              "2",
+              "ANGEL DE JESUS PIZANO TORRES",
+              "LINCES",
+              "3"
+            ],
+            [
+              "3",
+              "Emiliano Gamez Ramirez",
+              "FRANCO FC",
+              "1"
+            ],
+            [
+              "4",
+              "Zuriel Adrian Gutierrez Valdez",
+              "SAN JOSE FC",
+              "1"
+            ],
+            [
+              "5",
+              "Rafael Perez Nava",
+              "SAN JOSE FC",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "knockout_cards": [
+        {
+          "title": "Semifinales",
+          "headers": [
+            "Tipo",
+            "Jugador",
+            "Equipo",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Amarilla",
+              "Jose Rosas Cardenas",
+              "SAN JOSE FC",
+              "2"
+            ],
+            [
+              "Amarilla",
+              "Alejandro Moreno Banda",
+              "HERMANOS",
+              "2"
+            ],
+            [
+              "Roja",
+              "Jose Rosas Cardenas",
+              "SAN JOSE FC",
+              "1"
+            ],
+            [
+              "Roja",
+              "Alejandro Moreno Banda",
+              "HERMANOS",
+              "1"
+            ]
+          ]
+        }
+      ]
     },
     "4": {
       "id": 4,
@@ -12160,78 +12287,6 @@
               "Bryan Doñates Zavala",
               "SAN JOSE JRS",
               "1"
-            ],
-            [
-              "1",
-              "TAVERA FC",
-              "35 goles en temporada",
-              "35"
-            ],
-            [
-              "2",
-              "CELTICOS",
-              "25 goles en temporada",
-              "25"
-            ],
-            [
-              "3",
-              "SAN ANTONIO FC",
-              "21 goles en temporada",
-              "21"
-            ],
-            [
-              "4",
-              "DEP. NOPALERO",
-              "20 goles en temporada",
-              "20"
-            ],
-            [
-              "5",
-              "SAN JOSE JRS",
-              "20 goles en temporada",
-              "20"
-            ],
-            [
-              "6",
-              "SAN JUAN FC",
-              "20 goles en temporada",
-              "20"
-            ],
-            [
-              "7",
-              "SAN JULIAN",
-              "18 goles en temporada",
-              "18"
-            ],
-            [
-              "8",
-              "DEP. ZAPATA",
-              "13 goles en temporada",
-              "13"
-            ],
-            [
-              "9",
-              "BARZA",
-              "12 goles en temporada",
-              "12"
-            ],
-            [
-              "10",
-              "DEP. LA LUZ",
-              "12 goles en temporada",
-              "12"
-            ],
-            [
-              "11",
-              "PACHANGAS FC",
-              "11 goles en temporada",
-              "11"
-            ],
-            [
-              "12",
-              "TAPATIO",
-              "5 goles en temporada",
-              "5"
             ]
           ]
         }
@@ -18602,84 +18657,6 @@
               "Cristian Peralta Ariza",
               "ATL. GALEANA",
               "1"
-            ],
-            [
-              "1",
-              "LA CANCHITA DEPORTES",
-              "34 goles en temporada",
-              "34"
-            ],
-            [
-              "2",
-              "CAPIBARAS",
-              "23 goles en temporada",
-              "23"
-            ],
-            [
-              "3",
-              "LA CUADRILLA",
-              "20 goles en temporada",
-              "20"
-            ],
-            [
-              "4",
-              "ATL. GALEANA",
-              "19 goles en temporada",
-              "19"
-            ],
-            [
-              "5",
-              "ALDAMA FC",
-              "18 goles en temporada",
-              "18"
-            ],
-            [
-              "6",
-              "MAZACOTES FC",
-              "16 goles en temporada",
-              "16"
-            ],
-            [
-              "7",
-              "PROMESAS FC",
-              "15 goles en temporada",
-              "15"
-            ],
-            [
-              "8",
-              "SAN ANTONIO JRS",
-              "14 goles en temporada",
-              "14"
-            ],
-            [
-              "9",
-              "MALVINAS",
-              "13 goles en temporada",
-              "13"
-            ],
-            [
-              "10",
-              "OSASUNA",
-              "11 goles en temporada",
-              "11"
-            ],
-            [
-              "11",
-              "POPULARES",
-              "11 goles en temporada",
-              "11"
-            ],
-            [
-              "12",
-              "LA HUERTA",
-              "9 goles en temporada",
-              "9"
-            ],
-            [
-              "13",
-              "DEP. MARAVILLAS",
-              "7 goles en temporada",
-              "7"
             ]
           ]
         }
@@ -19765,6 +19742,30 @@
               "DEP. MARAVILLAS",
               "Campo 4",
               "22/11/2026 12:00",
+              "---"
+            ],
+            [
+              "copa-2026-intermedia-sf1",
+              "Semifinales",
+              "CAPIBARAS",
+              "-",
+              "vs",
+              "-",
+              "ALDAMA FC",
+              "Campo 1 (Empastado)",
+              "13/12/2026 08:00",
+              "---"
+            ],
+            [
+              "copa-2026-intermedia-sf2",
+              "Semifinales",
+              "LA CANCHITA DEPORTES",
+              "-",
+              "vs",
+              "-",
+              "LA CUADRILLA",
+              "Campo 1 (Empastado)",
+              "13/12/2026 10:00",
               "---"
             ]
           ]
@@ -24327,7 +24328,14 @@
         321,
         322
       ],
-      "public_player_count_scraped": 340
+      "public_player_count_scraped": 340,
+      "public_sync_fields": {
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reporte-semanal/",
+          "note": "Reporte semanal del 7 al 13 de diciembre; únicamente programación confirmada, sin marcadores."
+        }
+      }
     }
   },
   "team_logos": {
@@ -24829,5 +24837,12 @@
     "source_label": "Juventino Rosas Liga — SE SUSPENDE LA JORNADA DOMINICAL",
     "source_url": "",
     "pending_2026_10_10": "Solo los tres partidos pendientes anunciados para Campo 1; no deben convertirse automáticamente en resultados."
+  },
+  "public_sync_partial_20261214": {
+    "status": "partial",
+    "source": "https://www.juventinorosasliga.com/",
+    "scope": "Datos publicados accesibles; no se afirma captura integral en tiempo real. Falta consultar cédulas, resultados finales y los informes completos de las cinco categorías.",
+    "retrieved_on": "2026-12-14",
+    "removed_non_player_scorer_rows": 51
   }
 }
