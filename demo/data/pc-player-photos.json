@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Reemplazos autorizados de fotografías previamente registradas. Clave: URL original exacta de player_profiles.photo; valor: URL HTTPS pública de Cloudinary propio o ruta ./media/players/archivo.webp. No incluir documentos, claves ni fotos privadas.",
+  "replacements": {}
+}
