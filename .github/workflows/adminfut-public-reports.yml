@@ -1,0 +1,32 @@
+name: AdminFut informes públicos de goleo y disciplina
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-adminfut-public-reports.py'
+      - '.github/workflows/adminfut-public-reports.yml'
+permissions:
+  contents: write
+concurrency:
+  group: adminfut-public-report-audit
+  cancel-in-progress: false
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar reportes públicos sin documentos privados
+        run: python3 scripts/audit-adminfut-public-reports.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adminfut-public-report-candidates
+          path: data/adminfut-public-report-candidates.json
+      - name: Guardar candidatos en rama separada para revisión
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/adminfut-public-report-candidates.json
+          git commit -m 'data: candidatos de informes oficiales de goleo y disciplina'
+          git push origin "HEAD:refs/heads/audit/adminfut-reports-${{ github.run_id }}"
