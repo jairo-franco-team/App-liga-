@@ -19,9 +19,36 @@ function menu(){
  const button=document.createElement('button');button.type='button';button.dataset.v26OpenMenu='';button.className='v26-menu-toggle';button.textContent='Liga Juventino Rosas ▾';button.setAttribute('aria-expanded','false');
  const row=document.createElement('div');row.className='v26-global-bar';row.append(button);const login=header.querySelector('.ljpc-u-login');if(login)row.append(login);header.prepend(row);
 }
+const menuBadges={'1':'assets/categories/veteranos-50.webp','2':'assets/categories/veteranos-35-user.png','3':'assets/branding/primera-fuerza-hd.png','4':'assets/categories/segunda-fuerza.webp','5':'assets/categories/intermedia.webp'};
+const menuIcons={
+ gamingPortal:'<path d="M12 3 3 6v6c0 4 4 7 9 9 5-2 9-5 9-9V6z"/>',
+ video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+ 'pc-fixtures':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m3 0h2"/>',
+ 'club-store':'<rect x="4" y="8" width="16" height="13" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>',
+ 'pc-data':'<path d="M5 20v-7m7 7V4m7 16v-11"/>',
+ 'profile?gaming=1':'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+ teams:'<path d="m12 3 9 4v5c0 4-4 7-9 9-5-2-9-5-9-9V7z"/>',
+ 'pc-scorers':'<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-2 5h-4l-2-5z"/>',
+ 'safe-performance':'<path d="m3 17 5-5 4 4 9-10m-6 0h6v6"/>',
+ 'pc-tools':'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
+};
+const menuIcon=r=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(menuIcons[r]||menuIcons['pc-tools'])+'</svg>';
+const menuTile=(r,label)=>'<button type="button" data-v26-go="'+esc(r)+'">'+menuIcon(r)+'<span>'+esc(label)+'</span></button>';
 function openMenu(){
- let dialog=document.getElementById('v26-global-menu');if(!dialog){dialog=document.createElement('dialog');dialog.id='v26-global-menu';dialog.setAttribute('aria-label','Menú general de la Liga');dialog.innerHTML='<div class="v26-menu-top"><b>Liga Juventino Rosas</b><button type="button" data-v26-close aria-label="Cerrar menú">×</button></div><div class="v26-menu-grid"><section><div class="v26-menu-intro"><h2>Liga Juventino Rosas</h2><div>'+[['home','Inicio'],['about','Sobre'],['news','Noticias'],['rulebook','Reglamento'],['venues','Sedes y campos'],['history','Historia']].map(x=>btn(...x)).join('')+'</div></div><div class="v26-menu-links">'+[['gamingPortal','Gaming'],['video','Liga TV'],['pc-fixtures','Calendario de partidos'],['club-store','Tienda de clubes'],['pc-data','Rankings y estadísticas'],['profile?gaming=1','Perfil de juegos']].map(x=>btn(...x)).join('')+'</div></section><section><h1>Competiciones de la Liga</h1><h2>Categorías</h2><div class="v26-menu-cats">'+Object.entries(CAT).map(([id,label])=>'<button type="button" data-v26-category-go="'+id+'"><img src="./assets/liga-logo.webp" alt=""><span>'+esc(label)+'</span></button>').join('')+'</div><h2>Servicios</h2><div class="v26-menu-links">'+[['teams','Equipos'],['pc-scorers','Goleadores'],['safe-performance','Performance Zone'],['pc-tools','Más']].map(x=>btn(...x)).join('')+'</div></section></div>';document.body.append(dialog);dialog.addEventListener('close',()=>document.querySelector('[data-v26-open-menu]')?.setAttribute('aria-expanded','false'))}
- if(!dialog.open){dialog.showModal();document.querySelector('[data-v26-open-menu]')?.setAttribute('aria-expanded','true')}
+ let dialog=document.getElementById('v26-global-menu');
+ if(!dialog){
+  dialog=document.createElement('dialog');dialog.id='v26-global-menu';dialog.setAttribute('aria-label','Menú general de la Liga');
+  dialog.innerHTML='<div class="v26-menu-top"><b>Liga Juventino Rosas <span aria-hidden="true">▴</span></b><div class="v26-menu-actions"><button type="button" data-v26-menu-account></button><button type="button" data-v26-close aria-label="Cerrar menú">×</button></div></div>'+
+   '<div class="v26-menu-grid"><section aria-label="Liga y accesos"><div class="v26-menu-intro"><h2>Liga Juventino Rosas</h2><div>'+[['home','Inicio'],['about','Sobre'],['news','Noticias'],['rulebook','Reglamento'],['venues','Sedes y campos'],['history','Historia']].map(x=>btn(...x)).join('')+'</div></div>'+
+   '<div class="v26-menu-links v26-menu-utilities">'+[['gamingPortal','Gaming'],['video','Liga TV'],['pc-fixtures','Calendario de partidos'],['club-store','Tienda de clubes'],['pc-data','Rankings y estadísticas'],['profile?gaming=1','Perfil de juegos']].map(x=>menuTile(...x)).join('')+'</div></section>'+
+   '<section aria-label="Competiciones y servicios"><h1>Competiciones de la Liga</h1><h2>Categorías</h2><div class="v26-menu-cats">'+['3','5','4','2','1'].map(id=>'<button type="button" data-v26-category-go="'+id+'"><img src="./'+menuBadges[id]+'" alt="" decoding="async"><span>'+esc(CAT[id])+'</span></button>').join('')+'</div><h2>Servicios</h2><div class="v26-menu-links v26-menu-services">'+[['teams','Equipos'],['pc-scorers','Goleadores'],['safe-performance','Performance Zone'],['pc-tools','Más']].map(x=>menuTile(...x)).join('')+'</div></section></div>';
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>{document.querySelector('[data-v26-open-menu]')?.setAttribute('aria-expanded','false');document.querySelector('[data-v26-open-menu]')?.focus({preventScroll:true})});
+ }
+ const a=account(),profile=dialog.querySelector('[data-v26-menu-account]');
+ profile.dataset.v26Go=a?'accountEdit':'accountLogin';
+ profile.innerHTML='<span>'+esc(a?(a.name||a.alias||'Mi cuenta'):'Iniciar sesión')+'</span>'+menuIcon('profile?gaming=1');
+ if(!dialog.open){dialog.showModal();dialog.scrollTop=0;document.querySelector('[data-v26-open-menu]')?.setAttribute('aria-expanded','true')}
 }
 function book(){return '<article class="v26-book"><h1>Libro de estadísticas de la Liga Juventino Rosas</h1><p class="v26-lead">Consulta el calendario, las cifras publicadas y los registros históricos de la competición municipal.</p>'+picker()+'<figure><img src="./deportiva-sur-partido.jpg" alt="Campo de la Liga"><figcaption>Archivo de la Liga Juventino Rosas</figcaption></figure><p>El libro reúne los apartados disponibles de la liga. Las cifras se consultan por categoría; no se presentan estadísticas que no hayan sido publicadas.</p><figure><img src="./assets/home-players-user.png" alt="Fútbol municipal"></figure><h2>'+btn('pc-data','Cifras y datos')+'</h2><p>Clasificación, goles, partidos y registros oficiales de la categoría seleccionada.</p><h2>'+btn('pc-draws','Finales')+'</h2><p>Consulta el cuadro de competición y los encuentros registrados.</p><h2>'+btn('history','Récords y archivo histórico')+'</h2><p>Temporadas y palmarés conservados en el archivo de la liga.</p></article>'}
 function scorers(){
