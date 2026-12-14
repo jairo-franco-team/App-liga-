@@ -5,8 +5,8 @@
 if(window.__LJR_PC_DATOS_UEFA_20261011__)return;
 window.__LJR_PC_DATOS_UEFA_20261011__=true;
 const CATS=['3','5','4','2','1'], BASE='https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/';
-const TEAM_FIELDS=[['pj','Datos clave',2],['gf','Goles',6],['pg','Victorias',3],['pe','Empates',4],['pp','Derrotas',5],['gc','Defensa',7],['dg','Diferencia',8],['pts','Puntos',9]];
-const PLAYER_FIELDS=[['goals','Goles'],['cedulas','Cédulas'],['yellow','Amarillas'],['red','Rojas'],['minutes','Minutos'],['assists','Asistencias'],['shots','Disparos']];
+const TEAM_FIELDS=[['pj','Estadísticas clave',2],['gf','Goles',6],['pg','Victorias',3],['pe','Empates',4],['pp','Derrotas',5],['gc','Defensa',7],['dg','Diferencia',8],['pts','Puntos',9]];
+const PLAYER_FIELDS=[['key','Estadísticas clave'],['goals','Goles'],['cedulas','Cédulas'],['yellow','Amarillas'],['red','Rojas'],['minutes','Minutos'],['assists','Asistencias'],['shots','Disparos']];
 let live=null, fetching=false,queued=false, pendingMenuView=(()=>{try{const v=sessionStorage.getItem('ljpc-pending-data-view');return ['team','player'].includes(v)?v:null}catch(_){return null}})(), state={cat:'',view:'team',metric:'pj'};
 const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0];
 const mode=()=>new URLSearchParams(location.search).get('mode')||'';
@@ -109,14 +109,15 @@ function leaders(data){
 function tableTeam(data,metric){
  const conf=TEAM_FIELDS.find(([key])=>key===metric)||TEAM_FIELDS[0];
  const rows=sortedTeam(data,conf[2],metric==='gc'||metric==='pp');
- const titles=['#','Equipo','PJ','PG','PE','PP','GF','GC','DG','PTS'];
+ const titles=['#','Equipo','Partidos disputados','Ganados','Empates','Perdidos','Goles a favor','Goles en contra','Diferencia','Puntos'];
  const selected=({pj:2,pg:3,pe:4,pp:5,gf:6,gc:7,dg:8,pts:9})[metric]||2;
  return '<table class="ljr-uefa-table"><thead><tr>'+titles.map((x,i)=>'<th'+(i===selected?' class="ljr-uefa-important"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+String(i+1).padStart(2,'0')+'</td><td><span class="ljr-uefa-name">'+crest(r[1],r[1],false,data.c)+'<span>'+esc(r[1])+'</span></span></td>'+[2,3,4,5,6,7,8,9].map(index=>'<td>'+textValue(r[index])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 function tablePlayer(data,metric){
- const rows=metric==='minutes'||metric==='shots'||metric==='assists'?[]:sortedPlayer(data,metric);
- const titles=['#','Jugador','Equipo',metric==='goals'?'Goles':metric==='cedulas'?'Cédulas':metric==='yellow'?'Amarillas':metric==='red'?'Rojas':'Registro'];
- return rows.length?'<table class="ljr-uefa-table"><thead><tr>'+titles.map((x,i)=>'<th'+(i===3?' class="ljr-uefa-important"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((p,i)=>'<tr><td>'+String(i+1).padStart(2,'0')+'</td><td><span class="ljr-uefa-name">'+crest(p.team,p.name,true,data.c)+'<span>'+esc(p.name)+'</span></span></td><td>'+esc(p.team)+'</td><td>'+textValue(p[metric])+'</td></tr>').join('')+'</tbody></table>':'<div class="ljr-uefa-empty">Esta estadística de jugadores no está publicada oficialmente para la categoría seleccionada. No se muestran cifras inventadas.</div>';
+ const available=['goals','cedulas','yellow','red'],labels={goals:'Goles',cedulas:'Cédulas registradas',yellow:'Amarillas',red:'Rojas',minutes:'Minutos jugados',assists:'Asistencias',shots:'Disparos'};
+ const fields=metric==='key'?['goals','cedulas','yellow','red']:[metric,...available.filter(x=>x!==metric)];
+ const rows=metric==='key'?playerRows(data).sort((a,b)=>(b.goals??-1)-(a.goals??-1)):available.includes(metric)?sortedPlayer(data,metric):[];
+ return rows.length?'<table class="ljr-uefa-table"><thead><tr><th>#</th><th>Jugador</th>'+fields.map((x,i)=>'<th class="'+(i===0?'ljr-uefa-important':'')+'">'+esc(labels[x])+'</th>').join('')+'</tr></thead><tbody>'+rows.map((p,i)=>'<tr><td>'+String(i+1).padStart(2,'0')+'</td><td><span class="ljr-uefa-name">'+crest(p.team,p.name,true,data.c)+'<span>'+esc(p.name)+'<small class="ljr-v25-team">'+esc(p.team)+'</small></span></span></td>'+fields.map(x=>'<td>'+textValue(p[x])+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="ljr-uefa-empty">Esta estadística de jugadores no está publicada oficialmente para la categoría seleccionada. No se muestran cifras inventadas.</div>';
 }
 function explorer(data){
  const fields=state.view==='team'?TEAM_FIELDS:PLAYER_FIELDS;
@@ -198,9 +199,10 @@ function enhance(){
  if(!host||host.dataset.ljrUefaEnhanced)return;
  host.dataset.ljrUefaEnhanced='1';
  const cat=category();if(state.cat!==cat){state={cat,view:'team',metric:'pj'}}
+  if(!pendingMenuView){try{pendingMenuView=sessionStorage.getItem('ljpc-pending-data-view')}catch(_){}}
   if(pendingMenuView){
    state.view=pendingMenuView;
-   state.metric=state.view==='team'?'pj':'goals';
+   state.metric=state.view==='team'?'pj':'key';
    pendingMenuView=null;
   }
  const d=records(cat);
@@ -228,7 +230,7 @@ document.addEventListener('click',e=>{
  }else if(hit.hasAttribute('data-ljr-filter-arrow')){
   document.querySelector('[data-ljr-filters]')?.scrollBy({left:Number(hit.dataset.ljrFilterArrow)*240,behavior:'smooth'});
  }else if(hit.hasAttribute('data-ljr-view')){
-  state.view=hit.dataset.ljrView;state.metric=state.view==='team'?'pj':'goals';renderExplorer();
+  state.view=hit.dataset.ljrView;state.metric=state.view==='team'?'pj':'key';renderExplorer();
  }else if(hit.hasAttribute('data-ljr-filter')){
   state.metric=hit.dataset.ljrFilter;renderExplorer();
  }else if(hit.hasAttribute('data-ljr-rank')){
@@ -266,7 +268,7 @@ window.addEventListener('ljpc:pc-data-view',e=>{
   if(view!=='team'&&view!=='player')return;
   pendingMenuView=view;
   if(active()&&document.querySelector('#screen .ljr-uefa-root')){
-   state.view=view;state.metric=view==='team'?'pj':'goals';
+   state.view=view;state.metric=view==='team'?'pj':'key';
    pendingMenuView=null;renderExplorer();
    document.getElementById('ljr-uefa-explorer')?.scrollIntoView({block:'start',behavior:'smooth'});
   }

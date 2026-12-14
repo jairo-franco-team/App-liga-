@@ -159,6 +159,7 @@ function abbr(name){
  return words.slice(0,3).map(w=>w[0]).join('').toUpperCase();
 }
 
+function railArrows(){return '<span class="ljpc-uh-arrows"><button type="button" data-uh-shift="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" data-uh-shift="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10 6 6 6-6 6"/></svg></button></span>'}
 function renderSubnavBar(){
  const items=[
   ['temporadas','Temporadas','sub'],
@@ -183,13 +184,13 @@ function getClubRowsForCategory(catId){
   const all=[];
   for(const [cid,cname] of Object.entries(CAT)){
    const live=d?.categories?.[cid]?.standings?.[0]?.rows;
-   const src=(Array.isArray(live)&&live.length?live:FALLBACK_STANDINGS[cid]||[]);
+   const src=Array.isArray(live)?live:[];
    src.forEach(r=>{if(Array.isArray(r)&&r[1])all.push({row:r,catName:cname});});
   }
   return all;
  }
  const live=d?.categories?.[catId]?.standings?.[0]?.rows;
- const src=(Array.isArray(live)&&live.length?live:FALLBACK_STANDINGS[catId]||FALLBACK_STANDINGS['3']);
+ const src=Array.isArray(live)?live:[];
  const cname=CAT[catId]||'Primera Fuerza';
  return src.filter(r=>Array.isArray(r)&&r[1]).map(r=>({row:r,catName:cname}));
 }
@@ -252,7 +253,7 @@ function renderClubesStats(){
 }
 
 function renderTemporadas(){
- const topSeasons=seasons.slice(0,7);
+ const topSeasons=seasons;
  const h2hPairs=[
   ['Juventus','Boavista'],['Linces','San José FC'],['La Esperanza','Dynamo'],['Tavera FC','Célticos']
  ];
@@ -264,13 +265,13 @@ function renderTemporadas(){
  return '<div class="ljpc-uh-seasons-bar" role="region" aria-label="Temporadas históricas">'
   +'<div class="ljpc-uh-bound ljpc-uh-seasons-inner">'
    +'<button type="button" class="ljpc-uh-featured-pill is-active" data-ljpc-h-sub="temporadas"><span class="ljpc-uh-star">★</span><b>Destacados</b></button>'
-   +'<div class="ljpc-uh-season-rail">'
-    +topSeasons.map(([yr,club])=>'<button type="button" class="ljpc-uh-season-chip" data-ljpc-h-sub="titulos" title="Campeón '+esc(yr)+': '+esc(club)+'">'+crest(club,'ljpc-uh-chip-crest')+'<small>Ganador</small><strong>'+esc(yr)+'</strong></button>').join('')
+   +'<div class="ljpc-uh-season-rail" data-uh-rail>'
+    +topSeasons.map(([yr,club])=>'<button type="button" class="ljpc-uh-season-chip" data-uh-season="'+esc(yr)+'" title="Campeón '+esc(yr)+': '+esc(club)+'">'+crest(club,'ljpc-uh-chip-crest')+'<small>Ganador</small><strong>'+esc(yr)+'</strong></button>').join('')
    +'</div>'
-   +'<button type="button" class="ljpc-uh-all-seasons-btn" data-ljpc-h-sub="titulos">Todas las temporadas</button>'
+   +'<span class="ljpc-uh-season-controls">'+railArrows()+'<button type="button" class="ljpc-uh-all-seasons-btn" data-uh-all-seasons>Todas las temporadas</button></span>'
   +'</div>'
  +'</div>'
- +'<div class="ljpc-uh-bound ljpc-uh-two-col">'
+ +'<div class="ljpc-uh-bound" data-uh-season-detail hidden></div>'+'<div class="ljpc-uh-bound ljpc-uh-two-col">'
   +'<div class="ljpc-uh-main-col">'
    +'<article class="ljpc-uh-hero-card" data-ds-route="video">'
     +'<img src="./assets/home-players-user.png" alt="Historia de la Liga Juventino Rosas" loading="eager">'
@@ -281,8 +282,8 @@ function renderTemporadas(){
     +'</div>'
    +'</article>'
    +'<section class="ljpc-uh-white-card">'
-    +'<div class="ljpc-uh-card-head"><h3>Comparar estadísticas de club</h3><button type="button" class="ljpc-uh-text-link" data-ljpc-h-sub="clubes">Tabla completa de clubes ›</button></div>'
-    +'<div class="ljpc-uh-h2h-grid">'
+    +'<div class="ljpc-uh-card-head"><h3>Comparar estadísticas de club</h3>'+railArrows()+'<button type="button" class="ljpc-uh-text-link" data-ljpc-h-sub="clubes">Tabla completa de clubes ›</button></div>'
+    +'<div class="ljpc-uh-h2h-grid" data-uh-rail>'
      +h2hPairs.map(([a,b])=>'<button type="button" class="ljpc-uh-h2h-item" data-ds-route="compareTeams">'
       +'<span class="ljpc-uh-h2h-tag">Enfrentamiento directo</span>'
       +'<div class="ljpc-uh-h2h-clubs">'
@@ -294,8 +295,8 @@ function renderTemporadas(){
     +'</div>'
    +'</section>'
    +'<section class="ljpc-uh-white-card">'
-    +'<div class="ljpc-uh-card-head"><h3>Clásicos en vídeo</h3><button type="button" class="ljpc-uh-text-link" data-ljpc-h-sub="videos">Ver más ›</button></div>'
-    +'<div class="ljpc-uh-vid3-grid">'
+    +'<div class="ljpc-uh-card-head"><h3>Clásicos en vídeo</h3>'+railArrows()+'<button type="button" class="ljpc-uh-text-link" data-ljpc-h-sub="videos">Ver más ›</button></div>'
+    +'<div class="ljpc-uh-vid3-grid" data-uh-rail>'
      +classicVids.map(([dt,dur,title,img,rt])=>'<article class="ljpc-uh-vid-card" data-ds-route="'+rt+'">'
       +'<div class="ljpc-uh-vid-thumb"><img src="'+img+'" alt="" loading="lazy"><span>'+dur+' ▶</span></div>'
       +'<div class="ljpc-uh-vid-body"><small>'+esc(dt)+'</small><h4>'+esc(title)+'</h4></div>'
@@ -331,80 +332,28 @@ function renderTemporadas(){
 }
 
 function renderEstadisticas(){
+ const live=getClubRowsForCategory('all'),players=[];
+ for(const [cid,c] of Object.entries(db()?.categories||{})){
+  for(const r of c.scorers?.[0]?.rows||[])if(Array.isArray(r)&&r[1]&&r[2]&&r[3]!==''&&Number.isFinite(Number(r[3]))&&!/goles en temporada/i.test(r[2]))players.push([r[1],r[2],Number(r[3]),cid]);
+ }
+ const rank=(index)=>live.filter(x=>x.row[index]!=null&&x.row[index]!==''&&Number.isFinite(Number(x.row[index]))).map(x=>[x.row[1],x.catName,Number(x.row[index])]).sort((a,b)=>b[2]-a[2]);
  const teamCards=[
-  {title:'Más títulos',unit:'Títulos',rows:[
-   ['Juventus','Primera Fuerza',6],['La Esperanza','Veteranos 50+',4],['Linces','Primera Fuerza',3],
-   ['Boavista','Veteranos 50+',3],['Galácticos de Pozos','Primera Fuerza',2],['Deportivo CG','Veteranos 35+',2]
-  ]},
-  {title:'Más goles (Temporada)',unit:'Goles',rows:[
-   ['Tavera FC','Segunda Fuerza',35],['Juventus','Primera Fuerza',26],['Célticos','Segunda Fuerza',25],
-   ['La Cuadrilla','Intermedia',24],['San Antonio FC','Segunda Fuerza',21],['Dynamo','Veteranos 50+',20]
-  ]},
-  {title:'Más puntos (Temporada)',unit:'Puntos',rows:[
-   ['La Esperanza','Veteranos 50+',21],['Dynamo','Veteranos 50+',20],['Tavera FC','Segunda Fuerza',19],
-   ['La Canchita Deportes','Intermedia',19],['Linces','Primera Fuerza',18],['San José FC','Primera Fuerza',16]
-  ]},
-  {title:'Más partidos jugados',unit:'Partidos',rows:[
-   ['Dynamo','Veteranos 50+',10],['Manchester','Veteranos 50+',10],['Toros de Cuenda','Veteranos 50+',10],
-   ['Boavista','Veteranos 50+',10],['La Esperanza','Veteranos 50+',9],['Lobos CDG','Primera Fuerza',9]
-  ]}
+  {title:'Más títulos',rows:honoursList.map(x=>[x.club,'Archivo histórico',x.titles]),target:'titulos'},
+  {title:'Más partidos · temporada',rows:rank(2),target:'clubes'},
+  {title:'Más goles · temporada',rows:rank(6),target:'clubes'},
+  {title:'Más victorias · temporada',rows:rank(3),target:'clubes'},
+  {title:'Más puntos · temporada',rows:rank(9),target:'clubes'}
  ];
- const playerCards=[
-  {title:'Máximos goleadores',unit:'Goles',rows:[
-   ['Alan Manuel Noria Tovar','Dep. Nopalero',5],['J. Carmen Subías Miranda','Manchester',4],
-   ['Julio César Ruvalcaba','Dynamo',4],['Edgar Manuel Landín','PSV',4],
-   ['Honorio Ochoa Aguilar','Tavera FC',4],['Ernesto Baltazar Sosa','Linces',3]
-  ]},
-  {title:'Goleadores Primera Fuerza',unit:'Goles',rows:[
-   ['Ernesto Baltazar Sosa','Linces',3],['Edgar Omar Reyes','Herreras FC',3],
-   ['Alejandro Moreno Banda','Hermanos',3],['Israel Solórzano','Linces',2],
-   ['Jesús Gerardo Rodríguez','Hermanos',2],['Mario Razo Miranda','Hermanos',2]
-  ]},
-  {title:'Goleadores Veteranos',unit:'Goles',rows:[
-   ['J. Carmen Subías Miranda','Manchester',4],['Julio César Ruvalcaba','Dynamo',4],
-   ['Edgar Manuel Landín','PSV',4],['Arturo Contreras','Huracán',3],
-   ['Mario Razo Miranda','Juventus',3],['José Mendoza Pescador','La Esperanza',3]
-  ]},
-  {title:'Plantillas más amplias',unit:'Jugadores',rows:[
-   ['San Antonio Jrs','Intermedia',30],['Atl. Galeana','Intermedia',30],
-   ['Populares','Intermedia',30],['San José FC','Primera Fuerza',29],
-   ['La Canchita Deportes','Intermedia',28],['Promesas FC','Intermedia',28]
-  ]}
- ];
- const renderCard=(card)=>'<article class="ljpc-uh-rank-card">'
-  +'<header class="ljpc-uh-rank-head">'
-   +'<small>'+esc(card.title)+'</small>'
-   +'<div class="ljpc-uh-rank-top1">'
-    +'<div class="ljpc-uh-rank-top1-info"><b>1 &nbsp; '+esc(card.rows[0][0])+'</b><span>'+esc(card.rows[0][1])+'</span></div>'
-    +crest(card.rows[0][1]||card.rows[0][0],'ljpc-uh-rank-top1-crest')
-    +'<strong>'+esc(card.rows[0][2])+'</strong>'
-   +'</div>'
-  +'</header>'
-  +'<div class="ljpc-uh-rank-body">'
-   +'<div class="ljpc-uh-rank-colhead"><span>Club / Jugador</span><span>'+esc(card.unit)+'</span></div>'
-   +card.rows.slice(1,6).map((r,i)=>'<div class="ljpc-uh-rank-row">'
-    +'<span class="ljpc-uh-rank-num">'+(i+2)+'</span>'
-    +crest(r[1]||r[0],'ljpc-uh-rank-mini')
-    +'<div class="ljpc-uh-rank-txt"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div>'
-    +'<strong>'+esc(r[2])+'</strong>'
-   +'</div>').join('')
-   +'<button type="button" class="ljpc-uh-rank-more" data-ljpc-h-sub="clubes">Mostrar más ›</button>'
-  +'</div>'
- +'</article>';
- return '<div class="ljpc-uh-bound ljpc-uh-pad-page">'
-  +'<h2 class="ljpc-uh-page-title">Rankings y estadísticas históricas</h2>'
-  +'<section class="ljpc-uh-stat-block">'
-   +'<h3 class="ljpc-uh-sec-title">Estadísticas de equipo</h3>'
-   +'<div class="ljpc-uh-rank-grid4">'+teamCards.map(renderCard).join('')+'</div>'
-  +'</section>'
-  +'<section class="ljpc-uh-stat-block">'
-   +'<h3 class="ljpc-uh-sec-title">Estadísticas de jugador</h3>'
-   +'<div class="ljpc-uh-rank-grid4">'+playerCards.map(renderCard).join('')+'</div>'
-  +'</section>'
- +'</div>'
- +renderClubesStats();
+ const score=players.sort((a,b)=>b[2]-a[2]);
+ const playerCards=[{title:'Máximos goleadores',rows:score},...Object.entries(CAT).map(([cid,label])=>({title:'Goleadores · '+label,rows:score.filter(p=>p[3]===cid)}))];
+ const renderCard=(card,player)=>'<article class="ljpc-uh-rank-card"><header class="ljpc-uh-rank-head"><small>'+esc(card.title)+'</small>'+
+ (card.rows.length?'<div class="ljpc-uh-rank-top1"><span>1</span>'+crest(player?card.rows[0][1]:card.rows[0][0],'ljpc-uh-rank-top1-crest')+'<div class="ljpc-uh-rank-top1-info"><b>'+esc(card.rows[0][0])+'</b><span>'+esc(card.rows[0][1])+'</span></div><strong>'+esc(card.rows[0][2])+'</strong></div>':'')+'</header>'+
+ '<div class="ljpc-uh-rank-body">'+(card.rows.length?card.rows.slice(1,6).map((r,i)=>'<div class="ljpc-uh-rank-row"><span class="ljpc-uh-rank-num">'+(i+2)+'</span>'+crest(player?r[1]:r[0],'ljpc-uh-rank-mini')+'<div class="ljpc-uh-rank-txt"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div><strong>'+esc(r[2])+'</strong></div>').join(''):'<p>Sin datos publicados.</p>')+
+ '<button type="button" class="ljpc-uh-rank-more" '+(player?'data-uh-player-stats':'data-ljpc-h-sub="'+card.target+'"')+'>Mostrar más ›</button></div></article>';
+ return '<div class="ljpc-uh-bound ljpc-uh-pad-page"><h2 class="ljpc-uh-page-title">Rankings y estadísticas históricas</h2><p class="ljpc-uh-subnote">Palmarés del archivo existente y estadísticas de la temporada publicada. No equivalen a un registro histórico completo.</p>'+
+ '<section class="ljpc-uh-stat-block"><div class="ljpc-uh-card-head"><h3 class="ljpc-uh-sec-title">Estadísticas de equipo</h3>'+railArrows()+'</div><div class="ljpc-uh-rank-grid4" data-uh-rail>'+teamCards.map(c=>renderCard(c,false)).join('')+'</div></section>'+
+ '<section class="ljpc-uh-stat-block"><div class="ljpc-uh-card-head"><h3 class="ljpc-uh-sec-title">Estadísticas de jugador</h3>'+railArrows()+'</div><div class="ljpc-uh-rank-grid4" data-uh-rail>'+playerCards.map(c=>renderCard(c,true)).join('')+'</div></section></div>';
 }
-
 function renderVideos(){
  const playlist=[
   {title:'Resumen y mejores jugadas de la jornada · Liga Juventino Rosas',time:'hace 4 horas',desc:'Revive las mejores acciones, goles y atajadas en los campos de Juventino Rosas.',img:'./deportiva-sur-partido.jpg',dur:'03:42'},
@@ -423,14 +372,14 @@ function renderVideos(){
    ['15 mar 2026','03:30','Final Primera Fuerza: Linces levanta el trofeo municipal','./deportiva-sur-partido.jpg'],
    ['10 may 2026','02:58','Final Intermedia: Franco FC campeón de temporada','./assets/moments/moments-original-a.png']
   ]},
-  {title:'Protagonistas de la Liga',items:[
+  {title:'Leyendas y protagonistas',items:[
    ['25 oct 2026','02:22','Líderes de goleo y figuras de la Jornada 8','./assets/moments/moments-original-b.png'],
    ['24 oct 2026','01:55','Atajadas y momentos defensivos de la semana','./deportiva-sur-partido.jpg'],
    ['18 oct 2026','03:04','La afición y el ambiente familiar en Juventino Rosas','./assets/home-players-user.png']
   ]}
  ];
  return '<div class="ljpc-uh-bound ljpc-uh-pad-page">'
-  +'<h3 class="ljpc-uh-sec-title">Destacados</h3>'
+  +'<h2 class="ljpc-uh-page-title">Vídeos</h2><h3 class="ljpc-uh-sec-title">Destacados</h3>'
   +'<div class="ljpc-uh-video-stage">'
    +'<div class="ljpc-uh-video-main" data-ds-route="video">'
     +'<div class="ljpc-uh-video-screen">'
@@ -445,13 +394,13 @@ function renderVideos(){
    +'</div>'
    +'<div class="ljpc-uh-video-playlist">'
     +playlist.map((v,idx)=>'<button type="button" class="ljpc-uh-plist-item'+(idx===state.activeVideo?' is-active':'')+'" data-ljpc-vid-idx="'+idx+'">'
-     +'<div class="ljpc-uh-plist-thumb"><img src="'+v.img+'" alt=""><span>'+(idx===state.activeVideo?'▶ REPRODUCIENDO':v.dur)+'</span></div>'
+     +'<div class="ljpc-uh-plist-thumb"><img src="'+v.img+'" alt=""><span>'+(idx===state.activeVideo?'▶ SELECCIONADO':v.dur)+'</span></div>'
      +'<div class="ljpc-uh-plist-txt"><b>'+esc(v.title)+'</b><small>'+esc(v.time)+'</small></div>'
     +'</button>').join('')
    +'</div>'
   +'</div>'
   +rails.map(r=>'<section class="ljpc-uh-vrail-sec">'
-   +'<h3 class="ljpc-uh-sec-title">'+esc(r.title)+'</h3>'
+   +'<div class="ljpc-uh-card-head"><h3 class="ljpc-uh-sec-title">'+esc(r.title)+'</h3>'+railArrows()+'</div>'
    +'<div class="ljpc-uh-vid3-grid">'
     +r.items.map(([dt,dur,t,img])=>'<article class="ljpc-uh-vid-card" data-ds-route="video">'
      +'<div class="ljpc-uh-vid-thumb"><img src="'+img+'" alt="" loading="lazy"><span>'+dur+' ▶</span></div>'
@@ -477,7 +426,7 @@ function collectTeamsByCategory(){
   for(const g of c?.standings||[])for(const r of g.rows||[])if(Array.isArray(r))add(r[1]);
   for(const g of c?.fixtures||[])for(const r of g.rows||[])if(Array.isArray(r)){add(r[2]);add(r[6]);}
   for(const t of Object.keys(c?.rosters||{}))add(t);
-  (FALLBACK_STANDINGS[cid]||[]).forEach(r=>add(r[1]));
+  // The directory reflects registered clubs only.
   byCat.set(cname,list.sort((a,b)=>a.localeCompare(b,'es')));
  }
  return {byCat,all:[...all.values()].sort((a,b)=>a.name.localeCompare(b.name,'es'))};
@@ -488,7 +437,7 @@ function renderEquipos(){
  const filtered=q?all.filter(x=>norm(x.name).includes(q)||norm(x.cat).includes(q)):all;
  const byLetter=new Map();
  filtered.forEach(item=>{
-  const ch=item.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'')[0]?.toUpperCase()||'#';
+  const ch=item.name[0]?.toUpperCase()||'#';
   if(!byLetter.has(ch))byLetter.set(ch,[]);
   byLetter.get(ch).push(item);
  });
@@ -527,7 +476,7 @@ function renderTitulos(){
  return '<div class="ljpc-uh-bound ljpc-uh-pad-page">'
   +'<h2 class="ljpc-uh-page-title">Más títulos</h2>'
   +'<div class="ljpc-uh-honours-card">'
-   +honoursList.map((item,i)=>'<details class="ljpc-uh-honour-row"'+(i===0?' open':'')+'>'
+   +honoursList.map((item,i)=>'<details class="ljpc-uh-honour-row"'+(false?' open':'')+'>'
     +'<summary>'
      +'<span class="ljpc-uh-chevron" aria-hidden="true">⌄</span>'
      +crest(item.club,'ljpc-uh-honour-crest')
@@ -702,6 +651,11 @@ document.addEventListener('click',e=>{
   location.hash='#/'+routeBtn.dataset.dsRoute;
   return;
  }
+ const shift=e.target.closest('#ljpc-pc-history-hub [data-uh-shift]');
+ if(shift){e.preventDefault();const region=shift.closest('.ljpc-uh-stat-block,.ljpc-uh-white-card,.ljpc-uh-vrail-sec,.ljpc-uh-seasons-inner');const rail=region?.querySelector('[data-uh-rail]');if(rail)rail.scrollBy({left:Number(shift.dataset.uhShift)*Math.max(120,rail.clientWidth*.78),behavior:'smooth'});return;}
+ const season=e.target.closest('#ljpc-pc-history-hub [data-uh-season],#ljpc-pc-history-hub [data-uh-all-seasons]');
+ if(season){e.preventDefault();const box=document.querySelector('[data-uh-season-detail]');if(box){const rows=season.hasAttribute('data-uh-all-seasons')?seasons:seasons.filter(x=>x[0]===season.dataset.uhSeason);box.hidden=false;box.innerHTML='<div class="ljpc-uh-white-card"><h3>Temporadas del archivo</h3>'+rows.map(([yr,club,detail])=>'<p><b>'+esc(yr)+'</b> · '+esc(club)+' — '+esc(detail)+'</p>').join('')+'</div>';}return;}
+ if(e.target.closest('#ljpc-pc-history-hub [data-uh-player-stats]')){e.preventDefault();try{sessionStorage.setItem('ljpc-pending-data-view','player')}catch(_){}location.hash='#/pc-data';window.dispatchEvent(new CustomEvent('ljpc:pc-data-view',{detail:{view:'player'}}));return;}
  const tab=e.target.closest('#ljpc-pc-history-hub [data-ljpc-h-section],#ljpc-pc-history-hub [data-ljpc-h-sub]');
  if(!tab)return;
  e.preventDefault();choose(tab.dataset.ljpcHSection||tab.dataset.ljpcHSub);
@@ -716,7 +670,7 @@ document.addEventListener('input',e=>{
   const hub=document.getElementById('ljpc-pc-history-hub');
   if(hub){
    hub.querySelectorAll('[data-ljpc-h-panel="equipos"],[data-ljpc-h-subpanel="historicos"]').forEach(p=>{p.innerHTML=renderEquipos();});
-   const input=hub.querySelector('[data-ljpc-h-team-search]');
+   const input=[...hub.querySelectorAll('[data-ljpc-h-team-search]')].find(x=>!x.closest('[hidden]'));
    if(input&&!input.closest('[hidden]')){input.focus();try{input.setSelectionRange(pos,pos);}catch(_){}}
   }
   choose(cur);
