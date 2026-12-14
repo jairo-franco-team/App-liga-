@@ -52,3 +52,14 @@ test('Season crest URLs remain valid in local preview and use the correct thumbn
  assert.match(result,/src="\.\/assets\/pc-crests-v16\/linces\.webp"/);
  assert.match(result,/data-u18-crest-original="\.\/assets\/season-2026\/linces\.webp"/);
 });
+
+test('Global registry preserves PC thumbnail ownership without changing mobile logos',()=>{
+ const registry=get('src/v67-team-logo-registry.js');
+ const start=registry.indexOf('function patchImg(img)');
+ const stop=registry.indexOf('const oldCategory=',start);
+ const guard=registry.slice(start,stop);
+ let checked=false;
+ class HTMLImageElement { matches(selector){checked=selector.includes('data-u18-crest-original')&&selector.includes('data-ljpc-crest-original');return checked;} }
+ vm.runInNewContext(guard+'}\npatchImg(new HTMLImageElement());',{HTMLImageElement});
+ assert.ok(checked,'PC ownership guard must run before the global source rewrite');
+});

@@ -244,6 +244,9 @@
   }
   function patchImg(img){
     if(!(img instanceof HTMLImageElement))return;
+    // PC crests already resolve exact official aliases and own their fallback.
+    // Do not replace a decoded thumbnail with a multi-megabyte original.
+    if(img.matches('img[data-u18-crest-original],img[data-ljpc-crest-original]'))return;
     // PC Sorteos owns these exact club images, including its optimized thumbnail and fallback.
     if(img.matches('img.u18-crest[data-u18-crest-original]')&&img.closest('.u18-draw-pot-item,.u18-entrants')&&document.documentElement.dataset.ljpc18Route==='pc-draws')return;
     // V948: this emblem is controlled by the dedicated comparator resolver.
