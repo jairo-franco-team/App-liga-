@@ -105,9 +105,18 @@ function crest(n){
  const original=logoUrl(n);
  const key=original.match(/\/assets\/season-2026\/([^/?#]+)(?:[?#]|$)/i)?.[1];
  const u=(key&&window.LJR_PC_CRESTS_V16?.[key])||original;
- if(u)return '<img class="ljpc-u-team-logo" src="'+escapeHtml(u)+'" alt="'+escapeHtml(n)+'" loading="lazy">';
+ if(u)return '<img class="ljpc-u-team-logo" src="'+escapeHtml(u)+'" data-ljpc-crest-original="'+escapeHtml(original)+'" alt="'+escapeHtml(n)+'" loading="lazy">';
  return '<span class="ljpc-u-team-fallback" aria-hidden="true">⚽</span>';
 }
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(!img?.matches?.('img[data-ljpc-crest-original]'))return;
+ const original=img.dataset.ljpcCrestOriginal;
+ if(!img.dataset.ljpcCrestRetried&&original&&img.src!==new URL(original,document.baseURI).href){
+  img.dataset.ljpcCrestRetried='1';img.src=original;return;
+ }
+ const span=document.createElement('span');span.className='ljpc-u-team-fallback';span.title=img.alt;span.textContent=img.alt.slice(0,1)||'⚽';img.replaceWith(span);
+},true);
 function recentResults(){
  const db=window.LJR_OFFICIAL_DATA||window.LJR_OFFICIAL_API?.getData?.();
  const matches=[];
