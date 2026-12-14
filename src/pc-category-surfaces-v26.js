@@ -26,7 +26,13 @@ function openMenu(){
 function book(){return '<article class="v26-book"><h1>Libro de estadísticas de la Liga Juventino Rosas</h1><p class="v26-lead">Consulta el calendario, las cifras publicadas y los registros históricos de la competición municipal.</p>'+picker()+'<figure><img src="./deportiva-sur-partido.jpg" alt="Campo de la Liga"><figcaption>Archivo de la Liga Juventino Rosas</figcaption></figure><p>El libro reúne los apartados disponibles de la liga. Las cifras se consultan por categoría; no se presentan estadísticas que no hayan sido publicadas.</p><figure><img src="./assets/home-players-user.png" alt="Fútbol municipal"></figure><h2>'+btn('pc-data','Cifras y datos')+'</h2><p>Clasificación, goles, partidos y registros oficiales de la categoría seleccionada.</p><h2>'+btn('pc-draws','Finales')+'</h2><p>Consulta el cuadro de competición y los encuentros registrados.</p><h2>'+btn('history','Récords y archivo histórico')+'</h2><p>Temporadas y palmarés conservados en el archivo de la liga.</p></article>'}
 function scorers(){
  const c=source()?.categories?.[cat()],rs=(c?.scorers?.[0]?.rows||[]).filter(r=>Array.isArray(r)&&r[1]&&r[2]&&r[3]!=null&&String(r[3]).trim()!==''&&Number.isFinite(Number(r[3]))&&!/goles en temporada/i.test(String(r[2]))).sort((a,b)=>Number(b[3])-Number(a[3]));
- const img=(r)=>{const raw=(c?.player_profiles?.[r[2]]||[]).find?.(p=>String(p.name).toLowerCase()===String(r[1]).toLowerCase())?.photo;const url=/^https:\/\//i.test(raw||'')?raw:/^(?:\.\/)?assets\//.test(raw||'')?'https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/'+raw.replace(/^\.\//,''):'';return url?'<img loading="lazy" src="'+esc(url)+'" alt="">':'<span class="v26-initial">'+esc(String(r[1]).slice(0,1))+'</span>'};
+ const key=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const img=(r)=>{
+  const matches=Object.entries(c?.player_profiles||{}).filter(([team])=>key(team)===key(r[2])).flatMap(([,list])=>Array.isArray(list)?list:[]).filter(p=>key(p.name)===key(r[1]));
+  const raw=matches.length===1?String(matches[0]?.photo||'').trim():'';
+  const url=/^https:\/\//i.test(raw)?raw:/^(?:\.\/)?assets\//.test(raw)?'https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/'+raw.replace(/^\.\//,''):'';
+  return url?'<img loading="lazy" decoding="async" src="'+esc(url)+'" alt="'+esc(r[1])+'" data-v26-portrait="'+esc(String(r[1]).slice(0,1))+'">':'<span class="v26-initial" title="Fotografía no disponible">'+esc(String(r[1]).slice(0,1))+'</span>';
+ };
  const row=(r,i)=>'<div class="v26-scorer-row"><small>#'+(rs.findIndex(x=>Number(x[3])===Number(r[3]))+1)+'</small>'+img(r)+'<span><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></span><strong>'+esc(r[3])+'<small>Goles</small></strong></div>';
  return '<section class="v26-scorers"><header><h1>Máximo goleador</h1>'+picker()+'</header>'+(rs.length?'<div class="v26-scorer-hero"><img src="./deportiva-sur-partido.jpg" alt="Campo de la Liga">'+row(rs[0],0)+'</div><div class="v26-scorer-list">'+rs.slice(1).map(row).join('')+'</div>':'<p class="v26-empty">No hay tabla de goleo publicada para esta categoría.</p>')+'</section>';
 }
@@ -46,6 +52,15 @@ function mount(){
  }
 }
 function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;mount()})}
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(!pc()||route()!=='pc-scorers'||!img?.matches?.('#v26-surface .v26-scorer-row img[data-v26-portrait]'))return;
+ const fallback=document.createElement('span');
+ fallback.className='v26-initial';
+ fallback.title='Fotografía no disponible';
+ fallback.textContent=img.dataset.v26Portrait||'J';
+ img.replaceWith(fallback);
+},true);
 document.addEventListener('click',e=>{if(!pc())return;const native=route()==='safe-performance'&&e.target.closest?.('.v20-performance [data-safe-route]');if(native){const routes={competition:'pc-fixtures',leagueData:'pc-data',scorers:'pc-scorers',teams:'teams'};const r=routes[native.dataset.safeRoute];if(r){e.preventDefault();e.stopImmediatePropagation();go(native.classList.contains('v20-card-america')?'pc-standings':r);return}}const b=e.target.closest?.('[data-v26-open-menu],[data-v26-close],[data-v26-go],[data-v26-category-go],[data-v26-game-tab]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const dialog=document.getElementById('v26-global-menu');if(b.hasAttribute('data-v26-open-menu'))openMenu();else if(b.hasAttribute('data-v26-close'))dialog?.close();else if(b.dataset.v26GameTab){gameTab=b.dataset.v26GameTab;mount()}else if(b.dataset.v26CategoryGo){try{sessionStorage.setItem(K,b.dataset.v26CategoryGo)}catch(_){}dialog?.close();go('pc-standings')}else{dialog?.close();if(b.dataset.v26Go==='gamingPortal'){location.assign('./gaming/index.html?mode=desktop');return}go(b.dataset.v26Go)}},true);
 document.addEventListener('change',e=>{if(!pc()||!e.target.matches?.('[data-v26-cat]')||!CAT[e.target.value])return;try{sessionStorage.setItem(K,e.target.value)}catch(_){}mount()});
 for(const ev of ['hashchange','resize','ljr:official-data','ljr:profile-updated'])window.addEventListener(ev,schedule);
