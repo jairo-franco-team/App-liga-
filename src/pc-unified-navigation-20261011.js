@@ -338,6 +338,12 @@ function syncStandaloneGaming(enabled){
 }
 function sync(){
  const enabled=desktop();
+ // The old #/quiz alias is still a public entry point. Canonicalize on PC
+ // even when main.js already holds quizArena and skips a redundant render.
+ if(enabled&&!standaloneGaming&&/^#\/?quiz(?:\?|$)/.test(location.hash)){
+  const next=location.hash.replace(/^#\/?quiz(?=\?|$)/,'#/quizArena');
+  if(next!==location.hash){location.hash=next;return;}
+ }
  if(standaloneGaming){syncStandaloneGaming(enabled);return;}
  document.documentElement.classList.toggle('ljpc-unified-pc',enabled);
  if(!enabled){
