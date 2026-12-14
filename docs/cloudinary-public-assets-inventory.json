@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "cloud_name": "lnuaqdst",
+  "purpose": "Respaldo de recursos gráficos públicos originales; no modifica rutas de producción ni registros deportivos.",
+  "team_logos": {
+    "ABEJAS": {
+      "original": "./assets/season-2026/abejas.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290197/liga-juventino-rosas/escudos/abejas.webp"
+    },
+    "AGUILARES": {
+      "original": "./assets/season-2026/aguilares.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290213/liga-juventino-rosas/escudos/aguilares.webp"
+    },
+    "ALDAMA FC": {
+      "original": "./assets/season-2026/aldama.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290216/liga-juventino-rosas/escudos/aldama.webp"
+    },
+    "AMERICA": {
+      "original": "./assets/season-2026/america.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290220/liga-juventino-rosas/escudos/america.webp"
+    },
+    "ATL. GALEANA": {
+      "original": "./assets/season-2026/galeana.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290224/liga-juventino-rosas/escudos/galeana.webp"
+    },
+    "BARZA": {
+      "original": "./assets/season-2026/barza.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290228/liga-juventino-rosas/escudos/barza.webp"
+    },
+    "BOAVISTA": {
+      "original": "./assets/season-2026/boavista.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290231/liga-juventino-rosas/escudos/boavista.webp"
+    },
+    "CAPIBARAS": {
+      "original": "./assets/season-2026/capibaras.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290234/liga-juventino-rosas/escudos/capibaras.webp"
+    },
+    "CELTICOS": {
+      "original": "./assets/season-2026/celticos.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290237/liga-juventino-rosas/escudos/celticos.webp"
+    },
+    "CUENDA": {
+      "original": "./assets/season-2026/santiago-cuenda.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290240/liga-juventino-rosas/escudos/santiago-cuenda.webp"
+    },
+    "DEP. LA LUZ": {
+      "original": "./assets/season-2026/la-luz.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290244/liga-juventino-rosas/escudos/la-luz.webp"
+    },
+    "DEP. MARAVILLAS": {
+      "original": "./assets/season-2026/maravillas.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290247/liga-juventino-rosas/escudos/maravillas.webp"
+    },
+    "DEP. NOPALERO": {
+      "original": "./assets/season-2026/nopalero.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290251/liga-juventino-rosas/escudos/nopalero.webp"
+    },
+    "DEP. ZAPATA": {
+      "original": "./assets/season-2026/zapata.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290714/liga-juventino-rosas/escudos/zapata.webp"
+    },
+    "DYNAMO": {
+      "original": "./assets/season-2026/dynamo.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290718/liga-juventino-rosas/escudos/dynamo.webp"
+    },
+    "FRANCO FC": {
+      "original": "./assets/season-2026/franco.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290721/liga-juventino-rosas/escudos/franco.webp"
+    },
+    "FRANCO-TAVERA-JR": {
+      "original": "./assets/season-2026/franco-tavera.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290726/liga-juventino-rosas/escudos/franco-tavera.webp"
+    },
+    "GALEANA": {
+      "original": "./assets/season-2026/galeana.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290224/liga-juventino-rosas/escudos/galeana.webp"
+    },
+    "HERMANOS": {
+      "original": "./assets/season-2026/hermanos.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290729/liga-juventino-rosas/escudos/hermanos.webp"
+    },
+    "HERRERAS FC": {
+      "original": "./assets/season-2026/herrera.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290732/liga-juventino-rosas/escudos/herrera.webp"
+    },
+    "HURACAN": {
+      "original": "./assets/season-2026/huracan.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290735/liga-juventino-rosas/escudos/huracan.webp"
+    },
+    "JUVENTUS": {
+      "original": "./assets/season-2026/juventus.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290739/liga-juventino-rosas/escudos/juventus.webp"
+    },
+    "LA CANCHITA DEPORTES": {
+      "original": "./assets/season-2026/la-canchita.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290742/liga-juventino-rosas/escudos/la-canchita.webp"
+    },
+    "LA CUADRILLA": {
+      "original": "./assets/season-2026/la-cuadrilla.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290746/liga-juventino-rosas/escudos/la-cuadrilla.webp"
+    },
+    "LA ESPERANZA": {
+      "original": "./assets/season-2026/la-esperanza.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290751/liga-juventino-rosas/escudos/la-esperanza.webp"
+    },
+    "LA HUERTA": {
+      "original": "./assets/season-2026/la-huerta.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290755/liga-juventino-rosas/escudos/la-huerta.webp"
+    },
+    "LA TRINIDAD": {
+      "original": "./assets/season-2026/la-trinidad.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290762/liga-juventino-rosas/escudos/la-trinidad.webp"
+    },
+    "LEYENDAS FC": {
+      "original": "./assets/season-2026/leyendas.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290768/liga-juventino-rosas/escudos/leyendas.webp"
+    },
+    "LINCES": {
+      "original": "./assets/season-2026/linces.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290772/liga-juventino-rosas/escudos/linces.webp"
+    },
+    "LOBOS CDG": {
+      "original": "./assets/season-2026/lobos-cdg.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290775/liga-juventino-rosas/escudos/lobos-cdg.webp"
+    },
+    "MALVINAS": {
+      "original": "./assets/season-2026/malvinas.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290781/liga-juventino-rosas/escudos/malvinas.webp"
+    },
+    "MANCHESTER": {
+      "original": "./assets/season-2026/manchester.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290784/liga-juventino-rosas/escudos/manchester.webp"
+    },
+    "MAZACOTES FC": {
+      "original": "./assets/season-2026/mazacotes.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290787/liga-juventino-rosas/escudos/mazacotes.webp"
+    },
+    "NAPOLI": {
+      "original": "./assets/season-2026/napoli.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290792/liga-juventino-rosas/escudos/napoli.webp"
+    },
+    "OSASUNA": {
+      "original": "./assets/season-2026/osasuna.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290796/liga-juventino-rosas/escudos/osasuna.webp"
+    },
+    "PACHANGAS FC": {
+      "original": "./assets/season-2026/pachangas.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290799/liga-juventino-rosas/escudos/pachangas.webp"
+    },
+    "POPULARES": {
+      "original": "./assets/season-2026/populares.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290802/liga-juventino-rosas/escudos/populares.webp"
+    },
+    "PROMESAS FC": {
+      "original": "./assets/season-2026/promesas.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290805/liga-juventino-rosas/escudos/promesas.webp"
+    },
+    "PSV": {
+      "original": "./assets/season-2026/psv.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290812/liga-juventino-rosas/escudos/psv.webp"
+    },
+    "SAN ANTONIO FC": {
+      "original": "./assets/season-2026/san-antonio.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290815/liga-juventino-rosas/escudos/san-antonio.webp"
+    },
+    "SAN ANTONIO JRS": {
+      "original": "./assets/season-2026/san-antonio-jrs.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290820/liga-juventino-rosas/escudos/san-antonio-jrs.webp"
+    },
+    "SAN JOSE FC": {
+      "original": "./assets/season-2026/san-jose.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290823/liga-juventino-rosas/escudos/san-jose.webp"
+    },
+    "SAN JOSE JRS": {
+      "original": "./assets/season-2026/san-jose-jr.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290826/liga-juventino-rosas/escudos/san-jose-jr.webp"
+    },
+    "SAN JUAN FC": {
+      "original": "./assets/season-2026/san-juan.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290831/liga-juventino-rosas/escudos/san-juan.webp"
+    },
+    "SAN JULIAN": {
+      "original": "./assets/season-2026/san-julian.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290834/liga-juventino-rosas/escudos/san-julian.webp"
+    },
+    "TAPATIO": {
+      "original": "./assets/season-2026/tapatio.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290837/liga-juventino-rosas/escudos/tapatio.webp"
+    },
+    "TAVERA FC": {
+      "original": "./assets/season-2026/tavera.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290841/liga-juventino-rosas/escudos/tavera.webp"
+    },
+    "TERRICOLAS": {
+      "original": "./assets/season-2026/terricolas.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290844/liga-juventino-rosas/escudos/terricolas.webp"
+    },
+    "TOROS DE CUENDA": {
+      "original": "./assets/season-2026/santiago-cuenda.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290240/liga-juventino-rosas/escudos/santiago-cuenda.webp"
+    },
+    "POZOS FC": {
+      "original": "./assets/season-2026/pozos.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290848/liga-juventino-rosas/escudos/pozos.webp"
+    },
+    "BOCA JRS": {
+      "original": "./assets/season-2026/boca-juniors.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290851/liga-juventino-rosas/escudos/boca-juniors.webp"
+    },
+    "GALACTICOS": {
+      "original": "./assets/season-2026/galacticos.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290854/liga-juventino-rosas/escudos/galacticos.webp"
+    },
+    "CELTICOS FC": {
+      "original": "./assets/season-2026/celticos.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290237/liga-juventino-rosas/escudos/celticos.webp"
+    }
+  },
+  "other_assets": [
+    {
+      "original": "assets/liga-logo.webp",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290190/liga-juventino-rosas/escudos/liga-logo.webp"
+    },
+    {
+      "original": "public/deportiva-sur-partido.jpg",
+      "cloudinary": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797290193/liga-juventino-rosas/banners/deportiva-sur-partido.jpg"
+    }
+  ],
+  "player_photos": {
+    "migrated": 0,
+    "status": "blocked-original-source-401"
+  }
+}
