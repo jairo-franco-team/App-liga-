@@ -590,6 +590,8 @@ function choose(name){
  if(route()==='history'){try{sessionStorage.setItem(KEY,name)}catch(_){}}
 }
 
+const openHonours=new Set();
+function restoreHonours(hub){hub?.querySelectorAll('.ljpc-uh-honour-row').forEach((el,i)=>{el.open=openHonours.has(i)})}
 function mount(){
  const screen=document.getElementById('screen');
  if(!screen||!pc())return;
@@ -601,6 +603,7 @@ function mount(){
  }
  if(!screen.querySelector(':scope > #ljpc-pc-history-hub')){
   screen.insertAdjacentHTML('afterbegin',markup());
+  restoreHonours(screen.querySelector(':scope > #ljpc-pc-history-hub'));
  }
  if(r==='teams')choose('equipos');
  else if(r==='news')choose('noticias');
@@ -613,15 +616,15 @@ function repaintHub(){
  if(!hub||!pc()||!['history','teams','news','about'].includes(route()))return;
  const r=route();
  const cur=r==='teams'?'equipos':r==='news'?'noticias':r==='about'?'sobre':saved();
- const opened=[...hub.querySelectorAll('.ljpc-uh-honour-row')].map(el=>el.open);hub.outerHTML=markup();
- choose(cur);document.querySelectorAll('#ljpc-pc-history-hub .ljpc-uh-honour-row').forEach((el,i)=>{if(opened[i])el.open=true});
+ hub.outerHTML=markup();
+ choose(cur);restoreHonours(document.getElementById('ljpc-pc-history-hub'));
 }
 
 let pending=false;
 function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;mount()})}
 document.addEventListener('click',e=>{
  if(!pc()||!['history','teams','news','about'].includes(route())||!(e.target instanceof Element))return;
- const honour=e.target.closest('#ljpc-pc-history-hub .ljpc-uh-honour-row summary');if(honour){e.preventDefault();e.stopImmediatePropagation();honour.parentElement.open=!honour.parentElement.open;return;}
+ const honour=e.target.closest('#ljpc-pc-history-hub .ljpc-uh-honour-row summary');if(honour){e.preventDefault();e.stopImmediatePropagation();const row=honour.parentElement;const i=[...document.querySelectorAll('#ljpc-pc-history-hub .ljpc-uh-honour-row')].indexOf(row);row.open=!row.open;if(row.open)openHonours.add(i);else openHonours.delete(i);return;}
  const clubCatBtn=e.target.closest('#ljpc-pc-history-hub [data-ljpc-club-cat]');
  if(clubCatBtn){
   e.preventDefault();

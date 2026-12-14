@@ -19,7 +19,7 @@ const navMetrics=page=>page.locator('#ljpc-unified-pc-header').evaluate(header=>
  const bar=header.querySelector('.ljpc-u-nav'), b=bar.getBoundingClientRect();
  const tabs=[...bar.querySelectorAll('.ljpc-u-links>button,.ljpc-u-links>details>summary')];
  const round=n=>Math.round(n*10)/10;
- return {height:round(b.height),tabs:tabs.map(el=>{
+ return {width:round(b.width),height:round(b.height),tabs:tabs.map(el=>{
   const r=el.getBoundingClientRect(),s=getComputedStyle(el);
   return {label:el.textContent.trim(),x:round(r.x-b.x+bar.querySelector('.ljpc-u-links').scrollLeft),width:round(r.width),height:round(r.height),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,padding:s.padding,lineHeight:s.lineHeight};
  })};
@@ -40,7 +40,7 @@ try{
    const header=page.locator('#ljpc-unified-pc-header'),footer=page.locator('#ljpc-unified-pc-footer');
    await header.waitFor();await footer.waitFor();
    await page.locator('#ljr-route-loader').waitFor({state:'hidden',timeout:20000}).catch(()=>{});
-   await page.evaluate(()=>document.fonts.ready);
+   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
    const metrics=await navMetrics(page);
    if(!referenceNav)referenceNav=metrics;
    assert.deepEqual(metrics,referenceNav,'Navigation geometry/type drift on '+key);
@@ -67,7 +67,7 @@ try{
    console.log('[PC all '+width+'px] '+key+' OK');
   }catch(e){
    results.push({route:key,pass:false,error:String(e).slice(0,1200)});
-   console.error('[PC all '+width+'px] '+key+' FAILED '+String(e).slice(0,500));
+   console.error('[PC all '+width+'px] '+key+' FAILED '+String(e).slice(0,2400));
    await page.screenshot({path:out+'/'+key.replace(/[^a-z0-9_-]/gi,'_')+'-failure.png'}).catch(()=>{});
   }
  }

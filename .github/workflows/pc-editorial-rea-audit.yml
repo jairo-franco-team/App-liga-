@@ -52,15 +52,17 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Verify full PC home and capture screenshots
         run: |
-          node tests/pc-category-surfaces-v26.mjs
-          node tests/pc-history-data-v25.mjs
-          node tests/pc-more-menu-browser-20261214.mjs
-          node tests/pc-editorial-browser-20261213.mjs
-          node tests/pc-simulator-browser-20261213.mjs
-          node tests/pc-fantasy-browser-v20.mjs
-          node tests/pc-liga-tv-rea-20261213.mjs
-          node tests/pc-draws-lower-rea-20261214.mjs
-          node tests/pc-fantasy-browser-20261214.mjs
+          status=0
+          node tests/pc-category-surfaces-v26.mjs || status=1
+          node tests/pc-history-data-v25.mjs || status=1
+          node tests/pc-more-menu-browser-20261214.mjs || status=1
+          node tests/pc-editorial-browser-20261213.mjs || status=1
+          node tests/pc-simulator-browser-20261213.mjs || status=1
+          node tests/pc-fantasy-browser-v20.mjs || status=1
+          node tests/pc-liga-tv-rea-20261213.mjs || status=1
+          node tests/pc-draws-lower-rea-20261214.mjs || status=1
+          node tests/pc-fantasy-browser-20261214.mjs || status=1
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
