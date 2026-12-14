@@ -47,12 +47,29 @@ function logo(team){
  if(raw&&/^(?:\.\/)?assets\//i.test(raw))return BASE+raw.replace(/^\.\//,'');
  return '';
 }
+// Only migrate a photo already attached to the same original official profile.
+let pcPhotoMap=Object.create(null),pcPhotoMapRequested=false;
+function approvedPCPhoto(raw){
+ if(!raw||!Object.prototype.hasOwnProperty.call(pcPhotoMap,raw))return '';
+ const value=pcPhotoMap[raw];
+ return typeof value==='string'&&(/^(?:https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/[^?#]+|\.\/media\/players\/[\w.-]+\.(?:webp|jpg|jpeg|png))$/i.test(value))?value:'';
+}
+function loadPCPhotoMap(){
+ if(pcPhotoMapRequested)return;pcPhotoMapRequested=true;
+ fetch('./data/pc-player-photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(d?.version!==1||!d.replacements||typeof d.replacements!=='object'||Array.isArray(d.replacements))return;
+  pcPhotoMap=d.replacements;
+  if(Object.keys(pcPhotoMap).length){
+   document.querySelector('#screen .ljpc-data[data-ljpc-v976="pc-data"]')?.removeAttribute('data-ljr-uefa-enhanced');
+   schedule();
+  }
+ }).catch(()=>{});
+}
 function avatar(name,team,c){
  const entries=Object.entries(c?.player_profiles||{});
- const list=entries.find(([x])=>norm(x)===norm(team))?.[1]||[];
- const p=Array.isArray(list)?list.find(x=>norm(x?.name)===norm(name)):null;
- const raw=String(p?.photo||'').trim();
- return /^https:\/\//i.test(raw)?raw:/^(?:\.\/)?assets\//i.test(raw)?BASE+raw.replace(/^\.\//,''):'';
+ const matches=entries.filter(([x])=>norm(x)===norm(team)).flatMap(([,list])=>Array.isArray(list)?list:[]).filter(x=>norm(x?.name)===norm(name));
+ const raw=matches.length===1?String(matches[0]?.photo||'').trim():'';
+ return approvedPCPhoto(raw)||(/^https:\/\//i.test(raw)?raw:/^(?:\.\/)?assets\//i.test(raw)?BASE+raw.replace(/^\.\//,''):'');
 }
 function crest(team,name,player,c){
  const img=player?avatar(name,team,c)||logo(team):logo(team);
@@ -199,6 +216,7 @@ function enhance(){
  const on=active(),html=document.documentElement;
  html.classList.toggle('ljr-pc-datos-uefa',on);
  if(!on)return;
+ loadPCPhotoMap();
  const data=source();if(!data){getData();return}
  const host=document.querySelector('#screen .ljpc-data[data-ljpc-v976="pc-data"]');
  if(!host)return;
