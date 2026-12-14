@@ -212,8 +212,8 @@ function scorerRows(catId){
   const rows=(groups[0]?.rows||[]).filter(r=>Array.isArray(r)&&r[1]&&r[2]&&/^\d+$/.test(String(r[3]||'')));
   return rows.map((r,i)=>({rank:Number(r[0])||i+1,name:String(r[1]).trim(),team:String(r[2]).trim(),goals:Number(r[3])||0})).sort((a,b)=>b.goals-a.goals||a.rank-b.rank);
 }
-function renderScorers(catId=activeCat){
-  rememberCat(catId);
+function renderScorers(catId=savedCat()){
+ activeCat=catId;calendarCat=catId;
   const wrap=ensureOwnHost('Máximos goleadores','Tabla oficial de goleadores por categoría, presentada en el diseño PC.');
   if(!wrap)return;
   const rows=scorerRows(catId);
@@ -228,8 +228,8 @@ function standingsRows(catId){
  for(const g of groups){const rows=(Array.isArray(g[0]?.rows)?g[0].rows:g).filter(Array.isArray);if(rows.length)return rows}
  return [];
 }
-function renderStandings(catId=activeCat){
- rememberCat(catId);
+function renderStandings(catId=savedCat()){
+ activeCat=catId;calendarCat=catId;
  const wrap=ensureOwnHost('Clasificación','Tabla de posiciones oficiales por categoría.');
  if(!wrap)return;
  const rows=standingsRows(catId);
@@ -243,8 +243,8 @@ let pcCompareA='',pcCompareB='';
 function compareRows(catId){
  return standingsRows(catId).filter(r=>Array.isArray(r)&&r[1]);
 }
-function renderTeamCompare(catId=activeCat){
- rememberCat(catId);
+function renderTeamCompare(catId=savedCat()){
+ activeCat=catId;calendarCat=catId;
  const wrap=ensureOwnHost('Comparar equipos','Compara datos de la tabla oficial sin modificar resultados ni clubes.');
  if(!wrap)return;
  const rows=compareRows(catId),names=rows.map(r=>String(r[1]));
@@ -265,7 +265,7 @@ function renderTeamCompare(catId=activeCat){
    '<div class="ljpc-data-tablebox"><table class="ljpc-table ljpc-compare-table"><thead><tr><th>Equipo A</th><th>Dato oficial</th><th>Equipo B</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'+
    '<div class="ljpc-toolbar-group"><button type="button" class="ljpc-btn" data-ljpc-compare-open="a">Ver equipo A</button><button type="button" class="ljpc-btn" data-ljpc-compare-open="b">Ver equipo B</button></div>':
    '<p class="ljpc-muted">Esta categoría no tiene dos equipos con tabla oficial disponible.</p>')+'</section></div>';
- wrap.querySelectorAll('[data-ljpc-compare-cat]').forEach(b=>b.addEventListener('click',()=>{pcCompareA='';pcCompareB='';renderTeamCompare(b.dataset.ljpcCompareCat)}));
+ wrap.querySelectorAll('[data-ljpc-compare-cat]').forEach(b=>b.addEventListener('click',()=>{pcCompareA='';pcCompareB='';renderTeamCompare(rememberCat(b.dataset.ljpcCompareCat))}));
  wrap.querySelector('[data-ljpc-compare-a]')?.addEventListener('change',e=>{pcCompareA=e.target.value;if(pcCompareA===pcCompareB)pcCompareB=names.find(n=>n!==pcCompareA)||'';renderTeamCompare(catId)});
  wrap.querySelector('[data-ljpc-compare-b]')?.addEventListener('change',e=>{pcCompareB=e.target.value;if(pcCompareA===pcCompareB)pcCompareA=names.find(n=>n!==pcCompareB)||'';renderTeamCompare(catId)});
  wrap.querySelector('[data-ljpc-compare-standings]')?.addEventListener('click',()=>go('pc-standings'));
@@ -284,8 +284,8 @@ function desktopFixtureRows(catId,view='upcoming',referenceDate=new Date()){
  if(view==='suspended')return all.filter(x=>x.suspended).reverse().slice(0,100);
  return all.slice().reverse().slice(0,100);
 }
-function renderFixtures(catId=activeCat,bracket=false){
- rememberCat(catId);
+function renderFixtures(catId=savedCat(),bracket=false){
+ activeCat=catId;calendarCat=catId;
  const wrap=ensureOwnHost('Partidos y resultados','Jornadas, horarios, canchas y marcadores de la fuente oficial.');
  if(!wrap)return;
  const matches=desktopFixtureRows(catId,fixtureView);
@@ -342,6 +342,8 @@ async function renderOwn(){
   if(document.querySelector('[data-ljpc-function-route="'+r+'"]'))return;
   await loadDb();
   if(!isDesktop()||route()!==r)return;
+  // Read the latest selection after asynchronous data loading; passive rendering must never overwrite it.
+  activeCat=savedCat();calendarCat=activeCat;
   if(r==='pc-calendar')renderCalendar();
   if(r==='pc-notifications')renderNotifications();
   if(r==='pc-scorers')renderScorers(activeCat);
