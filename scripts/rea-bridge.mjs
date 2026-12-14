@@ -6,7 +6,8 @@ export async function runReaBridge() {
   if (!fs.existsSync(configPath)) return;
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   if (!config.enabled) return;
-  if(process.env.REA_PAGE==='draws') config.target_url='https://es.uefa.com/uefachampionsleague/draws/';
+  const referencePages={draws:'draws/',history:'history/',rankings:'history/rankings/',videos:'history/video/',clubs:'history/clubs/',titles:'history/most-titles/',about:'about/',teamstats:'statistics/teams/',playerstats:'statistics/players/'};
+  if(referencePages[process.env.REA_PAGE]) config.target_url='https://es.uefa.com/uefachampionsleague/'+referencePages[process.env.REA_PAGE];
 
   if (process.env.GITHUB_ACTIONS !== 'true' && process.env.RUN_REA !== '1') {
     console.log('[REA Bridge] Skipping heavy REA execution outside GitHub Actions (set RUN_REA=1 to force).');
