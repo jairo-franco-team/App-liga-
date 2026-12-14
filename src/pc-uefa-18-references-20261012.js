@@ -353,6 +353,87 @@ const tvSlides=[
  ['Partidos clásicos','Explora el archivo histórico de la Liga',vids[2][1],'history'],
  ['Nuestra Liga','Noticias y publicaciones de Juventino Rosas',vids[5][1],'news']
 ];
+
+// V15: motion parity with the UEFA reference, only in the PC Liga TV route.
+// Native touch/trackpad scrolling stays native; mouse dragging is opt-in.
+const tvRailSelector='.u18-video-grid,.u18-tv-collection-rail';
+const tvMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+let tvDrag=null,tvSwipe=null,tvBlockClick=null,tvNextAt=0;
+function tvRoot(){return active()&&route()==='video'?document.querySelector('#screen > .u18-root .u18-tv-uefa'):null;}
+function tvSelect(i,manual=false){
+ const hero=tvRoot()?.querySelector('.u18-videohero');
+ if(!hero||!Number.isInteger(i)||!tvSlides[i])return;
+ state.tvSlide=i;tvNextAt=Date.now()+4000;
+ hero.innerHTML=tvHero();
+ if(!tvMotion?.matches&&hero.animate)hero.animate([{opacity:.65},{opacity:1}],{duration:350,easing:'ease-out'});
+ if(manual)hero.querySelector('[data-u18-tv-slide="'+i+'"]')?.focus({preventScroll:true});
+}
+function tvAutoTick(){
+ const hero=tvRoot()?.querySelector('.u18-videohero');
+ if(!hero||document.hidden||tvMotion?.matches){tvNextAt=0;return;}
+ const rect=hero.getBoundingClientRect();
+ if(rect.bottom<=0||rect.top>=innerHeight||hero.contains(document.activeElement)||hero.matches(':hover')&&window.matchMedia?.('(hover: hover)')?.matches||tvSwipe){
+  tvNextAt=Date.now()+4000;return;
+ }
+ if(!tvNextAt){tvNextAt=Date.now()+4000;return;}
+ if(Date.now()>=tvNextAt)tvSelect(((state.tvSlide||0)+1)%tvSlides.length);
+}
+function tvMotionBoot(){
+ if(document.getElementById('u18-tv-motion-v15'))return;
+ const style=document.createElement('style');style.id='u18-tv-motion-v15';
+ style.textContent=`
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen .u18-tv-uefa :is(.u18-video-grid,.u18-tv-collection-rail){touch-action:pan-x pan-y!important;overscroll-behavior-inline:contain!important;cursor:grab;user-select:none;-webkit-user-select:none}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen .u18-tv-uefa [data-u18-tv-dragging]{scroll-snap-type:none!important;scroll-behavior:auto!important;cursor:grabbing!important}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen .u18-tv-uefa :is(.u18-video-grid,.u18-tv-collection-rail) img{-webkit-user-drag:none;user-select:none}
+html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen .u18-tv-uefa .u18-videohero{touch-action:pan-y pinch-zoom!important}
+@media(prefers-reduced-motion:reduce){html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="video"] body.lj-desktop #screen#screen .u18-tv-uefa :is(.u18-video-grid,.u18-tv-collection-rail){scroll-behavior:auto!important}}
+`;
+ document.head.appendChild(style);
+ window.setInterval(tvAutoTick,250);
+ document.addEventListener('pointerdown',e=>{
+  const root=tvRoot();if(!root||!root.contains(e.target))return;
+  const row=e.target.closest(tvRailSelector);
+  if(row&&e.pointerType==='mouse'&&e.button===0&&row.scrollWidth>row.clientWidth){
+   tvBlockClick=null;tvDrag={row,id:e.pointerId,x:e.clientX,y:e.clientY,left:row.scrollLeft,moved:false};
+  }
+  const hero=e.target.closest('.u18-videohero');
+  if(hero&&e.pointerType==='touch')tvSwipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+ },{passive:true});
+ document.addEventListener('pointermove',e=>{
+  const d=tvDrag;if(!d||d.id!==e.pointerId)return;
+  if(!d.row.isConnected||!tvRoot()?.contains(d.row)){tvDrag=null;return;}
+  const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.moved){
+   if(Math.abs(dx)<7||Math.abs(dx)<=Math.abs(dy))return;
+   d.moved=true;d.row.setAttribute('data-u18-tv-dragging','');
+  }
+  if(e.cancelable)e.preventDefault();
+  d.row.scrollLeft=d.left-dx;
+ },{passive:false});
+ function finish(e){
+  const d=tvDrag;if(d&&d.id===e.pointerId){
+   d.row.removeAttribute('data-u18-tv-dragging');
+   if(d.moved)tvBlockClick={row:d.row,until:Date.now()+350};
+   tvDrag=null;
+  }
+  const s=tvSwipe;if(s&&s.id===e.pointerId){
+   tvSwipe=null;
+   const dx=e.clientX-s.x,dy=e.clientY-s.y;
+   if(e.type==='pointerup'&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){
+    tvSelect(((state.tvSlide||0)+(dx<0?1:-1)+tvSlides.length)%tvSlides.length);
+   }
+  }
+ }
+ document.addEventListener('pointerup',finish,{passive:true});
+ document.addEventListener('pointercancel',finish,{passive:true});
+ document.addEventListener('dragstart',e=>{if(tvRoot()?.contains(e.target)&&e.target.closest(tvRailSelector))e.preventDefault();});
+ document.addEventListener('click',e=>{
+  if(tvBlockClick&&Date.now()<tvBlockClick.until&&tvBlockClick.row.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();}
+  tvBlockClick=null;
+ },true);
+ window.addEventListener('blur',()=>{tvDrag?.row.removeAttribute('data-u18-tv-dragging');tvDrag=null;tvSwipe=null;});
+}
+
 function tvHero(){
  const at=state.tvSlide||0,v=tvSlides[at];
  const action=v[3]==='video'?'data-u18-show-original':'data-u18-go="'+v[3]+'"';
@@ -506,14 +587,15 @@ function sync(){
   if(currentRoute==='pc-fixtures')try{window.scrollTo({top:0,behavior:'instant'});}catch(_){}
   screen.querySelector(':scope > .u18-root')?.classList.remove('u18-show-classic');
  }
+ if(route()==='video')tvMotionBoot();
  if(!document.documentElement.classList.contains('ljpc18-active'))document.documentElement.classList.add('ljpc18-active');
  if(document.documentElement.dataset.ljpc18Route!==route())document.documentElement.dataset.ljpc18Route=route();
  let root=screen.querySelector(':scope > .u18-root');
  if(!root){root=document.createElement('div');root.className='u18-root';screen.prepend(root);lastRef=null;}
  if(route()==='pc-fixtures'&&screen.firstElementChild!==root)screen.prepend(root);
  isolateFixturesLegacy(screen,route()==='pc-fixtures'||route()==='pc-standings'||(route()==='pc-draws'&&!state.showClassic)||(route()==='video'&&!state.showClassic));
- const signature=route()+'|'+state.cat+'|'+(source()?'loaded':'missing');
- if(lastRef!==root.dataset.loaded||root.children.length===0||root.dataset.signature!==signature){
+ const signature=route()==='video'?'video|stable':route()+'|'+state.cat+'|'+(source()?'loaded':'missing');
+ if((route()!=='video'&&lastRef!==root.dataset.loaded)||root.children.length===0||root.dataset.signature!==signature){
   root.dataset.signature=signature;root.dataset.loaded=source()?'loaded':'missing';
   const needsOfficial=!['video','about'].includes(route());
   root.innerHTML=(!needsOfficial||source())?markup():'<div class="u18-loading">Cargando datos oficiales de la Liga…</div>';
@@ -583,8 +665,8 @@ function localClick(e){
  if(d.u18StandView){state.standMode=d.u18StandView==='criteria'?'criteria':'table';repaint();return;}
  if(d.u18DrawTab){state.drawTab=d.u18DrawTab;repaint();return;}
  if(d.u18OpenDrawOriginal!==undefined&&route()==='pc-draws'){state.showClassic=true;isolateFixturesLegacy(document.getElementById('screen'),false);return;}
- if(d.u18TvSlide!==undefined){const i=Number(d.u18TvSlide);if(Number.isInteger(i)&&tvSlides[i]){state.tvSlide=i;const hero=document.querySelector('#screen > .u18-root .u18-videohero');if(hero){hero.innerHTML=tvHero();hero.querySelector('[data-u18-tv-slide="'+i+'"]')?.focus({preventScroll:true});}}return;}
- if(d.u18TvShift){const row=document.getElementById('u18-tv-row-'+String(d.u18TvTarget||''));if(row){row.scrollBy({left:Number(d.u18TvShift)*Math.max(240,row.clientWidth*.76),behavior:'smooth'});}return;}
+ if(d.u18TvSlide!==undefined){tvSelect(Number(d.u18TvSlide),true);return;}
+ if(d.u18TvShift){const row=document.getElementById('u18-tv-row-'+String(d.u18TvTarget||''));if(row){row.scrollBy({left:Number(d.u18TvShift)*Math.max(240,row.clientWidth*.76),behavior:tvMotion?.matches?'instant':'smooth'});}return;}
  if(d.u18VideoTab){state.videoTab=d.u18VideoTab;repaint();return;}
  if(d.u18Modal){state.filterOpen=d.u18Modal==='filter';state.calendarOpen=d.u18Modal==='calendar';repaint();return;}
  if(d.u18CatQuick){keepCat(d.u18CatQuick);state.scoreOverrides={};repaint();return;}
@@ -624,6 +706,7 @@ window.addEventListener('hashchange',schedule);
 window.addEventListener('resize',schedule);
 window.addEventListener('ljr:official-data',()=>{db=null;lastRef=null;schedule();});
 function boot(){
+ if(desktop())tvMotionBoot();
  schedule();
  if(typeof MutationObserver==='function')new MutationObserver(()=>{
   if(active()&&(!document.documentElement.classList.contains('ljpc18-active')||document.documentElement.dataset.ljpc18Route!==route()))schedule();
