@@ -81,7 +81,7 @@ function logo(team){
  return /^(https?:\/\/|\.\/|\/)/i.test(v)?v:'';
 }
 function legalAsset(v){return /^(https?:\/\/|\.\/|\/)/i.test(String(v||''))?String(v):''}
-function avatar(p){const pic=legalAsset(p.photo)||legalAsset(logo(p.team));return pic?'<img loading="lazy" decoding="async" src="'+h(pic)+'" alt="">':'<span aria-hidden="true">⚽</span>'}
+function avatar(p){const pic=legalAsset(p.photo)||legalAsset(logo(p.team));const initials=p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();return pic?'<img loading="lazy" decoding="async" src="'+h(pic)+'" alt="" data-pcfy-initials="'+h(initials)+'">':'<span aria-hidden="true">'+h(initials)+'</span>'}
 function stats(p){
  const cat=data()?.categories?.[String(p.cat||'')],goalBlocks=cat?.scorers||[],cardBlocks=cat?.cards||[];
  let goals=0,yellow=0,red=0,known=false;
@@ -190,6 +190,7 @@ function mainHTML(){
  '<nav class="pcfy-tabs" aria-label="Apartados Fantasy">'+tabNames.map(([value,label])=>'<button type="button" data-pcfy-tab="'+value+'" class="'+(state.tab===value?'active':'')+'" aria-current="'+(state.tab===value?'page':'false')+'">'+label+'</button>').join('')+'</nav>'+
  '<div class="pcfy-body">'+(state.tab==='create'?buildHTML():otherTab())+'</div>'+modalHTML();
 }
+document.addEventListener('error',e=>{const img=e.target;if(!active()||!img?.matches?.('#'+ROOT+' .pcfy-avatar img[data-pcfy-initials]'))return;const fallback=document.createElement('span');fallback.textContent=img.dataset.pcfyInitials||'⚽';fallback.setAttribute('aria-hidden','true');img.replaceWith(fallback);},true);
 function schedule(){if(queued)return;queued=true;requestAnimationFrame(paint)}
 function paint(){
  queued=false;

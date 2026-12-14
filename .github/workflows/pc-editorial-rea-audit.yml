@@ -18,6 +18,7 @@ on:
       - 'src/pc-unified-navigation-20261011.js'
       - 'src/v67-team-logo-registry.js'
       - 'tests/pc-simulator-browser-20261213.mjs'
+      - 'tests/pc-fantasy-browser-v20.mjs'
       - 'tests/pc-liga-tv-rea-20261213.mjs'
       - 'tests/pc-draws-lower-rea-20261214.mjs'
       - 'scripts/rea-bridge.mjs'
@@ -41,6 +42,7 @@ jobs:
         run: |
           node tests/pc-editorial-browser-20261213.mjs
           node tests/pc-simulator-browser-20261213.mjs
+          node tests/pc-fantasy-browser-v20.mjs
           node tests/pc-liga-tv-rea-20261213.mjs
           node tests/pc-draws-lower-rea-20261214.mjs
       - uses: actions/upload-artifact@v4

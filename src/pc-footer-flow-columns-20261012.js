@@ -759,7 +759,49 @@ html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-des
 html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simpage .u18-simright .ljr-ko-tabs button{background:#fff!important;border:1px solid #d9dbe2!important}
 html.ljpc-unified-pc.ljpc18-active[data-ljpc18-route="pc-simulator"] body.lj-desktop #screen#screen .u18-simpage .u18-simright .ljr-ko-tabs button:is(.active,[aria-selected="true"]){background:#fff!important;border-color:#aeb4c2!important;font-weight:700!important}
 `;
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}`;
+const PC_FANTASY_V20=`
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #ljpc-contextual-sec-bar, html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #ljpc-pc-top, html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #ljpc-unified-pc-header .ljpc-u-scorebar{display:none!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen > :is(.v22-fantasy-master,.v576-builder){display:none!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen{padding:0!important;margin:0!important;min-height:0!important;background:#070b49!important;gap:0!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-heading{background:#064393!important;padding:12px clamp(16px,2.4vw,34px)!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-heading p{display:none!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-tabs{background:#090c50!important;padding:0 clamp(10px,2vw,30px)!important;height:54px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-body{padding:clamp(8px,1.7vw,24px) 0 0!important;background:linear-gradient(110deg,#071c9c,#080b56 75%)!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-cols{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;gap:12px!important;align-items:stretch!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa :is(.pcfy-team-panel,.pcfy-players-panel){border:0!important;border-radius:0!important;min-width:0!important;background:#080c51!important;overflow:hidden!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-team-toolbar{background:#0b1e94!important;flex-wrap:nowrap!important;padding:12px!important;min-height:64px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-team-toolbar h2{font-size:clamp(14px,1.9vw,24px)!important;font-weight:700!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-team-toolbar p{display:none!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-team-buttons button{background:#253cae!important;font-size:clamp(9px,1.15vw,13px)!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-advice{min-height:52px!important;background:#0b219b!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-partner{background:#075ca3!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-pitch{height:clamp(330px,44vw,540px)!important;min-height:0!important;background:linear-gradient(180deg,#15cdb8,#13958b)!important;padding:10px 6px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-pitch:before{inset:9px 12px!important;border-color:#a0e6d3!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-slot-main{min-height:0!important;padding:3px!important;border-radius:7px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-selected .pcfy-slot-main{background:#ffffff30!important;border:1px solid #bdf5e6!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-shirt, html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-shirt>svg{width:clamp(28px,4.9vw,62px)!important;height:clamp(32px,5.2vw,66px)!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-empty .pcfy-shirt>svg{fill:#0b6879!important;stroke:#0b6879!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-plus{color:#a8e8e6!important;text-shadow:none!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-selected .pcfy-slot-name{background:#fff!important;color:#102b68!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-slot-name{font-size:clamp(8px,1vw,12px)!important;min-height:20px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-players-toolbar{min-height:0!important;padding:10px!important;background:#111f99!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-filterbar{gap:6px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-filterbar select{background:#1734bd!important;border:0!important;min-height:38px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-search{background:#07145f!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-selected-position{background:#0b155e!important;min-height:30px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-table-head, html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-player-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(46px,.75fr) minmax(34px,.55fr)!important;gap:4px!important;padding:6px 9px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-table-head{background:#060b45!important;height:40px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-player-list{height:clamp(340px,46vw,560px)!important;background:#05093e!important;padding:0!important;overflow-y:auto!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-player-row, html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-player-row:nth-child(even){min-height:55px!important;border:0!important;border-bottom:1px solid #ffffff16!important;border-radius:0!important;margin:0!important;background:#060b45!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-player-row:hover:not(:disabled){background:#172879!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-person strong{font-size:clamp(10px,1.2vw,15px)!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-avatar{background:#edf0f7!important;color:#26365d!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-bottom{margin:0!important;background:linear-gradient(90deg,#0b27b5,#080c4d)!important;border-top:1px solid #3351d9!important;padding:12px!important}
+html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-disclaimer{background:#10166a!important;margin:0!important;padding:12px 16px!important}
+@media(max-width:520px){html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-cols{grid-template-columns:1fr!important}}
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_V20} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_V20}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{
