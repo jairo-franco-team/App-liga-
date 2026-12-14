@@ -231,8 +231,8 @@ function closeNavGroup(details){
  details.querySelector('summary')?.setAttribute('aria-expanded','false');
  details.querySelector('.ljpc-u-history-submenu')?.setAttribute('hidden','');
  details.querySelector('[data-ljpc-u-history-toggle]')?.setAttribute('aria-expanded','false');
- details.querySelectorAll('[data-ljpc-u-extra-menu]').forEach(x=>x.hidden=true);
- details.querySelectorAll('[data-ljpc-u-extra-toggle]').forEach(x=>x.setAttribute('aria-expanded','false'));
+ (details.querySelectorAll?.('[data-ljpc-u-extra-menu]')||[]).forEach(x=>x.hidden=true);
+ (details.querySelectorAll?.('[data-ljpc-u-extra-toggle]')||[]).forEach(x=>x.setAttribute('aria-expanded','false'));
 }
 function placeNavPanel(details){
  if(!desktop()||!details?.open)return;
