@@ -17,6 +17,7 @@ on:
       - 'src/pc-footer-flow-columns-20261012.js'
       - 'src/pc-unified-navigation-20261011.js'
       - 'tests/pc-simulator-browser-20261213.mjs'
+      - 'tests/pc-liga-tv-rea-20261213.mjs'
 permissions:
   contents: read
 jobs:
@@ -36,6 +37,7 @@ jobs:
         run: |
           node tests/pc-editorial-browser-20261213.mjs
           node tests/pc-simulator-browser-20261213.mjs
+          node tests/pc-liga-tv-rea-20261213.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
