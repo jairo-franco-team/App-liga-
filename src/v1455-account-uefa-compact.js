@@ -40,7 +40,7 @@
   '<nav class="ljr-uefa-nav" aria-label="Apartados de cuenta">'+
     links.map(([id,label])=>'<button type="button" data-v569-route="'+id+'"'+
       (active===id?' aria-current="page" class="active"':'')+'>'+esc(label)+'</button>').join('')+
-  '</nav><button type="button" class="ljr-uefa-return" data-v569-route="profile">← Volver a mi perfil</button>';
+  '</nav><button type="button" class="ljr-uefa-return" data-v569-route="profile">← Volver a mi perfil</button><button type="button" class="ljr-uefa-return" data-v569-logout>Cerrar sesión</button>';
   return aside;
  }
  function desktopOnly(){

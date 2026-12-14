@@ -1,0 +1,54 @@
+/* V26 desktop-only supplemental surfaces; no authentication or sports data mutation. */
+(()=>{
+'use strict';
+if(window.__LJR_PC_SURFACES_V26__)return;window.__LJR_PC_SURFACES_V26__=true;
+const CAT={'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'},K='ljpc-selected-category';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
+const params=()=>new URLSearchParams(String(location.hash||'').split('?')[1]||'');
+const pc=()=>{const m=new URLSearchParams(location.search).get('mode');return !['mobile','apk'].includes(m)&&(m==='desktop'||innerWidth>=1024)};
+const cat=()=>{try{const id=sessionStorage.getItem(K);return CAT[id]?id:'3'}catch(_){return '3'}};
+const source=()=>window.LJR_OFFICIAL_DATA||window.LJR_OFFICIAL_API?.getData?.()||null;
+const account=()=>{try{return window.LJR_V569_AUTH?.currentAccount?.()||null}catch(_){return null}};
+const go=r=>{location.hash='#/'+r};
+const btn=(r,label)=>'<button type="button" data-v26-go="'+esc(r)+'">'+esc(label)+'</button>';
+const picker=()=>'<label class="ljpc-v26-cat">Categoría <select data-v26-cat aria-label="Categoría">'+Object.entries(CAT).map(([id,label])=>'<option value="'+id+'"'+(id===cat()?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select></label>';
+let pending=false,gameTab='summary';
+function menu(){
+ const header=document.getElementById('ljpc-unified-pc-header');if(!header||header.querySelector('[data-v26-open-menu]'))return;
+ const button=document.createElement('button');button.type='button';button.dataset.v26OpenMenu='';button.className='v26-menu-toggle';button.textContent='Liga Juventino Rosas ▾';button.setAttribute('aria-expanded','false');
+ const row=document.createElement('div');row.className='v26-global-bar';row.append(button);const login=header.querySelector('.ljpc-u-login');if(login)row.append(login);header.prepend(row);
+}
+function openMenu(){
+ let dialog=document.getElementById('v26-global-menu');if(!dialog){dialog=document.createElement('dialog');dialog.id='v26-global-menu';dialog.setAttribute('aria-label','Menú general de la Liga');dialog.innerHTML='<div class="v26-menu-top"><b>Liga Juventino Rosas</b><button type="button" data-v26-close aria-label="Cerrar menú">×</button></div><div class="v26-menu-grid"><section><div class="v26-menu-intro"><h2>Liga Juventino Rosas</h2><div>'+[['home','Inicio'],['about','Sobre'],['news','Noticias'],['rulebook','Reglamento'],['venues','Sedes y campos'],['history','Historia']].map(x=>btn(...x)).join('')+'</div></div><div class="v26-menu-links">'+[['gamingPortal','Gaming'],['video','Liga TV'],['pc-fixtures','Calendario de partidos'],['club-store','Tienda de clubes'],['pc-data','Rankings y estadísticas'],['profile?gaming=1','Perfil de juegos']].map(x=>btn(...x)).join('')+'</div></section><section><h1>Competiciones de la Liga</h1><h2>Categorías</h2><div class="v26-menu-cats">'+Object.entries(CAT).map(([id,label])=>'<button type="button" data-v26-category-go="'+id+'"><img src="./assets/liga-logo.webp" alt=""><span>'+esc(label)+'</span></button>').join('')+'</div><h2>Servicios</h2><div class="v26-menu-links">'+[['teams','Equipos'],['pc-scorers','Goleadores'],['safe-performance','Performance Zone'],['pc-tools','Más']].map(x=>btn(...x)).join('')+'</div></section></div>';document.body.append(dialog);dialog.addEventListener('close',()=>document.querySelector('[data-v26-open-menu]')?.setAttribute('aria-expanded','false'))}
+ if(!dialog.open){dialog.showModal();document.querySelector('[data-v26-open-menu]')?.setAttribute('aria-expanded','true')}
+}
+function book(){return '<article class="v26-book"><h1>Libro de estadísticas de la Liga Juventino Rosas</h1><p class="v26-lead">Consulta el calendario, las cifras publicadas y los registros históricos de la competición municipal.</p>'+picker()+'<figure><img src="./deportiva-sur-partido.jpg" alt="Campo de la Liga"><figcaption>Archivo de la Liga Juventino Rosas</figcaption></figure><p>El libro reúne los apartados disponibles de la liga. Las cifras se consultan por categoría; no se presentan estadísticas que no hayan sido publicadas.</p><figure><img src="./assets/home-players-user.png" alt="Fútbol municipal"></figure><h2>'+btn('pc-data','Cifras y datos')+'</h2><p>Clasificación, goles, partidos y registros oficiales de la categoría seleccionada.</p><h2>'+btn('pc-draws','Finales')+'</h2><p>Consulta el cuadro de competición y los encuentros registrados.</p><h2>'+btn('history','Récords y archivo histórico')+'</h2><p>Temporadas y palmarés conservados en el archivo de la liga.</p></article>'}
+function scorers(){
+ const c=source()?.categories?.[cat()],rs=(c?.scorers?.[0]?.rows||[]).filter(r=>Array.isArray(r)&&r[1]&&r[2]&&r[3]!=null&&String(r[3]).trim()!==''&&Number.isFinite(Number(r[3]))&&!/goles en temporada/i.test(String(r[2]))).sort((a,b)=>Number(b[3])-Number(a[3]));
+ const img=(r)=>{const raw=(c?.player_profiles?.[r[2]]||[]).find?.(p=>String(p.name).toLowerCase()===String(r[1]).toLowerCase())?.photo;const url=/^https:\/\//i.test(raw||'')?raw:/^(?:\.\/)?assets\//.test(raw||'')?'https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/'+raw.replace(/^\.\//,''):'';return url?'<img loading="lazy" src="'+esc(url)+'" alt="">':'<span class="v26-initial">'+esc(String(r[1]).slice(0,1))+'</span>'};
+ const row=(r,i)=>'<div class="v26-scorer-row"><small>#'+(rs.findIndex(x=>Number(x[3])===Number(r[3]))+1)+'</small>'+img(r)+'<span><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></span><strong>'+esc(r[3])+'<small>Goles</small></strong></div>';
+ return '<section class="v26-scorers"><header><h1>Máximo goleador</h1>'+picker()+'</header>'+(rs.length?'<div class="v26-scorer-hero"><img src="./deportiva-sur-partido.jpg" alt="Campo de la Liga">'+row(rs[0],0)+'</div><div class="v26-scorer-list">'+rs.slice(1).map(row).join('')+'</div>':'<p class="v26-empty">No hay tabla de goleo publicada para esta categoría.</p>')+'</section>';
+}
+function gaming(){
+ const a=account();if(!a)return '<section class="v26-gaming"><h1>Mi perfil de juegos</h1><p>Inicia sesión para consultar tu perfil de Gaming.</p>'+btn('accountLogin','Iniciar sesión')+'</section>';
+ return '<section class="v26-gaming"><header><h1>'+esc(a.alias||a.name||'Mi perfil de juegos')+'</h1>'+btn('accountEdit','Editar perfil')+'<nav>'+[['summary','Resumen'],['achievements','Logros'],['ranking','Clasificación general']].map(([id,label])=>'<button type="button" data-v26-game-tab="'+id+'" aria-pressed="'+(gameTab===id)+'">'+label+'</button>').join('')+'</nav></header><div class="v26-game-grid">'+(gameTab==='ranking'?'<article><h2>Clasificación general</h2><p>Clasificación global y XP no publicados.</p></article>':gameTab==='achievements'?'<article><h2>Logros</h2><p>No hay un registro central de logros disponible.</p>'+btn('fantasy','Fantasy Football')+btn('predictorSix','Pronostica Seis')+'</article>':'<article><h2>Logros</h2>'+btn('fantasy','Fantasy Football')+btn('predictorSix','Pronostica Seis')+'<p>Consulta tu progreso en cada juego.</p></article><article><h2>Clasificación general</h2><p>XP y posición global no disponibles.</p></article>')+'</div></section>';
+}
+function mount(){
+ if(!pc())return;menu();const screen=document.getElementById('screen');if(!screen)return;
+ const r=route(),kind=r==='pc-data'&&params().get('book')==='1'?'book':r==='pc-scorers'?'scorers':r==='profile'&&params().get('gaming')==='1'?'gaming':'';
+ let root=screen.querySelector(':scope > #v26-surface');
+ if(!kind){root?.remove();screen.classList.remove('v26-owned');}
+ else{const markup=kind==='book'?book():kind==='scorers'?scorers():gaming();if(!root){root=document.createElement('section');root.id='v26-surface';screen.prepend(root)}if(root.dataset.markup!==markup){root.dataset.markup=markup;root.innerHTML=markup}screen.classList.add('v26-owned')}
+ if(r==='safe-performance'){
+ const perf=screen.querySelector('.v20-performance');if(perf&&!perf.querySelector('[data-v26-cat]')){const section=document.createElement('div');section.className='v26-performance-controls';section.innerHTML=picker()+'<div>'+btn('pc-fixtures','Partidos')+btn('pc-standings','Clasificación')+btn('pc-data','Datos')+btn('pc-scorers','Goleadores')+'</div>';perf.querySelector('.v20-performance-hero')?.after(section)}
+ if(perf){const title=perf.querySelector('.v20-performance-brand h1');if(title&&title.textContent!=='Performance Zone · Liga Juventino Rosas')title.textContent='Performance Zone · Liga Juventino Rosas';const label=perf.querySelector('.v20-card-america strong');const text='Clasificación oficial · '+CAT[cat()];if(label&&label.textContent!==text)label.textContent=text;const select=perf.querySelector('[data-v26-cat]');if(select)select.value=cat();}
+ }
+}
+function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;mount()})}
+document.addEventListener('click',e=>{if(!pc())return;const b=e.target.closest?.('[data-v26-open-menu],[data-v26-close],[data-v26-go],[data-v26-category-go],[data-v26-game-tab]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const dialog=document.getElementById('v26-global-menu');if(b.hasAttribute('data-v26-open-menu'))openMenu();else if(b.hasAttribute('data-v26-close'))dialog?.close();else if(b.dataset.v26GameTab){gameTab=b.dataset.v26GameTab;mount()}else if(b.dataset.v26CategoryGo){try{sessionStorage.setItem(K,b.dataset.v26CategoryGo)}catch(_){}dialog?.close();go('pc-standings')}else{dialog?.close();if(b.dataset.v26Go==='gamingPortal'){location.assign('./gaming/index.html?mode=desktop');return}go(b.dataset.v26Go)}},true);
+document.addEventListener('change',e=>{if(!pc()||!e.target.matches?.('[data-v26-cat]')||!CAT[e.target.value])return;try{sessionStorage.setItem(K,e.target.value)}catch(_){}mount()});
+for(const ev of ['hashchange','resize','ljr:official-data','ljr:profile-updated'])window.addEventListener(ev,schedule);
+function start(){const screen=document.getElementById('screen');if(screen)new MutationObserver(schedule).observe(screen,{childList:true,subtree:false});new MutationObserver(schedule).observe(document.body,{childList:true});schedule();setTimeout(schedule,1000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

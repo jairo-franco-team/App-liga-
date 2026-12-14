@@ -83,7 +83,7 @@ function rowHtml(rank,title,subtitle,value,img){
 function rankCard(type,key,label,data){
  const conf=TEAM_FIELDS.find(f=>f[0]===key);
  const arr=type==='team'?sortedTeam(data,conf[2],key==='gc'||key==='pp'):sortedPlayer(data,key);
- const top=arr.slice(0,5);
+ const top=arr.slice(0,6);
  const list=top.length?top.map((item,i)=>{
   const team=type==='team'?item[1]:item.team,title=type==='team'?team:item.name,value=type==='team'?item[conf[2]]:item[key];
   return rowHtml(i+1,title,type==='team'?data.c.name||'Equipo':team,value,crest(team,title,type!=='team',data.c))
@@ -92,19 +92,19 @@ function rankCard(type,key,label,data){
 }
 function carousel(type,data){
  const items=type==='team'?[['gf','Goles'],['pj','Partidos disputados'],['pts','Puntos'],['pg','Partidos ganados'],['gc','Goles recibidos'],['dg','Diferencia de goles']]:[['goals','Goles'],['cedulas','Cédulas registradas'],['yellow','Tarjetas amarillas'],['red','Tarjetas rojas']];
- return '<section class="ljr-uefa-block"><div class="ljr-uefa-heading"><h2>Estadísticas de '+(type==='team'?'equipo':'jugador')+'</h2><div class="ljr-uefa-actions"><button type="button" class="ljr-uefa-arrow" data-ljr-slide="'+type+'|-1" aria-label="Desplazar a la izquierda">‹</button><button type="button" class="ljr-uefa-arrow" data-ljr-slide="'+type+'|1" aria-label="Desplazar a la derecha">›</button></div></div><div class="ljr-uefa-carousel" data-ljr-carousel="'+type+'">'+items.map(([key,label])=>rankCard(type,key,label,data)).join('')+'</div></section>';
+ return '<section class="ljr-uefa-block"><div class="ljr-uefa-heading"><h2>Estadísticas de '+(type==='team'?'equipo':'jugador')+'</h2><div class="ljr-uefa-actions"><button type="button" class="ljr-uefa-arrow" data-ljr-slide="'+type+'|-1" aria-label="Desplazar a la izquierda">‹</button><button type="button" class="ljr-uefa-arrow" data-ljr-slide="'+type+'|1" aria-label="Desplazar a la derecha">›</button></div></div><div class="ljr-uefa-carousel" data-ljr-carousel="'+type+'">'+items.map(([key,label])=>rankCard(type,key,label,data)).join('')+'</div><button type="button" class="ljr-v26-all" data-ljr-rank="'+(type==='team'?'team|pj':'player|key')+'">Estadísticas de todos los '+(type==='team'?'equipos':'jugadores')+'</button></section>';
 }
 function hero(data){
  const goals=data.teams.reduce((v,r)=>v+(numeric(r[6])||0),0);
  const goalsLabel=data.teams.length?goals:'—';
  const played=data.teams.reduce((v,r)=>v+(numeric(r[2])||0),0);
- const games=data.teams.length&&played%2===0?played/2:'—';
- return '<section class="ljr-uefa-hero" aria-label="Estadísticas de la fase de clasificación"><div><span class="ljr-uefa-kicker">DATOS · '+esc(data.c.name||'Liga Juventino Rosas')+'</span><h2>Estadísticas de la fase de clasificación</h2><p>Información de las cinco categorías desde los registros oficiales de la liga.</p></div><div class="ljr-uefa-hero-metrics"><div class="ljr-uefa-stat"><small>Goles registrados</small><strong>'+goalsLabel+'</strong><span>Según la tabla oficial actual</span></div><div class="ljr-uefa-stat"><small>Partidos disputados</small><strong>'+games+'</strong><span>Según los partidos contabilizados de los equipos</span></div></div></section>';
+ const games=data.teams.length&&played%2===0?played/2:'—';const avg=typeof games==='number'&&games>0?(goals/games).toFixed(2):'—';
+ return '<section class="ljr-uefa-hero" aria-label="Estadísticas de la fase de clasificación"><div><span class="ljr-uefa-kicker">DATOS · '+esc(data.c.name||'Liga Juventino Rosas')+'</span><h2>Estadísticas de la fase de clasificación</h2><p>Registros oficiales de la categoría seleccionada.</p></div><div class="ljr-uefa-hero-metrics"><div class="ljr-uefa-stat"><small>Goles registrados</small><strong>'+goalsLabel+'</strong><span>Según la tabla oficial actual · '+avg+' goles por partido</span></div><div class="ljr-uefa-stat"><small>Partidos disputados</small><strong>'+games+'</strong><span>Según los partidos contabilizados de los equipos · minutos de gol no publicados</span></div></div></section>';
 }
 function leaders(data){
- const rows=sortedPlayer(data,'goals').slice(0,2);
+ const rows=sortedPlayer(data,'goals');
  if(!rows.length)return '';
- return '<section class="ljr-uefa-block"><div class="ljr-uefa-heading"><h2>Máximo goleador</h2></div><div class="ljr-uefa-leaders">'+rows.map((p,i)=>'<div class="ljr-uefa-feature">'+crest(p.team,p.name,true,data.c)+'<div class="ljr-uefa-feature-copy"><small>#'+(i+1)+' · '+esc(p.team)+'</small><b>'+esc(p.name)+'</b></div><strong>'+textValue(p.goals)+'<small>Goles</small></strong></div>').join('')+'</div></section>';
+ return '<section class="ljr-uefa-block"><div class="ljr-uefa-heading"><h2>Máximo goleador</h2></div><div class="ljr-uefa-leaders">'+rows.slice(0,2).map((p,i)=>'<div class="ljr-uefa-feature">'+crest(p.team,p.name,true,data.c)+'<div class="ljr-uefa-feature-copy"><small>#'+(i+1)+' · '+esc(p.team)+'</small><b>'+esc(p.name)+'</b></div><strong>'+textValue(p.goals)+'<small>Goles</small></strong></div>').join('')+'</div></section>';
 }
 function tableTeam(data,metric){
  const conf=TEAM_FIELDS.find(([key])=>key===metric)||TEAM_FIELDS[0];
@@ -196,9 +196,10 @@ function enhance(){
  if(!on)return;
  const data=source();if(!data){getData();return}
  const host=document.querySelector('#screen .ljpc-data[data-ljpc-v976="pc-data"]');
- if(!host||host.dataset.ljrUefaEnhanced)return;
- host.dataset.ljrUefaEnhanced='1';
- const cat=category();if(state.cat!==cat){state={cat,view:'team',metric:'pj'}}
+ if(!host)return;
+ const cat=category();if(host.dataset.ljrUefaEnhanced==='1'&&host.querySelector('.ljr-uefa-root')&&state.cat===cat)return;
+ host.querySelector('.ljr-uefa-root')?.remove();host.dataset.ljrUefaEnhanced='1';
+ if(state.cat!==cat){state={cat,view:'team',metric:'pj'}}
   if(!pendingMenuView){try{pendingMenuView=sessionStorage.getItem('ljpc-pending-data-view')}catch(_){}}
   if(pendingMenuView){
    state.view=pendingMenuView;
@@ -209,7 +210,7 @@ function enhance(){
  const dashboard=document.createElement('div');
  dashboard.className='ljr-uefa-root';
  dashboard.innerHTML=hero(d)+carousel('team',d)+carousel('player',d)+leaders(d)+explorer(d)+
- '<section class="ljr-uefa-book"><div><b>Libro de estadísticas de la Liga Juventino Rosas</b><p>Consulta tablas oficiales, estadísticas registradas y archivos exportables sin modificar los resultados.</p></div><button type="button" data-ljr-download>Descargar tabla CSV ↗</button></section>'+
+ '<section class="ljr-uefa-book"><div><b>Libro de estadísticas de la Liga Juventino Rosas</b><p>Consulta tablas oficiales, estadísticas registradas y archivos exportables sin modificar los resultados.</p></div><button type="button" data-ljr-download>Descargar tabla CSV ↗</button><button type="button" data-ljr-go="pc-data?book=1">Leer más ›</button></section>'+
  '<section class="ljr-uefa-book"><div><b>Performance Zone · Liga Juventino Rosas</b><p>Explora el análisis deportivo en la sección existente.</p></div><button type="button" data-ljr-go="safe-performance">Abrir Performance Zone ›</button></section>';
  enrichEightReferences(dashboard,d);
  const cats=host.querySelector('.ljpc-categories');
@@ -217,7 +218,7 @@ function enhance(){
  const details=document.createElement('details');details.className='ljr-uefa-official-details';
  details.innerHTML='<summary>Consultar las tablas oficiales completas, filtros y exportaciones</summary>';
  ['.ljpc-data-head','.ljpc-tabs','.ljpc-data-tablebox','.ljpc-empty','.ljpc-data-footer'].forEach(sel=>{const el=host.querySelector(':scope > '+sel);if(el)details.append(el)});
- host.append(details);
+ if(!host.querySelector('.ljr-uefa-official-details'))host.append(details);
 }
 function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;enhance()})}
 document.addEventListener('click',e=>{

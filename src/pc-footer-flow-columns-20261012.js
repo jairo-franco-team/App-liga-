@@ -1052,7 +1052,78 @@ html.ljpc-unified-pc.ljr-pc-datos-uefa body.lj-desktop #screen#screen .ljr-uefa-
 html.ljpc-unified-pc.ljr-pc-datos-uefa body.lj-desktop #screen#screen .ljr-uefa-root .ljr-uefa-filter.active{border:1px solid #1641ba!important;color:#1641ba!important}
 @media(max-width:600px){html.ljpc-unified-pc body.lj-desktop #screen#screen #ljpc-pc-history-hub .ljpc-uh-grid10{grid-template-columns:repeat(5,minmax(0,1fr))!important}html.ljpc-unified-pc body.lj-desktop #screen#screen #ljpc-pc-history-hub .ljpc-uh-two-col{grid-template-columns:1fr!important}}
 `;
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}`;
+const PC_CATEGORY_SURFACES_V26=`
+
+html.ljpc-unified-pc body.lj-desktop .v26-global-bar{display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:30px!important;background:#080808!important;color:white!important;padding:0 20px!important}
+html.ljpc-unified-pc body.lj-desktop .v26-menu-toggle{background:transparent!important;border:0!important;color:white!important;font-size:12px!important;cursor:pointer!important}
+html.ljpc-unified-pc body.lj-desktop .v26-global-bar .ljpc-u-login{background:transparent!important;color:white!important;border:0!important;min-height:30px!important}
+html.ljpc-unified-pc body.lj-desktop #v26-global-menu{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:20px 24px!important;background:#062338!important;color:#f4f9ff!important;border:0!important;overflow:auto!important}
+html.ljpc-unified-pc body.lj-desktop #v26-global-menu:not([open]){display:none!important}
+html.ljpc-unified-pc body.lj-desktop .v26-menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+html.ljpc-unified-pc body.lj-desktop .v26-menu-grid{display:grid;grid-template-columns:46% 1fr;gap:7%;max-width:1392px;margin:auto}
+html.ljpc-unified-pc body.lj-desktop #v26-global-menu button{color:#f4f9ff!important;background:transparent!important;border:1px solid #476175!important;border-radius:10px;padding:14px;text-align:left;cursor:pointer}
+html.ljpc-unified-pc body.lj-desktop .v26-menu-intro{background:#203b50;border-radius:8px;padding:22px;margin-bottom:30px}
+html.ljpc-unified-pc body.lj-desktop .v26-menu-intro>div,html.ljpc-unified-pc body.lj-desktop .v26-menu-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html.ljpc-unified-pc body.lj-desktop .v26-menu-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:30px}
+html.ljpc-unified-pc body.lj-desktop .v26-menu-cats button{display:grid;justify-items:center;text-align:center!important;gap:10px}
+html.ljpc-unified-pc body.lj-desktop .v26-menu-cats img{width:48px;height:48px;object-fit:contain}
+html.ljpc-unified-pc body.lj-desktop .ljpc-v26-cat{display:inline-flex!important;align-items:center!important;gap:10px!important;font-size:14px!important;margin:10px 0 16px!important}
+html.ljpc-unified-pc body.lj-desktop .ljpc-v26-cat select{background:white!important;color:#182c45!important;border:1px solid #bfc8d9!important;border-radius:8px!important;padding:8px 12px!important;max-width:100%!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen.v26-owned> :not(#v26-surface){display:none!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen.v26-owned{padding:0!important;background:#f0f1f5!important;width:100%!important;max-width:none!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen>#v26-surface{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:0!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-book{max-width:900px!important;width:80%!important;margin:0 auto!important;padding:48px 0!important;color:#26343a!important;font:18px/1.6 Arial,sans-serif!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-book h1{font-size:clamp(28px,4vw,44px)!important;line-height:1.2}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-book figure{margin:34px 0}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-book img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-book figcaption{font-size:13px;color:#64748b}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-book button{background:transparent!important;color:#1641ba!important;border:0!important;text-decoration:underline;font-size:18px!important;padding:0!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorers{background:#f0f1f5;color:#26343a;padding:20px 24px 48px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorers header{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#08054b;color:white;padding:12px 20px;border-radius:10px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-hero{background:linear-gradient(100deg,#102b9e,#08054b);border-radius:12px;margin:20px 0;overflow:hidden;padding:0}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-hero>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;max-height:560px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-row{display:flex;align-items:center;gap:12px;min-height:76px;background:white;color:#26343a;padding:12px;border-radius:12px;border:1px solid #e1e4eb;min-width:0}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-row img,html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-initial{width:44px;height:44px;object-fit:cover;border-radius:50%;flex-shrink:0;background:#e7edf8;display:grid;place-items:center;color:#173679}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-row>span:not(.v26-initial){flex:1;min-width:0}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-row b,html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-row small{display:block;overflow-wrap:anywhere}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-row strong{color:#1641ba;text-align:center;font-size:23px;border-left:1px solid #e1e4eb;padding-left:12px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-row strong small{font-size:11px;font-weight:400}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-hero .v26-scorer-row{background:#08054b;color:white;border:0;border-radius:0}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-hero .v26-scorer-row strong{color:#00d9ff}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-gaming{background:#08054b;color:white;min-height:440px;padding:24px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-gaming header{background:linear-gradient(100deg,#0735ed,#08054b);padding:30px;border-radius:12px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-gaming nav{display:flex;gap:10px;margin-top:20px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-gaming button{background:#171864!important;border:1px solid #6971ad!important;color:#fff!important;border-radius:999px;padding:9px 16px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-gaming button[aria-pressed="true"]{color:#00d9ff!important;border-color:#00d9ff!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-game-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-game-grid article{background:#13105d;padding:24px;border-radius:10px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-performance{max-width:none!important;width:100%!important;background:#fff!important;color:#26343a!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="safe-performance"] #screen#screen{width:100%!important;max-width:none!important;padding:0!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-performance-hero{height:clamp(320px,56vw,660px)!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-performance-brand h1{font-size:clamp(32px,6vw,68px)!important;max-width:none!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-performance-controls{padding:12px 24px;background:#f0f1f5;color:#26343a;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-performance-controls button,html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-v26-all{background:white!important;border:1px solid #1641ba!important;color:#1641ba!important;border-radius:6px;padding:10px 14px;margin:5px}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-stories{background:#f0f1f5!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-story small{color:#26343a!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-performance-feed{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px!important;background:white!important;padding:24px!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-performance-card{height:auto!important;aspect-ratio:2/3!important;border-radius:12px!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-performance-card strong{font-size:clamp(12px,1.9vw,22px)!important;right:10px!important;left:10px!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-layout{width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;grid-template-columns:30% minmax(0,1fr)!important;min-height:85vh!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-layout .ljr-uefa-side{background:linear-gradient(180deg,#e3d4e9,#e5f2f9 55%,#ccefe9)!important;color:#12334a!important;-webkit-text-fill-color:#12334a!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-layout .ljr-uefa-side :is(b,p,span,button,.ljr-uefa-brand){color:#12334a!important;-webkit-text-fill-color:#12334a!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-layout .ljr-uefa-nav button.active{background:transparent!important;color:#075fa4!important;-webkit-text-fill-color:#075fa4!important;border-left-color:#075fa4!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-layout .v569-page{background:#fff!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-layout .v569-card{background:white!important;border:1px solid #e2e5eb!important;border-radius:0!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-root .ljr-uefa-carousel{display:flex!important;gap:24px!important;overflow-x:auto!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-root .ljr-uefa-card{flex:0 0 28%!important;min-width:0!important;background:#fff!important;border-radius:12px!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-root .ljr-uefa-cardhead{background:#08054b!important;color:#fff!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-root .ljr-uefa-rows>.ljr-uefa-row:first-child{background:#08054b!important;color:#fff!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen .ljr-uefa-root .ljr-uefa-rows>.ljr-uefa-row:first-child :is(b,small,strong,span){color:white!important}
+@media(max-width:600px){html.ljpc-unified-pc body.lj-desktop #screen#screen .v20-performance-feed{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-scorer-list,html.ljpc-unified-pc body.lj-desktop #screen#screen .v26-game-grid{grid-template-columns:1fr!important}}
+
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{

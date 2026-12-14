@@ -19,7 +19,7 @@ try{
   await page.screenshot({path:'pc-audit/history-rankings-'+width+'.png',fullPage:true});
   await choose('videos');await hub.locator('[data-ljpc-h-subpanel="videos"] [data-ljpc-vid-idx="1"]').click();assert.ok(await hub.locator('[data-ljpc-vid-idx="1"].is-active').isVisible());
   await choose('historicos');const search=hub.locator('[data-ljpc-h-subpanel="historicos"] input');await search.fill('zzzz-no-club');assert.ok(await hub.locator('[data-ljpc-h-subpanel="historicos"] .ljpc-h-note').isVisible());await search.fill('');
-  await choose('titulos');const row=hub.locator('[data-ljpc-h-subpanel="titulos"] details').first();await row.locator('summary').click();assert.equal(await row.getAttribute('open'),'');
+  await choose('titulos');const row=hub.locator('[data-ljpc-h-subpanel="titulos"] details').first();await row.locator('summary').click();await page.waitForFunction(()=>document.querySelector('[data-ljpc-h-subpanel="titulos"] details')?.open===true);
   await choose('clubes');await hub.locator('[data-ljpc-club-metric="goles"]').click();assert.ok(await hub.locator('[data-ljpc-club-metric="goles"].is-active').isVisible());
   await page.goto(url+'about');await hub.locator('[data-ljpc-h-panel="sobre"]').waitFor();
   await page.goto(url+'pc-data');await page.locator('#ljr-uefa-explorer').waitFor({timeout:30000});

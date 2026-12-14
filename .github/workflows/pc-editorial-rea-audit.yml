@@ -28,6 +28,8 @@ on:
       - 'src/pc-history-hub-20261011.js'
       - 'src/pc-datos-uefa-reference-20261011.js'
       - 'tests/pc-history-data-v25.mjs'
+      - 'src/pc-category-surfaces-v26.js'
+      - 'tests/pc-category-surfaces-v26.mjs'
       - 'scripts/build-pc-crests.mjs'
       - 'tests/pc-all-routes-browser-20261214.mjs'
       - 'gaming/**'
@@ -50,6 +52,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Verify full PC home and capture screenshots
         run: |
+          node tests/pc-category-surfaces-v26.mjs
           node tests/pc-history-data-v25.mjs
           node tests/pc-more-menu-browser-20261214.mjs
           node tests/pc-editorial-browser-20261213.mjs
