@@ -5,16 +5,20 @@
  if(window.LJR_MOBILE_LISTS)return;
  const mobile=()=>new URLSearchParams(location.search).get('mode')!=='desktop'&&matchMedia('(max-width: 760px)').matches;
  let pages={};const providers=new Map();
+ // Only the official desktop search needs incremental row construction.
+ // Keep other PC lists and all mobile limits unchanged.
+ const pcSearch=name=>name==='search-official'&&!mobile()&&new URLSearchParams(location.search).get('mode')!=='apk'&&new URLSearchParams(location.search).get('mode')!=='mobile';
+ const batch=name=>pcSearch(name)?36:6;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function page(name,rows,signature='',desktopLimit){
-  if(!mobile())return desktopLimit===undefined?rows:rows.slice(0,desktopLimit);
+  if(!mobile()&&!pcSearch(name))return desktopLimit===undefined?rows:rows.slice(0,desktopLimit);
   signature=String(signature);
-  if(!pages[name]||pages[name].signature!==signature)pages[name]={signature,limit:6};
+  if(!pages[name]||pages[name].signature!==signature)pages[name]={signature,limit:batch(name)};
   return rows.slice(0,pages[name].limit);
  }
- function more(name){if(pages[name])pages[name].limit+=6}
+ function more(name){if(pages[name])pages[name].limit+=batch(name)}
  function button(name,total){
-  if(!mobile()||!pages[name]||pages[name].limit>=total)return '';
+  if((!mobile()&&!pcSearch(name))||!pages[name]||pages[name].limit>=total)return '';
   return '<button type="button" class="ljr-mobile-list-more btn outline" data-ljr-list-more="'+esc(name)+'">Ver más <span aria-hidden="true">↓</span></button>';
  }
  function bind(root,name,render){
