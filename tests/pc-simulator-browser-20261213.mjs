@@ -17,13 +17,19 @@ try {
   await page.waitForFunction(()=>document.documentElement.dataset.ljpc18Route==='pc-simulator');
   assert.ok(page.url().includes('simulator=1'),'direct simulator route');
   await page.locator('#ljpc-unified-pc-header .ljpc-u-links > button[data-ljpc-u-go="pc-simulator"][aria-current="page"]').waitFor();
+  const bg=locator=>locator.evaluate(el=>getComputedStyle(el).backgroundColor);
+  const activeTab=page.locator('[data-u18-sim-view="league"]');
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-u18-sim-view="league"]')).backgroundColor==='rgb(0, 217, 255)');
+  assert.equal(await bg(activeTab),'rgb(0, 217, 255)','active league tab cyan');
+  assert.equal(await bg(page.locator('#ljpc-unified-pc-header .ljpc-u-links > button[data-ljpc-u-go="pc-simulator"]')),'rgb(0, 217, 255)','active simulator navigation cyan');
   const left=await page.locator('.u18-simleft').boundingBox(),right=await page.locator('.u18-simright').boundingBox();
   assert.ok(right.x>=left.x+left.width-2,'two-column simulator');
   const plus=page.locator('[data-u18-step="1"]').first();
-  if(await plus.count()){await plus.click();assert.ok(Number(await page.locator('[data-u18-score]').first().inputValue())>=1)}
+  if(await plus.count()){assert.equal(await bg(plus),'rgb(225, 237, 255)','score control pale blue');await plus.hover();assert.equal(await bg(plus),'rgb(0, 217, 255)','score hover cyan');await plus.click();assert.ok(Number(await page.locator('[data-u18-score]').first().inputValue())>=1)}
   await page.screenshot({path:'pc-audit/simulator-'+width+'.png'});
   await page.locator('[data-u18-sim-view="bracket"]').click();
   await page.locator('.u18-standings-bracket').waitFor();
+  assert.equal(await bg(page.locator('[data-u18-sim-view="bracket"]')),'rgb(0, 217, 255)','active bracket tab cyan');
   const ko=page.locator('.u18-standings-bracket .ljr-knockout');
   if(await ko.count()){await ko.locator('[data-ko-stage="final"]').click();await page.waitForFunction(()=>document.querySelector('.u18-standings-bracket .ljr-knockout')?.dataset.koStage==='final');}
   await page.screenshot({path:'pc-audit/simulator-bracket-'+width+'.png'});
