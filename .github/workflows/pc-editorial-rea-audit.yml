@@ -20,6 +20,7 @@ on:
       - 'tests/pc-liga-tv-rea-20261213.mjs'
       - 'tests/pc-draws-lower-rea-20261214.mjs'
       - 'scripts/rea-bridge.mjs'
+      - 'scripts/build-pc-crests.mjs'
 permissions:
   contents: read
 jobs:

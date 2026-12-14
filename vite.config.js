@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { copyFileSync, mkdirSync, existsSync, cpSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { buildNativePCHome } from './scripts/build-native-pc-home.mjs';
+import { buildPcCrests } from './scripts/build-pc-crests.mjs';
 
 function copyStaticReferences() {
   return {
@@ -133,6 +134,7 @@ function copyStaticReferences() {
 
       // Bust stale Service Worker cache for classic scripts in dist/index.html
       await buildNativePCHome();
+      await buildPcCrests();
       const indexBuilt = resolve('dist/index.html');
       if (existsSync(indexBuilt)) {
         let html = readFileSync(indexBuilt, 'utf8');

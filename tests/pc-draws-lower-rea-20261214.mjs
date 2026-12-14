@@ -12,7 +12,7 @@ try{
  for(const width of [691,980,1440]){
   const page=await browser.newPage({viewport:{width,height:950},hasTouch:width===691});
   await page.goto(url+'?mode=desktop#/pc-draws');
-  const rec=page.locator('.u18-drawrecommended'),cards=rec.locator('.u18-drawreccards>button'),footer=page.locator('#ljpc-unified-pc-footer[data-ljpc-footer-variant="draws"]');
+  const rec=page.locator('.u18-drawrecommended'),cards=rec.locator('.u18-drawreccards>a'),footer=page.locator('#ljpc-unified-pc-footer[data-ljpc-footer-variant="draws"]');
   await rec.waitFor({timeout:30000});await footer.waitFor();
   assert.equal(await cards.count(),2);
   const boxes=await cards.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect(),i=e.querySelector('img').getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,iw:i.width,ih:i.height}}));
@@ -31,7 +31,13 @@ try{
   assert.ok(sb.y>=rb.y+rb.height-3&&gb.y>=sb.y+sb.height-3&&lb.y>=gb.y+gb.height-3,'footer sections in reference order');
   await rec.scrollIntoViewIfNeeded();await page.screenshot({path:'pc-audit/draws-lower-'+width+'.png'});
   await page.screenshot({path:'pc-audit/draws-full-'+width+'.png',fullPage:true});
-  await cards.first().click();await page.waitForURL('**/#/pc-fixtures');
+  const crests=page.locator('.u18-draw-pot-item img.u18-crest,.u18-entrants img.u18-crest');
+  assert.ok(await crests.count()>=11,'Expected official team crests');
+  const results=await crests.evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));return imgs.map(i=>({name:i.alt,width:i.naturalWidth,src:i.getAttribute('src')}))});
+  assert.ok(results.every(x=>x.width>0),JSON.stringify(results.filter(x=>!x.width)));
+  assert.ok(results.every(x=>x.src.includes('pc-crests-v16/')),JSON.stringify(results.filter(x=>!x.src.includes('pc-crests-v16/'))));
+  await cards.first().click();
+  await page.waitForFunction(()=>location.hash==='#/pc-fixtures'||document.documentElement.dataset.ljpc18Route==='pc-fixtures');
   await page.close();
  }
 }finally{await browser?.close();server.kill()}

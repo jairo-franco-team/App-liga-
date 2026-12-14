@@ -70,7 +70,7 @@ const active=r=>{
 function logoUrl(name){
  const n=String(name||'').trim();if(!n)return '';
  try{
-  let v=window.LJR_OFFICIAL_API?.getLogo?.(n)||window.V66_OFFICIAL_DIRECTORY?.logoFor?.(n)||window.LJR_TEAM_LOGOS?.get?.(n);
+  let v=window.LJR_SEASON_LOGOS?.get?.(n)||window.LJR_OFFICIAL_API?.getLogo?.(n)||window.V66_OFFICIAL_DIRECTORY?.logoFor?.(n)||window.LJR_TEAM_LOGOS?.get?.(n);
   if(!v){
    const all=window.LJR_OFFICIAL_DATA?.team_logos||{};
    const key=Object.keys(all).find(k=>k.trim().toLowerCase()===n.toLowerCase());
@@ -100,8 +100,10 @@ function upcoming(){
  return matches.sort((a,b)=>a.key.localeCompare(b.key)).slice(0,8);
 }
 function crest(n){
- const u=logoUrl(n);
- if(u)return '<img class="ljpc-u-team-logo" src="'+escapeHtml(u)+'" alt="" loading="lazy">';
+ const original=logoUrl(n);
+ const key=original.match(/\/assets\/season-2026\/([^/?#]+)(?:[?#]|$)/i)?.[1];
+ const u=(key&&window.LJR_PC_CRESTS_V16?.[key])||original;
+ if(u)return '<img class="ljpc-u-team-logo" src="'+escapeHtml(u)+'" alt="'+escapeHtml(n)+'" loading="lazy">';
  return '<span class="ljpc-u-team-fallback" aria-hidden="true">⚽</span>';
 }
 function recentResults(){

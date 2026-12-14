@@ -36,7 +36,7 @@ function keepCat(v){
 function category(){return source()?.categories?.[state.cat]||{};}
 function imgOf(team){
  let v='';
- try{const e=Object.entries(source()?.team_logos||{}).find(([t])=>norm(t)===norm(team));v=e?.[1]||window.LJR_OFFICIAL_API?.getLogo?.(team)||'';
+ try{const e=Object.entries(source()?.team_logos||{}).find(([t])=>norm(t)===norm(team));v=window.LJR_SEASON_LOGOS?.get?.(team)||e?.[1]||window.LJR_OFFICIAL_API?.getLogo?.(team)||'';
  if(typeof v==='object')v=v.local||v.app||v.source||v.url||'';
  v=String(v).trim();
  if(/^(?:\.\/)?assets\//.test(v))v='./'+v.replace(/^\.\//,'');
@@ -45,9 +45,21 @@ function imgOf(team){
  return v;
 }
 function crest(name){
- const v=imgOf(name);
- return v?'<img class="u18-crest" loading="lazy" decoding="async" src="'+escape(v)+'" alt="">':'<span class="u18-crest u18-empty" aria-hidden="true">'+escape(String(name||'?').slice(0,1))+'</span>';
+ const original=imgOf(name);
+ const key=original.match(/\/assets\/season-2026\/([^/?#]+)(?:[?#]|$)/i)?.[1];
+ const v=(key&&window.LJR_PC_CRESTS_V16?.[key])||original;
+ return v?'<img class="u18-crest" loading="'+(route()==='pc-draws'?'eager':'lazy')+'" decoding="async" src="'+escape(v)+'" data-u18-crest-original="'+escape(original)+'" data-u18-crest-name="'+escape(name)+'" alt="'+escape(name)+'">':'<span class="u18-crest u18-empty" aria-hidden="true">'+escape(String(name||'?').slice(0,1))+'</span>';
 }
+// Try the exact original once if a thumbnail fails; never show a broken image.
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(!img?.matches?.('img[data-u18-crest-original]'))return;
+ const original=img.dataset.u18CrestOriginal;
+ if(!img.dataset.u18Retried&&original&&img.src!==new URL(original,document.baseURI).href){
+  img.dataset.u18Retried='1';img.src=original;return;
+ }
+ const span=document.createElement('span');span.className='u18-crest u18-empty';span.title=img.dataset.u18CrestName||'';span.textContent=(img.dataset.u18CrestName||'?').slice(0,1);img.replaceWith(span);
+},true);
 function fixtures(){
  const cat=category(),out=[];
  for(const group of cat.fixtures||[])for(const row of group.rows||[]){
@@ -327,8 +339,8 @@ function drawsPage(){
   '<button type="button" data-u18-go="video">Ver Liga TV ↗</button></div>'+
   '<div class="u18-drawright">'+tabs+'<div class="u18-drawdetail">'+detail+'</div></div></div>';
  const recommended='<section class="u18-drawrecommended" aria-label="Recomendado para ti"><h2>Recomendado para ti</h2>'+
-  '<div class="u18-drawreccards"><button type="button" data-u18-go="pc-fixtures"><img loading="lazy" src="./deportiva-sur-partido.jpg" alt="Campo de fútbol de Juventino Rosas"><span>Calendario de partidos y próximas jornadas <b aria-hidden="true">↗</b></span></button>'+
-  '<button type="button" data-u18-go="history"><img loading="lazy" src="./assets/history/enhanced-v326/archive-v132/linces-campeon-primera-2026.jpg" alt="Campeones de la Liga Juventino Rosas"><span>Finales y campeones de nuestra liga <b aria-hidden="true">↗</b></span></button></div></section>';
+  '<div class="u18-drawreccards"><a href="#/pc-fixtures" data-u18-go="pc-fixtures"><img loading="lazy" src="./deportiva-sur-partido.jpg" alt="Campo de fútbol de Juventino Rosas"><span>Calendario de partidos y próximas jornadas <b aria-hidden="true">↗</b></span></a>'+
+  '<a href="#/history" data-u18-go="history"><img loading="lazy" src="./assets/history/enhanced-v326/archive-v132/linces-campeon-primera-2026.jpg" alt="Campeones de la Liga Juventino Rosas"><span>Finales y campeones de nuestra liga <b aria-hidden="true">↗</b></span></a></div></section>';
  const legacy='<details class="u18-original"'+(state.showClassic?' open':'')+'><summary>Herramientas de sorteo</summary><button type="button" data-u18-open-draw-original>Mostrar herramientas anteriores</button></details>';
  return shell('Sorteo de la fase liga','Liga Juventino Rosas · '+CAT[state.cat],
   controls+promo+stage+potsSection+legacy+bracket()+recommended)
