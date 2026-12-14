@@ -176,10 +176,10 @@ function footerMarkup(){
  group('HERRAMIENTAS',[['Calendario','pc-calendar'],['Match Day','matchday'],['Buscador','search'],['Descargar App','ligaQR']])+
  '</div><div class="ljpc-u-wrap ljpc-u-footnote">© 2026 Liga Juventino Rosas · Sitio en español</div></footer></div>';
 }
-function tvFooterMarkup(){
+function tvFooterMarkup(variant='tv'){
  const link=(label,r)=>'<button type="button" data-ljpc-u-go="'+r+'">'+escapeHtml(label)+'</button>';
- return '<div id="ljpc-unified-pc-footer" data-ljpc-footer-variant="tv" role="group">'+
- '<div class="ljpc-tv-support"><span>Comunidad y colaboradores de la Liga</span><div><img src="'+logo+'" alt="Liga Juventino Rosas"><button type="button" data-ljpc-u-go="teams">Equipos participantes</button><button type="button" data-ljpc-u-go="about">Conoce la Liga</button></div></div>'+
+ return '<div id="ljpc-unified-pc-footer" data-ljpc-footer-variant="'+variant+'" role="group">'+
+ (variant==='draws'?'<section class="ljpc-draw-support" aria-label="Patrocinadores y colaboradores"><span>Patrocinadores y colaboradores de la Liga</span><div><img src="'+logo+'" alt="Liga Juventino Rosas"><small>Patrocinadores oficiales por confirmar</small></div></section>':'<div class="ljpc-tv-support"><span>Comunidad y colaboradores de la Liga</span><div><img src="'+logo+'" alt="Liga Juventino Rosas"><button type="button" data-ljpc-u-go="teams">Equipos participantes</button><button type="button" data-ljpc-u-go="about">Conoce la Liga</button></div></div>')+
  '<footer class="ljpc-tv-footer"><div class="ljpc-tv-footer-grid">'+
  '<section class="ljpc-tv-footer-logo"><button type="button" data-ljpc-u-go="home" aria-label="Inicio"><img src="'+logo+'" alt="Liga Juventino Rosas"></button></section>'+
  '<section><h3>DESCUBRE</h3><div class="ljpc-tv-discover">'+
@@ -309,10 +309,13 @@ function sync(){
   anchor.insertAdjacentHTML('beforebegin',navMarkup());
  }
  const tvFooter=route()==='video';
+ const drawFooter=route()==='pc-draws';
+ const footerVariant=tvFooter?'tv':drawFooter?'draws':'';
  const oldFooter=document.getElementById('ljpc-unified-pc-footer');
- if(oldFooter&&((oldFooter.dataset.ljpcFooterVariant==='tv')!==tvFooter))oldFooter.remove();
+ if(oldFooter&&(oldFooter.dataset.ljpcFooterVariant||'')!==footerVariant)oldFooter.remove();
  if(!document.getElementById('ljpc-unified-pc-footer')){
   if(tvFooter)screen.insertAdjacentHTML('afterend',tvFooterMarkup());
+  else if(drawFooter)screen.insertAdjacentHTML('afterend',tvFooterMarkup('draws'));
   else screen.insertAdjacentHTML('afterend',footerMarkup());
  }
  const footer=document.getElementById('ljpc-unified-pc-footer');

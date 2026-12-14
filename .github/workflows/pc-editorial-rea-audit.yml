@@ -18,6 +18,8 @@ on:
       - 'src/pc-unified-navigation-20261011.js'
       - 'tests/pc-simulator-browser-20261213.mjs'
       - 'tests/pc-liga-tv-rea-20261213.mjs'
+      - 'tests/pc-draws-lower-rea-20261214.mjs'
+      - 'scripts/rea-bridge.mjs'
 permissions:
   contents: read
 jobs:
@@ -38,6 +40,7 @@ jobs:
           node tests/pc-editorial-browser-20261213.mjs
           node tests/pc-simulator-browser-20261213.mjs
           node tests/pc-liga-tv-rea-20261213.mjs
+          node tests/pc-draws-lower-rea-20261214.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -51,7 +54,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Inspect public reference with existing REA bridge
+      - name: Inspect public draws reference with existing REA bridge
+        env:
+          REA_PAGE: draws
         run: node --input-type=module -e "import {runReaBridge} from './scripts/rea-bridge.mjs'; await runReaBridge()"
       - uses: actions/upload-artifact@v4
         if: always()

@@ -6,6 +6,7 @@ export async function runReaBridge() {
   if (!fs.existsSync(configPath)) return;
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   if (!config.enabled) return;
+  if(process.env.REA_PAGE==='draws') config.target_url='https://es.uefa.com/uefachampionsleague/draws/';
 
   if (process.env.GITHUB_ACTIONS !== 'true' && process.env.RUN_REA !== '1') {
     console.log('[REA Bridge] Skipping heavy REA execution outside GitHub Actions (set RUN_REA=1 to force).');

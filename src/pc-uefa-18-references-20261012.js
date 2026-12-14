@@ -327,14 +327,12 @@ function drawsPage(){
   '<button type="button" data-u18-go="video">Ver Liga TV ↗</button></div>'+
   '<div class="u18-drawright">'+tabs+'<div class="u18-drawdetail">'+detail+'</div></div></div>';
  const recommended='<section class="u18-drawrecommended" aria-label="Recomendado para ti"><h2>Recomendado para ti</h2>'+
-  '<div class="u18-drawreccards"><button type="button" data-u18-go="pc-fixtures"><img loading="lazy" src="./home-header-original-v775.jpg" alt="Partidos y jugadores de Juventino Rosas"><span>Calendario de partidos y próximas jornadas <b aria-hidden="true">↗</b></span></button>'+
-  '<button type="button" data-u18-go="history"><img loading="lazy" src="./final-trophy-drive.png" alt="Trofeo y campeones de la Liga Juventino Rosas"><span>Finales y campeones de nuestra liga <b aria-hidden="true">↗</b></span></button></div></section>';
- const official='<div class="u18-drawofficial"><span>COMPETICIONES DE LA LIGA</span><div>'+
-  '<span>Primera Fuerza</span><span>Intermedia</span><span>Segunda Fuerza</span><span>Veteranos 35+</span><span>Veteranos 50+</span></div></div>';
+  '<div class="u18-drawreccards"><button type="button" data-u18-go="pc-fixtures"><img loading="lazy" src="./deportiva-sur-partido.jpg" alt="Campo de fútbol de Juventino Rosas"><span>Calendario de partidos y próximas jornadas <b aria-hidden="true">↗</b></span></button>'+
+  '<button type="button" data-u18-go="history"><img loading="lazy" src="./assets/history/enhanced-v326/archive-v132/linces-campeon-primera-2026.jpg" alt="Campeones de la Liga Juventino Rosas"><span>Finales y campeones de nuestra liga <b aria-hidden="true">↗</b></span></button></div></section>';
+ const legacy='<details class="u18-original"'+(state.showClassic?' open':'')+'><summary>Herramientas de sorteo</summary><button type="button" data-u18-open-draw-original>Mostrar herramientas anteriores</button></details>';
  return shell('Sorteo de la fase liga','Liga Juventino Rosas · '+CAT[state.cat],
-  controls+promo+stage+potsSection+bracket()+recommended+official).replace(
-    '<p>Los controles originales siguen disponibles debajo de la nueva presentación.</p>',
-    '<p>El diseño clásico se conserva para administración.</p><button type="button" data-u18-open-draw-original>Mostrar herramientas anteriores</button>');
+  controls+promo+stage+potsSection+legacy+bracket()+recommended)
+  .replace(/<details class="u18-original"[^>]*><summary>Ver herramientas originales de esta sección<\/summary>[\s\S]*?<\/details>/,'');
 }
 // Liga TV PC: real local archive imagery; no fabricated video lengths or results.
 const tvArchive='./assets/history/enhanced-v326/archive-v132/';
