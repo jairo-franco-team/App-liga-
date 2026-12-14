@@ -847,7 +847,59 @@ html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #lj
 @media(max-width:760px){html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-team-toolbar{padding:8px!important;gap:6px!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-team-toolbar p{font-size:9px!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-team-buttons button{padding:5px 7px!important;font-size:10px!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-players-toolbar{padding:8px!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-filterbar select{font-size:10px!important;padding:0 3px!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-person{gap:4px!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-avatar{width:27px!important;height:27px!important;flex-basis:27px!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-bottom-metrics{gap:10px!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-continue{min-width:110px!important;padding:7px!important}}
 @media(max-width:520px){html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-cols{grid-template-columns:1fr!important}html.ljpc-unified-pc.ljpc-fantasy-uefa-active body.lj-desktop #screen#screen #ljpc-fantasy-uefa .pcfy-bottom{flex-wrap:wrap!important}}
 `;
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}`;
+const PC_FOOTER_STORE_V21=`
+/* V21: one document footer; fill a short viewport ABOVE it, never below it.
+   Preserve the natural document height for long content, including Liga TV. */
+html.ljpc-unified-pc body.lj-desktop:has(> #ljpc-unified-pc-footer){
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;box-sizing:border-box!important;
+  min-height:100vh!important;min-height:100dvh!important;height:auto!important;max-height:none!important;
+  padding-bottom:0!important;margin-bottom:0!important;overflow-y:visible!important;
+}
+html.ljpc-unified-pc body.lj-desktop:has(> #ljpc-unified-pc-footer) > #app#app{
+  flex:1 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding-bottom:0!important;margin-bottom:0!important;overflow-y:visible!important;
+}
+html.ljpc-unified-pc body.lj-desktop:has(> #ljpc-unified-pc-footer) > #ljpc-unified-pc-footer#ljpc-unified-pc-footer{
+  flex:0 0 auto!important;order:9999!important;align-self:stretch!important;
+  position:relative!important;inset:auto!important;transform:none!important;
+  margin:0!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;
+}
+/* Desktop store is not the 520px app canvas. Retain shopping controls and
+   product/cart interactions; remove ONLY the global five-button mobile bar. */
+html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] :is(#app#app,.app-shell,#screen#screen){
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin-inline:0!important;inset:auto!important;transform:none!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] #screen#screen{
+  padding:0!important;gap:0!important;overflow:visible!important;height:auto!important;max-height:none!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] #screen#screen :is(.v431-store[data-v431-store],.v66-directory[data-v66-directory="store"]){
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;min-height:0!important;height:auto!important;max-height:none!important;
+  padding-bottom:16px!important;position:relative!important;inset:auto!important;transform:none!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] :is(#app#app,.app-shell) > .bottom-nav,
+html.ljpc-unified-pc body.lj-desktop:has(#screen [data-v431-store]) :is(#app#app,.app-shell) > .bottom-nav{
+  display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+  height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] #screen#screen .v431-store-head{
+  position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;margin:0!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] #screen#screen .v439-store-menu{
+  bottom:0!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] #screen#screen .v431-products{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+@media(min-width:1000px){
+  html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] #screen#screen .v431-products{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{
