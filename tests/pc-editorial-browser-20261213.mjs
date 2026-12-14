@@ -127,6 +127,7 @@ try {
     for(const dest of ['pc-data','news','history','rulebook']){
      await more.locator('.ljpc-mas-quick-card[data-ljpc-mas-go="'+dest+'"]').click();
      await page.waitForURL('**#/'+dest);
+     await page.waitForFunction(()=>!document.querySelector('[data-ljpc-more-uefa]'));
      await page.evaluate(()=>{location.hash='#/pc-tools'});
      await more.locator('.ljpc-mas-quick-card').first().waitFor({state:'visible'});
     }
