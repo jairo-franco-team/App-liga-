@@ -1220,7 +1220,39 @@ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-footer:not([data-ljpc-fo
 html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-footer:not([data-ljpc-footer-variant]) .ljpc-u-footnote{padding:12px 0!important;margin-bottom:0!important}
 `;
 
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}`;
+
+const PC_HEADER_EDGE_V31=`
+/* V31: viewport edge coverage and UEFA reference colors, PC only.
+   Account content stays light; only its header is full-bleed. */
+html.ljpc-unified-pc:has(body.lj-desktop[data-app-route^="account"]),
+html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"]{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;padding-inline:0!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"] :is(#app#app,.app-shell,#screen#screen,#ljpc-pc-top){
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"] :is(#app#app,.app-shell){padding-inline:0!important;overflow:visible!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header{
+ box-sizing:border-box!important;width:max(100%,100vw)!important;max-width:none!important;min-width:0!important;align-self:stretch!important;
+ margin-inline:0!important;padding-inline:0!important;inset-inline:auto!important;transform:none!important;background:#000255!important;background-image:none!important;
+}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;
+ background:#000255!important;background-image:linear-gradient(90deg,#0330f5 0%,#0229df 15%,#0220be 35%,#0217a0 55%,#020c7f 75%,#000255 100%)!important;
+ border:0!important;box-shadow:none!important;
+}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-scorebar{background:#000255!important;background-image:linear-gradient(90deg,#0330f5 0%,#0229df 15%,#0220be 35%,#0217a0 55%,#020c7f 75%,#000255 100%)!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header>.v26-global-bar{background:#000!important;background-image:none!important;width:100%!important;max-width:none!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>button:not(.active),html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details:not([open])>summary:not(.active){
+ background:transparent!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"] #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details:not([open])>summary{
+ background:transparent!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;
+}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details>summary .ljpc-u-chevron{color:inherit!important}
+`;
+
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{

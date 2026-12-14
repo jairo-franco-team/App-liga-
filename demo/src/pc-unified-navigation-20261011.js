@@ -202,7 +202,7 @@ function tvFooterMarkup(variant='tv'){
 let previousRoute=null;
 function selectNav(){
  const root=document.getElementById('ljpc-unified-pc-header');if(!root)return;
- const r=route(),selected=r==='pc-simulator'?'pc-simulator':['gamingPortal','pc-data'].includes(active(r))?'pc-tools':active(r);
+ const r=route(),selected=/^account/.test(r)||r==='profile'?'':r==='pc-simulator'?'pc-simulator':['gamingPortal','pc-data'].includes(active(r))?'pc-tools':active(r);
  root.querySelectorAll('[data-ljpc-u-highlight]').forEach(b=>{
   if(b.tagName==='SUMMARY')b.setAttribute('aria-expanded',String(!!b.parentElement?.open));
   const on=b.dataset.ljpcUHighlight===selected;

@@ -112,12 +112,27 @@ function filters(){
  Object.entries(CAT_NAMES).map(([key,name])=>'<option value="'+key+'"'+(key===state.cat?' selected':'')+'>'+esc(name)+'</option>').join('')+'</select>';
 }
 // Only use the portrait linked to this exact player, club and selected category.
+let portraitMap=Object.create(null),portraitMapRequested=false;
+function loadPortraitMap(){
+ if(portraitMapRequested)return;portraitMapRequested=true;
+ fetch('./data/pc-player-photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(d?.version!==1||!d.replacements||typeof d.replacements!=='object'||Array.isArray(d.replacements))return;
+  portraitMap=d.replacements;
+  if(Object.keys(portraitMap).length){previousData=null;schedule();}
+ }).catch(()=>{});
+}
+function approvedPortrait(original){
+ if(!original||!Object.prototype.hasOwnProperty.call(portraitMap,original))return '';
+ const v=portraitMap[original];
+ return typeof v==='string'&&/^(?:https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/[^?#]+|\.\/media\/players\/[\w.-]+\.(?:webp|jpg|jpeg|png))$/i.test(v)?v:'';
+}
 function playerPortrait(name,team,category){
  const key=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
  const matches=Object.entries(category?.player_profiles||{}).filter(([t])=>key(t)===key(team))
    .flatMap(([,list])=>Array.isArray(list)?list:[]).filter(p=>key(p?.name)===key(name));
- const src=matches.length===1?String(matches[0]?.photo||'').trim():'';
- if(!/^https:\/\//i.test(src))return crest(team);
+ const original=matches.length===1?String(matches[0]?.photo||'').trim():'';
+ const src=approvedPortrait(original)||original;
+ if(!/^(?:https:\/\/|\.\/media\/players\/)/i.test(src))return crest(team);
  return '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+esc(name)+'" src="'+esc(src)+'" data-ljpc-mas-player-team="'+esc(team)+'">';
 }
 document.addEventListener('error',e=>{
@@ -241,6 +256,7 @@ function refresh(){
  document.documentElement.classList.add('ljpc-more-uefa-pc');
  const screen=document.getElementById('screen');
  if(!screen)return;
+ loadPortraitMap();
  // Native desktop panel owns a direct screen slot, not the inset legacy tools wrapper.
  let root=screen.querySelector('[data-ljpc-more-uefa]');
  if(!root){

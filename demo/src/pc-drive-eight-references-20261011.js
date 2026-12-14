@@ -70,12 +70,27 @@
     if(/^(?:\.\/)?assets\//i.test(raw))return BASE+raw.replace(/^\.\//,'');
     return '';
   }
-  function playerImage(name,team){
+  let portraitMap=Object.create(null),portraitMapRequested=false;
+  function loadPortraitMap(){
+    if(portraitMapRequested)return;portraitMapRequested=true;
+    fetch('./data/pc-player-photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+      if(d?.version!==1||!d.replacements||typeof d.replacements!=='object'||Array.isArray(d.replacements))return;
+      portraitMap=d.replacements;
+      if(Object.keys(portraitMap).length){state.revision++;schedule();}
+    }).catch(()=>{});
+  }
+  function registeredPortrait(name,team){
     const profiles=dFor().player_profiles||{};
-    const row=Object.entries(profiles).find(([n])=>normalized(n)===normalized(team));
-    const photo=(Array.isArray(row?.[1])?row[1]:[]).find(p=>normalized(p.name)===normalized(name))?.photo;
-    const src=String(photo||'');
-    if(/^https:\/\//i.test(src.trim()))return '<img class="ljpc8-player-image" src="'+esc(src.trim())+'" alt="'+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ljpc8-player-team="'+esc(team)+'">';
+    const hits=Object.entries(profiles).filter(([n])=>normalized(n)===normalized(team)).flatMap(([,rows])=>Array.isArray(rows)?rows:[]).filter(p=>normalized(p?.name)===normalized(name));
+    const original=hits.length===1?String(hits[0]?.photo||'').trim():'';
+    if(!original)return '';
+    const v=Object.prototype.hasOwnProperty.call(portraitMap,original)?portraitMap[original]:'';
+    if(typeof v==='string'&&/^(?:https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/[^?#]+|\.\/media\/players\/[\w.-]+\.(?:webp|jpg|jpeg|png))$/i.test(v))return v;
+    return /^https:\/\//i.test(original)?original:'';
+  }
+  function playerImage(name,team){
+    const src=registeredPortrait(name,team);
+    if(src)return '<img class="ljpc8-player-image" src="'+esc(src.trim())+'" alt="'+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ljpc8-player-team="'+esc(team)+'">';
     return logo(team);
   }
   function logo(name){
@@ -156,13 +171,7 @@
   }
   function featureScorer(){
     const ranked=scorers().slice().sort((a,b)=>(number(b[3])??0)-(number(a[3])??0));
-    function photoFor(name,team){
-      const entries=Object.entries(dFor().player_profiles||{});
-      const entry=entries.find(([t])=>normalized(t)===normalized(team));
-      const p=(Array.isArray(entry?.[1])?entry[1]:[]).find(v=>normalized(v.name)===normalized(name));
-      const src=String(p?.photo||'').trim();
-      return /^https:\/\//i.test(src)?src:'';
-    }
+    const photoFor=registeredPortrait;
     const leaders=ranked.slice(0,2).map((r,i)=>{
       const portrait=photoFor(r[1],r[2]);
       const photo=portrait||'./deportiva-sur-partido.jpg';
@@ -267,6 +276,7 @@
     if(!active())return;
     const root=document.querySelector('#screen .ljr-uefa-root');
     if(!root)return;
+    loadPortraitMap();
     if(!official()){ensureData();return;}
     const cat=category();if(state.category!==cat){state.category=cat;state.revision++;}const picker=root.querySelector('[data-ljpc8-category]');if(picker&&picker.value!==cat)picker.value=cat;
     if(pendingMenuPage){state.page=pendingMenuPage;pendingMenuPage=null;}

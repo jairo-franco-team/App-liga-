@@ -81,7 +81,21 @@ function logo(team){
  return /^(https?:\/\/|\.\/|\/)/i.test(v)?v:'';
 }
 function legalAsset(v){return /^(https?:\/\/|\.\/|\/)/i.test(String(v||''))?String(v):''}
-function avatar(p){const pic=legalAsset(p.photo)||legalAsset(logo(p.team));const initials=p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();return pic?'<img loading="lazy" decoding="async" src="'+h(pic)+'" alt="" data-pcfy-initials="'+h(initials)+'">':'<span aria-hidden="true">'+h(initials)+'</span>'}
+let portraitMap=Object.create(null),portraitMapRequested=false;
+function loadPortraitMap(){
+ if(portraitMapRequested)return;portraitMapRequested=true;
+ fetch('./data/pc-player-photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(d?.version!==1||!d.replacements||typeof d.replacements!=='object'||Array.isArray(d.replacements))return;
+  portraitMap=d.replacements;
+  if(Object.keys(portraitMap).length&&active())rerender();
+ }).catch(()=>{});
+}
+function approvedPortrait(original){
+ if(!original||!Object.prototype.hasOwnProperty.call(portraitMap,original))return '';
+ const v=portraitMap[original];
+ return typeof v==='string'&&/^(?:https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/[^?#]+|\.\/media\/players\/[\w.-]+\.(?:webp|jpg|jpeg|png))$/i.test(v)?v:'';
+}
+function avatar(p){const portrait=approvedPortrait(p.photo)||legalAsset(p.photo);const pic=portrait||legalAsset(logo(p.team));const initials=p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();return pic?'<img loading="lazy" decoding="async" '+(portrait?'referrerpolicy="no-referrer" ':'')+'src="'+h(pic)+'" alt="'+(portrait?h(p.name):'')+'" data-pcfy-initials="'+h(initials)+'">':'<span aria-hidden="true">'+h(initials)+'</span>'}
 function stats(p){
  const cat=data()?.categories?.[String(p.cat||'')],goalBlocks=cat?.scorers||[],cardBlocks=cat?.cards||[];
  let goals=0,yellow=0,red=0,known=false;
@@ -200,6 +214,7 @@ function paint(){
  html.classList.toggle('ljpc-fantasy-uefa-active',on);
  let root=screen.querySelector(':scope > #'+ROOT);
  if(!on){root?.remove();return}
+ loadPortraitMap();
  loadFallback();
  if(!root){
   root=document.createElement('section');root.id=ROOT;root.setAttribute('aria-label','Fantasy Football PC');
