@@ -41,3 +41,14 @@ test('Pixel geometry styles only PC draw route; mobile final CSS is preserved',(
  const mobileLast=html.indexOf('profile-first-screenshot-restore.css');
  assert.ok(draw>repair&&mobileLast>draw);
 });
+
+test('Season crest URLs remain valid in local preview and use the correct thumbnail',()=>{
+ const start=js.indexOf('function imgOf(team)');
+ const end=js.indexOf('// Try the exact original',start);
+ const code=js.slice(start,end);
+ const window={LJR_SEASON_LOGOS:{get:()=> 'http://127.0.0.1:4177/App-liga-/assets/season-2026/linces.webp'},LJR_PC_CRESTS_V16:{'linces.webp':'./assets/pc-crests-v16/linces.webp'}};
+ const ctx={window,URL,document:{baseURI:'http://127.0.0.1:4177/App-liga-/'},location:{origin:'http://127.0.0.1:4177'},source:()=>({team_logos:{}}),norm:v=>String(v).toLowerCase(),escape:String,route:()=> 'pc-draws'};
+ const result=vm.runInNewContext(code+'; crest("LINCES");',ctx);
+ assert.match(result,/src="\.\/assets\/pc-crests-v16\/linces\.webp"/);
+ assert.match(result,/data-u18-crest-original="\.\/assets\/season-2026\/linces\.webp"/);
+});

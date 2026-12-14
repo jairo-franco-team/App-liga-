@@ -32,10 +32,15 @@ try{
   await rec.scrollIntoViewIfNeeded();await page.screenshot({path:'pc-audit/draws-lower-'+width+'.png'});
   await page.screenshot({path:'pc-audit/draws-full-'+width+'.png',fullPage:true});
   const crests=page.locator('.u18-draw-pot-item img.u18-crest,.u18-entrants img.u18-crest');
-  assert.ok(await crests.count()>=11,'Expected official team crests');
+  const expected=await page.locator('.u18-draw-pot-item:has(b),.u18-entrants>div').count();
+  assert.ok(expected>=11,'Expected official team entries: '+expected);
+  const placeholders=await page.locator('.u18-draw-pot-item .u18-empty,.u18-entrants .u18-empty').evaluateAll(es=>es.map(e=>({team:e.parentElement.textContent,reason:e.title})));
+  assert.equal(await crests.count(),expected,'Missing team crests: '+JSON.stringify(placeholders));
   const results=await crests.evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));return imgs.map(i=>({name:i.alt,width:i.naturalWidth,src:i.getAttribute('src')}))});
   assert.ok(results.every(x=>x.width>0),JSON.stringify(results.filter(x=>!x.width)));
   assert.ok(results.every(x=>x.src.includes('pc-crests-v16/')),JSON.stringify(results.filter(x=>!x.src.includes('pc-crests-v16/'))));
+  console.log('[Sorteos '+width+'px] '+results.length+' visible team crest images decoded, '+expected+' expected');
+
   await cards.first().click();
   await page.waitForFunction(()=>location.hash==='#/pc-fixtures'||document.documentElement.dataset.ljpc18Route==='pc-fixtures');
   await page.close();

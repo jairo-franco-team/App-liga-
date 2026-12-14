@@ -40,7 +40,15 @@ function imgOf(team){
  if(typeof v==='object')v=v.local||v.app||v.source||v.url||'';
  v=String(v).trim();
  if(/^(?:\.\/)?assets\//.test(v))v='./'+v.replace(/^\.\//,'');
- if(!/^https:\/\//.test(v)&&!v.startsWith('./'))v='';
+ if(v){
+  const resolved=new URL(v,document.baseURI);
+  // The season catalog returns absolute URLs even on local Vite previews.
+  // Permit same-origin HTTP (local dev), HTTPS, and existing relative assets.
+  if(resolved.origin===location.origin&&/^https?:$/.test(resolved.protocol)){
+   const base=new URL('./',document.baseURI);
+   v=resolved.pathname.startsWith(base.pathname)?'./'+resolved.pathname.slice(base.pathname.length)+resolved.search:resolved.href;
+  }else if(resolved.protocol!=='https:')v='';
+ }
  }catch(_){v='';}
  return v;
 }

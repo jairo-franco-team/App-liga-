@@ -80,7 +80,9 @@ function logoUrl(name){
   const u=String(v||'').trim();
   if(u.startsWith('assets/'))return './'+u;
   if(u.startsWith('public/'))return './'+u.substring(7);
-  return /^(https:\/\/|\.\/|\/)/i.test(u)?u:'';
+  if(!u)return '';
+  const resolved=new URL(u,document.baseURI);
+  return resolved.protocol==='https:'||(resolved.origin===location.origin&&resolved.protocol==='http:')?u:'';
  }catch(_){return ''}
 }
 function upcoming(){
