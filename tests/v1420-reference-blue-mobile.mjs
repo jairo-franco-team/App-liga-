@@ -42,12 +42,21 @@ try {
    await page.goto('http://ljr.test/fixture',{waitUntil:'networkidle'});
    const metrics=await page.evaluate(()=>{
     const section=document.querySelector('section'),input=document.querySelector('#team'),tile=document.querySelector('.ljr-admin-tile');
-    const styles=e=>({background:getComputedStyle(e).backgroundImage,color:getComputedStyle(e).color});
+    const styles=e=>({background:getComputedStyle(e).backgroundImage,fill:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color});
     const icon=document.querySelector('.ljr-admin-tile-icon svg').getBoundingClientRect();
     const visible=[...document.querySelectorAll('button,input,select,textarea')].filter(e=>e.getBoundingClientRect().height&&getComputedStyle(e).visibility!=='hidden');
-    return {section:styles(section),field:getComputedStyle(input).backgroundColor,tile:styles(tile),icon:{w:icon.width,h:icon.height},outside:visible.filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1}).map(e=>e.outerHTML.slice(0,90)),hidden:getComputedStyle(document.querySelector('[hidden]')).display};
+    return {section:styles(section),header:styles(section.querySelector('header')),field:getComputedStyle(input).backgroundColor,tile:styles(tile),icon:{w:icon.width,h:icon.height},outside:visible.filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1}).map(e=>e.outerHTML.slice(0,90)),hidden:getComputedStyle(document.querySelector('[hidden]')).display};
    });
-   assert.match(metrics.section.background,/rgb\(0, 0, 64\)/,title+' canvas');
+   if(i<7){
+    assert.equal(metrics.section.background,'none',title+' solid canvas');
+    assert.equal(metrics.section.fill,'rgb(0, 0, 64)',title+' exact official blue');
+    assert.equal(metrics.header.background,'none',title+' solid header');
+    assert.equal(metrics.header.fill,metrics.section.fill,title+' same blue across header and canvas');
+    // Forced desktop must keep its independent styling, even on a narrow screen.
+    await page.evaluate(()=>document.documentElement.classList.add('ljpc-unified-pc'));
+    assert.match(await page.locator('section').evaluate(el=>getComputedStyle(el).backgroundImage),/rgb\(0, 0, 64\)/,title+' desktop retains previous canvas');
+    await page.evaluate(()=>document.documentElement.classList.remove('ljpc-unified-pc'));
+   }else assert.match(metrics.section.background,/rgb\(0, 0, 64\)/,title+' untouched settings canvas');
    assert.equal(metrics.field,'rgb(0, 0, 64)',title+' field');
    assert.equal(metrics.tile.color,'rgb(255, 255, 255)',title+' button text');
    assert.deepEqual(metrics.outside,[],title+' controls inside viewport');
