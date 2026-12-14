@@ -90,6 +90,34 @@ try {
  await phone.screenshot({path:'pc-audit/home-phone-loadfix.png'});
  await phone.close();
 
+ // V31: verify both painted edges, real viewport geometry and neutral account tab.
+ const checkHeaderEdge=async page=>{
+  await page.waitForFunction(()=>{
+   const h=document.querySelector('#ljpc-unified-pc-header'),s=document.getElementById('ljpc-rea-uefa-master-lock');
+   return h?.querySelector('.v26-global-bar')&&s?.textContent.includes('V31: viewport edge coverage');
+  },{},{timeout:30000});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  const m=await page.evaluate(()=>{
+   const h=document.querySelector('#ljpc-unified-pc-header'),n=h.querySelector('.ljpc-u-nav'),top=h.querySelector('.v26-global-bar'),more=n.querySelector('details[data-ljpc-u-group="Más"]>summary');
+   const b=n.getBoundingClientRect(),t=top.getBoundingClientRect(),w=document.documentElement.clientWidth;
+   const edge=document.elementFromPoint(w-2,b.top+b.height/2),topEdge=document.elementFromPoint(w-2,t.top+t.height/2);
+   return {left:b.left,right:b.right,topRight:t.right,w,docWidth:document.documentElement.scrollWidth,navPaint:edge===n||n.contains(edge),topPaint:topEdge===top||top.contains(topEdge),gradient:getComputedStyle(n).backgroundImage,topColor:getComputedStyle(top).backgroundColor,moreColor:getComputedStyle(more).color,moreBackground:getComputedStyle(more).backgroundColor,moreActive:more.classList.contains('active')};
+  });
+  assert.ok(Math.abs(m.left)<=2&&m.right>=m.w-2&&m.topRight>=m.w-2&&m.docWidth<=m.w+2&&m.navPaint&&m.topPaint,'V31 uncovered header edge '+JSON.stringify(m));
+  assert.match(m.gradient,/rgb\(3, 48, 245\)/);
+  assert.match(m.gradient,/rgb\(0, 2, 85\)/);
+  assert.equal(m.topColor,'rgb(0, 0, 0)');
+  assert.equal(m.moreColor,'rgb(255, 255, 255)');
+  assert.equal(m.moreBackground,'rgba(0, 0, 0, 0)');
+  assert.equal(m.moreActive,false);
+  console.log('[V31 full-width header] '+m.w+'px OK');
+ };
+ const androidPC=await browser.newPage({viewport:{width:390,height:844},screen:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,userAgent:'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'});
+ await androidPC.goto('http://127.0.0.1:4173/App-liga-/?mode=desktop#/accountLogin',{waitUntil:'domcontentloaded'});
+ await checkHeaderEdge(androidPC);
+ await androidPC.screenshot({path:'pc-audit/header-v31-android.png'});
+ await androidPC.close();
+
  // V21: the common footer must end the document on short and long routes.
  // Test the desktop mode on a phone width, tablet and full desktop.
  for(const width of [691,980,1440]){
@@ -110,6 +138,7 @@ try {
   // V30: tall desktop viewport, complete global menu and real category navigation.
   await page.goto(root+'accountLogin',{waitUntil:'domcontentloaded'});
   await checkFooter('accountLogin');
+  await checkHeaderEdge(page);
   await page.locator('[data-v26-open-menu]').click();
   const menu=page.locator('#v26-global-menu');
   await menu.waitFor({state:'visible'});
