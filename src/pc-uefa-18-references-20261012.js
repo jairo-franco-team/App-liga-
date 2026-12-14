@@ -511,7 +511,7 @@ function sync(){
  let root=screen.querySelector(':scope > .u18-root');
  if(!root){root=document.createElement('div');root.className='u18-root';screen.prepend(root);lastRef=null;}
  if(route()==='pc-fixtures'&&screen.firstElementChild!==root)screen.prepend(root);
- isolateFixturesLegacy(screen,route()==='pc-fixtures'||route()==='pc-standings'||(['pc-draws','video'].includes(route())&&!state.showClassic));
+ isolateFixturesLegacy(screen,route()==='pc-fixtures'||route()==='pc-standings'||(route()==='pc-draws'&&!state.showClassic)||(route()==='video'&&!state.showClassic));
  const signature=route()+'|'+state.cat+'|'+(source()?'loaded':'missing');
  if(lastRef!==root.dataset.loaded||root.children.length===0||root.dataset.signature!==signature){
   root.dataset.signature=signature;root.dataset.loaded=source()?'loaded':'missing';

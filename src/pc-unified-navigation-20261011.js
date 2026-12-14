@@ -311,8 +311,10 @@ function sync(){
  const tvFooter=route()==='video';
  const oldFooter=document.getElementById('ljpc-unified-pc-footer');
  if(oldFooter&&((oldFooter.dataset.ljpcFooterVariant==='tv')!==tvFooter))oldFooter.remove();
- if(!document.getElementById('ljpc-unified-pc-footer'))
-  screen.insertAdjacentHTML('afterend',tvFooter?tvFooterMarkup():footerMarkup());
+ if(!document.getElementById('ljpc-unified-pc-footer')){
+  if(tvFooter)screen.insertAdjacentHTML('afterend',tvFooterMarkup());
+  else screen.insertAdjacentHTML('afterend',footerMarkup());
+ }
  const footer=document.getElementById('ljpc-unified-pc-footer');
  if(footer&&(footer.parentElement!==document.body||footer!==document.body.lastElementChild)){
    document.body.appendChild(footer);
