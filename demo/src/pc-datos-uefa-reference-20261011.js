@@ -56,9 +56,14 @@ function avatar(name,team,c){
 }
 function crest(team,name,player,c){
  const img=player?avatar(name,team,c)||logo(team):logo(team);
- if(img)return '<img class="ljr-uefa-crest" loading="lazy" decoding="async" src="'+esc(img)+'" alt="">';
+ if(img)return '<img class="ljr-uefa-crest" loading="lazy" decoding="async" src="'+esc(img)+'" alt="'+(player&&avatar(name,team,c)?esc(name):'')+'"'+(player&&avatar(name,team,c)?' referrerpolicy="no-referrer" data-ljr-portrait-team="'+esc(team)+'"':'')+'>';
  return '<span class="ljr-uefa-crest ljr-uefa-crest-fallback" aria-hidden="true">'+esc(String(player?name:team||'?').slice(0,1))+'</span>';
 }
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(!active()||!img?.matches?.('#screen .ljr-uefa-crest[data-ljr-portrait-team]'))return;
+ img.outerHTML=crest(img.dataset.ljrPortraitTeam,'',false,null);
+},true);
 function playerRows(c){
  const map=new Map();
  function take(name,team){const key=norm(name)+'|'+norm(team);if(!name||!team)return null;if(!map.has(key))map.set(key,{name:String(name),team:String(team),goals:null,cedulas:null,yellow:null,red:null});return map.get(key)}

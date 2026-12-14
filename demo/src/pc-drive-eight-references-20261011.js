@@ -75,7 +75,7 @@
     const row=Object.entries(profiles).find(([n])=>normalized(n)===normalized(team));
     const photo=(Array.isArray(row?.[1])?row[1]:[]).find(p=>normalized(p.name)===normalized(name))?.photo;
     const src=String(photo||'');
-    if(/^https:\/\//i.test(src))return '<img class="ljpc8-player-image" src="'+esc(src)+'" alt="" loading="lazy" decoding="async">';
+    if(/^https:\/\//i.test(src.trim()))return '<img class="ljpc8-player-image" src="'+esc(src.trim())+'" alt="'+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ljpc8-player-team="'+esc(team)+'">';
     return logo(team);
   }
   function logo(name){
@@ -167,7 +167,7 @@
       const portrait=photoFor(r[1],r[2]);
       const photo=portrait||'./deportiva-sur-partido.jpg';
       const label=portrait?'Fotografía del jugador':'Fotografía de un partido de la Liga Juventino Rosas';
-      return '<article class="ljpc8-scorer-hero"><div class="ljpc8-scorer-art"><img class="ljpc8-scorer-photo" src="'+esc(photo)+'" alt="'+label+'" loading="lazy" decoding="async"><span class="ljpc8-scorer-label">#'+(i+1)+' Máximo goleador</span></div>'+
+      return '<article class="ljpc8-scorer-hero"><div class="ljpc8-scorer-art"><img class="ljpc8-scorer-photo" src="'+esc(photo)+'" alt="'+label+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"'+(portrait?' data-ljpc8-portrait-hero="true"':'')+'><span class="ljpc8-scorer-label">#'+(i+1)+' Máximo goleador</span></div>'+
         '<div class="ljpc8-scorer-result"><div class="ljpc8-scorer-info"><small>'+logo(r[2])+' '+esc(r[2])+'</small><b>'+esc(r[1])+'</b></div><strong>'+value(r[3])+'<small>Goles</small></strong></div></article>';
     }).join('');
     const remainder=ranked.slice(2,40).map((r,i)=>
@@ -317,6 +317,17 @@
       if(root){paint(root);root.scrollIntoView({behavior:'smooth',block:'start'});}
     }
   });
+  document.addEventListener('error',e=>{
+    const img=e.target;
+    if(!active()||!img?.matches?.('#screen .ljpc8-player-image[data-ljpc8-player-team], #screen .ljpc8-scorer-photo[data-ljpc8-portrait-hero]'))return;
+    if(img.hasAttribute('data-ljpc8-portrait-hero')){
+      img.removeAttribute('data-ljpc8-portrait-hero');
+      img.alt='Fotografía de un partido de la Liga Juventino Rosas';
+      img.src='./deportiva-sur-partido.jpg';
+    }else{
+      img.outerHTML=logo(img.dataset.ljpc8PlayerTeam);
+    }
+  },true);
   window.addEventListener('hashchange',schedule);
   window.addEventListener('resize',schedule);
   window.addEventListener('ljr:official-data',()=>{state.revision++;schedule();});

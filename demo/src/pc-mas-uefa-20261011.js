@@ -111,6 +111,21 @@ function filters(){
  '<select id="ljpc-mas-category" data-ljpc-mas-cat aria-label="Seleccionar categoría">'+
  Object.entries(CAT_NAMES).map(([key,name])=>'<option value="'+key+'"'+(key===state.cat?' selected':'')+'>'+esc(name)+'</option>').join('')+'</select>';
 }
+// Only use the portrait linked to this exact player, club and selected category.
+function playerPortrait(name,team,category){
+ const key=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
+ const matches=Object.entries(category?.player_profiles||{}).filter(([t])=>key(t)===key(team))
+   .flatMap(([,list])=>Array.isArray(list)?list:[]).filter(p=>key(p?.name)===key(name));
+ const src=matches.length===1?String(matches[0]?.photo||'').trim():'';
+ if(!/^https:\/\//i.test(src))return crest(team);
+ return '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+esc(name)+'" src="'+esc(src)+'" data-ljpc-mas-player-team="'+esc(team)+'">';
+}
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(!active()||!img?.matches?.('.ljpc-mas-crest img[data-ljpc-mas-player-team]'))return;
+ const holder=img.parentElement;
+ if(holder)holder.innerHTML=crest(img.dataset.ljpcMasPlayerTeam);
+},true);
 function ranking(metric,title,d,kind){
  const index=metric==='points'?9:metric==='goals'?6:3;
  const entries=kind==='players'?
@@ -118,7 +133,7 @@ function ranking(metric,title,d,kind){
   d.teams.filter(r=>asNum(r[index])!==null).slice().sort((a,b)=>(asNum(b[index])||0)-(asNum(a[index])||0)).slice(0,5).map(r=>({name:r[1],team:'Club',num:r[index]}));
  return '<article class="ljpc-mas-ranking"><div class="ljpc-mas-ranking-head"><strong>'+esc(title)+'</strong><span>'+esc(CAT_NAMES[state.cat])+'</span></div>'+
  (entries.length?entries.map((r,i)=>'<div class="ljpc-mas-rank-row"><small>'+String(i+1).padStart(2,'0')+'</small>'+
- '<div class="ljpc-mas-crest">'+crest(r.team==='Club'?r.name:r.team)+'</div>'+
+ '<div class="ljpc-mas-crest">'+(kind==='players'?playerPortrait(r.name,r.team,d.category):crest(r.name))+'</div>'+
  '<span><b>'+esc(r.name)+'</b><em>'+esc(r.team)+'</em></span><strong>'+esc(r.num)+'</strong></div>').join(''):
  '<p class="ljpc-mas-empty">No hay registros oficiales disponibles para este apartado.</p>')+
  link('Ver clasificación completa',kind==='players'?'pc-scorers':'pc-standings','ljpc-mas-plain')+'</article>';
