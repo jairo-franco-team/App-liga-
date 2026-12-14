@@ -24,21 +24,18 @@ test('History PC stays inside Mas without adding a top-level navigation item',()
  assert.match(nav,/data-ljpc-u-history-section/);
 });
 
-test('Equipos Noticias Historia Sobre belong inside Historia instead of direct Más siblings',()=>{
+test('Más matches the supplied reference: direct links and five historical subsections',()=>{
  const start=nav.indexOf(' Más:[['),end=nav.indexOf('const logo=',start);
  assert.ok(start>=0&&end>start);
  const more=nav.slice(start,end);
- assert.ok(more.indexOf("['Historia','historia','history-toggle']")>=0);
- for(const [title,section] of [
-  ['Equipos','equipos'],['Noticias','noticias'],
-  ['Historia de la liga','historia'],['Sobre','sobre']
- ]){
-  assert.ok(more.includes("['"+title+"','"+section+"','history-child']"),title+' must be nested under Historia');
- }
- assert.doesNotMatch(more,/\['Equipos','teams'\]|\['Noticias','news'\]|\['Sobre','about'\]/);
- for(const section of ['temporadas','estadisticas','videos','historicos','titulos'])
-  assert.ok(nav.includes("'"+section+"'"),'missing historical subsection '+section);
+ for(const [title,section] of [['Equipos','teams'],['Noticias','news'],['Sobre','about'],['Tienda (clubes)','club-store']])
+  assert.ok(more.includes("['"+title+"','"+section+"']"),title+' must be a direct link');
+ for(const [title,section] of [['Temporadas','temporadas'],['Estadísticas históricas','estadisticas'],['Vídeos','videos'],['Equipos','historicos'],['Más títulos','titulos']])
+  assert.ok(more.includes("['"+title+"','"+section+"','history-child']"));
+ assert.equal((more.match(/'history-child'/g)||[]).length,5);
  assert.match(nav,/ljpc-u-history-inner/);
+ assert.match(nav,/collapseMoreSections/);
+ assert.match(nav,/viewBox="0 0 24 24"/);
 });
 
 test('Mas dropdown is scrollable and does not clip Historia in narrow desktop layout',()=>{

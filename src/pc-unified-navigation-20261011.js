@@ -35,22 +35,14 @@ const MENUS={
   ['Fase de clasificación','pc-standings'],
   ['Simulador de resultados','pc-simulator'],
   ['Estadísticas históricas','history','history-link'],
-  ['Performance Zone','safe-performance']
+  ['Performance Zone','safe-performance'],
+  ['Reglamento oficial','rulebook'],['Sedes y campos','venues'],['Clima en canchas','weatherFields'],
+  ['Buscador general','search'],['Notificaciones','pc-notifications'],['Descargar App / QR','ligaQR'],['Explorar Más','pc-tools']
  ],
- Más:[['Historia','historia','history-toggle'],
- ['Equipos','equipos','history-child'],['Noticias','noticias','history-child'],
- ['Historia de la liga','historia','history-child'],
+ Más:[['Equipos','teams'],['Noticias','news'],['Historia','historia','history-toggle'],
  ['Temporadas','temporadas','history-child'],['Estadísticas históricas','estadisticas','history-child'],
- ['Vídeos','videos','history-child'],['Equipos históricos','historicos','history-child'],
- ['Más títulos','titulos','history-child'],['Sobre','sobre','history-child'],
- ['Reglamento oficial','rulebook'],
- ['Sedes y campos','venues'],
- ['Clima en canchas','weatherFields'],
- ['Buscador general','search'],
- ['Notificaciones','pc-notifications'],
- ['Tienda (clubes)','club-store'],
- ['Descargar App / QR','ligaQR'],
- ['Explorar Más','pc-tools']]
+ ['Vídeos','videos','history-child'],['Equipos','historicos','history-child'],
+ ['Más títulos','titulos','history-child'],['Sobre','about'],['Tienda (clubes)','club-store']]
 };
 const logo='./assets/branding/escudo-liga-azul-sin-fondo-v1007.png';
 const mode=()=>new URLSearchParams(location.search).get('mode')||'';
@@ -145,19 +137,20 @@ function fixturesHTML(){
  ).join(''):'<button class="ljpc-u-match ljpc-u-empty" type="button" data-ljpc-u-go="pc-fixtures">'+
  '<small>Calendario oficial</small><span>Consultar próximos partidos</span></button>';
 }
+const menuChevron='<svg class="ljpc-u-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 function navMarkup(){
  const items=PC_NAV.map(([label,r])=>{
   const group=MENUS[label];
   return group?'<details class="ljpc-u-group" data-ljpc-u-group="'+label+'"><summary data-ljpc-u-highlight="'+r+'">'+
-   label+' <span aria-hidden="true">⌄</span></summary><div class="ljpc-u-dropdown" role="group" aria-label="'+label+'">'+
-   (label==='Más'?['Gaming','Datos'].map(name=>'<button type="button" class="ljpc-u-extra-toggle" data-ljpc-u-extra-toggle="'+name+'" aria-expanded="false">'+name+' <span aria-hidden="true">⌄</span></button><div class="ljpc-u-extra-menu" data-ljpc-u-extra-menu="'+name+'" hidden>'+MENUS[name].map(([title,target,kind])=>kind==='history-link'?'<button type="button" data-ljpc-u-history-section="estadisticas">'+escapeHtml(title)+'</button>':'<button type="button" data-ljpc-u-go="'+target+'"'+(kind==='data-team'||kind==='data-player'?' data-ljpc-u-data-view="'+(kind==='data-team'?'team':'player')+'"':'')+'>'+escapeHtml(title)+'</button>').join('')+'</div>').join(''):'')+
+   label+' <span aria-hidden="true">'+menuChevron+'</span></summary><div class="ljpc-u-dropdown" role="group" aria-label="'+label+'">'+
+   (label==='Más'?['Gaming','Datos'].map(name=>'<button type="button" class="ljpc-u-extra-toggle" data-ljpc-u-extra-toggle="'+name+'" aria-expanded="false">'+name+' <span aria-hidden="true">'+menuChevron+'</span></button><div class="ljpc-u-extra-menu" data-ljpc-u-extra-menu="'+name+'" hidden>'+MENUS[name].map(([title,target,kind])=>kind==='history-link'?'<button type="button" data-ljpc-u-history-section="estadisticas">'+escapeHtml(title)+'</button>':'<button type="button" data-ljpc-u-go="'+target+'"'+(kind==='data-team'||kind==='data-player'?' data-ljpc-u-data-view="'+(kind==='data-team'?'team':'player')+'"':'')+'>'+escapeHtml(title)+'</button>').join('')+'</div>').join(''):'')+
    group.map(([name,to,kind])=>{
      if(kind==='history-child')return '';
      if(kind==='data-team'||kind==='data-player')
        return '<button type="button" data-ljpc-u-go="pc-data" data-ljpc-u-data-view="'+(kind==='data-team'?'team':'player')+'">'+escapeHtml(name)+'</button>';
      if(kind==='history-link')
        return '<button type="button" data-ljpc-u-history-section="estadisticas">'+escapeHtml(name)+'</button>';
-     if(kind==='history-toggle')return '<button type="button" class="ljpc-u-history-main" data-ljpc-u-history-toggle aria-controls="ljpc-u-history-submenu" aria-expanded="false">'+escapeHtml(name)+' <span aria-hidden="true">⌄</span></button>'+
+     if(kind==='history-toggle')return '<button type="button" class="ljpc-u-history-main" data-ljpc-u-history-toggle aria-controls="ljpc-u-history-submenu" aria-expanded="false">'+escapeHtml(name)+' <span aria-hidden="true">'+menuChevron+'</span></button>'+
       '<div class="ljpc-u-history-submenu" id="ljpc-u-history-submenu" hidden>'+
       group.filter(([,r,k])=>k==='history-child').map(([text,section])=>
        '<button type="button" class="ljpc-u-history-child'+
@@ -241,13 +234,14 @@ function placeNavPanel(details){
  if(!panel||!summary||!nav)return;
  const overflow=getComputedStyle(nav);
  const clipped=/(auto|scroll|hidden|clip)/.test(overflow.overflowX+' '+overflow.overflowY);
- if(!clipped)return;
+ if(!clipped&&details.dataset.ljpcUGroup!=='Más')return;
  const rect=summary.getBoundingClientRect();
- const width=Math.min(details.dataset.ljpcUGroup==='Datos'?252:details.dataset.ljpcUGroup==='Más'?236:260,Math.max(200,window.innerWidth-24));
+ const more=details.dataset.ljpcUGroup==='Más';
+ const width=Math.min(more?Math.max(208,Math.min(320,window.innerWidth*.3025)):details.dataset.ljpcUGroup==='Datos'?252:260,Math.max(120,window.innerWidth-24));
  const x=details.dataset.ljpcUGroup==='Más'?rect.right-width:
    details.dataset.ljpcUGroup==='Datos'?rect.left+(rect.width-width)/2:rect.left;
  const left=Math.max(12,Math.min(Math.max(12,window.innerWidth-width-12),x));
- const top=Math.max(0,Math.min(window.innerHeight-110,rect.bottom+13));
+ const top=Math.max(0,Math.min(window.innerHeight-110,rect.bottom+(more?Math.max(3,Math.min(10,window.innerWidth*.006)):13)));
  panel.style.setProperty('--ljpc-u-popup-left',left+'px');
  panel.style.setProperty('--ljpc-u-popup-top',top+'px');
  panel.style.setProperty('--ljpc-u-popup-width',width+'px');
@@ -261,6 +255,14 @@ function placeNavPanel(details){
   }catch(_){}
  }
  panel.classList.add('ljpc-u-popup-fallback');
+}
+function collapseMoreSections(except){
+ const panel=except.closest('.ljpc-u-dropdown');if(!panel)return;
+ panel.querySelectorAll('[data-ljpc-u-extra-toggle],[data-ljpc-u-history-toggle]').forEach(toggle=>{
+  if(toggle===except)return;
+  toggle.setAttribute('aria-expanded','false');
+  if(toggle.nextElementSibling)toggle.nextElementSibling.hidden=true;
+ });
 }
 function positionOpenNavPanels(){
  document.querySelectorAll('#ljpc-unified-pc-header .ljpc-u-links>details[open]').forEach(placeNavPanel);
@@ -396,7 +398,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
  if(!desktop()||!(e.target instanceof Element))return;
  const extra=e.target.closest('[data-ljpc-u-extra-toggle]');
- if(extra){e.preventDefault();e.stopImmediatePropagation();const panel=extra.nextElementSibling;if(panel){panel.hidden=!panel.hidden;extra.setAttribute('aria-expanded',String(!panel.hidden));}return;}
+ if(extra){e.preventDefault();e.stopImmediatePropagation();const panel=extra.nextElementSibling;if(panel){const open=panel.hidden;collapseMoreSections(extra);panel.hidden=!open;extra.setAttribute('aria-expanded',String(open));}return;}
  const b=e.target.closest('[data-ljpc-u-go],[data-ljpc-u-history-section],[data-ljpc-u-history-toggle]');
  if(!b)return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
@@ -405,6 +407,7 @@ document.addEventListener('click',e=>{
    b.parentElement?.querySelector('#ljpc-u-history-submenu');
   if(submenu){
    const open=submenu.hidden;
+   collapseMoreSections(b);
    submenu.hidden=!open;
    b.setAttribute('aria-expanded',String(open));
   }
@@ -449,7 +452,7 @@ document.addEventListener('pointerdown',e=>{
 },true);
 document.addEventListener('keydown',e=>{
  if(!desktop()||e.key!=='Escape')return;
- document.querySelectorAll('#ljpc-unified-pc-header .ljpc-u-links>details[open]').forEach(closeNavGroup);
+ document.querySelectorAll('#ljpc-unified-pc-header .ljpc-u-links>details[open]').forEach(details=>{closeNavGroup(details);details.querySelector('summary')?.focus({preventScroll:true});});
 },true);
 window.addEventListener('scroll',positionOpenNavPanels,{passive:true});
 document.addEventListener('scroll',e=>{
