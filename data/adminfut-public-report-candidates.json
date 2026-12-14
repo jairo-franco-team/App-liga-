@@ -1,0 +1,81 @@
+{
+  "source": "https://www.juventinorosasliga.com",
+  "reports": {
+    "1": {
+      "scorers": {
+        "source": "https://www.juventinorosasliga.com/reportes/goleo/xlsx/?categoria=1&temporada=2",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      },
+      "cards": {
+        "source": "https://www.juventinorosasliga.com/reportes/tarjetas/xlsx/?categoria=1&temporada=2",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      },
+      "suspensions": {
+        "source": "https://www.juventinorosasliga.com/reportes/castigados/xlsx/?categoria=1&temporada=2",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      }
+    },
+    "2": {
+      "scorers": {
+        "source": "https://www.juventinorosasliga.com/reportes/goleo/xlsx/?categoria=2&temporada=6",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      },
+      "cards": {
+        "source": "https://www.juventinorosasliga.com/reportes/tarjetas/xlsx/?categoria=2&temporada=6",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      },
+      "suspensions": {
+        "source": "https://www.juventinorosasliga.com/reportes/castigados/xlsx/?categoria=2&temporada=6",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      }
+    },
+    "3": {
+      "scorers": {
+        "source": "https://www.juventinorosasliga.com/reportes/goleo/xlsx/?categoria=3&temporada=3",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      },
+      "cards": {
+        "source": "https://www.juventinorosasliga.com/reportes/tarjetas/xlsx/?categoria=3&temporada=3",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      },
+      "suspensions": {
+        "source": "https://www.juventinorosasliga.com/reportes/castigados/xlsx/?categoria=3&temporada=3",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      }
+    },
+    "4": {
+      "scorers": {
+        "source": "https://www.juventinorosasliga.com/reportes/goleo/xlsx/?categoria=4&temporada=5",
+        "status": "unavailable",
+        "error": "BadZipFile"
+      },
+      "cards": {
+        "source": "https://www.juventinorosasliga.com/reportes/tarjetas/xlsx/?categoria=4&temporada=5",
+        "status": "HTTP 429"
+      },
+      "suspensions": {
+        "status": "not-requested-rate-limit"
+      }
+    },
+    "5": {
+      "scorers": {
+        "status": "not-requested-rate-limit"
+      },
+      "cards": {
+        "status": "not-requested-rate-limit"
+      },
+      "suspensions": {
+        "status": "not-requested-rate-limit"
+      }
+    }
+  }
+}
