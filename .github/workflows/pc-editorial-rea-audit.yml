@@ -84,7 +84,9 @@ jobs:
       - run: npm install --no-save playwright --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Audit all registered PC routes and standalone Gaming pages
-        run: node tests/pc-all-routes-browser-20261214.mjs ${{ matrix.width }}
+        run: |
+          node --check tests/pc-all-routes-browser-20261214.mjs
+          node tests/pc-all-routes-browser-20261214.mjs ${{ matrix.width }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

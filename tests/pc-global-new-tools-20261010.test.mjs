@@ -30,7 +30,8 @@ test('al menos 55 accesos reales de PC, sin duplicados y con servicios recientes
 test('comparador PC muestra categorías y estadísticas oficiales para dos equipos',()=>{
  const bridge=read('src/desktop-mobile-function-bridge.js');
  assert.match(bridge,/pc-team-compare/);
- assert.match(bridge,/function renderTeamCompare\(catId=activeCat\)/);
+ assert.match(bridge,/function renderTeamCompare\(catId=savedCat\(\)\)/);
+ assert.match(bridge,/renderTeamCompare\(rememberCat\(b\.dataset\.ljpcCompareCat\)\)/);
  assert.match(bridge,/standingsRows\(catId\)/);
  assert.match(bridge,/Partidos jugados/);
  assert.match(bridge,/Goles a favor/);

@@ -6,8 +6,8 @@ export async function runReaBridge() {
   if (!fs.existsSync(configPath)) return;
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   if (!config.enabled) return;
-  const referencePages={draws:'draws/',history:'history/',rankings:'history/rankings/',videos:'history/video/',clubs:'history/clubs/',titles:'history/most-titles/',about:'about/',teamstats:'statistics/teams/',playerstats:'statistics/players/'};
-  if(referencePages[process.env.REA_PAGE]) config.target_url='https://es.uefa.com/uefachampionsleague/'+referencePages[process.env.REA_PAGE];
+  const referencePages={draws:'draws/',history:'history/',rankings:'history/rankings/',videos:'history/video/',clubs:'history/clubs/',titles:'../news/0275-15416e03729a-924781310e2d-1000--palmares-de-la-copa-de-europa/',about:'about/',teamstats:'statistics/clubs/',playerstats:'statistics/players/goals/'};
+  if(referencePages[process.env.REA_PAGE]) config.target_url=new URL(referencePages[process.env.REA_PAGE],'https://es.uefa.com/uefachampionsleague/').href;
 
   if (process.env.GITHUB_ACTIONS !== 'true' && process.env.RUN_REA !== '1') {
     console.log('[REA Bridge] Skipping heavy REA execution outside GitHub Actions (set RUN_REA=1 to force).');
