@@ -8,10 +8,18 @@ const portrait=page.locator('#v26-surface .v26-scorer-row img[data-v26-portrait]
 await portrait.waitFor({timeout:30000});
 await portrait.scrollIntoViewIfNeeded();
 await portrait.evaluate(async img=>{await img.decode();assertImage(img);function assertImage(el){if(!el.naturalWidth)throw Error('Portrait decode failed');}});
-const row=portrait.locator('..');
-await portrait.dispatchEvent('error');
-await row.locator('.v26-initial').waitFor({state:'visible'});
-assert.equal(await row.locator('img[data-v26-portrait]').count(),0,'Failed portrait must show existing fallback');
+// Capture the parent before dispatch: a locator anchored to the removed image
+// resolves to a different row (or no row) after the fallback replaces it.
+const fallback=await portrait.evaluate(img=>{
+ const row=img.parentElement;
+ const initial=img.dataset.v26Portrait;
+ img.dispatchEvent(new Event('error'));
+ const placeholder=row.querySelector('.v26-initial');
+ return {removed:!row.contains(img),text:placeholder?.textContent,initial,remaining:row.querySelectorAll('img[data-v26-portrait]').length};
+});
+assert.equal(fallback.removed,true,'Failed portrait must be removed');
+assert.equal(fallback.remaining,0,'Failed portrait must not remain in the row');
+assert.equal(fallback.text,fallback.initial,'Fallback must identify the same player');
 await page.screenshot({path:'pc-audit/scorers-v26-'+width+'.png',fullPage:true});
 await page.locator('[data-v26-open-menu]').click();await page.locator('#v26-global-menu[open]').waitFor();assert.equal(await page.locator('[data-v26-category-go]').count(),5);await page.locator('[data-v26-close]').click();assert.equal(await page.locator('#v26-global-menu[open]').count(),0);
 assert.equal(await page.evaluate(()=>sessionStorage.getItem('ljpc-selected-category')),'4','category survives menu interaction and asynchronous rendering');
