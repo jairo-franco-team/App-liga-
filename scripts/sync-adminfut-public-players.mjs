@@ -50,9 +50,92 @@ function syncGreenMirror(d,green,counters){
  }
 }
 function parseCedulaScore(html,home,away){const txt=clean(html.replace(/<script\b[\s\S]*?<\/script>/gi,' ').replace(/<style\b[\s\S]*?<\/style>/gi,' ')).slice(0,1700);const escape=s=>String(s).replace(/[\^$.*+?()[\]{}|\\]/g,'\\$&').replace(/\s+/g,'\\s+');const r=txt.match(new RegExp(escape(home)+'\\s+(\\d+)\\s*-\\s*(\\d+)\\s+'+escape(away),'i'));return r?[r[1],r[2]]:null}
+
+/* Direct public tables. Only validated, category-matched reports may enter the review proposal.
+   Never convert an ambiguous dash into zero; never advance a guessed winner. */
+function publicTables(html){
+ const tables=[];
+ for(const t of String(html).matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)){
+  let headers=[],rows=[];
+  for(const m of t[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){
+   const cs=[...m[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/gi)];
+   if(!cs.length)continue;
+   if(cs.some(x=>x[1].toLowerCase()==='th')&&!headers.length)headers=cs.map(x=>clean(x[2]));
+   else if(cs.every(x=>x[1].toLowerCase()==='td'))rows.push(cs.map(x=>clean(x[2])));
+  }
+  if(headers.length)tables.push({headers,rows:rows.filter(r=>r.length===headers.length)});
+ }
+ return tables;
+}
+function tableFor(html,headers){
+ const keys=headers.map(norm);
+ return publicTables(html).find(t=>t.headers.length===keys.length&&t.headers.every((h,i)=>norm(h)===keys[i]));
+}
+const numeric=v=>/^\d+$/.test(String(v??'').trim());
+const matchKey=r=>[norm(r[1]).replace(/^JORNADA/,''),norm(r[2]),norm(r[6])].join('|');
+function mergeOfficialFixtures(c,rows,counters){
+ const list=c.fixtures?.[0]?.rows;if(!Array.isArray(list)||!rows.length)return false;
+ const teams=new Set((c.standings||[]).flatMap(b=>b.rows||[]).map(r=>norm(r[1])));
+ if(!rows.every(r=>r.length===10&&teams.has(norm(r[2]))&&teams.has(norm(r[6]))&&norm(r[2])!==norm(r[6])&&r[1]))return false;
+ const seen=new Set(),ids=new Set(list.map(r=>String(r[0])));let changed=false;
+ for(const raw of rows){
+  const r=raw.slice(),key=matchKey(r)+'|'+String(r[8]||'').split(' ')[0];if(seen.has(key))continue;seen.add(key);
+  r[1]=String(r[1]).replace(/^Jornada\s+/i,'');
+  const matches=list.filter(x=>matchKey(x)===matchKey(r));
+  const old=matches.find(x=>String(x[8]).split(' ')[0]===String(r[8]).split(' ')[0])||(matches.length===1?matches[0]:null);
+  if(old){
+   if(c.fixture_decisions?.[old[0]])continue;
+   if(numeric(old[3])&&numeric(old[5])&&(!numeric(r[3])||!numeric(r[5])))continue;
+   if(numeric(old[3])&&numeric(old[5])&&(old[3]!==r[3]||old[5]!==r[5]))continue; // conflicting prior score requires review
+   const next=[old[0],...r.slice(1)];if(JSON.stringify(old)!==JSON.stringify(next)){old.splice(0,old.length,...next);counters.scores++;changed=true;}
+  }else{
+   let id='adminfut-'+c.id+'-'+String(r[0]);let n=1;while(ids.has(id))id='adminfut-'+c.id+'-'+String(r[0])+'-'+n++;
+   r[0]=id;ids.add(id);list.push(r);counters.scores++;changed=true;
+  }
+ }
+ return changed;
+}
+async function syncDirectReports(d,counters){
+ const report={};
+ for(const [category,season] of CATS){
+  const c=d.categories?.[category];if(!c)continue;
+  const out=report[category]={};
+  const suffix='?categoria='+category+'&temporada='+season;
+  const options=[
+   ['fixtures',SITE+'/reportes/jornadas/completo/?temporada='+season,['#','Jornada','Local','Goles','vs','Goles','Visitante','Campo','Fecha/Hora','Árbitro']],
+   ['standings',SITE+'/tabla-posiciones/'+suffix,['#','Equipo','PJ','PG','PE','PP','GF','GC','DIF','PTS']],
+   ['scorers',SITE+'/tabla-goleo/'+suffix,['#','Jugador','Equipo','Goles']],
+   ['cards',SITE+'/tabla-tarjetas/'+suffix,['Tipo','Jugador','Equipo','Total']],
+   ['suspensions',SITE+'/tabla-castigados/'+suffix,['Jugador','Equipo','Castigo','Pendientes']]
+  ];
+  await batch(options,2,async ([key,url,headers])=>{
+   try{
+    const html=await readPage(url);const t=tableFor(html,headers);
+    if(!t||!t.rows.length){out[key]={status:'unverified-format-or-empty',source:url};return;}
+    const known=new Set((c.standings||[]).flatMap(b=>b.rows||[]).map(r=>norm(r[1])));
+    if(key==='fixtures'){
+     if(!t.rows.every(r=>known.has(norm(r[2]))&&known.has(norm(r[6])))){out[key]={status:'unverified-team-mismatch',source:url};return;}
+     const changed=mergeOfficialFixtures(c,t.rows,counters);
+     out[key]={status:changed?'merged-for-review':'checked-no-safe-change',rows:t.rows.length,source:url};return;
+    }
+    const valid=key==='standings'?t.rows.length===known.size&&t.rows.every(r=>known.has(norm(r[1]))&&r.slice(2).every(v=>/^[+-]?\d+$/.test(v))):
+      key==='scorers'?t.rows.every(r=>known.has(norm(r[2]))&&numeric(r[3])&&!known.has(norm(r[1]))):
+      key==='cards'?t.rows.every(r=>known.has(norm(r[2]))&&numeric(r[3])):
+      t.rows.every(r=>known.has(norm(r[1]))&&r[0]);
+    if(!valid){out[key]={status:'unverified-category-or-schema',source:url};return;}
+    if(JSON.stringify(c[key])!==JSON.stringify([t])){c[key]=[t];counters.tables++;c.public_sync_fields??={};c.public_sync_fields[key]={retrieved_on:new Date().toISOString().slice(0,10),source:url,note:'Direct official report; review before publication.'};}
+    out[key]={status:'verified-table',rows:t.rows.length,source:url};
+   }catch(e){out[key]={status:'unavailable',source:url,error:String(e.message).slice(0,200)}}
+  });
+  console.log('[AdminFut category '+category+'] '+JSON.stringify(out));
+ }
+ return report;
+}
+
 async function main(){const a=resolve(ROOT,'data/official-live.json'),b=resolve(ROOT,'public/data/official-live.json'),sa=await readFile(a,'utf8'),sb=await readFile(b,'utf8');if(sa!==sb)throw Error('La fuente canónica difiere de la pública: se detiene para no sobrescribir cambios.');const d=JSON.parse(sa),tasks=[];
  const counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0,tables:0,scores:0,cedulas:0},cats={};
- try{const green=JSON.parse(await readPage(GREEN_URL));syncGreenMirror(d,green,counters)}catch(e){console.warn('Mirror:',e.message)}
+ // The older mirror is not authoritative for a fresh AdminFut audit.
+ const officialReport=await syncDirectReports(d,counters);
  const auditPath=resolve(ROOT,'data/adminfut-public-audit.json');let previous={};try{previous=JSON.parse(await readFile(auditPath,'utf8'))}catch{}
  let mismatches=previous.cedulaScoreDifferences||[],cedulasCount=previous.cedulasChecked||120;
  try{
@@ -67,11 +150,11 @@ async function main(){const a=resolve(ROOT,'data/official-live.json'),b=resolve(
   foundMismatches.sort((x,y)=>Number(x.category)-Number(y.category)||x.id-y.id);
   mismatches=foundMismatches;cedulasCount=cedulas.length;
  }catch(e){console.warn('Aviso:',e.message)}
- const report={source:SITE,categories:Object.keys(cats).length?cats:(previous.categories||{}),cedulasChecked:cedulasCount,cedulaScoreDifferences:mismatches};
+ const report={source:SITE,directReports:officialReport,categories:Object.keys(cats).length?cats:(previous.categories||{}),cedulasChecked:cedulasCount,cedulaScoreDifferences:mismatches};
  const changed=Object.values(counters).some(x=>x>0),reportChanged=JSON.stringify(report)!==JSON.stringify(previous);
  if(changed){const text=JSON.stringify(d,null,2)+'\n';await writeFile(a,text);await writeFile(b,text)}
  if(reportChanged)await writeFile(auditPath,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({teams:tasks.length,cedulas:cedulasCount,updates:counters,cedulaDifferences:mismatches.length,changed:changed||reportChanged}));
 }
-export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror};
+export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures};
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1});

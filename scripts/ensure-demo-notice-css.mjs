@@ -78,18 +78,7 @@ try{
  }
 }catch(_){}
 
-try{
- const res=await fetch(GREEN_URL,{signal:AbortSignal.timeout(15000)});
- if(res.ok){
-  const green=await res.json();
-  const current=JSON.parse(readFileSync('data/official-live.json','utf8'));
-  if(syncGreenData(current,green)){
-   const text=JSON.stringify(current,null,2)+'\n';
-   writeFileSync('data/official-live.json',text);
-   writeFileSync('public/data/official-live.json',text);
-  }
- }
-}catch(_){}
+/* Official data is reviewed in the AdminFut data workflow, never rewritten during a release build. */
 
 const demoFile='demo/index.html';
 let demo=readFileSync(demoFile,'utf8');
