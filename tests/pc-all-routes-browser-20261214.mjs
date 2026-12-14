@@ -14,6 +14,16 @@ const routes=[...new Set([...explicit,...viewRoutes,...nativeRoutes])];
 assert.ok(routes.length>=85,'Route inventory unexpectedly incomplete: '+routes.length);
 const pages=['index','about','services','portfolio','blog','contact'];
 const results=[];
+let referenceNav;
+const navMetrics=page=>page.locator('#ljpc-unified-pc-header').evaluate(header=>{
+ const bar=header.querySelector('.ljpc-u-nav'), b=bar.getBoundingClientRect();
+ const tabs=[...bar.querySelectorAll('.ljpc-u-links>button,.ljpc-u-links>details>summary')];
+ const round=n=>Math.round(n*10)/10;
+ return {height:round(b.height),tabs:tabs.map(el=>{
+  const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+  return {label:el.textContent.trim(),x:round(r.x-b.x),width:round(r.width),height:round(r.height),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,padding:s.padding,lineHeight:s.lineHeight};
+ })};
+});
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4179','--strictPort','--base=/App-liga-/'],{stdio:'inherit'});
 let browser;
 const out='pc-audit/all-routes';
@@ -30,6 +40,10 @@ try{
    const header=page.locator('#ljpc-unified-pc-header'),footer=page.locator('#ljpc-unified-pc-footer');
    await header.waitFor();await footer.waitFor();
    await page.locator('#ljr-route-loader').waitFor({state:'hidden',timeout:20000}).catch(()=>{});
+   await page.evaluate(()=>document.fonts.ready);
+   const metrics=await navMetrics(page);
+   if(!referenceNav)referenceNav=metrics;
+   assert.deepEqual(metrics,referenceNav,'Navigation geometry/type drift on '+key);
    const group=header.locator('details[data-ljpc-u-group="Más"]'),summary=group.locator('summary'),panel=group.locator('.ljpc-u-dropdown');
    if(await group.evaluate(el=>el.open))await summary.click();
    await summary.click({timeout:20000,noWaitAfter:true});await panel.waitFor();
@@ -43,6 +57,7 @@ try{
    assert.ok(box&&Math.abs(box.width-Math.max(208,Math.min(320,width*.3025)))<3&&box.x>=0&&box.x+box.width<=width+1,JSON.stringify(box));
    assert.ok(bar&&Math.abs(bar.height-(width<=820?58:80))<2,'Shared header height '+JSON.stringify(bar));
    await page.keyboard.press('Escape');assert.equal(await panel.isVisible(),false);
+   assert.deepEqual(await navMetrics(page),referenceNav,'Navigation changed after opening Más on '+key);
    const surface=standalone?page.locator('main').first():['quizArena','quiz'].includes(key)?page.locator('#v612-quiz-portal'):key==='fantasyTeam'?page.locator('#ljpc-fantasy-uefa'):page.locator('#screen');
    await surface.waitFor({timeout:20000});
    const layout=await surface.evaluate(el=>({width:el.getBoundingClientRect().width,children:el.childElementCount,text:el.innerText.trim().length}));
