@@ -194,3 +194,15 @@ test('player comparison remains vertically scrollable so the final change-player
  assert.match(css,/overflow-y:auto!important/);
  assert.match(css,/\.v123-change-player/);
 });
+
+
+test('PC official search renders bounded batches while preserving full filtered results',()=>{
+ const api=pager(false),rows=Array.from({length:2000},(_,i)=>({name:'Jugador '+i}));
+ assert.equal(api.page('search-official',rows,'all').length,36);
+ assert.match(api.button('search-official',rows.length),/Ver más/);
+ api.more('search-official');assert.equal(api.page('search-official',rows,'all').length,72);
+ assert.equal(api.page('search-official',rows.filter(x=>x.name==='Jugador 1999'),'1999')[0].name,'Jugador 1999');
+ assert.equal(api.page('search-official',rows,'all').length,36);
+ assert.equal(api.page('players',rows,'all').length,2000);
+ const mobile=pager();assert.equal(mobile.page('search-official',rows,'all').length,6);
+});
