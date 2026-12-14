@@ -1,0 +1,54 @@
+name: Inventario de fotos de APK azul anterior
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pc-previous-apk-photos.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: Liga-Juventino-Android-APK
+          run-id: '49251816197'
+          github-token: ${{ github.token }}
+          path: previous-apk
+      - name: Inventory original bundled sports portraits (read only)
+        run: |
+          mkdir -p pc-audit/photos
+          python3 - <<'PY'
+          import json, zipfile, pathlib, re
+          current=json.loads(pathlib.Path('public/data/official-live.json').read_text())
+          apks=list(pathlib.Path('previous-apk').rglob('*.apk'))
+          if len(apks)!=1: raise SystemExit('Expected one original APK, found '+str(len(apks)))
+          def profiles(d):
+              return {(str(cid),team,p['name']):p.get('photo','') for cid,c in d.get('categories',{}).items() for team,ps in c.get('player_profiles',{}).items() for p in ps if p.get('name')}
+          with zipfile.ZipFile(apks[0]) as apk:
+              names=apk.namelist()
+              snapshots=[n for n in names if n.endswith('/data/official-live.json')]
+              if not snapshots: raise SystemExit('No bundled official snapshot')
+              previous=profiles(json.loads(apk.read(snapshots[0])))
+              present=profiles(current)
+              old_photos={k:v for k,v in previous.items() if v}
+              local={k:v for k,v in old_photos.items() if not v.startswith(('https://','http://'))}
+              embedded=sum(v.startswith('data:image/') for v in local.values())
+              local_paths=[v for v in local.values() if not v.startswith('data:')]
+              linked_assets=sum(any(n.endswith('/'+v.lstrip('./')) for n in names) for v in local_paths)
+              public_images=[n for n in names if n.startswith('assets/public/') and re.search(r'\.(?:png|jpg|jpeg|webp|avif|gif)$',n,re.I)]
+              portrait_dirs=[n for n in public_images if re.search(r'/(?:jugadores|players|player-photos|player-portraits)/',n,re.I)]
+              report={'oldProfiles':len(previous),'oldPhotoReferences':len(old_photos),'preservedExactReferences':sum(present.get(k)==v for k,v in old_photos.items()),'remoteReferences':len(old_photos)-len(local),'embeddedImageReferences':embedded,'verifiedLocalImageReferences':linked_assets,'bundledPublicImages':len(public_images),'portraitDirectoryImages':len(portrait_dirs),'snapshotPath':snapshots[0]}
+          pathlib.Path('pc-audit/photos/previous-apk-inventory.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: previous-blue-apk-photo-inventory
+          path: pc-audit/photos/previous-apk-inventory.json
