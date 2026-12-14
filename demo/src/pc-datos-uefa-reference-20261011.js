@@ -216,10 +216,10 @@ function enhance(){
  const on=active(),html=document.documentElement;
  html.classList.toggle('ljr-pc-datos-uefa',on);
  if(!on)return;
- loadPCPhotoMap();
  const data=source();if(!data){getData();return}
  const host=document.querySelector('#screen .ljpc-data[data-ljpc-v976="pc-data"]');
  if(!host)return;
+ loadPCPhotoMap();
  const cat=category();if(host.dataset.ljrUefaEnhanced==='1'&&host.querySelector('.ljr-uefa-root')&&state.cat===cat)return;
  host.querySelector('.ljr-uefa-root')?.remove();host.dataset.ljrUefaEnhanced='1';
  if(state.cat!==cat){state={cat,view:'team',metric:'pj'}}
