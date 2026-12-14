@@ -7,7 +7,7 @@ const code=readFileSync(new URL('../src/pc-fantasy-uefa-builder-20261012.js',imp
 const style=readFileSync(new URL('../src/pc-fantasy-uefa-builder-20261012.css',import.meta.url),'utf8');
 
 function boot(mode='desktop',width=1200){
- const store=new Map(),listeners=new Map();
+ const store=new Map(),listeners=new Map(),requests=[];
  let mounted=null;
  const fakeScreen={
   querySelector(q){if(q.includes('#ljpc-fantasy-uefa'))return mounted;return null;},
@@ -44,17 +44,18 @@ function boot(mode='desktop',width=1200){
   innerWidth:width,Element:ElementFake,
   localStorage:{getItem(k){return store.get(k)||null},setItem(k,v){store.set(k,String(v))}},
   MutationObserver:class{observe(){}disconnect(){}},
-  requestAnimationFrame(cb){cb()},fetch(){throw Error('Network fetch unnecessary in smoke test')},
+  requestAnimationFrame(cb){cb()},fetch(url){assert.equal(url,'./data/pc-player-photos.json');requests.push(url);return Promise.resolve({ok:true,json:async()=>({version:1,replacements:{}})})},
   URLSearchParams,Set,Map,Number,Array,Object,Math,JSON,Date,String,decodeURIComponent,encodeURIComponent
  });
  vm.runInContext(code,ctx,{timeout:4000});
  for(const fn of listeners.get('DOMContentLoaded')||[])fn();
- return {store,listeners,windowListeners,mounted:()=>mounted,ElementFake};
+ return {store,listeners,windowListeners,requests,mounted:()=>mounted,ElementFake};
 }
 
 test('Fantasy desktop renders complete 15-slot pitch and player filters',()=>{
  const app=boot('desktop');
  const html=app.mounted()?.innerHTML||'';
+ assert.deepEqual(app.requests,['./data/pc-player-photos.json']);
  assert.match(html,/Fantasy Football/);
  assert.match(html,/Elige tu equipo/);
  assert.equal((html.match(/class="pcfy-slot /g)||[]).length,15);
@@ -86,6 +87,7 @@ test('Desktop fantasy does not mount in mobile or APK',()=>{
  for(const mode of ['mobile','apk']){
   const app=boot(mode,390);
   assert.equal(app.mounted(),null,mode+' must retain original design');
+  assert.equal(app.requests.length,0,mode+' must not request PC portraits');
  }
 });
 test('PC fantasy stylesheet is isolated from native mobile components',()=>{
