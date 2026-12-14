@@ -11,7 +11,7 @@
   "categories": {
     "Veteranos 35+": {
       "scope": "Categoría por edad",
-      "current_phase": "Jornada 8 · 12/12/2026",
+      "current_phase": "Jornada 9 · 19/12/2026",
       "teams": [
         "BOAVISTA",
         "FRANCO-TAVERA-JR",
@@ -28,127 +28,614 @@
       "standings": [
         {
           "pos": 1,
-          "team": "BOAVISTA",
-          "jj": 0,
-          "g": 0,
+          "team": "JUVENTUS",
+          "jj": 6,
+          "g": 6,
           "e": 0,
           "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "gf": 24,
+          "gc": 6,
+          "dg": 18,
+          "pts": 18
         },
         {
           "pos": 2,
-          "team": "FRANCO-TAVERA-JR",
-          "jj": 0,
-          "g": 0,
-          "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "team": "PSV",
+          "jj": 6,
+          "g": 3,
+          "e": 2,
+          "p": 1,
+          "gf": 18,
+          "gc": 10,
+          "dg": 8,
+          "pts": 11
         },
         {
           "pos": 3,
-          "team": "HURACAN",
-          "jj": 0,
-          "g": 0,
+          "team": "POZOS FC",
+          "jj": 6,
+          "g": 3,
           "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "p": 3,
+          "gf": 20,
+          "gc": 13,
+          "dg": 7,
+          "pts": 9
         },
         {
           "pos": 4,
-          "team": "CUENDA",
-          "jj": 0,
-          "g": 0,
+          "team": "BOAVISTA",
+          "jj": 5,
+          "g": 3,
           "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "p": 2,
+          "gf": 10,
+          "gc": 7,
+          "dg": 3,
+          "pts": 9
         },
         {
           "pos": 5,
-          "team": "AMERICA",
-          "jj": 0,
-          "g": 0,
-          "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
+          "team": "CUENDA",
+          "jj": 6,
+          "g": 2,
+          "e": 3,
+          "p": 1,
+          "gf": 14,
+          "gc": 14,
           "dg": 0,
-          "pts": 0
+          "pts": 9
         },
         {
           "pos": 6,
           "team": "AGUILARES",
-          "jj": 0,
-          "g": 0,
-          "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "jj": 5,
+          "g": 2,
+          "e": 2,
+          "p": 1,
+          "gf": 14,
+          "gc": 9,
+          "dg": 5,
+          "pts": 8
         },
         {
           "pos": 7,
-          "team": "JUVENTUS",
-          "jj": 0,
-          "g": 0,
-          "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "team": "AMERICA",
+          "jj": 6,
+          "g": 2,
+          "e": 2,
+          "p": 2,
+          "gf": 8,
+          "gc": 11,
+          "dg": -3,
+          "pts": 8
         },
         {
           "pos": 8,
-          "team": "LEYENDAS FC",
-          "jj": 0,
-          "g": 0,
-          "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "team": "HURACAN",
+          "jj": 6,
+          "g": 1,
+          "e": 1,
+          "p": 4,
+          "gf": 16,
+          "gc": 30,
+          "dg": -14,
+          "pts": 4
         },
         {
           "pos": 9,
-          "team": "PSV",
-          "jj": 0,
+          "team": "FRANCO-TAVERA-JR",
+          "jj": 6,
           "g": 0,
-          "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "e": 2,
+          "p": 4,
+          "gf": 8,
+          "gc": 19,
+          "dg": -11,
+          "pts": 2
         },
         {
           "pos": 10,
-          "team": "LA TRINIDAD",
-          "jj": 0,
+          "team": "LEYENDAS FC",
+          "jj": 6,
           "g": 0,
-          "e": 0,
-          "p": 0,
-          "gf": 0,
-          "gc": 0,
-          "dg": 0,
-          "pts": 0
+          "e": 2,
+          "p": 4,
+          "gf": 8,
+          "gc": 21,
+          "dg": -13,
+          "pts": 2
         }
       ],
       "knockout": {},
       "rounds": {
+        "J1": [
+          {
+            "home": "HURACAN",
+            "away": "CUENDA",
+            "date": "2026-10-17",
+            "time": "15:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          },
+          {
+            "home": "AMERICA",
+            "away": "AGUILARES",
+            "date": "2026-10-17",
+            "time": "16:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "JUVENTUS",
+            "away": "LEYENDAS FC",
+            "date": "2026-10-17",
+            "time": "16:30",
+            "field": "Campo 3",
+            "home_goals": 5,
+            "home_score": 5
+          },
+          {
+            "home": "BOAVISTA",
+            "away": "FRANCO-TAVERA-JR",
+            "date": "2026-10-17",
+            "time": "16:30",
+            "field": "Fraccionamiento",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "PSV",
+            "away": "POZOS FC",
+            "date": "2026-10-17",
+            "time": "16:30",
+            "field": "Campo 2",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          }
+        ],
+        "J2": [
+          {
+            "home": "PSV",
+            "away": "HURACAN",
+            "date": "2026-10-24",
+            "time": "15:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "POZOS FC",
+            "away": "CUENDA",
+            "date": "2026-10-24",
+            "time": "16:30",
+            "field": "Fraccionamiento",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "AGUILARES",
+            "away": "BOAVISTA",
+            "date": "2026-10-24",
+            "time": "16:30",
+            "field": "Campo 2"
+          },
+          {
+            "home": "LEYENDAS FC",
+            "away": "AMERICA",
+            "date": "2026-10-24",
+            "time": "16:30",
+            "field": "Campo 3",
+            "away_goals": 2,
+            "away_score": 2
+          },
+          {
+            "home": "FRANCO-TAVERA-JR",
+            "away": "JUVENTUS",
+            "date": "2026-10-24",
+            "time": "16:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          }
+        ],
+        "J3": [
+          {
+            "home": "BOAVISTA",
+            "away": "LEYENDAS FC",
+            "date": "2026-10-31",
+            "time": "15:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "HURACAN",
+            "away": "AMERICA",
+            "date": "2026-10-31",
+            "time": "16:30",
+            "field": "Campo 2",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "AGUILARES",
+            "away": "PSV",
+            "date": "2026-10-31",
+            "time": "16:30",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "POZOS FC",
+            "away": "JUVENTUS",
+            "date": "2026-10-31",
+            "time": "16:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "CUENDA",
+            "away": "FRANCO-TAVERA-JR",
+            "date": "2026-10-31",
+            "time": "16:30",
+            "field": "Fraccionamiento",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          }
+        ],
+        "J4": [
+          {
+            "home": "LEYENDAS FC",
+            "away": "FRANCO-TAVERA-JR",
+            "date": "2026-11-07",
+            "time": "15:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "AMERICA",
+            "away": "BOAVISTA",
+            "date": "2026-11-07",
+            "time": "16:30",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "JUVENTUS",
+            "away": "PSV",
+            "date": "2026-11-07",
+            "time": "16:30",
+            "field": "Campo 2",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "AGUILARES",
+            "away": "CUENDA",
+            "date": "2026-11-07",
+            "time": "16:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "POZOS FC",
+            "away": "HURACAN",
+            "date": "2026-11-07",
+            "time": "16:30",
+            "field": "Fraccionamiento",
+            "home_goals": 8,
+            "home_score": 8,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          }
+        ],
+        "J5": [
+          {
+            "home": "PSV",
+            "away": "FRANCO-TAVERA-JR",
+            "date": "2026-11-14",
+            "time": "15:00",
+            "field": "Campo 3",
+            "home_goals": 5,
+            "home_score": 5
+          },
+          {
+            "home": "JUVENTUS",
+            "away": "BOAVISTA",
+            "date": "2026-11-14",
+            "time": "16:30",
+            "field": "Campo 3",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "HURACAN",
+            "away": "AGUILARES",
+            "date": "2026-11-14",
+            "time": "16:30",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 7,
+            "away_score": 7,
+            "status": "FINAL"
+          },
+          {
+            "home": "CUENDA",
+            "away": "LEYENDAS FC",
+            "date": "2026-11-14",
+            "time": "16:30",
+            "field": "Fraccionamiento",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "POZOS FC",
+            "away": "AMERICA",
+            "date": "2026-11-14",
+            "time": "16:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          }
+        ],
+        "J6": [
+          {
+            "home": "CUENDA",
+            "away": "PSV",
+            "date": "2026-11-21",
+            "time": "14:30",
+            "field": "Campo 3",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "LEYENDAS FC",
+            "away": "HURACAN",
+            "date": "2026-11-21",
+            "time": "16:00",
+            "field": "Fraccionamiento",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 6,
+            "away_score": 6,
+            "status": "FINAL"
+          },
+          {
+            "home": "FRANCO-TAVERA-JR",
+            "away": "AMERICA",
+            "date": "2026-11-21",
+            "time": "16:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "JUVENTUS",
+            "away": "AGUILARES",
+            "date": "2026-11-21",
+            "time": "16:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "POZOS FC",
+            "away": "BOAVISTA",
+            "date": "2026-11-21",
+            "time": "16:00",
+            "field": "Campo 3",
+            "away_goals": 1,
+            "away_score": 1
+          }
+        ],
+        "J7": [
+          {
+            "home": "BOAVISTA",
+            "away": "HURACAN",
+            "date": "2026-12-05",
+            "time": "14:30",
+            "field": "Fraccionamiento"
+          },
+          {
+            "home": "PSV",
+            "away": "AMERICA",
+            "date": "2026-12-05",
+            "time": "16:00",
+            "field": "Campo 1 (Empastado)"
+          },
+          {
+            "home": "JUVENTUS",
+            "away": "CUENDA",
+            "date": "2026-12-05",
+            "time": "16:00",
+            "field": "Campo 4"
+          },
+          {
+            "home": "AGUILARES",
+            "away": "LEYENDAS FC",
+            "date": "2026-12-05",
+            "time": "16:00",
+            "field": "Campo 2"
+          },
+          {
+            "home": "POZOS FC",
+            "away": "FRANCO-TAVERA-JR",
+            "date": "2026-12-05",
+            "time": "16:00",
+            "field": "Fraccionamiento"
+          }
+        ],
+        "J8": [
+          {
+            "home": "AMERICA",
+            "away": "CUENDA",
+            "date": "2026-12-12",
+            "time": "15:30",
+            "field": "Campo 1 (Empastado)"
+          },
+          {
+            "home": "BOAVISTA",
+            "away": "PSV",
+            "date": "2026-12-12",
+            "time": "15:30",
+            "field": "Campo 2"
+          },
+          {
+            "home": "POZOS FC",
+            "away": "LEYENDAS FC",
+            "date": "2026-12-12",
+            "time": "15:30",
+            "field": "Pozos"
+          },
+          {
+            "home": "HURACAN",
+            "away": "JUVENTUS",
+            "date": "2026-12-12",
+            "time": "17:00",
+            "field": "Campo 2"
+          },
+          {
+            "home": "FRANCO-TAVERA-JR",
+            "away": "AGUILARES",
+            "date": "2026-12-12",
+            "time": "17:00",
+            "field": "Campo 1 (Empastado)"
+          }
+        ],
+        "J9": [
+          {
+            "home": "CUENDA",
+            "away": "BOAVISTA",
+            "date": "2026-12-19",
+            "time": "15:30",
+            "field": "Cuenda"
+          },
+          {
+            "home": "PSV",
+            "away": "LEYENDAS FC",
+            "date": "2026-12-19",
+            "time": "15:30",
+            "field": "Campo 1 (Empastado)"
+          },
+          {
+            "home": "POZOS FC",
+            "away": "AGUILARES",
+            "date": "2026-12-19",
+            "time": "15:30",
+            "field": "Pozos"
+          },
+          {
+            "home": "FRANCO-TAVERA-JR",
+            "away": "HURACAN",
+            "date": "2026-12-19",
+            "time": "17:00",
+            "field": "Campo 4"
+          },
+          {
+            "home": "AMERICA",
+            "away": "JUVENTUS",
+            "date": "2026-12-19",
+            "time": "17:00",
+            "field": "Campo 3"
+          }
+        ],
+        "AMISTOSO": [
+          {
+            "home": "HURACAN",
+            "away": "FRANCO-TAVERA-JR",
+            "date_confirmed": false,
+            "field": "Campo 3"
+          }
+        ]
+      },
+      "source_page": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=6",
+      "updated_at_utc": "2026-10-08T00:23:45Z",
+      "public_sync_fields": {
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=6",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "standings": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=2&temporada=6",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        }
+      },
+      "previous_rounds_20261214": {
         "J1": [
           {
             "home": "BOAVISTA",
@@ -603,20 +1090,11 @@
             "rest": "PSV"
           }
         ]
-      },
-      "source_page": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=6",
-      "updated_at_utc": "2026-10-08T00:23:45Z",
-      "public_sync_fields": {
-        "fixtures": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/reporte-semanal/",
-          "note": "Cinco partidos de Jornada 8 publicados para 12/12; marcadores y nueva fecha de J9 sin confirmar."
-        }
       }
     },
     "Veteranos 50+": {
       "scope": "Categoría por edad",
-      "current_phase": "Torneo de Copa · J8 · 10/10/2026",
+      "current_phase": "Jornada 15 · 05/12/2026",
       "teams": [
         "La Esperanza",
         "Dynamo",
@@ -626,6 +1104,574 @@
         "Manchester"
       ],
       "rounds": {
+        "J1": [
+          {
+            "home": "DYNAMO",
+            "away": "LA ESPERANZA",
+            "date": "2026-07-25",
+            "time": "15:30",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "TOROS DE CUENDA",
+            "away": "BOCA JRS",
+            "date": "2026-07-25",
+            "time": "15:30",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "MANCHESTER",
+            "away": "BOAVISTA",
+            "date": "2026-07-25",
+            "time": "17:00",
+            "field": "",
+            "home_goals": 7,
+            "home_score": 7
+          }
+        ],
+        "J2": [
+          {
+            "home": "LA ESPERANZA",
+            "away": "TOROS DE CUENDA",
+            "date": "2026-08-08",
+            "time": "15:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2
+          },
+          {
+            "home": "BOCA JRS",
+            "away": "MANCHESTER",
+            "date": "2026-08-08",
+            "time": "15:30",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "BOAVISTA",
+            "away": "DYNAMO",
+            "date": "2026-08-08",
+            "time": "17:00",
+            "field": "Campo 3",
+            "away_goals": 2,
+            "away_score": 2
+          }
+        ],
+        "J3": [
+          {
+            "home": "DYNAMO",
+            "away": "TOROS DE CUENDA",
+            "date": "2026-08-22",
+            "time": "15:30",
+            "field": "Campo 2",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "BOCA JRS",
+            "away": "BOAVISTA",
+            "date": "2026-08-22",
+            "time": "15:30",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "MANCHESTER",
+            "away": "LA ESPERANZA",
+            "date": "2026-08-22",
+            "time": "17:00",
+            "field": "Campo 3",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 0,
+            "away_score": 0,
+            "status": "FINAL"
+          }
+        ],
+        "J4": [
+          {
+            "home": "DYNAMO",
+            "away": "BOCA JRS",
+            "date": "2026-08-29",
+            "time": "15:30",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "BOAVISTA",
+            "away": "LA ESPERANZA",
+            "date": "2026-08-29",
+            "time": "15:30",
+            "field": "",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "TOROS DE CUENDA",
+            "away": "MANCHESTER",
+            "date": "2026-08-29",
+            "time": "17:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          }
+        ],
+        "J5": [
+          {
+            "home": "TOROS DE CUENDA",
+            "away": "BOAVISTA",
+            "date": "2026-09-05",
+            "time": "15:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "BOCA JRS",
+            "away": "LA ESPERANZA",
+            "date": "2026-09-05",
+            "time": "15:30",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "MANCHESTER",
+            "away": "DYNAMO",
+            "date": "2026-09-05",
+            "time": "17:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          }
+        ],
+        "J6": [
+          {
+            "home": "BOCA JRS",
+            "away": "TOROS DE CUENDA",
+            "date": "2026-09-26",
+            "time": "13:30",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "BOAVISTA",
+            "away": "MANCHESTER",
+            "date": "2026-09-26",
+            "time": "15:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA ESPERANZA",
+            "away": "DYNAMO",
+            "date": "2026-09-26",
+            "time": "17:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 0,
+            "away_score": 0,
+            "status": "FINAL"
+          }
+        ],
+        "J7": [
+          {
+            "home": "MANCHESTER",
+            "away": "BOCA JRS",
+            "date": "2026-10-03",
+            "time": "15:30",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "DYNAMO",
+            "away": "BOAVISTA",
+            "date": "2026-10-03",
+            "time": "15:30",
+            "field": "",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "TOROS DE CUENDA",
+            "away": "LA ESPERANZA",
+            "date": "2026-10-03",
+            "time": "17:00",
+            "field": "",
+            "home_goals": 0,
+            "home_score": 0,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          }
+        ],
+        "J8": [
+          {
+            "home": "LA ESPERANZA",
+            "away": "MANCHESTER",
+            "date": "2026-10-10",
+            "time": "15:30",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 4,
+            "home_score": 4
+          },
+          {
+            "home": "BOAVISTA",
+            "away": "BOCA JRS",
+            "date": "2026-10-10",
+            "time": "15:30",
+            "field": "Campo 3"
+          },
+          {
+            "home": "TOROS DE CUENDA",
+            "away": "DYNAMO",
+            "date": "2026-10-10",
+            "time": "17:00",
+            "field": "",
+            "away_goals": 7,
+            "away_score": 7
+          }
+        ],
+        "J9": [
+          {
+            "home": "LA ESPERANZA",
+            "away": "BOAVISTA",
+            "date": "2026-10-17",
+            "time": "15:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "MANCHESTER",
+            "away": "TOROS DE CUENDA",
+            "date": "2026-10-17",
+            "time": "15:00",
+            "field": "Campo 2",
+            "away_goals": 2,
+            "away_score": 2
+          },
+          {
+            "home": "BOCA JRS",
+            "away": "DYNAMO",
+            "date": "2026-10-17",
+            "time": "15:30",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          }
+        ],
+        "J10": [
+          {
+            "home": "BOAVISTA",
+            "away": "TOROS DE CUENDA",
+            "date": "2026-10-24",
+            "time": "15:00",
+            "field": "Campo 2",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "DYNAMO",
+            "away": "MANCHESTER",
+            "date": "2026-10-24",
+            "time": "15:00",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA ESPERANZA",
+            "away": "BOCA JRS",
+            "date": "2026-10-24",
+            "time": "15:30",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          }
+        ],
+        "J11": [
+          {
+            "home": "MANCHESTER",
+            "away": "BOAVISTA",
+            "date": "2026-10-31",
+            "time": "15:00",
+            "field": "Campo 2",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "DYNAMO",
+            "away": "LA ESPERANZA",
+            "date": "2026-10-31",
+            "time": "15:00",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "TOROS DE CUENDA",
+            "away": "BOCA JRS",
+            "date": "2026-10-31",
+            "time": "15:30",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          }
+        ],
+        "J12": [
+          {
+            "home": "BOAVISTA",
+            "away": "DYNAMO",
+            "date": "2026-11-07",
+            "time": "15:00",
+            "field": "Campo 3",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA ESPERANZA",
+            "away": "TOROS DE CUENDA",
+            "date": "2026-11-07",
+            "time": "15:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "BOCA JRS",
+            "away": "MANCHESTER",
+            "date": "2026-11-07",
+            "time": "15:30",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          }
+        ],
+        "J13": [
+          {
+            "home": "MANCHESTER",
+            "away": "LA ESPERANZA",
+            "date": "2026-11-14",
+            "time": "15:00",
+            "field": "Campo 1 (Empastado)",
+            "away_goals": 3,
+            "away_score": 3
+          },
+          {
+            "home": "DYNAMO",
+            "away": "TOROS DE CUENDA",
+            "date": "2026-11-14",
+            "time": "15:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "BOCA JRS",
+            "away": "BOAVISTA",
+            "date": "2026-11-14",
+            "time": "15:30",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          }
+        ],
+        "J14": [
+          {
+            "home": "DYNAMO",
+            "away": "BOCA JRS",
+            "date": "2026-11-21",
+            "time": "14:30",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "BOAVISTA",
+            "away": "LA ESPERANZA",
+            "date": "2026-11-21",
+            "time": "14:30",
+            "field": "Campo 1 (Empastado)",
+            "away_goals": 4,
+            "away_score": 4
+          },
+          {
+            "home": "TOROS DE CUENDA",
+            "away": "MANCHESTER",
+            "date": "2026-11-21",
+            "time": "14:30",
+            "field": "Campo 2",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          }
+        ],
+        "J15": [
+          {
+            "home": "TOROS DE CUENDA",
+            "away": "BOAVISTA",
+            "date": "2026-12-05",
+            "time": "14:30",
+            "field": "Campo 2"
+          },
+          {
+            "home": "MANCHESTER",
+            "away": "DYNAMO",
+            "date": "2026-12-05",
+            "time": "14:30",
+            "field": "Campo 1 (Empastado)"
+          },
+          {
+            "home": "BOCA JRS",
+            "away": "LA ESPERANZA",
+            "date": "2026-12-05",
+            "time": "15:30",
+            "field": "Campo 1 (Empastado)"
+          }
+        ]
+      },
+      "standings": [
+        {
+          "pos": 1,
+          "team": "LA ESPERANZA",
+          "jj": 14,
+          "g": 12,
+          "e": 0,
+          "p": 2,
+          "gf": 26,
+          "gc": 7,
+          "dg": 19,
+          "pts": 36
+        },
+        {
+          "pos": 2,
+          "team": "DYNAMO",
+          "jj": 14,
+          "g": 7,
+          "e": 3,
+          "p": 4,
+          "gf": 24,
+          "gc": 13,
+          "dg": 11,
+          "pts": 24
+        },
+        {
+          "pos": 3,
+          "team": "MANCHESTER",
+          "jj": 14,
+          "g": 6,
+          "e": 5,
+          "p": 3,
+          "gf": 24,
+          "gc": 18,
+          "dg": 6,
+          "pts": 23
+        },
+        {
+          "pos": 4,
+          "team": "TOROS DE CUENDA",
+          "jj": 14,
+          "g": 5,
+          "e": 4,
+          "p": 5,
+          "gf": 14,
+          "gc": 23,
+          "dg": -9,
+          "pts": 19
+        },
+        {
+          "pos": 5,
+          "team": "BOAVISTA",
+          "jj": 14,
+          "g": 5,
+          "e": 2,
+          "p": 7,
+          "gf": 13,
+          "gc": 26,
+          "dg": -13,
+          "pts": 14
+        },
+        {
+          "pos": 6,
+          "team": "BOCA JRS",
+          "jj": 14,
+          "g": 0,
+          "e": 0,
+          "p": 14,
+          "gf": 0,
+          "gc": 14,
+          "dg": -14,
+          "pts": -42
+        }
+      ],
+      "updated_at_utc": "2026-10-08T00:23:45Z",
+      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
+      "public_sync_fields": {
+        "standings": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=1&temporada=2",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=2",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        }
+      },
+      "previous_rounds_20261214": {
         "J1": [
           {
             "home": "La Esperanza",
@@ -944,98 +1990,11 @@
           }
         ]
       },
-      "standings": [
-        {
-          "pos": 1,
-          "team": "LA ESPERANZA",
-          "jj": 14,
-          "g": 12,
-          "e": 0,
-          "p": 2,
-          "gf": 26,
-          "gc": 7,
-          "dg": 19,
-          "pts": 36
-        },
-        {
-          "pos": 2,
-          "team": "DYNAMO",
-          "jj": 14,
-          "g": 7,
-          "e": 3,
-          "p": 4,
-          "gf": 24,
-          "gc": 13,
-          "dg": 11,
-          "pts": 24
-        },
-        {
-          "pos": 3,
-          "team": "MANCHESTER",
-          "jj": 14,
-          "g": 6,
-          "e": 5,
-          "p": 3,
-          "gf": 24,
-          "gc": 18,
-          "dg": 6,
-          "pts": 23
-        },
-        {
-          "pos": 4,
-          "team": "TOROS DE CUENDA",
-          "jj": 14,
-          "g": 5,
-          "e": 4,
-          "p": 5,
-          "gf": 14,
-          "gc": 23,
-          "dg": -9,
-          "pts": 19
-        },
-        {
-          "pos": 5,
-          "team": "BOAVISTA",
-          "jj": 14,
-          "g": 5,
-          "e": 2,
-          "p": 7,
-          "gf": 13,
-          "gc": 26,
-          "dg": -13,
-          "pts": 14
-        },
-        {
-          "pos": 6,
-          "team": "BOCA JRS",
-          "jj": 14,
-          "g": 0,
-          "e": 0,
-          "p": 14,
-          "gf": 0,
-          "gc": 14,
-          "dg": -14,
-          "pts": -42
-        }
-      ],
-      "updated_at_utc": "2026-10-08T00:23:45Z",
-      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
-      "public_sync_fields": {
-        "standings": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=1&temporada=2",
-          "note": "Tabla completa leída directamente de AdminFut por GitHub Actions 49247286282, sin recalcular puntos."
-        },
-        "fixtures": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=2",
-          "note": "45 filas oficiales; resultados completos previos y decisiones protegidos. Guiones permanecen sin convertir."
-        }
-      }
+      "knockout": {}
     },
     "Primera Fuerza": {
       "scope": "Categoría abierta por nivel",
-      "current_phase": "Final · resultado por confirmar",
+      "current_phase": "Final · LINCES campeón",
       "teams": [
         "San José FC",
         "Juventus",
@@ -1050,6 +2009,837 @@
         "Galácticos"
       ],
       "rounds": {
+        "J1": [
+          {
+            "home": "LOBOS CDG",
+            "away": "JUVENTUS",
+            "date": "2026-07-26",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 11,
+            "away_score": 11,
+            "status": "FINAL"
+          },
+          {
+            "home": "FRANCO FC",
+            "away": "HERMANOS",
+            "date": "2026-07-26",
+            "time": "08:00",
+            "field": "",
+            "away_goals": 2,
+            "away_score": 2
+          },
+          {
+            "home": "NAPOLI",
+            "away": "HERRERAS FC",
+            "date": "2026-07-26",
+            "time": "10:00",
+            "field": "Campo 2",
+            "home_goals": 3,
+            "home_score": 3
+          },
+          {
+            "home": "GALACTICOS",
+            "away": "SAN JOSE FC",
+            "date": "2026-07-26",
+            "time": "10:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "LINCES",
+            "away": "ABEJAS",
+            "date": "2026-07-26",
+            "time": "12:00",
+            "field": "Fraccionamiento",
+            "home_goals": 6,
+            "home_score": 6,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          }
+        ],
+        "J2": [
+          {
+            "home": "LOBOS CDG",
+            "away": "SAN JOSE FC",
+            "date": "2026-08-09",
+            "time": "08:00",
+            "field": "Cerrito de Gasca",
+            "away_goals": 4,
+            "away_score": 4
+          },
+          {
+            "home": "JUVENTUS",
+            "away": "NAPOLI",
+            "date": "2026-08-09",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "ABEJAS",
+            "away": "GALACTICOS",
+            "date": "2026-08-09",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "HERRERAS FC",
+            "away": "TERRICOLAS",
+            "date": "2026-08-09",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "FRANCO FC",
+            "away": "LINCES",
+            "date": "2026-08-09",
+            "time": "12:00",
+            "field": "",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          }
+        ],
+        "J3": [
+          {
+            "home": "TERRICOLAS",
+            "away": "JUVENTUS",
+            "date": "2026-08-30",
+            "time": "08:00",
+            "field": "Campo 2",
+            "away_goals": 4,
+            "away_score": 4
+          },
+          {
+            "home": "HERMANOS",
+            "away": "HERRERAS FC",
+            "date": "2026-08-30",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "NAPOLI",
+            "away": "SAN JOSE FC",
+            "date": "2026-08-30",
+            "time": "10:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "LOBOS CDG",
+            "away": "GALACTICOS",
+            "date": "2026-08-30",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "ABEJAS",
+            "away": "FRANCO FC",
+            "date": "2026-08-30",
+            "time": "12:00",
+            "field": "Pozos",
+            "away_goals": 1,
+            "away_score": 1
+          }
+        ],
+        "J4": [
+          {
+            "home": "ABEJAS",
+            "away": "LOBOS CDG",
+            "date": "2026-09-06",
+            "time": "08:00",
+            "field": "Pozos",
+            "home_goals": 2,
+            "home_score": 2
+          },
+          {
+            "home": "JUVENTUS",
+            "away": "HERMANOS",
+            "date": "2026-09-06",
+            "time": "08:00",
+            "field": "Romerillo",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JOSE FC",
+            "away": "TERRICOLAS",
+            "date": "2026-09-06",
+            "time": "10:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "GALACTICOS",
+            "away": "NAPOLI",
+            "date": "2026-09-06",
+            "time": "10:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "HERRERAS FC",
+            "away": "LINCES",
+            "date": "2026-09-06",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "J5": [
+          {
+            "home": "FRANCO FC",
+            "away": "HERRERAS FC",
+            "date": "2026-09-20",
+            "time": "08:00",
+            "field": "Romerillo",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 0,
+            "away_score": 0,
+            "status": "FINAL"
+          },
+          {
+            "home": "LINCES",
+            "away": "JUVENTUS",
+            "date": "2026-09-20",
+            "time": "08:00",
+            "field": "Campo 3",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "TERRICOLAS",
+            "away": "GALACTICOS",
+            "date": "2026-09-20",
+            "time": "08:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 0,
+            "away_score": 0,
+            "status": "FINAL"
+          },
+          {
+            "home": "HERMANOS",
+            "away": "SAN JOSE FC",
+            "date": "2026-09-20",
+            "time": "10:00",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "LOBOS CDG",
+            "away": "NAPOLI",
+            "date": "2026-09-20",
+            "time": "12:00",
+            "field": "Cerrito de Gasca",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "J6": [
+          {
+            "home": "HERMANOS",
+            "away": "GALACTICOS",
+            "date": "2026-09-27",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 0,
+            "away_score": 0,
+            "status": "FINAL"
+          },
+          {
+            "home": "NAPOLI",
+            "away": "ABEJAS",
+            "date": "2026-09-27",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "FRANCO FC",
+            "away": "JUVENTUS",
+            "date": "2026-09-27",
+            "time": "08:00",
+            "field": "Romerillo",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "TERRICOLAS",
+            "away": "LOBOS CDG",
+            "date": "2026-09-27",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 0,
+            "away_score": 0,
+            "status": "FINAL"
+          },
+          {
+            "home": "LINCES",
+            "away": "SAN JOSE FC",
+            "date": "2026-09-27",
+            "time": "12:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          }
+        ],
+        "J7": [
+          {
+            "home": "TERRICOLAS",
+            "away": "NAPOLI",
+            "date": "2026-10-18",
+            "time": "08:00",
+            "field": "Campo 3"
+          },
+          {
+            "home": "GALACTICOS",
+            "away": "LINCES",
+            "date": "2026-10-18",
+            "time": "09:00",
+            "field": "Pozos"
+          },
+          {
+            "home": "ABEJAS",
+            "away": "HERRERAS FC",
+            "date": "2026-10-18",
+            "time": "10:00",
+            "field": "Pozos",
+            "away_goals": 4,
+            "away_score": 4
+          },
+          {
+            "home": "HERMANOS",
+            "away": "LOBOS CDG",
+            "date": "2026-10-18",
+            "time": "10:00",
+            "field": "Campo 3",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JOSE FC",
+            "away": "FRANCO FC",
+            "date": "2026-10-18",
+            "time": "12:00",
+            "field": "San Jose  de la Montaña"
+          }
+        ],
+        "J8": [
+          {
+            "home": "GALACTICOS",
+            "away": "FRANCO FC",
+            "date": "2026-10-25",
+            "time": "08:00",
+            "field": "Pozos",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "LOBOS CDG",
+            "away": "LINCES",
+            "date": "2026-10-25",
+            "time": "08:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "JUVENTUS",
+            "away": "HERRERAS FC",
+            "date": "2026-10-25",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "TERRICOLAS",
+            "away": "ABEJAS",
+            "date": "2026-10-25",
+            "time": "10:00",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "HERMANOS",
+            "away": "NAPOLI",
+            "date": "2026-10-25",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2
+          }
+        ],
+        "J9": [
+          {
+            "home": "LOBOS CDG",
+            "away": "FRANCO FC",
+            "date": "2026-11-01",
+            "time": "07:00",
+            "field": "Cerrito de Gasca",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "ABEJAS",
+            "away": "JUVENTUS",
+            "date": "2026-11-01",
+            "time": "08:00",
+            "field": "Campo 3",
+            "away_goals": 3,
+            "away_score": 3
+          },
+          {
+            "home": "NAPOLI",
+            "away": "LINCES",
+            "date": "2026-11-01",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          },
+          {
+            "home": "HERMANOS",
+            "away": "TERRICOLAS",
+            "date": "2026-11-01",
+            "time": "10:00",
+            "field": "Campo 4",
+            "home_goals": 6,
+            "home_score": 6,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JOSE FC",
+            "away": "HERRERAS FC",
+            "date": "2026-11-01",
+            "time": "12:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          }
+        ],
+        "J10": [
+          {
+            "home": "FRANCO FC",
+            "away": "NAPOLI",
+            "date": "2026-11-08",
+            "time": "08:00",
+            "field": "Romerillo",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "GALACTICOS",
+            "away": "HERRERAS FC",
+            "date": "2026-11-08",
+            "time": "08:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "HERMANOS",
+            "away": "ABEJAS",
+            "date": "2026-11-08",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "LINCES",
+            "away": "TERRICOLAS",
+            "date": "2026-11-08",
+            "time": "10:00",
+            "field": "Campo 3",
+            "home_goals": 8,
+            "home_score": 8,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JOSE FC",
+            "away": "JUVENTUS",
+            "date": "2026-11-08",
+            "time": "12:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          }
+        ],
+        "J11": [
+          {
+            "home": "FRANCO FC",
+            "away": "TERRICOLAS",
+            "date": "2026-11-15",
+            "time": "08:00",
+            "field": "Romerillo",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "HERMANOS",
+            "away": "LINCES",
+            "date": "2026-11-15",
+            "time": "08:00",
+            "field": "",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "GALACTICOS",
+            "away": "JUVENTUS",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "LOBOS CDG",
+            "away": "HERRERAS FC",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "ABEJAS",
+            "away": "SAN JOSE FC",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          }
+        ]
+      },
+      "standings": [
+        {
+          "pos": 1,
+          "team": "LINCES",
+          "jj": 10,
+          "g": 8,
+          "e": 0,
+          "p": 2,
+          "gf": 33,
+          "gc": 15,
+          "dg": 18,
+          "pts": 24
+        },
+        {
+          "pos": 2,
+          "team": "HERMANOS",
+          "jj": 10,
+          "g": 7,
+          "e": 2,
+          "p": 1,
+          "gf": 27,
+          "gc": 14,
+          "dg": 13,
+          "pts": 23
+        },
+        {
+          "pos": 3,
+          "team": "SAN JOSE FC",
+          "jj": 10,
+          "g": 7,
+          "e": 1,
+          "p": 2,
+          "gf": 23,
+          "gc": 8,
+          "dg": 15,
+          "pts": 19
+        },
+        {
+          "pos": 4,
+          "team": "FRANCO FC",
+          "jj": 10,
+          "g": 6,
+          "e": 1,
+          "p": 3,
+          "gf": 11,
+          "gc": 11,
+          "dg": 0,
+          "pts": 19
+        },
+        {
+          "pos": 5,
+          "team": "HERRERAS FC",
+          "jj": 10,
+          "g": 5,
+          "e": 1,
+          "p": 4,
+          "gf": 19,
+          "gc": 20,
+          "dg": -1,
+          "pts": 16
+        },
+        {
+          "pos": 6,
+          "team": "JUVENTUS",
+          "jj": 10,
+          "g": 6,
+          "e": 0,
+          "p": 4,
+          "gf": 30,
+          "gc": 16,
+          "dg": 14,
+          "pts": 15
+        },
+        {
+          "pos": 7,
+          "team": "NAPOLI",
+          "jj": 10,
+          "g": 4,
+          "e": 2,
+          "p": 4,
+          "gf": 19,
+          "gc": 19,
+          "dg": 0,
+          "pts": 14
+        },
+        {
+          "pos": 8,
+          "team": "ABEJAS",
+          "jj": 10,
+          "g": 3,
+          "e": 3,
+          "p": 4,
+          "gf": 13,
+          "gc": 19,
+          "dg": -6,
+          "pts": 9
+        },
+        {
+          "pos": 9,
+          "team": "TERRICOLAS",
+          "jj": 10,
+          "g": 2,
+          "e": 2,
+          "p": 6,
+          "gf": 15,
+          "gc": 32,
+          "dg": -17,
+          "pts": 8
+        },
+        {
+          "pos": 10,
+          "team": "LOBOS CDG",
+          "jj": 10,
+          "g": 1,
+          "e": 0,
+          "p": 9,
+          "gf": 5,
+          "gc": 31,
+          "dg": -26,
+          "pts": -6
+        },
+        {
+          "pos": 11,
+          "team": "GALACTICOS",
+          "jj": 10,
+          "g": 0,
+          "e": 0,
+          "p": 10,
+          "gf": 0,
+          "gc": 10,
+          "dg": -10,
+          "pts": -30
+        }
+      ],
+      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
+      "updated_at_utc": "2026-10-08T00:23:45Z",
+      "knockout": {
+        "Semifinales": [
+          {
+            "home": "LINCES",
+            "away": "FRANCO FC",
+            "date": "2026-11-22",
+            "time": "08:00",
+            "field": "Cuenda",
+            "home_goals": 7,
+            "home_score": 7,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "HERMANOS",
+            "away": "SAN JOSE FC",
+            "date": "2026-11-22",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "Final": [
+          {
+            "home": "SAN JOSE FC",
+            "away": "LINCES",
+            "date": "2026-12-06",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 6,
+            "away_score": 6,
+            "status": "FINAL"
+          }
+        ]
+      },
+      "public_sync_fields": {
+        "standings": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=3&temporada=3",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "counts": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "dashboard": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "scorers": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "knockout_scorers": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "cards": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "knockout_cards": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "suspensions": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/",
+          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+        },
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=3",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        }
+      },
+      "previous_rounds_20261214": {
         "J1": [
           {
             "home": "Lobos CDG",
@@ -1521,225 +3311,15 @@
           }
         ]
       },
-      "standings": [
-        {
-          "pos": 1,
-          "team": "LINCES",
-          "jj": 10,
-          "g": 8,
-          "e": 0,
-          "p": 2,
-          "gf": 33,
-          "gc": 15,
-          "dg": 18,
-          "pts": 24
-        },
-        {
-          "pos": 2,
-          "team": "HERMANOS",
-          "jj": 10,
-          "g": 7,
-          "e": 2,
-          "p": 1,
-          "gf": 27,
-          "gc": 14,
-          "dg": 13,
-          "pts": 23
-        },
-        {
-          "pos": 3,
-          "team": "SAN JOSE FC",
-          "jj": 10,
-          "g": 7,
-          "e": 1,
-          "p": 2,
-          "gf": 23,
-          "gc": 8,
-          "dg": 15,
-          "pts": 19
-        },
-        {
-          "pos": 4,
-          "team": "FRANCO FC",
-          "jj": 10,
-          "g": 6,
-          "e": 1,
-          "p": 3,
-          "gf": 11,
-          "gc": 11,
-          "dg": 0,
-          "pts": 19
-        },
-        {
-          "pos": 5,
-          "team": "HERRERAS FC",
-          "jj": 10,
-          "g": 5,
-          "e": 1,
-          "p": 4,
-          "gf": 19,
-          "gc": 20,
-          "dg": -1,
-          "pts": 16
-        },
-        {
-          "pos": 6,
-          "team": "JUVENTUS",
-          "jj": 10,
-          "g": 6,
-          "e": 0,
-          "p": 4,
-          "gf": 30,
-          "gc": 16,
-          "dg": 14,
-          "pts": 15
-        },
-        {
-          "pos": 7,
-          "team": "NAPOLI",
-          "jj": 10,
-          "g": 4,
-          "e": 2,
-          "p": 4,
-          "gf": 19,
-          "gc": 19,
-          "dg": 0,
-          "pts": 14
-        },
-        {
-          "pos": 8,
-          "team": "ABEJAS",
-          "jj": 10,
-          "g": 3,
-          "e": 3,
-          "p": 4,
-          "gf": 13,
-          "gc": 19,
-          "dg": -6,
-          "pts": 9
-        },
-        {
-          "pos": 9,
-          "team": "TERRICOLAS",
-          "jj": 10,
-          "g": 2,
-          "e": 2,
-          "p": 6,
-          "gf": 15,
-          "gc": 32,
-          "dg": -17,
-          "pts": 8
-        },
-        {
-          "pos": 10,
-          "team": "LOBOS CDG",
-          "jj": 10,
-          "g": 1,
-          "e": 0,
-          "p": 9,
-          "gf": 5,
-          "gc": 31,
-          "dg": -26,
-          "pts": -6
-        },
-        {
-          "pos": 11,
-          "team": "GALACTICOS",
-          "jj": 10,
-          "g": 0,
-          "e": 0,
-          "p": 10,
-          "gf": 0,
-          "gc": 10,
-          "dg": -10,
-          "pts": -30
-        }
-      ],
-      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
-      "updated_at_utc": "2026-10-08T00:23:45Z",
-      "knockout": {
-        "Semifinales": [
-          {
-            "home": "LINCES",
-            "away": "FRANCO FC",
-            "date": "2026-11-22",
-            "time": "08:00",
-            "field": "Cuenda",
-            "home_goals": 7,
-            "away_goals": 3,
-            "home_score": 7,
-            "away_score": 3,
-            "status": "FINAL"
-          },
-          {
-            "home": "HERMANOS",
-            "away": "SAN JOSE FC",
-            "date": "2026-11-22",
-            "time": "08:00",
-            "field": "Campo 1 (Empastado)",
-            "home_goals": 2,
-            "away_goals": 3,
-            "home_score": 2,
-            "away_score": 3,
-            "status": "FINAL"
-          }
+      "champion": {
+        "team": "LINCES",
+        "runner_up": "SAN JOSE FC",
+        "fixture_id": "copa-2026-primera-final",
+        "score": [
+          3,
+          6
         ],
-        "Final": [
-          {
-            "home": "SAN JOSE FC",
-            "away": "LINCES",
-            "date": "2026-12-06",
-            "time": "10:00",
-            "field": "Campo 1 (Empastado)"
-          }
-        ]
-      },
-      "public_sync_fields": {
-        "standings": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=3&temporada=3",
-          "note": "Tabla completa leída directamente de AdminFut por GitHub Actions 49247286282, sin recalcular puntos."
-        },
-        "counts": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
-        },
-        "dashboard": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
-        },
-        "scorers": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
-        },
-        "knockout_scorers": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
-        },
-        "cards": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
-        },
-        "knockout_cards": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
-        },
-        "suspensions": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
-        },
-        "fixtures": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
-        }
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=3"
       }
     },
     "Intermedia": {
@@ -1761,6 +3341,1079 @@
         "La Huerta"
       ],
       "rounds": {
+        "J1": [
+          {
+            "home": "POPULARES",
+            "away": "MALVINAS",
+            "date": "2026-07-26",
+            "time": "08:00",
+            "field": "Campo 2",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "PROMESAS FC",
+            "away": "LA CUADRILLA",
+            "date": "2026-07-26",
+            "time": "10:00",
+            "field": "Rincón de Centeno",
+            "away_goals": 7,
+            "away_score": 7
+          },
+          {
+            "home": "CAPIBARAS",
+            "away": "MAZACOTES FC",
+            "date": "2026-07-26",
+            "time": "10:00",
+            "field": "Tavera",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA HUERTA",
+            "away": "LA CANCHITA DEPORTES",
+            "date": "2026-07-26",
+            "time": "12:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "ALDAMA FC",
+            "away": "ATL. GALEANA",
+            "date": "2026-10-10",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 5,
+            "home_score": 5
+          },
+          {
+            "home": "OSASUNA",
+            "away": "DEP. MARAVILLAS",
+            "date": "2026-10-10",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "away_goals": 2,
+            "away_score": 2
+          }
+        ],
+        "J2": [
+          {
+            "home": "ATL. GALEANA",
+            "away": "SAN ANTONIO JRS",
+            "date": "2026-08-09",
+            "time": "08:00",
+            "field": "Campo 3",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA CUADRILLA",
+            "away": "POPULARES",
+            "date": "2026-08-09",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. MARAVILLAS",
+            "away": "LA HUERTA",
+            "date": "2026-08-09",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "MALVINAS",
+            "away": "OSASUNA",
+            "date": "2026-08-09",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "MAZACOTES FC",
+            "away": "ALDAMA FC",
+            "date": "2026-08-09",
+            "time": "12:00",
+            "field": "Campo 2",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "LA CANCHITA DEPORTES",
+            "away": "CAPIBARAS",
+            "date": "2026-08-09",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 5,
+            "home_score": 5
+          }
+        ],
+        "J3": [
+          {
+            "home": "MAZACOTES FC",
+            "away": "ATL. GALEANA",
+            "date": "2026-08-30",
+            "time": "08:00",
+            "field": "Campo 2",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "ALDAMA FC",
+            "away": "LA CANCHITA DEPORTES",
+            "date": "2026-08-30",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 6,
+            "away_score": 6,
+            "status": "FINAL"
+          },
+          {
+            "home": "CAPIBARAS",
+            "away": "DEP. MARAVILLAS",
+            "date": "2026-08-30",
+            "time": "10:00",
+            "field": "Tavera",
+            "home_goals": 3,
+            "home_score": 3
+          },
+          {
+            "home": "OSASUNA",
+            "away": "LA CUADRILLA",
+            "date": "2026-08-30",
+            "time": "10:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "PROMESAS FC",
+            "away": "SAN ANTONIO JRS",
+            "date": "2026-08-30",
+            "time": "12:00",
+            "field": "Romerillo",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA HUERTA",
+            "away": "MALVINAS",
+            "date": "2026-08-30",
+            "time": "12:00",
+            "field": "Campo 3",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          }
+        ],
+        "J4": [
+          {
+            "home": "LA CANCHITA DEPORTES",
+            "away": "MAZACOTES FC",
+            "date": "2026-09-06",
+            "time": "08:00",
+            "field": "Campo 2",
+            "home_goals": 7,
+            "home_score": 7,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA CUADRILLA",
+            "away": "LA HUERTA",
+            "date": "2026-09-06",
+            "time": "08:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "ATL. GALEANA",
+            "away": "PROMESAS FC",
+            "date": "2026-09-06",
+            "time": "10:00",
+            "field": "Campo 4",
+            "home_goals": 7,
+            "home_score": 7,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. MARAVILLAS",
+            "away": "ALDAMA FC",
+            "date": "2026-09-06",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "away_goals": 2,
+            "away_score": 2
+          },
+          {
+            "home": "MALVINAS",
+            "away": "CAPIBARAS",
+            "date": "2026-09-06",
+            "time": "12:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 7,
+            "away_score": 7,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN ANTONIO JRS",
+            "away": "POPULARES",
+            "date": "2026-09-06",
+            "time": "12:00",
+            "field": "Romerillo",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          }
+        ],
+        "J5": [
+          {
+            "home": "MAZACOTES FC",
+            "away": "DEP. MARAVILLAS",
+            "date": "2026-09-20",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 4,
+            "home_score": 4
+          },
+          {
+            "home": "POPULARES",
+            "away": "PROMESAS FC",
+            "date": "2026-09-20",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA CANCHITA DEPORTES",
+            "away": "ATL. GALEANA",
+            "date": "2026-09-20",
+            "time": "10:00",
+            "field": "Cuenda",
+            "home_goals": 3,
+            "home_score": 3
+          },
+          {
+            "home": "ALDAMA FC",
+            "away": "MALVINAS",
+            "date": "2026-09-20",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 6,
+            "home_score": 6,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "CAPIBARAS",
+            "away": "LA CUADRILLA",
+            "date": "2026-09-20",
+            "time": "10:00",
+            "field": "Tavera",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "OSASUNA",
+            "away": "SAN ANTONIO JRS",
+            "date": "2026-09-20",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          }
+        ],
+        "J6": [
+          {
+            "home": "POPULARES",
+            "away": "ATL. GALEANA",
+            "date": "2026-09-27",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "ALDAMA FC",
+            "away": "LA CUADRILLA",
+            "date": "2026-09-27",
+            "time": "08:00",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "MAZACOTES FC",
+            "away": "MALVINAS",
+            "date": "2026-09-27",
+            "time": "10:00",
+            "field": "Campo 2",
+            "home_goals": 6,
+            "home_score": 6,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. MARAVILLAS",
+            "away": "LA CANCHITA DEPORTES",
+            "date": "2026-09-27",
+            "time": "10:00",
+            "field": "Campo 3",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "OSASUNA",
+            "away": "PROMESAS FC",
+            "date": "2026-09-27",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN ANTONIO JRS",
+            "away": "LA HUERTA",
+            "date": "2026-09-27",
+            "time": "12:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "J7": [
+          {
+            "home": "OSASUNA",
+            "away": "POPULARES",
+            "date": "2026-10-18",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA CUADRILLA",
+            "away": "MAZACOTES FC",
+            "date": "2026-10-18",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN ANTONIO JRS",
+            "away": "CAPIBARAS",
+            "date": "2026-10-18",
+            "time": "10:00",
+            "field": "Romerillo",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          },
+          {
+            "home": "MALVINAS",
+            "away": "LA CANCHITA DEPORTES",
+            "date": "2026-10-18",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 8,
+            "away_score": 8,
+            "status": "FINAL"
+          },
+          {
+            "home": "PROMESAS FC",
+            "away": "LA HUERTA",
+            "date": "2026-10-18",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "DEP. MARAVILLAS",
+            "away": "ATL. GALEANA",
+            "date": "2026-10-18",
+            "time": "12:00",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          }
+        ],
+        "J8": [
+          {
+            "home": "POPULARES",
+            "away": "LA HUERTA",
+            "date": "2026-10-25",
+            "time": "08:00",
+            "field": "",
+            "home_goals": 6,
+            "home_score": 6,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA CUADRILLA",
+            "away": "LA CANCHITA DEPORTES",
+            "date": "2026-10-25",
+            "time": "09:00",
+            "field": "Rincón de Centeno",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. MARAVILLAS",
+            "away": "MALVINAS",
+            "date": "2026-10-25",
+            "time": "10:00",
+            "field": "Campo 2",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "ALDAMA FC",
+            "away": "SAN ANTONIO JRS",
+            "date": "2026-10-25",
+            "time": "10:00",
+            "field": "Romerillo",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "CAPIBARAS",
+            "away": "PROMESAS FC",
+            "date": "2026-10-25",
+            "time": "10:00",
+            "field": "Tavera",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "OSASUNA",
+            "away": "ATL. GALEANA",
+            "date": "2026-10-25",
+            "time": "12:00",
+            "field": "Campo 3",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          }
+        ],
+        "J9": [
+          {
+            "home": "ALDAMA FC",
+            "away": "PROMESAS FC",
+            "date": "2026-11-01",
+            "time": "08:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "LA CUADRILLA",
+            "away": "DEP. MARAVILLAS",
+            "date": "2026-11-01",
+            "time": "09:00",
+            "field": "Rincón de Centeno",
+            "home_goals": 2,
+            "home_score": 2
+          },
+          {
+            "home": "SAN ANTONIO JRS",
+            "away": "MAZACOTES FC",
+            "date": "2026-11-01",
+            "time": "10:00",
+            "field": "Romerillo",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "CAPIBARAS",
+            "away": "POPULARES",
+            "date": "2026-11-01",
+            "time": "10:00",
+            "field": "Tavera",
+            "home_goals": 4,
+            "home_score": 4
+          },
+          {
+            "home": "MALVINAS",
+            "away": "ATL. GALEANA",
+            "date": "2026-11-01",
+            "time": "10:00",
+            "field": "Campo 2",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA HUERTA",
+            "away": "OSASUNA",
+            "date": "2026-11-01",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 6,
+            "home_score": 6,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "J10": [
+          {
+            "home": "POPULARES",
+            "away": "ALDAMA FC",
+            "date": "2026-11-08",
+            "time": "08:00",
+            "field": "Campo 3",
+            "away_goals": 5,
+            "away_score": 5
+          },
+          {
+            "home": "PROMESAS FC",
+            "away": "MAZACOTES FC",
+            "date": "2026-11-08",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "OSASUNA",
+            "away": "CAPIBARAS",
+            "date": "2026-11-08",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 8,
+            "away_score": 8,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA CANCHITA DEPORTES",
+            "away": "SAN ANTONIO JRS",
+            "date": "2026-11-08",
+            "time": "10:00",
+            "field": "Romerillo",
+            "home_goals": 5,
+            "home_score": 5
+          },
+          {
+            "home": "LA HUERTA",
+            "away": "ATL. GALEANA",
+            "date": "2026-11-08",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "MALVINAS",
+            "away": "LA CUADRILLA",
+            "date": "2026-11-08",
+            "time": "12:00",
+            "field": "Campo 3",
+            "away_goals": 9,
+            "away_score": 9
+          }
+        ],
+        "J11": [
+          {
+            "home": "ALDAMA FC",
+            "away": "OSASUNA",
+            "date": "2026-11-15",
+            "time": "08:00",
+            "field": "",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "MAZACOTES FC",
+            "away": "POPULARES",
+            "date": "2026-11-15",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA CANCHITA DEPORTES",
+            "away": "PROMESAS FC",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "LA CUADRILLA",
+            "away": "ATL. GALEANA",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. MARAVILLAS",
+            "away": "SAN ANTONIO JRS",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "Romerillo",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "LA HUERTA",
+            "away": "CAPIBARAS",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "Tavera",
+            "away_goals": 3,
+            "away_score": 3
+          }
+        ],
+        "J12": [
+          {
+            "home": "LA CANCHITA DEPORTES",
+            "away": "POPULARES",
+            "date": "2026-11-22",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 10,
+            "home_score": 10
+          },
+          {
+            "home": "OSASUNA",
+            "away": "MAZACOTES FC",
+            "date": "2026-11-22",
+            "time": "08:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "ALDAMA FC",
+            "away": "LA HUERTA",
+            "date": "2026-11-22",
+            "time": "08:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "ATL. GALEANA",
+            "away": "CAPIBARAS",
+            "date": "2026-11-22",
+            "time": "10:00",
+            "field": "Tavera",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "PROMESAS FC",
+            "away": "DEP. MARAVILLAS",
+            "date": "2026-11-22",
+            "time": "10:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "MALVINAS",
+            "away": "SAN ANTONIO JRS",
+            "date": "2026-11-22",
+            "time": "12:00",
+            "field": "Campo 2",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          }
+        ],
+        "J13": [
+          {
+            "home": "OSASUNA",
+            "away": "LA CANCHITA DEPORTES",
+            "date": "2026-12-06",
+            "time": "08:00",
+            "field": "Campo 2",
+            "away_goals": 11,
+            "away_score": 11
+          },
+          {
+            "home": "POPULARES",
+            "away": "DEP. MARAVILLAS",
+            "date": "2026-12-06",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "CAPIBARAS",
+            "away": "ALDAMA FC",
+            "date": "2026-12-06",
+            "time": "08:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "LA CUADRILLA",
+            "away": "SAN ANTONIO JRS",
+            "date": "2026-12-06",
+            "time": "10:00",
+            "field": "Romerillo",
+            "home_goals": 2,
+            "home_score": 2
+          },
+          {
+            "home": "PROMESAS FC",
+            "away": "MALVINAS",
+            "date": "2026-12-06",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          },
+          {
+            "home": "MAZACOTES FC",
+            "away": "LA HUERTA",
+            "date": "2026-12-06",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          }
+        ]
+      },
+      "standings": [
+        {
+          "pos": 1,
+          "team": "LA CANCHITA DEPORTES",
+          "jj": 12,
+          "g": 12,
+          "e": 0,
+          "p": 0,
+          "gf": 66,
+          "gc": 9,
+          "dg": 57,
+          "pts": 36
+        },
+        {
+          "pos": 2,
+          "team": "CAPIBARAS",
+          "jj": 12,
+          "g": 11,
+          "e": 0,
+          "p": 1,
+          "gf": 45,
+          "gc": 15,
+          "dg": 30,
+          "pts": 33
+        },
+        {
+          "pos": 3,
+          "team": "ALDAMA FC",
+          "jj": 12,
+          "g": 9,
+          "e": 0,
+          "p": 3,
+          "gf": 29,
+          "gc": 12,
+          "dg": 17,
+          "pts": 24
+        },
+        {
+          "pos": 4,
+          "team": "LA CUADRILLA",
+          "jj": 12,
+          "g": 7,
+          "e": 1,
+          "p": 4,
+          "gf": 35,
+          "gc": 18,
+          "dg": 17,
+          "pts": 22
+        },
+        {
+          "pos": 5,
+          "team": "ATL. GALEANA",
+          "jj": 12,
+          "g": 6,
+          "e": 3,
+          "p": 3,
+          "gf": 30,
+          "gc": 29,
+          "dg": 1,
+          "pts": 21
+        },
+        {
+          "pos": 6,
+          "team": "MAZACOTES FC",
+          "jj": 12,
+          "g": 4,
+          "e": 4,
+          "p": 4,
+          "gf": 31,
+          "gc": 29,
+          "dg": 2,
+          "pts": 16
+        },
+        {
+          "pos": 7,
+          "team": "DEP. MARAVILLAS",
+          "jj": 12,
+          "g": 5,
+          "e": 1,
+          "p": 6,
+          "gf": 19,
+          "gc": 24,
+          "dg": -5,
+          "pts": 16
+        },
+        {
+          "pos": 8,
+          "team": "POPULARES",
+          "jj": 12,
+          "g": 3,
+          "e": 3,
+          "p": 6,
+          "gf": 21,
+          "gc": 41,
+          "dg": -20,
+          "pts": 12
+        },
+        {
+          "pos": 9,
+          "team": "LA HUERTA",
+          "jj": 12,
+          "g": 4,
+          "e": 4,
+          "p": 4,
+          "gf": 23,
+          "gc": 24,
+          "dg": -1,
+          "pts": 10
+        },
+        {
+          "pos": 10,
+          "team": "MALVINAS",
+          "jj": 12,
+          "g": 2,
+          "e": 3,
+          "p": 7,
+          "gf": 24,
+          "gc": 54,
+          "dg": -30,
+          "pts": 9
+        },
+        {
+          "pos": 11,
+          "team": "SAN ANTONIO JRS",
+          "jj": 12,
+          "g": 2,
+          "e": 1,
+          "p": 9,
+          "gf": 19,
+          "gc": 35,
+          "dg": -16,
+          "pts": 7
+        },
+        {
+          "pos": 12,
+          "team": "OSASUNA",
+          "jj": 12,
+          "g": 0,
+          "e": 2,
+          "p": 10,
+          "gf": 19,
+          "gc": 55,
+          "dg": -36,
+          "pts": -1
+        },
+        {
+          "pos": 13,
+          "team": "PROMESAS FC",
+          "jj": 12,
+          "g": 1,
+          "e": 2,
+          "p": 9,
+          "gf": 23,
+          "gc": 39,
+          "dg": -16,
+          "pts": -7
+        }
+      ],
+      "updated_at_utc": "2026-10-08T00:23:45Z",
+      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
+      "knockout": {
+        "Semifinales": [
+          {
+            "home": "CAPIBARAS",
+            "away": "ALDAMA FC",
+            "date": "2026-12-13",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)"
+          },
+          {
+            "home": "LA CANCHITA DEPORTES",
+            "away": "LA CUADRILLA",
+            "date": "2026-12-13",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)"
+          }
+        ]
+      },
+      "public_sync_fields": {
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=4",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "standings": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=5&temporada=4",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        }
+      },
+      "previous_rounds_20261214": {
         "J1": [
           {
             "home": "ALDAMA FC",
@@ -2325,201 +4978,11 @@
             "rest": "Aldama FC"
           }
         ]
-      },
-      "standings": [
-        {
-          "pos": 1,
-          "team": "LA CANCHITA DEPORTES",
-          "jj": 12,
-          "g": 12,
-          "e": 0,
-          "p": 0,
-          "gf": 66,
-          "gc": 9,
-          "dg": 57,
-          "pts": 36
-        },
-        {
-          "pos": 2,
-          "team": "CAPIBARAS",
-          "jj": 12,
-          "g": 11,
-          "e": 0,
-          "p": 1,
-          "gf": 45,
-          "gc": 15,
-          "dg": 30,
-          "pts": 33
-        },
-        {
-          "pos": 3,
-          "team": "ALDAMA FC",
-          "jj": 12,
-          "g": 9,
-          "e": 0,
-          "p": 3,
-          "gf": 29,
-          "gc": 12,
-          "dg": 17,
-          "pts": 24
-        },
-        {
-          "pos": 4,
-          "team": "LA CUADRILLA",
-          "jj": 12,
-          "g": 7,
-          "e": 1,
-          "p": 4,
-          "gf": 35,
-          "gc": 18,
-          "dg": 17,
-          "pts": 22
-        },
-        {
-          "pos": 5,
-          "team": "ATL. GALEANA",
-          "jj": 12,
-          "g": 6,
-          "e": 3,
-          "p": 3,
-          "gf": 30,
-          "gc": 29,
-          "dg": 1,
-          "pts": 21
-        },
-        {
-          "pos": 6,
-          "team": "MAZACOTES FC",
-          "jj": 12,
-          "g": 4,
-          "e": 4,
-          "p": 4,
-          "gf": 31,
-          "gc": 29,
-          "dg": 2,
-          "pts": 16
-        },
-        {
-          "pos": 7,
-          "team": "DEP. MARAVILLAS",
-          "jj": 12,
-          "g": 5,
-          "e": 1,
-          "p": 6,
-          "gf": 19,
-          "gc": 24,
-          "dg": -5,
-          "pts": 16
-        },
-        {
-          "pos": 8,
-          "team": "POPULARES",
-          "jj": 12,
-          "g": 3,
-          "e": 3,
-          "p": 6,
-          "gf": 21,
-          "gc": 41,
-          "dg": -20,
-          "pts": 12
-        },
-        {
-          "pos": 9,
-          "team": "LA HUERTA",
-          "jj": 12,
-          "g": 4,
-          "e": 4,
-          "p": 4,
-          "gf": 23,
-          "gc": 24,
-          "dg": -1,
-          "pts": 10
-        },
-        {
-          "pos": 10,
-          "team": "MALVINAS",
-          "jj": 12,
-          "g": 2,
-          "e": 3,
-          "p": 7,
-          "gf": 24,
-          "gc": 54,
-          "dg": -30,
-          "pts": 9
-        },
-        {
-          "pos": 11,
-          "team": "SAN ANTONIO JRS",
-          "jj": 12,
-          "g": 2,
-          "e": 1,
-          "p": 9,
-          "gf": 19,
-          "gc": 35,
-          "dg": -16,
-          "pts": 7
-        },
-        {
-          "pos": 12,
-          "team": "OSASUNA",
-          "jj": 12,
-          "g": 0,
-          "e": 2,
-          "p": 10,
-          "gf": 19,
-          "gc": 55,
-          "dg": -36,
-          "pts": -1
-        },
-        {
-          "pos": 13,
-          "team": "PROMESAS FC",
-          "jj": 12,
-          "g": 1,
-          "e": 2,
-          "p": 9,
-          "gf": 23,
-          "gc": 39,
-          "dg": -16,
-          "pts": -7
-        }
-      ],
-      "updated_at_utc": "2026-10-08T00:23:45Z",
-      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
-      "knockout": {
-        "Semifinales": [
-          {
-            "home": "CAPIBARAS",
-            "away": "ALDAMA FC",
-            "date": "2026-12-13",
-            "time": "08:00",
-            "field": "Campo 1 (Empastado)"
-          },
-          {
-            "home": "LA CANCHITA DEPORTES",
-            "away": "LA CUADRILLA",
-            "date": "2026-12-13",
-            "time": "10:00",
-            "field": "Campo 1 (Empastado)"
-          }
-        ]
-      },
-      "public_sync_fields": {
-        "fixtures": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/reporte-semanal/",
-          "note": "Reporte semanal del 7 al 13 de diciembre; únicamente programación confirmada, sin marcadores."
-        },
-        "standings": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=5&temporada=4",
-          "note": "Tabla completa leída directamente de AdminFut por GitHub Actions 49247286282, sin recalcular puntos."
-        }
       }
     },
     "Segunda Fuerza": {
       "scope": "Categoría abierta por nivel",
-      "current_phase": "Torneo de Copa · J7 · 11/10/2026",
+      "current_phase": "Final · TAVERA FC campeón",
       "teams": [
         "Tavera FC",
         "Pachangas FC",
@@ -2535,6 +4998,907 @@
         "Dep. Zapata"
       ],
       "rounds": {
+        "J1": [
+          {
+            "home": "DEP. NOPALERO",
+            "away": "TAPATIO",
+            "date": "2026-07-26",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. ZAPATA",
+            "away": "SAN JULIAN",
+            "date": "2026-07-26",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "BARZA",
+            "away": "SAN JUAN FC",
+            "date": "2026-07-26",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "away_goals": 2,
+            "away_score": 2
+          },
+          {
+            "home": "DEP. LA LUZ",
+            "away": "PACHANGAS FC",
+            "date": "2026-07-26",
+            "time": "12:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "CELTICOS",
+            "away": "SAN JOSE JRS",
+            "date": "2026-07-26",
+            "time": "12:00",
+            "field": "Campo 2",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN ANTONIO FC",
+            "away": "TAVERA FC",
+            "date": "2026-10-10",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 12,
+            "away_score": 12,
+            "status": "FINAL"
+          }
+        ],
+        "J2": [
+          {
+            "home": "PACHANGAS FC",
+            "away": "CELTICOS",
+            "date": "2026-08-09",
+            "time": "08:00",
+            "field": "Campo 2",
+            "away_goals": 5,
+            "away_score": 5
+          },
+          {
+            "home": "TAPATIO",
+            "away": "SAN ANTONIO FC",
+            "date": "2026-08-09",
+            "time": "08:00",
+            "field": "Campo 3",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 10,
+            "away_score": 10,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JOSE JRS",
+            "away": "DEP. ZAPATA",
+            "date": "2026-08-09",
+            "time": "10:00",
+            "field": "Campo 2",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "TAVERA FC",
+            "away": "BARZA",
+            "date": "2026-08-09",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JULIAN",
+            "away": "DEP. NOPALERO",
+            "date": "2026-08-09",
+            "time": "12:00",
+            "field": "San Julian",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. LA LUZ",
+            "away": "SAN JUAN FC",
+            "date": "2026-08-09",
+            "time": "12:00",
+            "field": "San Juan de la Cruz",
+            "away_goals": 10,
+            "away_score": 10
+          }
+        ],
+        "J3": [
+          {
+            "home": "SAN JUAN FC",
+            "away": "PACHANGAS FC",
+            "date": "2026-08-30",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN ANTONIO FC",
+            "away": "SAN JULIAN",
+            "date": "2026-08-30",
+            "time": "08:00",
+            "field": "San Julian",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. LA LUZ",
+            "away": "TAVERA FC",
+            "date": "2026-08-30",
+            "time": "10:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "DEP. NOPALERO",
+            "away": "SAN JOSE JRS",
+            "date": "2026-08-30",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "away_goals": 2,
+            "away_score": 2
+          },
+          {
+            "home": "BARZA",
+            "away": "TAPATIO",
+            "date": "2026-08-30",
+            "time": "12:00",
+            "field": "Campo 3",
+            "home_goals": 9,
+            "home_score": 9,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. ZAPATA",
+            "away": "CELTICOS",
+            "date": "2026-08-30",
+            "time": "12:00",
+            "field": "Campo 3",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          }
+        ],
+        "J4": [
+          {
+            "home": "SAN JULIAN",
+            "away": "BARZA",
+            "date": "2026-09-06",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "PACHANGAS FC",
+            "away": "DEP. ZAPATA",
+            "date": "2026-09-06",
+            "time": "08:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "TAPATIO",
+            "away": "DEP. LA LUZ",
+            "date": "2026-09-06",
+            "time": "10:00",
+            "field": "Campo 1 (Empastado)",
+            "away_goals": 6,
+            "away_score": 6
+          },
+          {
+            "home": "CELTICOS",
+            "away": "DEP. NOPALERO",
+            "date": "2026-09-06",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "TAVERA FC",
+            "away": "SAN JUAN FC",
+            "date": "2026-09-06",
+            "time": "12:00",
+            "field": "San Juan de la Cruz",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "SAN JOSE JRS",
+            "away": "SAN ANTONIO FC",
+            "date": "2026-09-06",
+            "time": "12:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 3,
+            "home_score": 3
+          }
+        ],
+        "J5": [
+          {
+            "home": "SAN JUAN FC",
+            "away": "TAPATIO",
+            "date": "2026-09-20",
+            "time": "08:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "DEP. NOPALERO",
+            "away": "DEP. ZAPATA",
+            "date": "2026-09-20",
+            "time": "08:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "SAN JULIAN",
+            "away": "DEP. LA LUZ",
+            "date": "2026-09-20",
+            "time": "10:00",
+            "field": "San Julian",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN ANTONIO FC",
+            "away": "CELTICOS",
+            "date": "2026-09-20",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 0,
+            "home_score": 0,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "TAVERA FC",
+            "away": "PACHANGAS FC",
+            "date": "2026-09-20",
+            "time": "12:00",
+            "field": "Tavera",
+            "home_goals": 7,
+            "home_score": 7,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JOSE JRS",
+            "away": "BARZA",
+            "date": "2026-09-20",
+            "time": "12:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 3,
+            "home_score": 3
+          }
+        ],
+        "J6": [
+          {
+            "home": "PACHANGAS FC",
+            "away": "DEP. NOPALERO",
+            "date": "2026-09-27",
+            "time": "08:00",
+            "field": "Campo 2",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 7,
+            "away_score": 7,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JULIAN",
+            "away": "SAN JUAN FC",
+            "date": "2026-09-27",
+            "time": "08:00",
+            "field": "San Juan de la Cruz",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. LA LUZ",
+            "away": "SAN JOSE JRS",
+            "date": "2026-09-27",
+            "time": "10:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          },
+          {
+            "home": "CELTICOS",
+            "away": "BARZA",
+            "date": "2026-09-27",
+            "time": "12:00",
+            "field": "Campo 3",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. ZAPATA",
+            "away": "SAN ANTONIO FC",
+            "date": "2026-09-27",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          },
+          {
+            "home": "TAVERA FC",
+            "away": "TAPATIO",
+            "date": "2026-09-27",
+            "time": "12:00",
+            "field": "Tavera",
+            "home_goals": 12,
+            "home_score": 12,
+            "away_goals": 0,
+            "away_score": 0,
+            "status": "FINAL"
+          }
+        ],
+        "J7": [
+          {
+            "home": "PACHANGAS FC",
+            "away": "TAPATIO",
+            "date": "2026-10-18",
+            "time": "07:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "SAN JOSE JRS",
+            "away": "SAN JUAN FC",
+            "date": "2026-10-18",
+            "time": "10:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. NOPALERO",
+            "away": "SAN ANTONIO FC",
+            "date": "2026-10-18",
+            "time": "10:00",
+            "field": "Campo 2",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "TAVERA FC",
+            "away": "SAN JULIAN",
+            "date": "2026-10-18",
+            "time": "10:00",
+            "field": "San Julian",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "BARZA",
+            "away": "DEP. ZAPATA",
+            "date": "2026-10-18",
+            "time": "12:00",
+            "field": "Campo 2",
+            "away_goals": 4,
+            "away_score": 4
+          },
+          {
+            "home": "CELTICOS",
+            "away": "DEP. LA LUZ",
+            "date": "2026-10-18",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 7,
+            "home_score": 7,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "J8": [
+          {
+            "home": "SAN ANTONIO FC",
+            "away": "PACHANGAS FC",
+            "date": "2026-10-25",
+            "time": "08:00",
+            "field": "Campo 3",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JULIAN",
+            "away": "TAPATIO",
+            "date": "2026-10-25",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "CELTICOS",
+            "away": "SAN JUAN FC",
+            "date": "2026-10-25",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. LA LUZ",
+            "away": "DEP. ZAPATA",
+            "date": "2026-10-25",
+            "time": "12:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "BARZA",
+            "away": "DEP. NOPALERO",
+            "date": "2026-10-25",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 6,
+            "away_score": 6,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JOSE JRS",
+            "away": "TAVERA FC",
+            "date": "2026-10-25",
+            "time": "12:00",
+            "field": "Tavera",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "J9": [
+          {
+            "home": "CELTICOS",
+            "away": "TAVERA FC",
+            "date": "2026-11-01",
+            "time": "06:00",
+            "field": "Campo 3",
+            "away_goals": 3,
+            "away_score": 3
+          },
+          {
+            "home": "SAN JULIAN",
+            "away": "PACHANGAS FC",
+            "date": "2026-11-01",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 5,
+            "home_score": 5,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JUAN FC",
+            "away": "DEP. ZAPATA",
+            "date": "2026-11-01",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "away_goals": 3,
+            "away_score": 3
+          },
+          {
+            "home": "SAN JOSE JRS",
+            "away": "TAPATIO",
+            "date": "2026-11-01",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "BARZA",
+            "away": "SAN ANTONIO FC",
+            "date": "2026-11-01",
+            "time": "12:00",
+            "field": "Campo 3",
+            "away_goals": 4,
+            "away_score": 4
+          },
+          {
+            "home": "DEP. NOPALERO",
+            "away": "DEP. LA LUZ",
+            "date": "2026-11-01",
+            "time": "12:00",
+            "field": "Campo 2",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 5,
+            "away_score": 5,
+            "status": "FINAL"
+          }
+        ],
+        "J10": [
+          {
+            "home": "BARZA",
+            "away": "PACHANGAS FC",
+            "date": "2026-11-08",
+            "time": "08:00",
+            "field": "Campo 2",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "SAN ANTONIO FC",
+            "away": "DEP. LA LUZ",
+            "date": "2026-11-08",
+            "time": "08:00",
+            "field": "Fraccionamiento",
+            "home_goals": 3,
+            "home_score": 3,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JUAN FC",
+            "away": "DEP. NOPALERO",
+            "date": "2026-11-08",
+            "time": "10:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "CELTICOS",
+            "away": "TAPATIO",
+            "date": "2026-11-08",
+            "time": "12:00",
+            "field": "",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "TAVERA FC",
+            "away": "DEP. ZAPATA",
+            "date": "2026-11-08",
+            "time": "12:00",
+            "field": "Tavera",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "SAN JULIAN",
+            "away": "SAN JOSE JRS",
+            "date": "2026-11-08",
+            "time": "14:00",
+            "field": "San Jose de la Montaña",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          }
+        ],
+        "J11": [
+          {
+            "home": "PACHANGAS FC",
+            "away": "SAN JOSE JRS",
+            "date": "2026-11-15",
+            "time": "08:00",
+            "field": "Campo 3",
+            "away_goals": 5,
+            "away_score": 5
+          },
+          {
+            "home": "DEP. LA LUZ",
+            "away": "BARZA",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "Fraccionamiento",
+            "home_goals": 1,
+            "home_score": 1,
+            "away_goals": 2,
+            "away_score": 2,
+            "status": "FINAL"
+          },
+          {
+            "home": "CELTICOS",
+            "away": "SAN JULIAN",
+            "date": "2026-11-15",
+            "time": "10:00",
+            "field": "San Julian",
+            "home_goals": 1,
+            "home_score": 1
+          },
+          {
+            "home": "TAPATIO",
+            "away": "DEP. ZAPATA",
+            "date": "2026-11-15",
+            "time": "12:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          },
+          {
+            "home": "SAN ANTONIO FC",
+            "away": "SAN JUAN FC",
+            "date": "2026-11-15",
+            "time": "12:00",
+            "field": "Campo 2",
+            "home_goals": 4,
+            "home_score": 4,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          },
+          {
+            "home": "DEP. NOPALERO",
+            "away": "TAVERA FC",
+            "date": "2026-11-15",
+            "time": "12:00",
+            "field": "",
+            "away_goals": 1,
+            "away_score": 1
+          }
+        ]
+      },
+      "notes": [
+        "El Alto aparece en J1 pero ya no aparece en la jornada actual J5, por eso no se incluye en la lista vigente."
+      ],
+      "standings": [
+        {
+          "pos": 1,
+          "team": "TAVERA FC",
+          "jj": 11,
+          "g": 9,
+          "e": 2,
+          "p": 0,
+          "gf": 46,
+          "gc": 8,
+          "dg": 38,
+          "pts": 29
+        },
+        {
+          "pos": 2,
+          "team": "CELTICOS",
+          "jj": 11,
+          "g": 8,
+          "e": 0,
+          "p": 3,
+          "gf": 30,
+          "gc": 16,
+          "dg": 14,
+          "pts": 24
+        },
+        {
+          "pos": 3,
+          "team": "SAN JOSE JRS",
+          "jj": 11,
+          "g": 7,
+          "e": 2,
+          "p": 2,
+          "gf": 28,
+          "gc": 13,
+          "dg": 15,
+          "pts": 23
+        },
+        {
+          "pos": 4,
+          "team": "SAN JULIAN",
+          "jj": 11,
+          "g": 6,
+          "e": 4,
+          "p": 1,
+          "gf": 26,
+          "gc": 16,
+          "dg": 10,
+          "pts": 22
+        },
+        {
+          "pos": 5,
+          "team": "DEP. ZAPATA",
+          "jj": 11,
+          "g": 6,
+          "e": 2,
+          "p": 3,
+          "gf": 20,
+          "gc": 16,
+          "dg": 4,
+          "pts": 20
+        },
+        {
+          "pos": 6,
+          "team": "SAN ANTONIO FC",
+          "jj": 11,
+          "g": 6,
+          "e": 0,
+          "p": 5,
+          "gf": 36,
+          "gc": 35,
+          "dg": 1,
+          "pts": 18
+        },
+        {
+          "pos": 7,
+          "team": "SAN JUAN FC",
+          "jj": 11,
+          "g": 5,
+          "e": 1,
+          "p": 5,
+          "gf": 25,
+          "gc": 15,
+          "dg": 10,
+          "pts": 16
+        },
+        {
+          "pos": 8,
+          "team": "BARZA",
+          "jj": 11,
+          "g": 3,
+          "e": 1,
+          "p": 7,
+          "gf": 17,
+          "gc": 31,
+          "dg": -14,
+          "pts": 10
+        },
+        {
+          "pos": 9,
+          "team": "PACHANGAS FC",
+          "jj": 11,
+          "g": 3,
+          "e": 0,
+          "p": 8,
+          "gf": 17,
+          "gc": 40,
+          "dg": -23,
+          "pts": 9
+        },
+        {
+          "pos": 10,
+          "team": "DEP. NOPALERO",
+          "jj": 11,
+          "g": 5,
+          "e": 0,
+          "p": 6,
+          "gf": 30,
+          "gc": 24,
+          "dg": 6,
+          "pts": 6
+        },
+        {
+          "pos": 11,
+          "team": "DEP. LA LUZ",
+          "jj": 11,
+          "g": 2,
+          "e": 0,
+          "p": 9,
+          "gf": 20,
+          "gc": 39,
+          "dg": -19,
+          "pts": 3
+        },
+        {
+          "pos": 12,
+          "team": "TAPATIO",
+          "jj": 11,
+          "g": 0,
+          "e": 0,
+          "p": 11,
+          "gf": 5,
+          "gc": 47,
+          "dg": -42,
+          "pts": -18
+        }
+      ],
+      "updated_at_utc": "2026-10-08T00:23:45Z",
+      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
+      "public_sync_fields": {
+        "standings": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=4&temporada=5",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "fixtures": {
+          "retrieved_on": "2026-12-14",
+          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5",
+          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        }
+      },
+      "previous_rounds_20261214": {
         "J1": [
           {
             "home": "El Alto",
@@ -2981,163 +6345,57 @@
           }
         ]
       },
-      "notes": [
-        "El Alto aparece en J1 pero ya no aparece en la jornada actual J5, por eso no se incluye en la lista vigente."
-      ],
-      "standings": [
-        {
-          "pos": 1,
-          "team": "TAVERA FC",
-          "jj": 11,
-          "g": 9,
-          "e": 2,
-          "p": 0,
-          "gf": 46,
-          "gc": 8,
-          "dg": 38,
-          "pts": 29
-        },
-        {
-          "pos": 2,
-          "team": "CELTICOS",
-          "jj": 11,
-          "g": 8,
-          "e": 0,
-          "p": 3,
-          "gf": 30,
-          "gc": 16,
-          "dg": 14,
-          "pts": 24
-        },
-        {
-          "pos": 3,
-          "team": "SAN JOSE JRS",
-          "jj": 11,
-          "g": 7,
-          "e": 2,
-          "p": 2,
-          "gf": 28,
-          "gc": 13,
-          "dg": 15,
-          "pts": 23
-        },
-        {
-          "pos": 4,
-          "team": "SAN JULIAN",
-          "jj": 11,
-          "g": 6,
-          "e": 4,
-          "p": 1,
-          "gf": 26,
-          "gc": 16,
-          "dg": 10,
-          "pts": 22
-        },
-        {
-          "pos": 5,
-          "team": "DEP. ZAPATA",
-          "jj": 11,
-          "g": 6,
-          "e": 2,
-          "p": 3,
-          "gf": 20,
-          "gc": 16,
-          "dg": 4,
-          "pts": 20
-        },
-        {
-          "pos": 6,
-          "team": "SAN ANTONIO FC",
-          "jj": 11,
-          "g": 6,
-          "e": 0,
-          "p": 5,
-          "gf": 36,
-          "gc": 35,
-          "dg": 1,
-          "pts": 18
-        },
-        {
-          "pos": 7,
-          "team": "SAN JUAN FC",
-          "jj": 11,
-          "g": 5,
-          "e": 1,
-          "p": 5,
-          "gf": 25,
-          "gc": 15,
-          "dg": 10,
-          "pts": 16
-        },
-        {
-          "pos": 8,
-          "team": "BARZA",
-          "jj": 11,
-          "g": 3,
-          "e": 1,
-          "p": 7,
-          "gf": 17,
-          "gc": 31,
-          "dg": -14,
-          "pts": 10
-        },
-        {
-          "pos": 9,
-          "team": "PACHANGAS FC",
-          "jj": 11,
-          "g": 3,
-          "e": 0,
-          "p": 8,
-          "gf": 17,
-          "gc": 40,
-          "dg": -23,
-          "pts": 9
-        },
-        {
-          "pos": 10,
-          "team": "DEP. NOPALERO",
-          "jj": 11,
-          "g": 5,
-          "e": 0,
-          "p": 6,
-          "gf": 30,
-          "gc": 24,
-          "dg": 6,
-          "pts": 6
-        },
-        {
-          "pos": 11,
-          "team": "DEP. LA LUZ",
-          "jj": 11,
-          "g": 2,
-          "e": 0,
-          "p": 9,
-          "gf": 20,
-          "gc": 39,
-          "dg": -19,
-          "pts": 3
-        },
-        {
-          "pos": 12,
-          "team": "TAPATIO",
-          "jj": 11,
-          "g": 0,
-          "e": 0,
-          "p": 11,
-          "gf": 5,
-          "gc": 47,
-          "dg": -42,
-          "pts": -18
-        }
-      ],
-      "updated_at_utc": "2026-10-08T00:23:45Z",
-      "source_page": "https://www.juventinorosasliga.com/reporte-semanal/",
-      "public_sync_fields": {
-        "standings": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=4&temporada=5",
-          "note": "Tabla completa leída directamente de AdminFut por GitHub Actions 49247286282, sin recalcular puntos."
-        }
+      "knockout": {
+        "Semifinales": [
+          {
+            "home": "TAVERA FC",
+            "away": "SAN JULIAN",
+            "date": "2026-11-22",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 1,
+            "away_score": 1,
+            "status": "FINAL"
+          },
+          {
+            "home": "CELTICOS",
+            "away": "SAN JOSE JRS",
+            "date": "2026-11-22",
+            "time": "14:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 3,
+            "away_score": 3,
+            "status": "FINAL"
+          }
+        ],
+        "Final": [
+          {
+            "home": "SAN JOSE JRS",
+            "away": "TAVERA FC",
+            "date": "2026-12-06",
+            "time": "12:00",
+            "field": "Campo 1 (Empastado)",
+            "home_goals": 2,
+            "home_score": 2,
+            "away_goals": 4,
+            "away_score": 4,
+            "status": "FINAL"
+          }
+        ]
+      },
+      "champion": {
+        "team": "TAVERA FC",
+        "runner_up": "SAN JOSE JRS",
+        "fixture_id": "adminfut-4-69",
+        "score": [
+          2,
+          4
+        ],
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5"
       }
     }
   },
