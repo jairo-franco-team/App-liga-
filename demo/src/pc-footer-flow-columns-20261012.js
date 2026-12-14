@@ -952,7 +952,16 @@ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header .ljpc-u-links>detai
 @media(prefers-reduced-motion:reduce){html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header .ljpc-u-links>details[data-ljpc-u-group="Más"]>.ljpc-u-dropdown button .ljpc-u-chevron{transition:none!important}}
 
 `;
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}`;
+const PC_MORE_WIDTH_V23A=`
+
+/* V23a: the Más host may be nested inside a legacy width-limited .ds-wrap.
+   Use one viewport-relative gutter, not a percentage of an already inset host. */
+html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop #screen#screen:has(.ljpc-mas-uefa) :is(.ds-page,.ds-content,.ds-wrap){box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;align-self:stretch!important}
+html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop #screen#screen .ljpc-mas-uefa{box-sizing:border-box!important;width:min(1392px,calc(100vw - 32px))!important;max-width:100%!important;min-width:0!important;margin:16px auto 28px!important;padding:0!important;align-self:center!important}
+html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop #screen#screen .ljpc-mas-uefa :is(.ljpc-mas-quick,.ljpc-mas-main){box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-inline:0!important}
+
+`;
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{
