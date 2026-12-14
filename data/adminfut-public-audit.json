@@ -1,5 +1,125 @@
 {
   "source": "https://www.juventinorosasliga.com",
+  "directReports": {
+    "1": {
+      "standings": {
+        "status": "verified-table",
+        "rows": 6,
+        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=1&temporada=2"
+      },
+      "fixtures": {
+        "status": "merged-for-review",
+        "rows": 45,
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=2"
+      },
+      "cards": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=1&temporada=2"
+      },
+      "scorers": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=1&temporada=2"
+      },
+      "suspensions": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-castigados/?categoria=1&temporada=2"
+      }
+    },
+    "2": {
+      "fixtures": {
+        "status": "unverified-team-mismatch",
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=6"
+      },
+      "standings": {
+        "status": "unverified-category-or-schema",
+        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=2&temporada=6"
+      },
+      "scorers": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=2&temporada=6"
+      },
+      "cards": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=2&temporada=6"
+      },
+      "suspensions": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-castigados/?categoria=2&temporada=6"
+      }
+    },
+    "3": {
+      "fixtures": {
+        "status": "merged-for-review",
+        "rows": 58,
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=3"
+      },
+      "standings": {
+        "status": "verified-table",
+        "rows": 11,
+        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=3&temporada=3"
+      },
+      "scorers": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=3&temporada=3"
+      },
+      "cards": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=3&temporada=3"
+      },
+      "suspensions": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-castigados/?categoria=3&temporada=3"
+      }
+    },
+    "4": {
+      "fixtures": {
+        "status": "merged-for-review",
+        "rows": 69,
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5"
+      },
+      "standings": {
+        "status": "verified-table",
+        "rows": 12,
+        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=4&temporada=5"
+      },
+      "scorers": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=4&temporada=5"
+      },
+      "cards": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=4&temporada=5"
+      },
+      "suspensions": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-castigados/?categoria=4&temporada=5"
+      }
+    },
+    "5": {
+      "fixtures": {
+        "status": "merged-for-review",
+        "rows": 80,
+        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=4"
+      },
+      "standings": {
+        "status": "verified-table",
+        "rows": 13,
+        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=5&temporada=4"
+      },
+      "cards": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=5&temporada=4"
+      },
+      "scorers": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=5&temporada=4"
+      },
+      "suspensions": {
+        "status": "unverified-format-or-empty",
+        "source": "https://www.juventinorosasliga.com/tabla-castigados/?categoria=5&temporada=4"
+      }
+    }
+  },
   "categories": {
     "1": {
       "teams": 6,
