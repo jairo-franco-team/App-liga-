@@ -26,6 +26,10 @@ on:
       - 'tests/pc-more-menu-browser-20261214.mjs'
       - 'scripts/rea-bridge.mjs'
       - 'scripts/build-pc-crests.mjs'
+      - 'tests/pc-all-routes-browser-20261214.mjs'
+      - 'gaming/**'
+      - 'src/main.js'
+      - 'src/desktop-parity-20261008.js'
 permissions:
   contents: read
 jobs:
@@ -55,6 +59,30 @@ jobs:
         with:
           name: web-pc-editorial
           path: pc-audit/
+  all-pc-routes:
+    name: All PC routes (${{ matrix.width }}px)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [691, 980, 1440]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build -- --base=/App-liga-/
+      - run: npm install --no-save playwright --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Audit all registered PC routes and standalone Gaming pages
+        run: node tests/pc-all-routes-browser-20261214.mjs ${{ matrix.width }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: all-pc-routes-${{ matrix.width }}
+          path: pc-audit/all-routes/
   rea:
     runs-on: ubuntu-22.04
     timeout-minutes: 8

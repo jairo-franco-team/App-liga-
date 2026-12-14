@@ -1,0 +1,63 @@
+import {chromium} from 'playwright';
+import {spawn} from 'node:child_process';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const width=Number(process.argv[2]||1440);
+const url='http://127.0.0.1:4179/App-liga-/';
+const main=await readFile('src/main.js','utf8'),parity=await readFile('src/desktop-parity-20261008.js','utf8');
+const views=main.slice(main.indexOf('const views={')+13,main.indexOf('\n\ndocument.addEventListener',main.indexOf('const views={')));
+const viewRoutes=[...views.matchAll(/(?:^|,)\s*(?:'([a-zA-Z][\w-]*)'|([a-zA-Z][\w-]*)):(?=\(\)=>|[\w$]+(?:,|\}))/g)].map(m=>m[1]||m[2]);
+const native=parity.match(/const nativeRoutes=\[([\s\S]*?)\];/)?.[1]||'';
+const nativeRoutes=[...native.matchAll(/'([^']+)'/g)].map(m=>m[1]);
+const explicit=['home','pc-fixtures','pc-standings','pc-draws','pc-simulator','pc-data','pc-scorers','pc-team-compare','pc-calendar','pc-notifications','pc-tools','about','gaming','gamingPortal','bracket','draws','safe-data','safe-performance','safe-notifications','safe-about','v4-calendar','v4-matchcenter','v4-discipline','calendar','monthlyCalendar','calendarMonthly','whereToWatch','v38About','v38Home','leagueData','televisados','accountPrivacy','accountPreferences','accountAdvisor','accountCloud'];
+const routes=[...new Set([...explicit,...viewRoutes,...nativeRoutes])];
+assert.ok(routes.length>=85,'Route inventory unexpectedly incomplete: '+routes.length);
+const pages=['index','about','services','portfolio','blog','contact'];
+const results=[];
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4179','--strictPort','--base=/App-liga-/'],{stdio:'inherit'});
+let browser;
+const out='pc-audit/all-routes';
+await mkdir(out,{recursive:true});
+try{
+ for(let i=0;i<100;i++){try{if((await fetch(url)).ok)break}catch{}await new Promise(r=>setTimeout(r,250))}
+ browser=await chromium.launch({headless:true});
+ const page=await browser.newPage({viewport:{width,height:950},hasTouch:width===691});
+ page.setDefaultTimeout(10000);
+ async function check(key,target,standalone=false){
+  try{
+   await page.goto(target,{waitUntil:'domcontentloaded'});
+   const header=page.locator('#ljpc-unified-pc-header'),footer=page.locator('#ljpc-unified-pc-footer');
+   await header.waitFor();await footer.waitFor();
+   const group=header.locator('details[data-ljpc-u-group="Más"]'),summary=group.locator('summary'),panel=group.locator('.ljpc-u-dropdown');
+   if(await group.evaluate(el=>el.open))await summary.click();
+   await summary.click();await panel.waitFor();
+   assert.deepEqual((await panel.locator(':scope>button').allTextContents()).map(s=>s.trim()),['Gaming','Datos','Equipos','Noticias','Historia','Sobre','Tienda (clubes)']);
+   await panel.locator('[data-ljpc-u-history-toggle]').click();
+   assert.equal(await panel.locator('.ljpc-u-history-submenu button').count(),5);
+   const box=await panel.boundingBox(),bar=await header.locator('.ljpc-u-nav').boundingBox();
+   assert.ok(box&&Math.abs(box.width-Math.max(208,Math.min(320,width*.3025)))<3&&box.x>=0&&box.x+box.width<=width+1,JSON.stringify(box));
+   assert.ok(bar&&Math.abs(bar.height-(width<=820?58:80))<2,'Shared header height '+JSON.stringify(bar));
+   await page.keyboard.press('Escape');assert.equal(await panel.isVisible(),false);
+   const surface=standalone?page.locator('main').first():page.locator('#screen');
+   await surface.waitFor();
+   const layout=await surface.evaluate(el=>({width:el.getBoundingClientRect().width,children:el.childElementCount,text:el.innerText.trim().length}));
+   assert.ok(layout.width>0&&layout.children>0,'Empty surface '+JSON.stringify(layout));
+   assert.equal(await header.count(),1);assert.equal(await footer.count(),1);
+   results.push({route:key,pass:true,layout,nav:bar.height});
+   console.log('[PC all '+width+'px] '+key+' OK');
+  }catch(e){
+   results.push({route:key,pass:false,error:String(e).slice(0,1200)});
+   console.error('[PC all '+width+'px] '+key+' FAILED '+String(e).slice(0,500));
+   await page.screenshot({path:out+'/'+key.replace(/[^a-z0-9_-]/gi,'_')+'-failure.png'}).catch(()=>{});
+  }
+ }
+ for(const r of routes)await check(r,url+'?mode=desktop#/'+(r==='pc-simulator'?'pc-standings?simulator=1':r));
+ for(const p of pages)await check('gaming-'+p,url+'gaming/'+p+'.html?mode=desktop',true);
+ await page.close();
+}finally{
+ await browser?.close();server.kill();
+ await writeFile(out+'/report.json',JSON.stringify({width,registeredRoutes:routes.length,standalonePages:pages.length,results},null,2));
+}
+const failed=results.filter(x=>!x.pass);
+console.log('[PC all '+width+'px] '+results.filter(x=>x.pass).length+'/'+(routes.length+pages.length)+' route checks passed');
+assert.equal(failed.length,0,JSON.stringify(failed));

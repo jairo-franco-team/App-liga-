@@ -23,7 +23,7 @@
   const CATEGORIES = {'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'};
   const BASE = 'https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/';
   let state = {page:'resumen',teamMetric:'clave',playerMetric:'clave',category:'3',revision:0};
-  let queued=false, currentRoot=null, currentSignature='',cachedData=null,loadingData=false,pendingMenuPage=null;
+  let queued=false, currentRoot=null, currentSignature='',cachedData=null,loadingData=false,pendingMenuPage=(()=>{try{const v=sessionStorage.getItem('ljpc-pending-data-view');return v==='team'?'equipos':v==='player'?'jugadores':null}catch(_){return null}})();
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const normalized=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const number=x=>{

@@ -46,9 +46,10 @@ const MENUS={
 };
 const logo='./assets/branding/escudo-liga-azul-sin-fondo-v1007.png';
 const mode=()=>new URLSearchParams(location.search).get('mode')||'';
+const standaloneGaming=/\/gaming\/(?:index|about|services|portfolio|blog|contact)\.html$/i.test(location.pathname||'');
 const desktop=()=>!['mobile','apk'].includes(mode())&&(mode()==='desktop'||innerWidth>=1024);
-const route=()=>{const [r,q='']=String(location.hash||'').replace(/^#\/?/,'').split('?');return r==='pc-standings'&&new URLSearchParams(q).get('simulator')==='1'?'pc-simulator':r||'home';};
-const go=r=>{location.hash='#/'+(r==='pc-simulator'?'pc-standings?simulator=1':r);};
+const route=()=>{if(standaloneGaming)return 'gamingPortal';const [r,q='']=String(location.hash||'').replace(/^#\/?/,'').split('?');return r==='pc-standings'&&new URLSearchParams(q).get('simulator')==='1'?'pc-simulator':r||'home';};
+const go=r=>{const target=r==='pc-simulator'?'pc-standings?simulator=1':r;if(standaloneGaming){location.assign('../index.html?mode=desktop#/'+target);return;}location.hash='#/'+target;};
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const active=r=>{
  if(['pc-fixtures','competition','match','matchCenter','v4-matchcenter','matchday','pc-calendar','venues','weatherFields','v38Weather','motionHub','v38Weekly'].includes(r))return 'pc-fixtures';
@@ -314,8 +315,30 @@ function updateFrame(){
  hideIframeHeader(iframe);
 }
 let pending=false;
+function syncStandaloneGaming(enabled){
+ document.documentElement.classList.toggle('ljpc-unified-pc',enabled);
+ document.body.classList.toggle('lj-desktop',enabled);
+ document.body.classList.toggle('ljpc-gaming-shared-chrome',enabled);
+ const legacy=document.querySelector('.gaming-pc-header');
+ const legacyFooter=document.querySelector('footer.footer');
+ if(!enabled){
+  document.getElementById('ljpc-unified-pc-header')?.remove();
+  document.getElementById('ljpc-unified-pc-footer')?.remove();
+  return;
+ }
+ if(!document.getElementById('ljpc-unified-pc-header')&&legacy){
+  legacy.insertAdjacentHTML('beforebegin',navMarkup().replaceAll('src="./assets/','src="../assets/'));
+ }
+ if(!document.getElementById('ljpc-unified-pc-footer')&&legacyFooter){
+  // Preserve local Gaming pages and contacts in the common footer.
+  const local='<section class="ljpc-gaming-local-links"><h3>GAMING</h3>'+[['Inicio','index'],['Nosotros','about'],['Juegos','services'],['Galería','portfolio'],['Noticias Gaming','blog'],['Contacto','contact']].map(([label,path])=>'<a href="'+path+'.html?mode=desktop">'+label+'</a>').join('')+'</section>';
+  legacyFooter.insertAdjacentHTML('afterend',footerMarkup().replaceAll('src="./assets/','src="../assets/').replace('</div><div class="ljpc-u-wrap ljpc-u-footnote">',local+'</div><div class="ljpc-u-wrap ljpc-u-footnote">'));
+ }
+ selectNav();
+}
 function sync(){
  const enabled=desktop();
+ if(standaloneGaming){syncStandaloneGaming(enabled);return;}
  document.documentElement.classList.toggle('ljpc-unified-pc',enabled);
  if(!enabled){
   document.getElementById('ljpc-unified-pc-header')?.remove();
@@ -427,6 +450,10 @@ document.addEventListener('click',e=>{
  }
  const dataView=b.dataset.ljpcUDataView;
   if(dataView==='team'||dataView==='player'){
+   if(standaloneGaming){
+    try{sessionStorage.setItem('ljpc-pending-data-view',dataView)}catch(_){}
+    go('pc-data');return;
+   }
    window.dispatchEvent(new CustomEvent('ljpc:pc-data-view',{detail:{view:dataView}}));
    closeNavGroup(b.closest('details'));
    if(route()!=='pc-data')go('pc-data');
@@ -435,7 +462,7 @@ document.addEventListener('click',e=>{
   const r=b.dataset.ljpcUGo;
  closeNavGroup(b.closest('details'));
  if(r==='pc-simulator'){go('pc-simulator');return;}
- if(r==='gamingPortal'){location.assign('./gaming/index.html');return;}
+ if(r==='gamingPortal'){location.assign(standaloneGaming?'index.html?mode=desktop':'./gaming/index.html?mode=desktop');return;}
  if(/^[a-z][a-zA-Z0-9_-]*$/.test(r||''))go(r);
 },true);
 // Preserve primary menu capture handlers before the independent fixture rail.
@@ -466,6 +493,7 @@ window.addEventListener('resize',()=>{
 });
 window.addEventListener('ljr:official-data',()=>{refreshFixtures();schedule();});
 function boot(){
+ if(!standaloneGaming){try{sessionStorage.removeItem('ljpc-pending-data-view')}catch(_){}}
  schedule();
  const app=document.getElementById('app');
  if(app)new MutationObserver(schedule).observe(app,{childList:true});

@@ -7,7 +7,7 @@ window.__LJR_PC_DATOS_UEFA_20261011__=true;
 const CATS=['3','5','4','2','1'], BASE='https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/';
 const TEAM_FIELDS=[['pj','Datos clave',2],['gf','Goles',6],['pg','Victorias',3],['pe','Empates',4],['pp','Derrotas',5],['gc','Defensa',7],['dg','Diferencia',8],['pts','Puntos',9]];
 const PLAYER_FIELDS=[['goals','Goles'],['cedulas','Cédulas'],['yellow','Amarillas'],['red','Rojas'],['minutes','Minutos'],['assists','Asistencias'],['shots','Disparos']];
-let live=null, fetching=false,queued=false, pendingMenuView=null, state={cat:'',view:'team',metric:'pj'};
+let live=null, fetching=false,queued=false, pendingMenuView=(()=>{try{const v=sessionStorage.getItem('ljpc-pending-data-view');return ['team','player'].includes(v)?v:null}catch(_){return null}})(), state={cat:'',view:'team',metric:'pj'};
 const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0];
 const mode=()=>new URLSearchParams(location.search).get('mode')||'';
 const desktop=()=>!['mobile','apk'].includes(mode())&&(mode()==='desktop'||window.innerWidth>=1024);
