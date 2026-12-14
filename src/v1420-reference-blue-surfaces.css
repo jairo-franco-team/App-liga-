@@ -674,3 +674,26 @@ html body .liga-media-modal > section.ljr-content-studio :is(.cms-design-two,.cm
 
 }
 }
+
+/* V29c: Administración móvil/APK con un único fondo azul oficial.
+   Sin degradados, líneas decorativas ni cambios de controles; PC excluido. */
+@layer ljr-reference-surfaces {
+ @media screen {
+  html:not(.ljpc-unified-pc):not(.preview-desktop) body:not(.lj-desktop):not(.preview-desktop) :is(
+   .liga-media-modal > section:is(.ljr-admin-manage,.ljr-admin-cms,.ljr-admin-child,.ljr-admin-friendly,.ljr-admin-picker,.ljr-admin-studio,.ljr-editor-dialog,.ljr-admin-v1081,.v1081-dialog,.ljr-content-studio),
+   .v105-modal:is(.v875-meeting-modal,.v1130-calendar-pro,.v1125-officials-modal,.v1126-delegate-modal,.v1111-incidents-modal,.v1212-csv-modal,.v920-registration-modal,.v105-poll-modal,.v105-suspension-modal,.v639-sanction-modal,.v1107-admin-modal,.v105-sponsors-modal,.v1126-motm-modal,.v105-schedule-modal) > .v105-dialog
+  ){
+   --ljr1420-canvas:none!important;
+   --ljr1421-lines:none!important;
+   background-color:#000040!important;
+   background-image:none!important;
+  }
+  html:not(.ljpc-unified-pc):not(.preview-desktop) body:not(.lj-desktop):not(.preview-desktop) :is(
+   .liga-media-modal > section:is(.ljr-admin-manage,.ljr-admin-cms,.ljr-admin-child,.ljr-admin-friendly,.ljr-admin-picker,.ljr-admin-studio,.ljr-editor-dialog,.ljr-admin-v1081,.v1081-dialog,.ljr-content-studio),
+   .v105-modal:is(.v875-meeting-modal,.v1130-calendar-pro,.v1125-officials-modal,.v1126-delegate-modal,.v1111-incidents-modal,.v1212-csv-modal,.v920-registration-modal,.v105-poll-modal,.v105-suspension-modal,.v639-sanction-modal,.v1107-admin-modal,.v105-sponsors-modal,.v1126-motm-modal,.v105-schedule-modal) > .v105-dialog
+  ) > header{
+   background-color:#000040!important;
+   background-image:none!important;
+  }
+ }
+}
