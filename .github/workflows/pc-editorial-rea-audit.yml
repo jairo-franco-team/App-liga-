@@ -16,6 +16,7 @@ on:
       - 'src/pc-uefa-18-references-20261012.js'
       - 'src/pc-footer-flow-columns-20261012.js'
       - 'src/pc-unified-navigation-20261011.js'
+      - 'src/pc-mas-uefa-20261011.js'
       - 'src/v67-team-logo-registry.js'
       - 'tests/pc-simulator-browser-20261213.mjs'
       - 'tests/pc-fantasy-browser-20261214.mjs'
