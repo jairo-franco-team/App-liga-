@@ -6273,109 +6273,109 @@
             [
               "1",
               "LINCES",
+              "8",
               "7",
-              "6",
               "0",
               "1",
-              "19",
-              "10",
-              "+9",
-              "18"
+              "24",
+              "11",
+              "+13",
+              "21"
             ],
             [
               "2",
               "SAN JOSE FC",
-              "7",
-              "5",
-              "1",
-              "1",
-              "17",
+              "8",
               "6",
-              "+11",
-              "16"
+              "1",
+              "1",
+              "22",
+              "7",
+              "+15",
+              "19"
             ],
             [
               "3",
               "HERMANOS",
-              "7",
-              "5",
+              "8",
+              "6",
               "1",
               "1",
-              "17",
-              "9",
-              "+8",
-              "16"
+              "23",
+              "12",
+              "+11",
+              "19"
             ],
             [
               "4",
               "FRANCO FC",
-              "7",
-              "4",
+              "8",
+              "5",
               "1",
               "2",
-              "6",
+              "7",
               "5",
-              "+1",
-              "13"
+              "+2",
+              "16"
             ],
             [
               "5",
               "JUVENTUS",
-              "7",
-              "4",
+              "8",
+              "5",
               "0",
               "3",
-              "26",
+              "29",
               "15",
-              "+11",
-              "12"
+              "+14",
+              "15"
             ],
             [
               "6",
               "NAPOLI",
-              "8",
+              "9",
               "3",
               "2",
-              "3",
-              "14",
-              "13",
-              "+1",
+              "4",
+              "15",
+              "18",
+              "-3",
               "11"
             ],
             [
               "7",
               "HERRERAS FC",
-              "7",
+              "8",
               "3",
               "1",
-              "3",
-              "16",
-              "15",
-              "+1",
+              "4",
+              "17",
+              "20",
+              "-3",
               "10"
             ],
             [
               "8",
               "TERRICOLAS",
-              "7",
+              "8",
               "2",
               "2",
-              "3",
-              "9",
-              "15",
-              "-6",
+              "4",
+              "12",
+              "21",
+              "-9",
               "8"
             ],
             [
               "9",
               "ABEJAS",
-              "7",
+              "8",
               "2",
               "2",
-              "3",
+              "4",
               "11",
-              "15",
-              "-4",
+              "18",
+              "-7",
               "5"
             ],
             [
@@ -6393,14 +6393,14 @@
             [
               "11",
               "GALACTICOS",
-              "7",
+              "8",
               "0",
               "0",
-              "7",
+              "8",
               "0",
-              "7",
-              "-7",
-              "-21"
+              "8",
+              "-8",
+              "-24"
             ]
           ]
         }
@@ -6414,252 +6414,6 @@
             "Goles"
           ],
           "rows": [
-            [
-              "1",
-              "ERNESTO BALTAZAR SOSA ARREDONDO",
-              "LINCES",
-              "3"
-            ],
-            [
-              "2",
-              "Alejandro Moreno Banda",
-              "HERMANOS",
-              "3"
-            ],
-            [
-              "3",
-              "EDGAR OMAR REYES QUINTERO",
-              "HERRERAS FC",
-              "3"
-            ],
-            [
-              "4",
-              "ISRAEL SOLORZANO LINARES",
-              "LINCES",
-              "2"
-            ],
-            [
-              "5",
-              "JESUS GERARDO RODRIGUEZ ALEJOS",
-              "HERMANOS",
-              "2"
-            ],
-            [
-              "6",
-              "Emiliano Rubi Campos",
-              "LOBOS CDG",
-              "2"
-            ],
-            [
-              "7",
-              "Mario Razo Miranda",
-              "HERMANOS",
-              "2"
-            ],
-            [
-              "8",
-              "Emiliano Moreno Banda",
-              "HERMANOS",
-              "1"
-            ],
-            [
-              "9",
-              "Gerardo Zuñiga Vega",
-              "NAPOLI",
-              "1"
-            ],
-            [
-              "10",
-              "BRANDON VALDES ARROYO",
-              "HERRERAS FC",
-              "1"
-            ],
-            [
-              "11",
-              "Ivan Martinez Vasquez",
-              "TERRICOLAS",
-              "1"
-            ],
-            [
-              "12",
-              "Enrique Alexis Castro Rivera",
-              "JUVENTUS",
-              "1"
-            ],
-            [
-              "13",
-              "ANDRES AGUILLON TIERRABLANCA",
-              "LINCES",
-              "1"
-            ],
-            [
-              "14",
-              "Oscar Monroy Camacho",
-              "JUVENTUS",
-              "1"
-            ],
-            [
-              "15",
-              "Jose Ramon Negrete Ruiz",
-              "JUVENTUS",
-              "1"
-            ],
-            [
-              "16",
-              "Jorge Luis Ramirez Conejo",
-              "JUVENTUS",
-              "1"
-            ],
-            [
-              "17",
-              "Marco Antonio Gamez Ramirez",
-              "ABEJAS",
-              "1"
-            ],
-            [
-              "18",
-              "Juan Pablo Mendoza Macias",
-              "NAPOLI",
-              "1"
-            ],
-            [
-              "19",
-              "Juan Esteban Montecillo Solache",
-              "NAPOLI",
-              "1"
-            ],
-            [
-              "20",
-              "Juan Angel Gonzalez Martinez",
-              "NAPOLI",
-              "1"
-            ],
-            [
-              "21",
-              "Oswaldo Grande Valadez",
-              "TERRICOLAS",
-              "1"
-            ],
-            [
-              "22",
-              "Jose Guadalupe Guerrero Lopez",
-              "JUVENTUS",
-              "1"
-            ],
-            [
-              "23",
-              "Marco Cesar Saavedra Escoto",
-              "SAN JOSE FC",
-              "1"
-            ],
-            [
-              "24",
-              "Rolando Rocha Sierra",
-              "FRANCO FC",
-              "1"
-            ],
-            [
-              "25",
-              "Mario Eduardo Cardenas Ayala",
-              "SAN JOSE FC",
-              "1"
-            ],
-            [
-              "26",
-              "ALEXIS USBALDO SILVA GARCIA",
-              "HERRERAS FC",
-              "1"
-            ],
-            [
-              "27",
-              "FRANCISCO JAVIER HERRERA TIERRABLANCA",
-              "HERRERAS FC",
-              "1"
-            ],
-            [
-              "28",
-              "Juan Carlos Acosta Zarate",
-              "JUVENTUS",
-              "1"
-            ],
-            [
-              "29",
-              "Juan Pablo Muñoz Guerrero",
-              "NAPOLI",
-              "1"
-            ],
-            [
-              "30",
-              "Victor Manuel Raul Muñoz Vasquez",
-              "TERRICOLAS",
-              "1"
-            ],
-            [
-              "31",
-              "Lazaro Daniel Ruvalcaba Lerma",
-              "TERRICOLAS",
-              "1"
-            ],
-            [
-              "32",
-              "Alejandro Alarcon Aguirre",
-              "NAPOLI",
-              "1"
-            ],
-            [
-              "33",
-              "Fernando Gamez Reyes",
-              "ABEJAS",
-              "1"
-            ],
-            [
-              "34",
-              "Juan Manuel Gamez Lopez",
-              "ABEJAS",
-              "1"
-            ],
-            [
-              "35",
-              "NESTOR GUTIERREZ MENDOZA",
-              "HERRERAS FC",
-              "1"
-            ],
-            [
-              "36",
-              "Angel Santiago Garcia",
-              "SAN JOSE FC",
-              "1"
-            ],
-            [
-              "37",
-              "Kevin Orlando Lara Ruiz",
-              "LOBOS CDG",
-              "1"
-            ],
-            [
-              "38",
-              "Gustavo Guadalupe Rico Huerta",
-              "ABEJAS",
-              "1"
-            ],
-            [
-              "39",
-              "Jose Rosas Cardenas",
-              "SAN JOSE FC",
-              "1"
-            ],
-            [
-              "40",
-              "JORGE LUIS ALMAGUER RUIZ",
-              "LINCES",
-              "1"
-            ],
-            [
-              "41",
-              "Juan Jesus Beltran Garcia",
-              "FRANCO FC",
-              "1"
-            ],
             [
               "1",
               "JUVENTUS",
@@ -6710,18 +6464,270 @@
             ],
             [
               "9",
+              "ISRAEL SOLORZANO LINARES",
+              "LINCES",
+              "8"
+            ],
+            [
+              "10",
               "FRANCO FC",
               "6 goles en temporada",
               "6"
             ],
             [
-              "10",
+              "11",
               "LOBOS CDG",
               "5 goles en temporada",
               "5"
             ],
             [
-              "11",
+              "12",
+              "ERNESTO BALTAZAR SOSA ARREDONDO",
+              "LINCES",
+              "4"
+            ],
+            [
+              "13",
+              "Aldo Alberto Martinez Diaz",
+              "SAN JOSE FC",
+              "4"
+            ],
+            [
+              "14",
+              "Alejandro Moreno Banda",
+              "HERMANOS",
+              "3"
+            ],
+            [
+              "15",
+              "EDGAR OMAR REYES QUINTERO",
+              "HERRERAS FC",
+              "3"
+            ],
+            [
+              "16",
+              "JESUS GERARDO RODRIGUEZ ALEJOS",
+              "HERMANOS",
+              "3"
+            ],
+            [
+              "17",
+              "Gerardo Zuñiga Vega",
+              "NAPOLI",
+              "3"
+            ],
+            [
+              "18",
+              "Emiliano Rubi Campos",
+              "LOBOS CDG",
+              "2"
+            ],
+            [
+              "19",
+              "Mario Razo Miranda",
+              "HERMANOS",
+              "2"
+            ],
+            [
+              "20",
+              "Emiliano Moreno Banda",
+              "HERMANOS",
+              "1"
+            ],
+            [
+              "21",
+              "BRANDON VALDES ARROYO",
+              "HERRERAS FC",
+              "1"
+            ],
+            [
+              "22",
+              "Ivan Martinez Vasquez",
+              "TERRICOLAS",
+              "1"
+            ],
+            [
+              "23",
+              "Enrique Alexis Castro Rivera",
+              "JUVENTUS",
+              "1"
+            ],
+            [
+              "24",
+              "ANDRES AGUILLON TIERRABLANCA",
+              "LINCES",
+              "1"
+            ],
+            [
+              "25",
+              "Oscar Monroy Camacho",
+              "JUVENTUS",
+              "1"
+            ],
+            [
+              "26",
+              "Jose Ramon Negrete Ruiz",
+              "JUVENTUS",
+              "1"
+            ],
+            [
+              "27",
+              "Jorge Luis Ramirez Conejo",
+              "JUVENTUS",
+              "1"
+            ],
+            [
+              "28",
+              "Marco Antonio Gamez Ramirez",
+              "ABEJAS",
+              "1"
+            ],
+            [
+              "29",
+              "Juan Pablo Mendoza Macias",
+              "NAPOLI",
+              "1"
+            ],
+            [
+              "30",
+              "Juan Esteban Montecillo Solache",
+              "NAPOLI",
+              "1"
+            ],
+            [
+              "31",
+              "Juan Angel Gonzalez Martinez",
+              "NAPOLI",
+              "1"
+            ],
+            [
+              "32",
+              "Oswaldo Grande Valadez",
+              "TERRICOLAS",
+              "1"
+            ],
+            [
+              "33",
+              "Jose Guadalupe Guerrero Lopez",
+              "JUVENTUS",
+              "1"
+            ],
+            [
+              "34",
+              "Marco Cesar Saavedra Escoto",
+              "SAN JOSE FC",
+              "1"
+            ],
+            [
+              "35",
+              "Rolando Rocha Sierra",
+              "FRANCO FC",
+              "1"
+            ],
+            [
+              "36",
+              "Mario Eduardo Cardenas Ayala",
+              "SAN JOSE FC",
+              "1"
+            ],
+            [
+              "37",
+              "ALEXIS USBALDO SILVA GARCIA",
+              "HERRERAS FC",
+              "1"
+            ],
+            [
+              "38",
+              "FRANCISCO JAVIER HERRERA TIERRABLANCA",
+              "HERRERAS FC",
+              "1"
+            ],
+            [
+              "39",
+              "Juan Carlos Acosta Zarate",
+              "JUVENTUS",
+              "1"
+            ],
+            [
+              "40",
+              "Juan Pablo Muñoz Guerrero",
+              "NAPOLI",
+              "1"
+            ],
+            [
+              "41",
+              "Victor Manuel Raul Muñoz Vasquez",
+              "TERRICOLAS",
+              "1"
+            ],
+            [
+              "42",
+              "Lazaro Daniel Ruvalcaba Lerma",
+              "TERRICOLAS",
+              "1"
+            ],
+            [
+              "43",
+              "Alejandro Alarcon Aguirre",
+              "NAPOLI",
+              "1"
+            ],
+            [
+              "44",
+              "Fernando Gamez Reyes",
+              "ABEJAS",
+              "1"
+            ],
+            [
+              "45",
+              "Juan Manuel Gamez Lopez",
+              "ABEJAS",
+              "1"
+            ],
+            [
+              "46",
+              "NESTOR GUTIERREZ MENDOZA",
+              "HERRERAS FC",
+              "1"
+            ],
+            [
+              "47",
+              "Angel Santiago Garcia",
+              "SAN JOSE FC",
+              "1"
+            ],
+            [
+              "48",
+              "Kevin Orlando Lara Ruiz",
+              "LOBOS CDG",
+              "1"
+            ],
+            [
+              "49",
+              "Gustavo Guadalupe Rico Huerta",
+              "ABEJAS",
+              "1"
+            ],
+            [
+              "50",
+              "Jose Rosas Cardenas",
+              "SAN JOSE FC",
+              "1"
+            ],
+            [
+              "51",
+              "JORGE LUIS ALMAGUER RUIZ",
+              "LINCES",
+              "1"
+            ],
+            [
+              "52",
+              "Juan Jesus Beltran Garcia",
+              "FRANCO FC",
+              "1"
+            ],
+            [
+              "53",
               "GALACTICOS",
               "0 goles en temporada",
               "0"
@@ -7462,6 +7468,42 @@
               "HERRERAS FC",
               "Pozos",
               "08/11/2026 12:00",
+              "---"
+            ],
+            [
+              "619",
+              "Semifinales",
+              "LINCES",
+              "7",
+              "vs",
+              "3",
+              "FRANCO FC",
+              "Cuenda",
+              "22/11/2026 08:00",
+              "---"
+            ],
+            [
+              "620",
+              "Semifinales",
+              "HERMANOS",
+              "2",
+              "vs",
+              "3",
+              "SAN JOSE FC",
+              "Campo 1 (Empastado)",
+              "22/11/2026 08:00",
+              "---"
+            ],
+            [
+              "copa-2026-primera-final",
+              "Final",
+              "SAN JOSE FC",
+              "-",
+              "vs",
+              "-",
+              "LINCES",
+              "Campo 1 (Empastado)",
+              "06/12/2026 10:00",
               "---"
             ]
           ]
@@ -11357,6 +11399,56 @@
           "source": "Rol de partidos compartido por la Liga",
           "round": "7"
         }
+      },
+      "official_public_partial_20261214": {
+        "source": "https://www.juventinorosasliga.com/",
+        "reviewed_on": "2026-12-14",
+        "scope": "Partial public snapshots, not a complete current-season export",
+        "standings_source": "https://juventinorosasliga.com/tabla-posiciones/",
+        "standings_scope": "Intermediate table: 8–9 PJ, not final standings",
+        "fixtures_scope": "Semifinal scores from public recent results; semifinal times from earlier schedule; final listed without confirmed result",
+        "final_status": "Resultado y campeón pendientes de confirmación oficial",
+        "official_dashboard_counts": {
+          "Equipos": 11,
+          "Partidos Jugados": 57,
+          "Partidos Pendientes": 1,
+          "Jugadores": 292
+        },
+        "scorers_scope": "Five league-phase leaders updated; remaining scorers retain prior values; playoff goals not combined",
+        "playoff_goals": [
+          [
+            "ADRIAN VALADEZ RANGEL",
+            "LINCES",
+            3
+          ],
+          [
+            "ANGEL DE JESUS PIZANO TORRES",
+            "LINCES",
+            3
+          ],
+          [
+            "Emiliano Gamez Ramirez",
+            "FRANCO FC",
+            1
+          ],
+          [
+            "Zuriel Adrian Gutierrez Valdez",
+            "SAN JOSE FC",
+            1
+          ],
+          [
+            "Rafael Perez Nava",
+            "SAN JOSE FC",
+            1
+          ]
+        ],
+        "discipline_scope": "Public dashboard snapshot lists two one-match sanctions following HERMANOS vs SAN JOSE FC; active status as of today not independently verified",
+        "unverified": [
+          "full recent fixtures and all other categories",
+          "registered player changes and missing photos",
+          "final champions",
+          "current active sanctions"
+        ]
       }
     },
     "4": {
