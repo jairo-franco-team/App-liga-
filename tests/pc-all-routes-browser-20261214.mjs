@@ -65,7 +65,8 @@ try{
    assert.deepEqual(await navMetrics(page),referenceNav,'Navigation changed after opening Más on '+key);
    const surface=standalone?page.locator('main').first():['quizArena','quiz'].includes(key)?page.locator('#v612-quiz-portal'):key==='fantasyTeam'?page.locator('#ljpc-fantasy-uefa'):page.locator('#screen');
    await surface.waitFor({timeout:20000});
-   const layout=await surface.evaluate(el=>({width:el.getBoundingClientRect().width,children:el.childElementCount,text:el.innerText.trim().length}));
+   // Avoid a forced full rendered-text layout on the large search results tree.
+   const layout=await surface.evaluate(el=>({width:el.getBoundingClientRect().width,children:el.childElementCount,text:(el.textContent||'').trim().length}),undefined,{timeout:30000});
    assert.ok(layout.width>0&&layout.children>0,'Empty surface '+JSON.stringify(layout));
    assert.equal(await header.count(),1);assert.equal(await footer.count(),1);
    results.push({route:key,pass:true,layout,nav:bar.height});
