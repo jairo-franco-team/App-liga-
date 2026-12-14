@@ -32,6 +32,12 @@ try{
    assert.equal(await panel.locator('[data-ljpc-u-extra-menu="Gaming"]').isVisible(),false);
    assert.equal(await panel.locator('[data-ljpc-u-extra-menu="Datos"]').isVisible(),true);
    await page.keyboard.press('Escape');assert.equal(await panel.isVisible(),false);
+   if(route==='pc-tools'){
+    const root=page.locator('[data-ljpc-more-uefa]');
+    await root.waitFor({timeout:30000});
+    const geo=await root.evaluate(el=>({root:el.getBoundingClientRect().width,screen:document.getElementById('screen').getBoundingClientRect().width,quick:el.querySelector('.ljpc-mas-quick').getBoundingClientRect().width,main:el.querySelector('.ljpc-mas-main').getBoundingClientRect().width}));
+    assert.ok(geo.root>=Math.min(1392,geo.screen)*.93&&Math.abs(geo.quick-geo.main)<=2,JSON.stringify(geo));
+   }
    console.log('[Más '+width+'px] '+route+' menu geometry and controls verified');
   }
   await page.goto(url+'?mode=desktop#/home');
