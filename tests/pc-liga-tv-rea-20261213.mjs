@@ -19,6 +19,10 @@ try{
   assert.ok(Math.abs(cb.width/width-.44)<.025,'two cards and next preview');
   const bar=page.locator('#ljpc-contextual-sec-bar');
   if(await bar.count())assert.equal(await bar.isVisible(),false);
+  const nativeTop=page.locator('#ljpc-pc-top');
+  if(await nativeTop.count())assert.equal(await nativeTop.isVisible(),false,'No duplicate native title and tabs above TV');
+  const nav=await page.locator('#ljpc-unified-pc-header .ljpc-u-nav').boundingBox();
+  assert.ok(nav&&Math.abs(hb.y-(nav.y+nav.height))<=6,'Hero should start immediately after main navigation: '+JSON.stringify({nav,hb}));
   const imgs=await page.locator('.u18-tv-uefa .u18-poster img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>{i.loading='eager';return i.decode().catch(()=>{})}));return imgs.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth}))});
   assert.ok(imgs.every(i=>i.width>0),JSON.stringify(imgs.filter(i=>!i.width)));
   await page.screenshot({path:'pc-audit/liga-tv-'+width+'.png',fullPage:true});
