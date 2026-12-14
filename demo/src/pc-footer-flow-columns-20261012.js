@@ -901,6 +901,11 @@ html.ljpc-unified-pc body.lj-desktop[data-app-route="club-store"] #screen#screen
 `;
 // V22: More PC, real shortcuts and a single wide aligned content panel.
 const PC_MAS_V22=`
+/* V22a: remove the screen's inherited 24px padding on both sides. Keep just the panel's 16px gutters. */
+html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop:is([data-app-route="pc-tools"],[data-app-route="more"]) #screen#screen{box-sizing:border-box!important;padding:0!important;margin-inline:0!important;gap:0!important;max-width:none!important;width:100%!important}
+html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop:is([data-app-route="pc-tools"],[data-app-route="more"]) #screen#screen :is(.ds-page,.ds-content,.ds-wrap){box-sizing:border-box!important;width:100%!important;max-width:none!important;padding-inline:0!important;margin-inline:0!important}
+html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop:is([data-app-route="pc-tools"],[data-app-route="more"]) #screen#screen .ljpc-mas-uefa{box-sizing:border-box!important;width:min(1392px,calc(100% - 32px))!important;max-width:1392px!important;margin-inline:auto!important;align-self:center!important}
+
 html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop:is([data-app-route="pc-tools"],[data-app-route="more"]) #screen#screen .ds-about-grid{display:none!important}
 html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop:is([data-app-route="pc-tools"],[data-app-route="more"]) #screen#screen :is(.ds-page,.ds-content,.ds-wrap){width:100%!important;max-width:none!important;padding:0!important;margin:0!important;min-width:0!important}
 html.ljpc-unified-pc.ljpc-more-uefa-pc body.lj-desktop:is([data-app-route="pc-tools"],[data-app-route="more"]) #screen#screen .ljpc-mas-uefa{box-sizing:border-box!important;width:min(1392px,calc(100% - 32px))!important;max-width:1392px!important;margin:16px auto 28px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
