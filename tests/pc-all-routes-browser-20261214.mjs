@@ -21,7 +21,7 @@ const navMetrics=page=>page.locator('#ljpc-unified-pc-header').evaluate(header=>
  const round=n=>Math.round(n*10)/10;
  return {height:round(b.height),tabs:tabs.map(el=>{
   const r=el.getBoundingClientRect(),s=getComputedStyle(el);
-  return {label:el.textContent.trim(),x:round(r.x-b.x),width:round(r.width),height:round(r.height),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,padding:s.padding,lineHeight:s.lineHeight};
+  return {label:el.textContent.trim(),x:round(r.x-b.x+bar.querySelector('.ljpc-u-links').scrollLeft),width:round(r.width),height:round(r.height),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,padding:s.padding,lineHeight:s.lineHeight};
  })};
 });
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4179','--strictPort','--base=/App-liga-/'],{stdio:'inherit'});
@@ -36,7 +36,7 @@ try{
  async function check(key,target,standalone=false){
   try{
    await page.goto(target,{waitUntil:'domcontentloaded'});
-   if(key==='quiz')await page.waitForFunction(()=>location.hash.replace(/^#\\/?/,'').split('?')[0]==='quizArena',{},{timeout:20000});
+   if(key==='quiz')await page.waitForFunction(()=>location.hash.split('?')[0]==='#/quizArena',{},{timeout:20000});
    const header=page.locator('#ljpc-unified-pc-header'),footer=page.locator('#ljpc-unified-pc-footer');
    await header.waitFor();await footer.waitFor();
    await page.locator('#ljr-route-loader').waitFor({state:'hidden',timeout:20000}).catch(()=>{});

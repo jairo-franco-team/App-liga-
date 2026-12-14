@@ -165,7 +165,7 @@ function navMarkup(){
  '<div class="ljpc-u-nav"><div class="ljpc-u-wrap">'+
  '<button class="ljpc-u-brand" type="button" data-ljpc-u-go="home" aria-label="Liga Juventino Rosas: ir al Inicio"><img alt="" src="'+logo+'"><span>LIGA<br>JUVENTINO ROSAS</span></button>'+
  '<nav class="ljpc-u-links" aria-label="Navegación PC">'+items+'</nav>'+
- '<button class="ljpc-u-login" type="button" data-ljpc-u-go="accountLogin">Iniciar sesión <span aria-hidden="true">◉</span></button>'+
+ '<button class="ljpc-u-login" type="button" data-ljpc-u-go="accountLogin">Iniciar sesión <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="3.3" fill="currentColor"/><path d="M4.8 18.4a7.4 7.4 0 0 1 14.4 0A9.7 9.7 0 0 1 12 22a9.7 9.7 0 0 1-7.2-3.6Z" fill="currentColor"/></svg></button>'+
  '</div></div><div class="ljpc-u-scorebar"><div class="ljpc-u-wrap ljpc-u-score-wrap">'+
  '<button type="button" class="ljpc-u-fixture-arrow" data-ljpc-fixture-step="-1" aria-label="Partidos anteriores">‹</button>'+
  '<div id="ljpc-unified-pc-matches" class="ljpc-u-matchlist">'+fixturesHTML()+'</div>'+

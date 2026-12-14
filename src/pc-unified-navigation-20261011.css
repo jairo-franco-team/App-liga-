@@ -364,25 +364,25 @@ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-hea
 }
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header::before{
  content:"Liga Juventino Rosas  ▾"!important;display:flex!important;align-items:center!important;
- height:40px!important;min-height:40px!important;box-sizing:border-box!important;
+ height:36px!important;min-height:36px!important;box-sizing:border-box!important;
  padding:0 max(24px,calc((100% - 1392px)/2))!important;background:#000!important;
  color:#fff!important;font:500 14px/1 Arial,sans-serif!important;
 }
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header:has(>.v26-global-bar)::before{content:none!important;display:none!important}
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header>.v26-global-bar{
- box-sizing:border-box!important;height:40px!important;min-height:40px!important;max-height:40px!important;
+ box-sizing:border-box!important;height:36px!important;min-height:36px!important;max-height:36px!important;
  padding:0 max(24px,calc((100% - 1392px)/2))!important;background:#000!important;
 }
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header>.v26-global-bar>.v26-menu-toggle{
  appearance:none!important;display:inline-flex!important;align-items:center!important;
- height:40px!important;min-height:40px!important;margin:0!important;padding:0!important;
+ height:36px!important;min-height:36px!important;margin:0!important;padding:0!important;
  border:0!important;background:transparent!important;color:#fff!important;
  font:500 14px/1 Arial,sans-serif!important;white-space:nowrap!important;
 }
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-login{
  position:absolute!important;top:0!important;right:max(24px,calc((100% - 1392px)/2))!important;
- box-sizing:border-box!important;height:40px!important;min-height:40px!important;max-height:40px!important;
- display:inline-flex!important;align-items:center!important;gap:6px!important;margin:0!important;padding:0 4px!important;
+ box-sizing:border-box!important;height:36px!important;min-height:36px!important;max-height:36px!important;
+ display:inline-flex!important;align-items:center!important;gap:9px!important;margin:0!important;padding:0!important;
  border:0!important;border-radius:0!important;white-space:nowrap!important;
  background:transparent!important;color:#fff!important;font:500 14px/1 Arial,sans-serif!important;
 }
@@ -400,7 +400,7 @@ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-hea
  gap:var(--ljpc-nav-gap)!important;padding:0!important;margin:0 auto!important;
 }
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand{
- display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;gap:6px!important;
+ display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;gap:5px!important;
  width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important;
 }
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand img{
@@ -441,4 +441,20 @@ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-hea
   --ljpc-nav-height:58px;--ljpc-nav-font:12px;--ljpc-nav-pad:4px;
   --ljpc-brand-size:30px;--ljpc-brand-font:8px;--ljpc-nav-gap:8px;--ljpc-nav-width:calc(100% - 20px);
  }
+}
+
+/* V27a — proportions from the supplied UEFA screenshot (980px nominal viewport).
+   A real six-slot rail keeps the tabs aligned regardless of route or active state. */
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-login>svg{display:block!important;width:23px!important;height:23px!important;flex:0 0 23px!important;color:#fff!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details>summary>span{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details>summary .ljpc-u-chevron{width:12px!important;height:12px!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>button:not(.active):not(:hover),
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details:not([open])>summary:not(.active):not(:hover){background:transparent!important;color:#fff!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>button:is(.active,[aria-current="page"]),
+html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details>summary:is(.active,[aria-current="page"]){box-shadow:none!important;border-radius:4px!important}
+@media(min-width:821px){
+ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header{--ljpc-nav-gap:clamp(10px,1.4vw,24px)}
+ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links{display:grid!important;grid-template-columns:repeat(6,minmax(max-content,1fr))!important;gap:0!important;justify-items:center!important;align-items:center!important;overflow-x:auto!important}
+ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand{max-width:clamp(120px,13vw,180px)!important}
+ html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-brand span{letter-spacing:0!important}
 }
