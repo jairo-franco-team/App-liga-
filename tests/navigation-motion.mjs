@@ -64,10 +64,18 @@ try {
  await page.waitForFunction(()=>location.hash==='#/competition');
  await page.waitForFunction(()=>window.__entryMotion.some(r=>r.url==='#/competition'&&r.from==='-100% 0'&&r.samples.some(s=>s.visible&&s.x < -1)),{},{timeout:5000});
  await page.waitForFunction(()=>window.__entryMotion.some(r=>r.url==='#/competition'&&r.finished));
+ // V31c: wait for the real asynchronous restoration to finish (v776 retries
+ // through 3100ms). An exact intermediate match is not sufficient: a late
+ // renderer may temporarily clamp the offset before the next restore attempt.
  await page.waitForFunction(({windowY,screenY})=>(windowY>0&&Math.abs(scrollY-windowY)<5)||(screenY>0&&Math.abs(document.getElementById('screen').scrollTop-screenY)<5),previous,{timeout:5000});
+ await page.waitForTimeout(3300);
  assert.equal(await page.evaluate(()=>location.hash),'#/competition');
  const restored=await page.evaluate(()=>({windowY:scrollY,screenY:document.getElementById('screen').scrollTop}));
- assert.ok((previous.windowY>0&&Math.abs(restored.windowY-previous.windowY)<5)||(previous.screenY>0&&Math.abs(restored.screenY-previous.screenY)<5),'previous window and screen scroll restored');
+ const matches=position=>(previous.windowY>0&&Math.abs(position.windowY-previous.windowY)<5)||(previous.screenY>0&&Math.abs(position.screenY-previous.screenY)<5);
+ assert.ok(matches(restored),'previous window or screen scroll restored after settling: '+JSON.stringify({previous,restored}));
+ await page.waitForTimeout(500);
+ const stable=await page.evaluate(()=>({windowY:scrollY,screenY:document.getElementById('screen').scrollTop}));
+ assert.ok(matches(stable),'restored scroll remains stable: '+JSON.stringify({previous,restored,stable}));
  await page.evaluate(()=>location.hash='#/history');await page.waitForTimeout(450);await page.evaluate(()=>location.hash='#/more');await page.waitForTimeout(750);
  assert.equal(await page.evaluate(()=>location.hash),'#/more');assert.deepEqual(errors,[]);
  assert.equal(await page.evaluate(()=>{const api=window.LJR_OFFICIAL_API;return api.getData().categories===api.getData().categories}),true,'official reads reuse unchanged data');
