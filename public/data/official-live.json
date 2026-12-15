@@ -11,9 +11,9 @@
       "dashboard": {
         "counts": {
           "Equipos": 6,
-          "Partidos Jugados": 29,
-          "Partidos Pendientes": 16,
-          "Jugadores": 124
+          "Partidos Jugados": 42,
+          "Partidos Pendientes": 3,
+          "Jugadores": 125
         },
         "current_cedulas": [
           58,
@@ -140,9 +140,9 @@
       },
       "counts": {
         "Equipos": 6,
-        "Partidos Jugados": 29,
-        "Partidos Pendientes": 16,
-        "Jugadores": 124
+        "Partidos Jugados": 42,
+        "Partidos Pendientes": 3,
+        "Jugadores": 125
       },
       "standings": [
         {
@@ -1029,7 +1029,7 @@
               "DYNAMO",
               "1",
               "vs",
-              "-",
+              "0",
               "BOCA JRS",
               "",
               "21/11/2026 14:30",
@@ -1039,7 +1039,7 @@
               "40",
               "14",
               "BOAVISTA",
-              "-",
+              "0",
               "vs",
               "4",
               "LA ESPERANZA",
@@ -2917,6 +2917,15 @@
           "score": null,
           "source": "Rol de partidos compartido por la Liga",
           "round": "8"
+        },
+        "41": {
+          "winner": "DYNAMO",
+          "label": "GANA DYNAMO",
+          "type": "administrative",
+          "default": true,
+          "score": null,
+          "source": "https://www.juventinorosasliga.com/cedula-arbitral/72/",
+          "round": "14"
         }
       },
       "public_sync_fields": {
@@ -2988,9 +2997,9 @@
       "dashboard": {
         "counts": {
           "Equipos": 10,
-          "Partidos Jugados": 8,
-          "Partidos Pendientes": 35,
-          "Jugadores": 160
+          "Partidos Jugados": 29,
+          "Partidos Pendientes": 15,
+          "Jugadores": 176
         },
         "current_cedulas": [
           577,
@@ -3140,9 +3149,9 @@
       },
       "counts": {
         "Equipos": 10,
-        "Partidos Jugados": 8,
-        "Partidos Pendientes": 35,
-        "Jugadores": 160
+        "Partidos Jugados": 29,
+        "Partidos Pendientes": 15,
+        "Jugadores": 176
       },
       "standings": [
         {
@@ -3877,7 +3886,7 @@
               "adminfut-2-30",
               "6",
               "POZOS FC",
-              "-",
+              "0",
               "vs",
               "1",
               "BOAVISTA",
@@ -13009,8 +13018,8 @@
       "dashboard": {
         "counts": {
           "Equipos": 12,
-          "Partidos Jugados": 43,
-          "Partidos Pendientes": 23,
+          "Partidos Jugados": 69,
+          "Partidos Pendientes": 0,
           "Jugadores": 330
         },
         "current_cedulas": [
@@ -13129,8 +13138,8 @@
       },
       "counts": {
         "Equipos": 12,
-        "Partidos Jugados": 43,
-        "Partidos Pendientes": 23,
+        "Partidos Jugados": 69,
+        "Partidos Pendientes": 0,
         "Jugadores": 330
       },
       "standings": [
@@ -19650,7 +19659,26 @@
           4
         ],
         "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5"
-      }
+      },
+      "knockout_cards": [
+        {
+          "title": "Final",
+          "headers": [
+            "Tipo",
+            "Jugador",
+            "Equipo",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Roja",
+              "Juan Yunuen Arellano Juarez",
+              "TAVERA FC",
+              "1"
+            ]
+          ]
+        }
+      ]
     },
     "5": {
       "id": 5,
@@ -19659,8 +19687,8 @@
       "dashboard": {
         "counts": {
           "Equipos": 13,
-          "Partidos Jugados": 42,
-          "Partidos Pendientes": 36,
+          "Partidos Jugados": 78,
+          "Partidos Pendientes": 2,
           "Jugadores": 340
         },
         "current_cedulas": [
@@ -19840,8 +19868,8 @@
       },
       "counts": {
         "Equipos": 13,
-        "Partidos Jugados": 42,
-        "Partidos Pendientes": 36,
+        "Partidos Jugados": 78,
+        "Partidos Pendientes": 2,
         "Jugadores": 340
       },
       "standings": [
@@ -21585,7 +21613,7 @@
               "adminfut-5-73",
               "13",
               "OSASUNA",
-              "-",
+              "0",
               "vs",
               "11",
               "LA CANCHITA DEPORTES",
@@ -21611,7 +21639,7 @@
               "CAPIBARAS",
               "1",
               "vs",
-              "-",
+              "0",
               "ALDAMA FC",
               "",
               "06/12/2026 08:00",
@@ -21623,7 +21651,7 @@
               "LA CUADRILLA",
               "2",
               "vs",
-              "-",
+              "0",
               "SAN ANTONIO JRS",
               "Romerillo",
               "06/12/2026 10:00",
@@ -26687,7 +26715,17 @@
           "reason": "Replaced by direct complete AdminFut fixture report, 14/12/2026"
         }
       ],
-      "fixture_decisions": {},
+      "fixture_decisions": {
+        "adminfut-5-75": {
+          "winner": "CAPIBARAS",
+          "label": "GANA CAPIBARAS",
+          "type": "administrative",
+          "default": true,
+          "score": null,
+          "source": "https://www.juventinorosasliga.com/cedula-arbitral/364/",
+          "round": "13"
+        }
+      },
       "fixture_annotations": {},
       "official_fixture_source_ids": {
         "1": "5",
