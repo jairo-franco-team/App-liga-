@@ -144,6 +144,11 @@ try {
  // V34: no desktop navigation item may be clipped or require horizontal scroll.
  await androidPC.waitForFunction(()=>document.getElementById('ljpc-rea-uefa-master-lock')?.textContent.includes('V34: six visible'));
  const narrowNav=androidPC.locator('#ljpc-unified-pc-header .ljpc-u-links');
+ await androidPC.evaluate(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
+ await androidPC.waitForFunction(()=>{
+  const el=document.querySelector('#ljpc-unified-pc-header .ljpc-u-links');
+  return el&&getComputedStyle(el).display==='grid';
+ });
  const metrics=await narrowNav.evaluate(el=>{
   const bounds=el.getBoundingClientRect(),items=[...el.children].map(c=>c.tagName==='DETAILS'?c.querySelector('summary'):c);
   return {labels:items.map(x=>x.textContent.trim()),rows:new Set(items.map(x=>Math.round(x.getBoundingClientRect().top))).size,overflow:el.scrollWidth-el.clientWidth,visible:items.every(x=>{const r=x.getBoundingClientRect();const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.width>0&&r.height>=39&&r.left>=bounds.left-1&&r.right<=bounds.right+1&&r.right<=document.documentElement.clientWidth&&r.bottom<=bounds.bottom+1&&(hit===x||x.contains(hit));})};
@@ -156,7 +161,7 @@ try {
  await more.locator('summary').click();
  await more.locator('.ljpc-u-dropdown').waitFor({state:'hidden'});
  console.log('[V34 narrow PC tabs] '+JSON.stringify(metrics));
- await androidPC.screenshot({path:'pc-audit/register-v34-android.png',fullPage:true});
+ await androidPC.screenshot({path:'pc-audit/register-v34a-android.png',fullPage:true});
  await androidPC.close();
 
  // V21: the common footer must end the document on short and long routes.
