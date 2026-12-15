@@ -14,7 +14,19 @@ test('missing scores are never coerced to zero or a final result',()=>{
  for(const c of categories)for(const m of c.matches)if(m.raw[3]==='-'||m.raw[5]==='-'){assert.equal(m.complete,false);assert.notEqual(m.status,'FINAL')}
 });
 test('category statistics use only complete category results',()=>{
- for(const c of categories){const complete=c.matches.filter(m=>m.complete);assert.equal(statistics(c)['Resultados completos'],complete.length);if(complete.length)assert.equal(statistics(c)['Goles (resultados completos)'],complete.reduce((a,m)=>a+m.homeScore+m.awayScore,0))}
+ for(const c of categories){const complete=c.matches.filter(m=>m.complete&&m.status==='FINAL');assert.equal(statistics(c)['Resultados completos'],complete.length);if(complete.length)assert.equal(statistics(c)['Goles (resultados completos)'],complete.reduce((a,m)=>a+m.homeScore+m.awayScore,0))}
+});
+test('a published default score stays visible but is not counted as played goals',()=>{
+ const c=normalizeCompetition({categories:{x:{
+  fixtures:[{rows:[['a','1','A','1','vs','0','B'],['b','1','C','2','vs','0','D'],['c','1','E','-','vs','-','F']]}],
+  fixture_decisions:{a:{winner:'A',type:'administrative',default:true}}
+ }}})[0];
+ const awarded=c.matches.find(m=>m.raw[0]==='a');
+ assert.deepEqual([awarded.status,awarded.homeScore,awarded.awayScore,awarded.defaultPointAdjustment],['AWARDED',1,0,-3]);
+ const totals=statistics(c);
+ assert.equal(totals['Partidos publicados'],3);
+ assert.equal(totals['Resultados completos'],1);
+ assert.equal(totals['Goles (resultados completos)'],2);
 });
 test('unpublished scorers and stages remain empty; no fabricated form',()=>{
  const empty=normalizeCompetition({categories:{'3':{scorers:[],fixtures:[],standings:[]}}})[0];
