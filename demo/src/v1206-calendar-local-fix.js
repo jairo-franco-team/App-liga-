@@ -55,7 +55,7 @@ function fieldMatch(name,list){
 async function mapFor(name){
  const field=fieldMatch(name,await fields());
  if(!field)return '';
- const source=String(exactMaps[field.id]||field.mapsQuery||field.address||'').trim();
+ const source=String((field.id==='sur-2'||field.id==='sur-3')?'20.63753,-100.99297':(exactMaps[field.id]||field.mapsQuery||field.address||'')).trim();
  if(/^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|www\.google\.com\/maps\/)/i.test(source))return source;
  if(!source)return '';
  return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(source);
