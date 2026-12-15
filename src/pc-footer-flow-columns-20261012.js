@@ -1254,7 +1254,67 @@ html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"] #ljpc-unified-pc
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details>summary .ljpc-u-chevron{color:inherit!important}
 `;
 
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31}`;
+
+const PC_REGISTER_EDGE_V32=`
+/* V32: document-owned full bleed header; compact, legible two-column registration. */
+html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header{
+ position:relative!important;order:-1000!important;align-self:flex-start!important;flex:0 0 auto!important;box-sizing:border-box!important;
+ width:100vw!important;min-width:100vw!important;max-width:100vw!important;left:0!important;right:auto!important;margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;transform:none!important;
+}
+html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header>.v26-global-bar{
+ box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;
+ background:#000!important;background-image:none!important;box-shadow:0 0 0 100vmax #000!important;clip-path:inset(0 -100vmax)!important;
+}
+html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav{
+ box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;
+ background:#010154!important;background-image:linear-gradient(90deg,#0330f7 0%,#022de9 10%,#0127d7 20%,#0222c6 30%,#031eb9 40%,#0018a9 50%,#021398 60%,#021187 70%,#010a77 80%,#020767 90%,#010154 100%)!important;
+ box-shadow:100vw 0 0 #010154,-100vw 0 0 #0330f7!important;
+}
+html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details[data-ljpc-u-group="Más"]>summary{
+ background:transparent!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;border:0!important;
+}
+html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details[data-ljpc-u-group="Más"]>summary:is(.active,:hover,:focus-visible),html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details[data-ljpc-u-group="Más"][open]>summary{
+ color:#fff!important;background:transparent!important;text-decoration:underline!important;text-underline-offset:6px!important;
+}
+html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-links>details[data-ljpc-u-group="Más"]>summary :is(span,svg){color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen{
+ padding:clamp(16px,2.6vw,32px) clamp(12px,2.5vw,32px)!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"]{
+ box-sizing:border-box!important;display:block!important;width:min(100%,920px)!important;max-width:920px!important;min-width:0!important;
+ padding:clamp(16px,3vw,32px)!important;margin:0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-page-head{padding:0 0 18px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-page-head h1{font:700 clamp(24px,3vw,34px)/1.18 Arial,sans-serif!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-page-head p{font:400 15px/1.45 Arial,sans-serif!important;max-width:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:clamp(12px,2vw,22px)!important;margin:0!important;min-height:0!important;height:auto!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-form>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-field{display:grid!important;gap:5px!important;min-width:0!important;margin:0!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-field>span{font:700 12px/1.4 Arial,sans-serif!important;letter-spacing:.025em!important;white-space:normal!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-field>small{font:400 11px/1.4 Arial,sans-serif!important;color:#526174!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-field input{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;padding:0 12px!important;font:400 15px/1.2 Arial,sans-serif!important;border:1px solid #cbd5e1!important;border-radius:7px!important;background:#fff!important;background-image:none!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-inline{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;background:transparent!important;background-image:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-inline>button{min-width:72px!important;min-height:44px!important;padding:0 9px!important;font:600 12px/1.2 Arial,sans-serif!important;border-radius:7px!important;background:#010154!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-methods{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0 0 16px!important;padding:4px!important;border:1px solid #dce3f0!important;border-radius:8px!important;background:#f4f6fb!important;background-image:none!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-methods button{box-sizing:border-box!important;min-width:0!important;min-height:44px!important;height:44px!important;font:600 14px/1.2 Arial,sans-serif!important;border:1px solid #cbd5e1!important;border-radius:6px!important;color:#010154!important;-webkit-text-fill-color:#010154!important;background:#fff!important;box-shadow:none!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-methods button.active{background:#0330f7!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#0330f7!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-methods button span,html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-inline button span{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-check{min-height:62px!important;padding:10px!important;align-self:stretch!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-check span b{font-size:13px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-check span small{font-size:11px!important}
+html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] :is(.v569-primary,.v569-link){min-height:46px!important;height:auto!important;padding:12px!important;margin-top:12px!important;font:600 15px/1.3 Arial,sans-serif!important;box-shadow:none!important;border-radius:7px!important}
+@media(min-width:720px){
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-form{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 18px!important}
+}
+@media(max-width:719px){
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"]{padding:16px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-card{padding:12px!important}
+ html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-methods button{font-size:13px!important}
+}
+`;
+
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31}\n${PC_REGISTER_EDGE_V32} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31}\n${PC_REGISTER_EDGE_V32}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{
