@@ -23,7 +23,12 @@ test('footer remains in document flow without an artificial last-card spacer',()
  assert.match(css,/margin:var\(--ljpc-footer-clearance,12px\) 0 0!important/);
  assert.match(js,/footer\.style\.setProperty\('--ljpc-footer-clearance','0px'\)/);
  assert.match(js,/document\.body\.appendChild\(footer\)/);
- assert.doesNotMatch(js,/getBoundingClientRect\(\)|footRect\.top-prev/);
+ // V33 measures visible video rails to identify duplicates, not footer spacing.
+ // Retain the no-geometry invariant in the actual footer adjustment routine.
+ const footerAdjust=js.match(/function adjust\(\)\s*\{[\s\S]*?\n\}\s*\nfunction schedule\(/)?.[0];
+ assert.ok(footerAdjust,'footer adjustment routine must exist');
+ assert.doesNotMatch(footerAdjust,/getBoundingClientRect\(\)|offsetHeight|scrollHeight|footRect\.top-prev/);
+ assert.doesNotMatch(js,/footRect\.top-prev/);
  assert.doesNotThrow(()=>new vm.Script(js));
 });
 test('footer controls remain routed and mobile/apk are explicitly excluded',()=>{
