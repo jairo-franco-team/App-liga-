@@ -1224,6 +1224,7 @@ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-footer:not([data-ljpc-fo
 const PC_HEADER_EDGE_V31=`
 /* V31: viewport edge coverage and UEFA reference colors, PC only.
    V31a: 11 gradient stops sampled from the supplied UEFA JPEG, black utility bar retained.
+   V31b: fixed viewport ownership prevents legacy 1024px containers widening the header.
    Account content stays light; only its header is full-bleed. */
 html.ljpc-unified-pc:has(body.lj-desktop[data-app-route^="account"]),
 html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"]{
@@ -1234,7 +1235,7 @@ html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"] :is(#app#app,.ap
 }
 html.ljpc-unified-pc body.lj-desktop[data-app-route^="account"] :is(#app#app,.app-shell){padding-inline:0!important;overflow:visible!important}
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header{
- box-sizing:border-box!important;width:max(100%,100vw)!important;max-width:none!important;min-width:0!important;align-self:stretch!important;
+ box-sizing:border-box!important;width:100vw!important;max-width:100vw!important;min-width:100vw!important;flex:0 0 auto!important;align-self:start!important;
  margin-inline:0!important;padding-inline:0!important;inset-inline:auto!important;transform:none!important;background:#010154!important;background-image:none!important;
 }
 html.ljpc-unified-pc body.lj-desktop #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav{
