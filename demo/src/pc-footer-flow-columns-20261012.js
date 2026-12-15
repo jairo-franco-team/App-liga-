@@ -1483,8 +1483,45 @@ function ensureMasterLock(){
  }catch(_){}
 }
 
+// V34a: explicitly apply the compact layout after route-specific chrome has rendered.
+const narrowNavOriginal=new Map();
+function fitNarrowPCNav(){
+ const header=document.getElementById('ljpc-unified-pc-header');
+ const narrow=pc()&&header&&window.innerWidth<=520;
+ if(!narrow){
+  for(const [el,props] of narrowNavOriginal){
+   for(const [key,[value,priority]] of props){
+    if(value)el.style.setProperty(key,value,priority);else el.style.removeProperty(key);
+   }
+  }
+  narrowNavOriginal.clear();return;
+ }
+ for(const el of narrowNavOriginal.keys())if(!el.isConnected)narrowNavOriginal.delete(el);
+ const apply=(el,values)=>{
+  if(!el)return;
+  if(!narrowNavOriginal.has(el))narrowNavOriginal.set(el,new Map());
+  const prior=narrowNavOriginal.get(el);
+  for(const [key,value] of Object.entries(values)){
+   if(!prior.has(key))prior.set(key,[el.style.getPropertyValue(key),el.style.getPropertyPriority(key)]);
+   if(el.style.getPropertyValue(key)!==value||el.style.getPropertyPriority(key)!=='important')el.style.setProperty(key,value,'important');
+  }
+ };
+ const nav=header.querySelector('.ljpc-u-nav'),wrap=nav?.querySelector('.ljpc-u-wrap'),links=wrap?.querySelector('.ljpc-u-links');
+ apply(nav,{'display':'block','height':'auto','min-height':'0px','max-height':'none','overflow':'visible'});
+ apply(wrap,{'display':'grid','grid-template-columns':'minmax(0, 1fr)','grid-template-areas':'"brand" "links"','box-sizing':'border-box','width':'100%','max-width':'100%','min-width':'0px','height':'auto','min-height':'0px','max-height':'none','padding':'8px 10px 10px','margin':'0px','gap':'5px','overflow':'visible'});
+ apply(wrap?.querySelector('.ljpc-u-brand'),{'grid-area':'brand','justify-self':'start','width':'auto','height':'32px','min-height':'32px'});
+ if(header.querySelector('.v26-global-bar'))apply(wrap?.querySelector('.ljpc-u-login'),{'display':'none'});
+ apply(links,{'grid-area':'links','display':'grid','grid-template-columns':'repeat(3, minmax(0, 1fr))','width':'100%','min-width':'0px','max-width':'100%','height':'auto','min-height':'0px','max-height':'none','gap':'3px 4px','padding':'0px','margin':'0px','overflow':'visible','align-items':'stretch','justify-items':'stretch'});
+ for(const item of links?.children||[]){
+  apply(item,{'width':'100%','min-width':'0px','max-width':'100%','margin':'0px'});
+  const control=item.tagName==='DETAILS'?item.querySelector('summary'):item;
+  apply(control,{'display':'flex','box-sizing':'border-box','align-items':'center','justify-content':'center','height':'40px','min-height':'40px','max-height':'none','width':'100%','min-width':'0px','max-width':'100%','padding':'4px 2px','gap':'3px','font-size':'12px','white-space':'nowrap'});
+ }
+}
+
 function adjust(){
  ensureMasterLock();
+ fitNarrowPCNav();
  enhanceV33Rails();
  const footer=document.getElementById('ljpc-unified-pc-footer');
  if(!pc()){if(footer)footer.style.removeProperty('--ljpc-footer-clearance');return}

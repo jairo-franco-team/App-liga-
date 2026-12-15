@@ -322,6 +322,7 @@ function syncStandaloneGaming(enabled){
  const legacy=document.querySelector('.gaming-pc-header');
  const legacyFooter=document.querySelector('footer.footer');
  if(!enabled){
+  syncNarrowPCNav(null);
   document.getElementById('ljpc-unified-pc-header')?.remove();
   document.getElementById('ljpc-unified-pc-footer')?.remove();
   return;
@@ -335,6 +336,39 @@ function syncStandaloneGaming(enabled){
   legacyFooter.insertAdjacentHTML('afterend',footerMarkup().replaceAll('src="./assets/','src="../assets/').replace('</div><div class="ljpc-u-wrap ljpc-u-footnote">',local+'</div><div class="ljpc-u-wrap ljpc-u-footnote">'));
  }
  selectNav();
+}
+// V34a: enforce the narrow PC layout at the header owner, even when legacy
+// route styles override the shared stylesheet. Restore all owned properties on resize.
+const narrowPCStyles=new Map();
+function syncNarrowPCNav(header){
+ const narrow=innerWidth<=520;
+ if(!narrow||!header){
+  for(const [el,props] of narrowPCStyles)for(const [name,old] of props){
+   if(old[0])el.style.setProperty(name,old[0],old[1]);else el.style.removeProperty(name);
+  }
+  narrowPCStyles.clear();return;
+ }
+ const apply=(el,values)=>{
+  if(!el)return;
+  let old=narrowPCStyles.get(el);if(!old){old=new Map();narrowPCStyles.set(el,old)}
+  for(const [name,value] of Object.entries(values)){
+   if(!old.has(name))old.set(name,[el.style.getPropertyValue(name),el.style.getPropertyPriority(name)]);
+   if(el.style.getPropertyValue(name)!==value||el.style.getPropertyPriority(name)!=='important')el.style.setProperty(name,value,'important');
+  }
+ };
+ const nav=header.querySelector('.ljpc-u-nav'),wrap=nav?.querySelector('.ljpc-u-wrap'),links=wrap?.querySelector('.ljpc-u-links');
+ const auto={'height':'auto','min-height':'0','max-height':'none','overflow':'visible'};
+ const full={'box-sizing':'border-box','width':'100%','max-width':'100%','min-width':'0'};
+ apply(nav,{...auto,'display':'block'});
+ apply(wrap,{...auto,...full,'display':'grid','grid-template-columns':'minmax(0,1fr)','grid-template-areas':'"brand" "links"','align-items':'center','margin':'0','padding':'8px 10px 10px','gap':'5px'});
+ apply(wrap?.querySelector('.ljpc-u-brand'),{'grid-area':'brand','display':'inline-flex','justify-self':'start','width':'auto','min-width':'0','max-width':'100%','height':'32px','min-height':'32px','gap':'6px'});
+ apply(links,{...auto,...full,'grid-area':'links','display':'grid','grid-template-columns':'repeat(3,minmax(0,1fr))','grid-auto-flow':'row','grid-auto-rows':'40px','align-items':'stretch','justify-items':'stretch','gap':'3px 4px','margin':'0','padding':'0'});
+ for(const el of links?.children||[]){
+  apply(el,{...full,'margin':'0','height':'40px','min-height':'40px','max-height':'none','position':'relative','inset':'auto'});
+  const control=el.tagName==='DETAILS'?el.querySelector('summary'):el;
+  apply(control,{...full,'display':'flex','align-items':'center','justify-content':'center','height':'40px','min-height':'40px','max-height':'none','padding':'4px 2px','gap':'3px','font':'500 12px/1.15 Arial,sans-serif','white-space':'nowrap','position':'relative','inset':'auto'});
+ }
+ if(header.querySelector(':scope > .v26-global-bar'))apply(wrap?.querySelector('.ljpc-u-login'),{'display':'none'});
 }
 function sync(){
  const enabled=desktop();
@@ -357,6 +391,7 @@ function sync(){
  let header=document.getElementById('ljpc-unified-pc-header');
  if(!header){document.body.insertAdjacentHTML('afterbegin',navMarkup());header=document.getElementById('ljpc-unified-pc-header')}
  if(header&&header.parentElement!==document.body)document.body.prepend(header);
+ syncNarrowPCNav(header);
  const tvFooter=route()==='video';
  const drawFooter=route()==='pc-draws';
  const footerVariant=tvFooter?'tv':drawFooter?'draws':'';
