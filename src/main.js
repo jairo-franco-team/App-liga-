@@ -4566,7 +4566,7 @@ const V60_FIELDS=[
   {id:'san-julian',name:'Campo San Julián Tierra Blanca',community:'San Julián Tierra Blanca',address:'Los Fundadores 100, San Julián Tierra Blanca, Santa Cruz de Juventino Rosas, Guanajuato',maps:'https://maps.app.goo.gl/5yfZH7nGMtw2Cqqf7',lat:null,lon:null,weather:true,weatherLat:20.591403,weatherLon:-101.040358,weatherPrecision:'community',mapLinkUser:true}
 ];
 function v60Field(id){return V60_FIELDS.find(f=>f.id===id)||V60_FIELDS[0]}
-function v60MapUrl(f){const m=(f.id==='sur-2'||f.id==='sur-3')?'20.63753,-100.99297':(f.maps||f.address||f.name);return /^https?:\/\//i.test(m)?m:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m)}
+function v60MapUrl(f){const m=(f.id==='sur-1'||f.id==='sur-2'||f.id==='sur-3')?'20.63753,-100.99297':(f.maps||f.address||f.name);return /^https?:\/\//i.test(m)?m:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m)}
 function v60HasExactMap(f){return /^https?:\/\//i.test(String(f?.maps||''))}
 function v60StreetViewUrl(f){
   // Enlace oficial de Google Maps: no requiere clave ni fotografía descargada.
