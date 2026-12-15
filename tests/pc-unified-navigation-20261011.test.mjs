@@ -17,7 +17,10 @@ test('shared PC header is loaded and previous route shells are suppressed',()=>{
  assert.match(styles,/#ljpc-pc-top :is\(\.ljpc-pc-mini,\.ljpc-pc-navigation\)/);
  assert.match(script,/document\.getElementById\('ljpc-unified-pc-header'\)/);
  assert.match(script,/document\.getElementById\('ljpc-unified-pc-footer'\)/);
- assert.match(script,/getElementById\('ljpc-pc-top'\)/);
+ // The V32 header is now document-owned; the old shell remains CSS-suppressed.
+ assert.match(script,/document\.body\.insertAdjacentHTML\('afterbegin',navMarkup\(\)\)/);
+ assert.match(script,/header\.parentElement!==document\.body\)document\.body\.prepend\(header\)/);
+ assert.match(styles,/#ljpc-pc-top :is\(\.ljpc-pc-mini,\.ljpc-pc-navigation\)[\s\S]{0,1800}display:\s*none\s*!important/);
 });
 test('home original HTML retains its content while duplicate header, score and footer are hidden',()=>{
  for(const name of ['top bar wrapper','header navigation wrapper','fixtures strip container','sponsors band','footer']){
