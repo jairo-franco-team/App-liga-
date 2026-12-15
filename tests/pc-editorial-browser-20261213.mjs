@@ -40,6 +40,9 @@ try {
   });
   assert.ok(Math.abs(geometry.ring-100)<=2,'Story ring width: '+JSON.stringify(geometry));
   assert.ok(geometry.gap<=12,'Unexpected space after fixtures: '+JSON.stringify(geometry));
+  const notice=await frame.locator('[data-name="banner container"]').evaluate(el=>{const text=el.querySelector('[data-name="banner legal disclaimer"]'),r=el.getBoundingClientRect(),t=text.getBoundingClientRect();return {width:r.width,height:r.height,textWidth:t.width,inside:t.left>=r.left&&t.right<=r.right+1,overflow:text.scrollWidth>text.clientWidth+1}});
+  assert.ok(notice.width>=650&&notice.height<=85&&notice.textWidth>=220&&notice.inside&&!notice.overflow,'Category notice compressed: '+JSON.stringify(notice));
+  await frame.locator('[data-name="banner container"]').screenshot({path:'pc-audit/category-notice-'+width+'.png'});
   // Real browser input: scroll while the pointer is over the iframe.
   await page.evaluate(()=>window.scrollTo(0,0));
   const iframeBox=await page.locator('#ljpc-exact-html-home').boundingBox();
