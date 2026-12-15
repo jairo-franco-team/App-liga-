@@ -1337,7 +1337,44 @@ function enhanceV33Rails(){
  }
 }
 
-const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31}\n${PC_REGISTER_EDGE_V32}\n${PC_VIDEO_STORE_V33} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31}\n${PC_REGISTER_EDGE_V32}\n${PC_VIDEO_STORE_V33}`;
+
+const PC_NARROW_NAV_V34=`
+/* V34: six visible desktop navigation tabs on narrow forced-PC screens.
+   The original mobile/APK shell and desktop widths above 520px are unchanged. */
+@media(max-width:520px){
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav{
+  display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+ }
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav>.ljpc-u-wrap{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"brand" "links"!important;align-items:center!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:8px 10px 10px!important;gap:5px!important;overflow:visible!important;
+ }
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav .ljpc-u-brand{
+  grid-area:brand!important;display:inline-flex!important;justify-self:start!important;width:auto!important;min-width:0!important;max-width:100%!important;height:32px!important;min-height:32px!important;gap:6px!important;
+ }
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav .ljpc-u-brand img{width:30px!important;height:30px!important;min-width:30px!important;max-width:30px!important;flex:0 0 30px!important}
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav .ljpc-u-brand span{font:700 10px/1.15 Arial,sans-serif!important}
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav .ljpc-u-links{
+  grid-area:links!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;justify-items:stretch!important;gap:3px 4px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;
+ }
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav .ljpc-u-links>:is(button,details){
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important;
+ }
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav .ljpc-u-links>button,
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav .ljpc-u-links>details>summary{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;height:40px!important;min-height:40px!important;max-height:none!important;
+  padding:4px 2px!important;gap:3px!important;font:500 12px/1.15 Arial,sans-serif!important;white-space:nowrap!important;
+ }
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header .ljpc-u-nav .ljpc-u-links>details>summary .ljpc-u-chevron{width:10px!important;height:10px!important;flex:0 0 10px!important}
+ html.ljpc-unified-pc body.lj-desktop > #ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header#ljpc-unified-pc-header:has(>.v26-global-bar) .ljpc-u-nav .ljpc-u-login{display:none!important}
+}
+`;
+
+const MASTER_LOCK_CSS=`@layer ljr-mobile-shell { ${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31}\n${PC_REGISTER_EDGE_V32}\n${PC_VIDEO_STORE_V33}\n${PC_NARROW_NAV_V34} }\n${CORE_RULES}\n${PC_REFERENCE_V8}\n${PC_FOUR_SCREENS_V9}\n${PC_SIMULATOR_V10}\n${PC_TV_REA_V12}\n${PC_TV_LOWER_V14}\n${PC_DRAWS_LOWER_V15}\n${PC_SIMULATOR_V16}\n${PC_SIM_COLORS_V18}\n${PC_SIM_CONTROLS_V19}\n${PC_FANTASY_LAYOUT_V20}\n${PC_FANTASY_V20}\n${PC_FOOTER_STORE_V21}\n${PC_MAS_V22}\n${PC_MORE_MENU_V23}\n${PC_MORE_WIDTH_V23A}\n${PC_MORE_NATIVE_V23B}\n${PC_GLOBAL_CHROME_V24}\n${PC_HISTORY_DATA_V25}\n${PC_LEGACY_SURFACES_V24A}\n${PC_CATEGORY_SURFACES_V26}\n${PC_VIEWPORT_CHROME_V27B}\n${PC_SINGLE_TOPBAR_V28}\n${PC_ACCOUNT_MORE_V29}\n${PC_MENU_FOOTER_V30}\n${PC_HEADER_EDGE_V31}\n${PC_REGISTER_EDGE_V32}\n${PC_VIDEO_STORE_V33}\n${PC_NARROW_NAV_V34}`;
 
 const IFRAME_HOME_UEFA_CSS=`
 html.ljpc-embedded-home #root .ucl [data-name="stories list container"]{
