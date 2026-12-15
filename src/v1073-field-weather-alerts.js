@@ -35,7 +35,12 @@ function host(){var r=route();return r==='venues'||r==='weatherFields'?document.
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c];});}
 function cardId(card,index){var attr=card.getAttribute('data-v921-field');return byId.has(attr)?attr:(FIELDS[index]||{}).id;}
 var USER_MAP_LINKS={"pozos":"https://goo.gl/maps/BF9dnqf5SaBfu41PA","san-julian":"https://maps.app.goo.gl/5yfZH7nGMtw2Cqqf7","fraccionamiento":"https://maps.app.goo.gl/Y1ZGLTpGJ7XmGCKT7","san-juan":"https://maps.app.goo.gl/mcc7DpevkPW5mW4M9","tavera":"https://maps.app.goo.gl/yBhVkMrXzL3Npv3WA"};
-function mapUrl(f){return USER_MAP_LINKS[f.id]||'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(f.name+', Guanajuato, México');}
+function mapUrl(f){
+ // Fields 2 and 3 share the Unidad Deportiva Sur complex in Juventino Rosas.
+ // Use its fixed coordinates, not an ambiguous Google Maps text search.
+ if(f.id==='sur-2'||f.id==='sur-3')return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('20.63753,-100.99297');
+ return USER_MAP_LINKS[f.id]||'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(f.name+', Guanajuato, México');
+}
 function el(html){var div=document.createElement('div');div.innerHTML=html.trim();return div.firstElementChild;}
 // Iconos SVG consistentes, sin fuentes ni dependencias externas.
 var V1073_ICON_PATHS={
