@@ -1304,10 +1304,10 @@ html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#s
 html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-check span b{font-size:13px!important}
 html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-check span small{font-size:11px!important}
 html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] :is(.v569-primary,.v569-link){min-height:46px!important;height:auto!important;padding:12px!important;margin-top:12px!important;font:600 15px/1.3 Arial,sans-serif!important;box-shadow:none!important;border-radius:7px!important}
-@media(min-width:720px){
+@media(min-width:640px){
  html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-form{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 18px!important}
 }
-@media(max-width:719px){
+@media(max-width:639px){
  html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"]{padding:16px!important}
  html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-card{padding:12px!important}
  html.ljpc-unified-pc body.lj-desktop[data-app-route="accountRegister"] #screen#screen#screen#screen .v569-page[data-v569-page="register"] .v569-methods button{font-size:13px!important}
