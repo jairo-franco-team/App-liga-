@@ -7071,8 +7071,8 @@
       "dashboard": {
         "counts": {
           "Equipos": 11,
-          "Partidos Jugados": 57,
-          "Partidos Pendientes": 1,
+          "Partidos Jugados": 58,
+          "Partidos Pendientes": 0,
           "Jugadores": 292
         },
         "current_cedulas": [
@@ -7155,8 +7155,8 @@
       },
       "counts": {
         "Equipos": 11,
-        "Partidos Jugados": 57,
-        "Partidos Pendientes": 1,
+        "Partidos Jugados": 58,
+        "Partidos Pendientes": 0,
         "Jugadores": 292
       },
       "standings": [
