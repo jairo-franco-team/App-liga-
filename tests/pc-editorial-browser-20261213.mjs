@@ -101,9 +101,9 @@ try {
    const h=document.querySelector('#ljpc-unified-pc-header'),n=h.querySelector('.ljpc-u-nav'),top=h.querySelector('.v26-global-bar'),more=n.querySelector('details[data-ljpc-u-group="Más"]>summary');
    const b=n.getBoundingClientRect(),t=top.getBoundingClientRect(),w=document.documentElement.clientWidth;
    const edge=document.elementFromPoint(w-2,b.top+b.height/2),topEdge=document.elementFromPoint(w-2,t.top+t.height/2);
-   return {left:b.left,right:b.right,topRight:t.right,w,docWidth:document.documentElement.scrollWidth,navPaint:edge===n||n.contains(edge),topPaint:topEdge===top||top.contains(topEdge),gradient:getComputedStyle(n).backgroundImage,topColor:getComputedStyle(top).backgroundColor,moreColor:getComputedStyle(more).color,moreBackground:getComputedStyle(more).backgroundColor,moreActive:more.classList.contains('active')};
+   return {documentOwned:h.parentElement===document.body,left:b.left,right:b.right,topLeft:t.left,topRight:t.right,w,docWidth:document.documentElement.scrollWidth,navPaint:edge===n||n.contains(edge),topPaint:topEdge===top||top.contains(topEdge),gradient:getComputedStyle(n).backgroundImage,topColor:getComputedStyle(top).backgroundColor,moreColor:getComputedStyle(more).color,moreBackground:getComputedStyle(more).backgroundColor,moreActive:more.classList.contains('active')};
   });
-  assert.ok(Math.abs(m.left)<=2&&m.right>=m.w-2&&m.topRight>=m.w-2&&m.docWidth<=m.w+2&&m.navPaint&&m.topPaint,'V31 uncovered header edge '+JSON.stringify(m));
+  assert.ok(m.documentOwned&&Math.abs(m.left)<=2&&Math.abs(m.right-m.w)<=2&&Math.abs(m.topLeft)<=2&&Math.abs(m.topRight-m.w)<=2&&m.docWidth<=m.w+2&&m.navPaint&&m.topPaint,'V31 uncovered header edge '+JSON.stringify(m));
   assert.match(m.gradient,/rgb\(3, 48, 247\)/);
   assert.match(m.gradient,/rgb\(0, 24, 169\)/);
   assert.match(m.gradient,/rgb\(1, 1, 84\)/);
@@ -113,10 +113,31 @@ try {
   assert.equal(m.moreActive,false);
   console.log('[V31 full-width header] '+m.w+'px OK');
  };
+ // V32: exercise the actual register form, not only the login route.
+ const checkRegister=async page=>{
+  await checkHeaderEdge(page);
+  const form=page.locator('#screen .v569-page[data-v569-page="register"]');
+  await form.waitFor({state:'visible',timeout:30000});
+  const m=await form.evaluate(el=>{
+   const r=el.getBoundingClientRect(),s=document.querySelector('#screen').getBoundingClientRect(),f=el.querySelector('.v569-form'),fields=[...el.querySelectorAll('.v569-field input')],btns=[...el.querySelectorAll('.v569-methods button,.v569-inline button,.v569-primary,.v569-link')];
+   return {w:innerWidth,width:r.width,height:r.height,screen:s.width,left:r.left,right:r.right,columns:getComputedStyle(f).gridTemplateColumns.split(' ').length,fields:fields.length,checks:el.querySelectorAll('.v569-check').length,fit:[...fields,...btns].every(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.left>=r.left-1&&b.right<=r.right+1&&b.height>=40})};
+  });
+  assert.ok(m.width>=Math.min(920,m.screen)*.87&&m.width<=922&&m.left>=-1&&m.right<=m.screen+2&&m.fit,JSON.stringify(m));
+  assert.equal(m.fields,6);assert.equal(m.checks,4);
+  assert.equal(m.columns,m.w>=640?2:1);
+  await form.locator('[data-v569-method="email"]').click();
+  assert.equal(await form.getAttribute('data-method'),'email');
+  await form.locator('[data-v569-method="phone"]').click();
+  assert.equal(await form.getAttribute('data-method'),'phone');
+  console.log('[V32 registration] '+JSON.stringify(m));
+ };
  const androidPC=await browser.newPage({viewport:{width:390,height:844},screen:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,userAgent:'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'});
  await androidPC.goto('http://127.0.0.1:4173/App-liga-/?mode=desktop#/accountLogin',{waitUntil:'domcontentloaded'});
  await checkHeaderEdge(androidPC);
  await androidPC.screenshot({path:'pc-audit/header-v31-android.png'});
+ await androidPC.goto('http://127.0.0.1:4173/App-liga-/?mode=desktop#/accountRegister',{waitUntil:'domcontentloaded'});
+ await checkRegister(androidPC);
+ await androidPC.screenshot({path:'pc-audit/register-v32-android.png',fullPage:true});
  await androidPC.close();
 
  // V21: the common footer must end the document on short and long routes.
@@ -136,6 +157,10 @@ try {
    assert.equal(await page.locator('#ljpc-unified-pc-footer').count(),1,route+' footer unique');
    console.log('[Footer V21 '+width+'px] '+route+' document bottom verified');
   };
+  await page.goto(root+'accountRegister',{waitUntil:'domcontentloaded'});
+  await checkRegister(page);
+  await checkFooter('accountRegister');
+  await page.screenshot({path:'pc-audit/register-v32-'+width+'.png',fullPage:true});
   // V30: tall desktop viewport, complete global menu and real category navigation.
   await page.goto(root+'accountLogin',{waitUntil:'domcontentloaded'});
   await checkFooter('accountLogin');
