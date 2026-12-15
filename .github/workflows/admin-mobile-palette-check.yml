@@ -15,6 +15,7 @@ on:
       - 'tests/v1386-admin-dialog-consistency.test.mjs'
       - 'tests/pc-fantasy-uefa-builder.test.mjs'
       - 'tests/pc-unified-navigation-20261011.test.mjs'
+      - 'tests/pc-footer-flow-columns-20261012.test.mjs'
       - 'tests/admin-palette-android-v1353.mjs'
       - 'src/v1420-reference-blue-surfaces.css'
       - 'src/v1437-jr-tools-royal-blue-image2.css'
