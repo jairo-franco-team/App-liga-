@@ -141,6 +141,22 @@ try {
  await androidPC.goto('http://127.0.0.1:4173/App-liga-/?mode=desktop#/accountRegister',{waitUntil:'domcontentloaded'});
  await checkRegister(androidPC);
  await androidPC.screenshot({path:'pc-audit/register-v32-android.png',fullPage:true});
+ // V34: no desktop navigation item may be clipped or require horizontal scroll.
+ await androidPC.waitForFunction(()=>document.getElementById('ljpc-rea-uefa-master-lock')?.textContent.includes('V34: six visible'));
+ const narrowNav=androidPC.locator('#ljpc-unified-pc-header .ljpc-u-links');
+ const metrics=await narrowNav.evaluate(el=>{
+  const bounds=el.getBoundingClientRect(),items=[...el.children].map(c=>c.tagName==='DETAILS'?c.querySelector('summary'):c);
+  return {labels:items.map(x=>x.textContent.trim()),rows:new Set(items.map(x=>Math.round(x.getBoundingClientRect().top))).size,overflow:el.scrollWidth-el.clientWidth,visible:items.every(x=>{const r=x.getBoundingClientRect();const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.width>0&&r.height>=39&&r.left>=bounds.left-1&&r.right<=bounds.right+1&&r.right<=document.documentElement.clientWidth&&r.bottom<=bounds.bottom+1&&(hit===x||x.contains(hit));})};
+ });
+ assert.equal(metrics.labels.length,6,JSON.stringify(metrics));
+ assert.ok(metrics.labels.some(x=>x.includes('Simulador'))&&metrics.labels.some(x=>x.includes('Más'))&&metrics.rows===2&&metrics.overflow<=2&&metrics.visible,JSON.stringify(metrics));
+ const more=androidPC.locator('#ljpc-unified-pc-header details[data-ljpc-u-group="Más"]');
+ await more.locator('summary').click();
+ await more.locator('.ljpc-u-dropdown').waitFor({state:'visible'});
+ await more.locator('summary').click();
+ await more.locator('.ljpc-u-dropdown').waitFor({state:'hidden'});
+ console.log('[V34 narrow PC tabs] '+JSON.stringify(metrics));
+ await androidPC.screenshot({path:'pc-audit/register-v34-android.png',fullPage:true});
  await androidPC.close();
 
  // V21: the common footer must end the document on short and long routes.
