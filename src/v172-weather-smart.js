@@ -223,6 +223,8 @@ function weatherCoords(field){
 }
 function mapsTarget(field){
   const f=overrideField(field);if(!f)return '';
+  // Keep explicitly adjusted administrator pins; otherwise use the known sports complex.
+  if((f.id==='sur-2'||f.id==='sur-3')&&f.precision!=='admin-pin')return '20.63753,-100.99297';
   const exact=(f.precision==='exact'||f.precision==='admin-pin')&&Number.isFinite(f.latitude)&&Number.isFinite(f.longitude);
   return exact?(f.latitude+','+f.longitude):(f.mapsQuery||f.address||f.name);
 }
