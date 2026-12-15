@@ -352,11 +352,11 @@ function sync(){
  }
  const screen=document.getElementById('screen');
  if(!screen?.parentNode)return;
- if(!document.getElementById('ljpc-unified-pc-header')){
-  const nativeTop=document.getElementById('ljpc-pc-top')||document.getElementById('ljpc-native-toolbar');
-  const anchor=nativeTop?.parentNode===screen.parentNode?nativeTop:screen;
-  anchor.insertAdjacentHTML('beforebegin',navMarkup());
- }
+ // V32: the shared PC header belongs to the document, not an app shell that
+ // can be narrower, scaled or clipped by route-specific layout.
+ let header=document.getElementById('ljpc-unified-pc-header');
+ if(!header){document.body.insertAdjacentHTML('afterbegin',navMarkup());header=document.getElementById('ljpc-unified-pc-header')}
+ if(header&&header.parentElement!==document.body)document.body.prepend(header);
  const tvFooter=route()==='video';
  const drawFooter=route()==='pc-draws';
  const footerVariant=tvFooter?'tv':drawFooter?'draws':'';
