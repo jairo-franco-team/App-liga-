@@ -377,3 +377,55 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+
+/* V1466g — mobile/APK only. Rankings already lays out its controls in a
+   dedicated grid row; the generic 34px inset pushed them over the title. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px) {
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rankings"] #screen .v32-head-unified>.v32-head-row>:is([data-v32-back],[data-v32-share]){
+   position:relative!important;inset:auto!important;top:auto!important;
+   transform:none!important;transition:none!important;
+   align-self:center!important;
+  }
+
+  /* Store directory (not individual club shop). The brand line stays above
+     the arrow, which sits beside the title. Keep subtitle inside the header. */
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head.ljr-scroll-header{
+   height:calc(124px + env(safe-area-inset-top,0px))!important;
+   min-height:calc(124px + env(safe-area-inset-top,0px))!important;
+   max-height:calc(124px + env(safe-area-inset-top,0px))!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head.ljr-scroll-header .ljr-chrome-left{
+   transform:translateY(20px)!important;transition:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head .v989-store-copy{
+   position:absolute!important;inset:calc(23px + env(safe-area-inset-top,0px)) 48px auto 12px!important;
+   width:auto!important;min-width:0!important;margin:0!important;padding:0!important;gap:0!important;
+   transform:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head h1.v989-store-title{
+   box-sizing:border-box!important;width:100%!important;padding:0 0 0 44px!important;
+   margin:9px 0 8px!important;line-height:1.12!important;
+   white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head .v989-store-kicker{
+   white-space:nowrap!important;line-height:1.2!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head .v989-store-subtitle{
+   line-height:1.3!important;white-space:normal!important;
+  }
+
+  /* No casing/size transformations or glyph animation on the five persistent
+     navigation tabs. Keep the existing rainbow icons and selected colour. */
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop)) #app>.bottom-nav .nav-item :is(small,.nav-label,[data-nav-label]){
+   text-transform:none!important;letter-spacing:0!important;
+   white-space:nowrap!important;transition:none!important;animation:none!important;
+   transform:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop)) #app>.bottom-nav :is(.nav-item,.nav-item .nav-icon,.nav-item .nav-icon svg){
+   transition:none!important;animation:none!important;
+   transform:none!important;
+  }
+ }
+}

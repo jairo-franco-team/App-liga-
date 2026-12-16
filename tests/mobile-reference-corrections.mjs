@@ -20,6 +20,42 @@ try{
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(1000)};
  const visible=async selector=>page.locator(selector).evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length&&getComputedStyle(n).display!=='none'&&getComputedStyle(n).visibility!=='hidden').length);
 
+
+ // V1466g: exercise the persistent nav and both custom headers in handset modes.
+ const labels=['Inicio','Competición','Vídeo','Fantasy','Más'];
+ const checkNav=async()=>{
+  const actual=await page.locator('#app>.bottom-nav .nav-item small').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent,transform:getComputedStyle(n).textTransform,animation:getComputedStyle(n).animationName})));
+  assert.deepEqual(actual.map(n=>n.label),labels,'bottom navigation keeps sentence case across route changes');
+  assert.ok(actual.every(n=>n.transform==='none'&&n.animation==='none'),'no CSS capitalization or label animation');
+ };
+ const checkArrows=async()=>{
+  for(const width of [360,393,412]){
+   await page.setViewportSize({width,height:915});
+   for(const route of ['home','more','rankings','club-store']){
+    await go(route);await checkNav();
+    if(route==='rankings'){
+     const head=page.locator('.v32-head-unified');await head.waitFor();
+     const back=await head.locator('[data-v32-back]').boundingBox();
+     const title=await head.locator('h1').boundingBox();
+     assert.ok(back&&title&&back.y+back.height<=title.y+1,'Rankings: back is above, not over, the title at '+width+'px');
+    }
+    if(route==='club-store'){
+     const head=page.locator('.v510-store-head');await head.waitFor();
+     const separation=await head.evaluate(h=>{
+      const arrow=h.querySelector('.ljr-back-control svg,[data-v447-store-back] svg'),title=h.querySelector('.v989-store-title'),brand=h.querySelector('.v989-store-kicker'),subtitle=h.querySelector('.v989-store-subtitle');
+      const textBox=n=>{const range=document.createRange();range.selectNodeContents(n);return range.getBoundingClientRect()};
+      const a=arrow.getBoundingClientRect(),t=textBox(title),k=textBox(brand),s=textBox(subtitle),r=h.getBoundingClientRect();
+      const overlaps=(a,b)=>a.x<b.right&&a.right>b.x&&a.y<b.bottom&&a.bottom>b.y;
+      return {belowBrand:a.top>=k.bottom,clearTitle:!overlaps(a,t),subtitleVisible:s.bottom<=r.bottom+1};
+     });
+     assert.deepEqual(separation,{belowBrand:true,clearTitle:true,subtitleVisible:true},'Store: arrow clears the brand and title and the subtitle is not clipped at '+width+'px');
+    }
+   }
+  }
+  await page.setViewportSize({width:412,height:915});
+ };
+ await checkArrows();
+
  // Match details: the V1420 admin palette must not paint a dark/cyan square
  // behind the three header icons or the active navigation tab.
  await go('match');
@@ -92,6 +128,7 @@ try{
  await page.evaluate(()=>window.LJR_CMS.help());assert.ok(await page.locator('.liga-media-modal').last().textContent().then(t=>t.includes('Performance Zone')&&t.includes('24 horas')&&t.includes('Mis publicaciones')));
  await page.goto('https://mobile.test/?mode=mobile#/home',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot'));
+ await checkArrows();
  await go('match');await page.waitForSelector('.v28-top .v28-icon-btn');await checkMatchPalette();
  assert.deepEqual(errors,[],'no runtime exceptions');console.log('PASS corrections: original headers, compact spacing, static More, all teams, Fantasy arrow, loader, authorised CMS video and guide');
 }finally{await browser.close()}

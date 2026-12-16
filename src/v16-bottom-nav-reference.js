@@ -32,6 +32,8 @@ for(const route of Object.keys(I)){
  I[route].off=I[route].on=holder.innerHTML;
 }
 const labels={home:'INICIO',competition:'COMPETICIÓN',video:'VÍDEO',fantasy:'FANTASY',more:'MÁS'};
+const mobileLabels={home:'Inicio',competition:'Competición',video:'Vídeo',fantasy:'Fantasy',more:'Más'};
+const isMobileNav=()=>{const mode=new URLSearchParams(location.search).get('mode');const html=document.documentElement;return mode!=='desktop'&&!html.matches('.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop')&&(mode==='mobile'||mode==='apk'||matchMedia('(max-width:1023px)').matches)};
 
 function apply(){
   const nav=document.querySelector('.bottom-nav');
@@ -40,12 +42,13 @@ function apply(){
     const route=item.dataset.route;
     const icon=item.querySelector('.nav-icon');
     const small=item.querySelector('small');
-    if(small && labels[route] && small.textContent!==labels[route]) small.textContent=labels[route];
+    const label=(isMobileNav()?mobileLabels:labels)[route];
+    if(small && label && small.textContent!==label) small.textContent=label;
     if(icon && I[route]){
       const state=item.classList.contains('active')?'on':'off';
       const key=route+':'+state;
       if(icon.dataset.v16IconState!==key){
-        icon.innerHTML=I[route][state];
+        if(icon.innerHTML!==I[route][state]) icon.innerHTML=I[route][state];
         icon.dataset.v16IconState=key;
       }
     }

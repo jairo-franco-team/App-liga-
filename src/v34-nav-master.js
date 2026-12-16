@@ -30,6 +30,8 @@ for(const route of Object.keys(I)){
  I[route].off=I[route].on=holder.innerHTML;
 }
 const labels={home:'INICIO',competition:'Competición',video:'Vídeo',fantasy:'Fantasy',more:'Más'};
+const mobileLabels={...labels,home:'Inicio'};
+const isMobileNav=()=>{const mode=new URLSearchParams(location.search).get('mode');const html=document.documentElement;return mode!=='desktop'&&!html.matches('.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop')&&(mode==='mobile'||mode==='apk'||matchMedia('(max-width:1023px)').matches)};
 const moreChildren=new Set(['more','predictor','quizArena','quiz','moreLess','moreLessHub','teams','teamDetail','players','playerDetail','scorers','stats','rankings','history','news','newsDetail','transfers','favorites','search','vote','notifications','privacy','profile','venues','club-store','safe-data','safe-performance','hospitality','following','moments']);
 function route(){return location.hash.replace('#/','')||'home'}
 function activeRoute(r){
@@ -43,14 +45,16 @@ function paint(){
   if(!nav)return;
   const current=route();
   const active=activeRoute(current);
-  const upper=moreChildren.has(current)&&current!=='moments';
+  const mobile=isMobileNav();
+  const upper=!mobile&&moreChildren.has(current)&&current!=='moments';
   nav.querySelectorAll('.nav-item[data-route]').forEach(btn=>{
     const r=btn.dataset.route;
     const on=r===active;
     btn.classList.toggle('active',on);
     btn.setAttribute('aria-current',on?'page':'false');
     const small=btn.querySelector('small');
-    if(small&&labels[r])small.textContent=upper?labels[r].toLocaleUpperCase('es-MX'):labels[r];
+    const label=mobile?mobileLabels[r]:(upper?labels[r]?.toLocaleUpperCase('es-MX'):labels[r]);
+    if(small&&label&&small.textContent!==label)small.textContent=label;
     const icon=btn.querySelector('.nav-icon');
     if(icon&&I[r]&&icon.innerHTML!==I[r][on?'on':'off'])icon.innerHTML=I[r][on?'on':'off'];
     btn.style.pointerEvents='auto';
