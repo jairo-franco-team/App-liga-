@@ -136,6 +136,13 @@ async function syncDirectReports(d,counters){
  return report;
 }
 
+function applyOwnedPortraits(d,replacements,counters){
+ for(const c of Object.values(d.categories||{}))for(const rows of Object.values(c.player_profiles||{}))for(const p of rows){
+  const own=replacements?.[p.photo];
+  if(typeof own==='string'&&/^https:\/\/res\.cloudinary\.com\/lnuaqdst\/image\/upload\/v\d+\/liga-juventino-rosas\/jugadores\/[^/?#]+$/.test(own)&&own!==p.photo){p.photo=own;counters.photo++;}
+ }
+}
+
 async function main(){const a=resolve(ROOT,'data/official-live.json'),b=resolve(ROOT,'public/data/official-live.json'),sa=await readFile(a,'utf8'),sb=await readFile(b,'utf8');if(sa!==sb)throw Error('La fuente canónica difiere de la pública: se detiene para no sobrescribir cambios.');const d=JSON.parse(sa),tasks=[];
  const counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0,tables:0,scores:0,cedulas:0},cats={};
  // The older mirror is not authoritative for a fresh AdminFut audit.
@@ -156,6 +163,8 @@ async function main(){const a=resolve(ROOT,'data/official-live.json'),b=resolve(
   mismatches=foundMismatches;cedulasCount=cedulas.length;
  }catch(e){console.warn('Aviso:',e.message)}
  const report={source:SITE,directReports:officialReport,categories:Object.keys(cats).length?cats:(previous.categories||{}),cedulasChecked:cedulasCount,cedulaScoreDifferences:mismatches};
+ const portraitManifest=JSON.parse(await readFile(resolve(ROOT,'public/data/pc-player-photos.json'),'utf8'));
+ applyOwnedPortraits(d,portraitManifest.replacements,counters);
  const changed=Object.values(counters).some(x=>x>0),reportChanged=JSON.stringify(report)!==JSON.stringify(previous);
  if(changed){const text=JSON.stringify(d,null,2)+'\n';await writeFile(a,text);await writeFile(b,text)}
  if(reportChanged)await writeFile(auditPath,JSON.stringify(report,null,2)+'\n');

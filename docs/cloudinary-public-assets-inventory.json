@@ -227,7 +227,13 @@
     }
   ],
   "player_photos": {
-    "migrated": 0,
-    "status": "blocked-original-source-401"
+    "migrated": 388,
+    "profile_references": 454,
+    "bytes": 2406386,
+    "status": "scorer-portraits-migrated",
+    "asset_folder": "liga-juventino-rosas/jugadores",
+    "manifest": "public/data/pc-player-photos.json",
+    "source": "public scorer and player registrations",
+    "note": "Copies of public original thumbnails; only exact source URLs are mapped."
   }
 }
