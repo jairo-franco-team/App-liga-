@@ -39,7 +39,7 @@ try{
    if(key==='quiz')await page.waitForFunction(()=>location.hash.split('?')[0]==='#/quizArena',{},{timeout:20000});
    if(key==='positions'){
     await page.waitForFunction(()=>location.hash.split('?')[0]==='#/pc-standings',{},{timeout:20000});
-    await page.getByRole('heading',{name:'Clasificación',exact:true}).first().waitFor({timeout:20000});
+    await page.getByRole('heading',{name:'Clasificación de la fase liga',exact:true}).first().waitFor({timeout:20000});
    }
    const header=page.locator('#ljpc-unified-pc-header'),footer=page.locator('#ljpc-unified-pc-footer');
    await header.waitFor();await footer.waitFor();
