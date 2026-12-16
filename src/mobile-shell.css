@@ -333,3 +333,18 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* The Televisados account control stays at its expanded-header position
+   when scrolling toggles the shared compact-header state. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc)
+  body.v440-televisados-open #app>.topbar .ljr-chrome-actions .ljr-profile-control{
+   position:fixed!important;
+   top:calc(29px + env(safe-area-inset-top,0px))!important;
+   right:calc(14px + env(safe-area-inset-right,0px))!important;
+   bottom:auto!important;left:auto!important;margin:0!important;
+   transform:none!important;transition:none!important;animation:none!important;
+  }
+ }
+}
