@@ -204,3 +204,55 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
  html body .v569-credentials footer button.primary{background:#21d3e8!important;color:#052153!important}
 }
 }
+
+/* V1466: actual handset viewport, continuous home edges and independent TV control.
+   Only mobile surfaces; desktop and original artwork are untouched. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc):has(body[data-mobile-layout="v775"]:is([data-app-route="home"],[data-app-route="video"])),
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-mobile-layout="v775"]:is([data-app-route="home"],[data-app-route="video"]){
+   overflow-x:hidden!important;overscroll-behavior-x:none!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-app-route="home"]{
+   --ljr-head-height:calc(128px + env(safe-area-inset-top,0px))!important;
+   --ljr-home-edge:#04065c;background-color:var(--ljr-home-edge)!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777.ljr-header-compact[data-mobile-layout="v775"][data-app-route="home"]{
+   --ljr-head-height:calc(72px + env(safe-area-inset-top,0px))!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-app-route="home"] :is(#app,#app>.topbar,#app>#screen,#screen>.stories){
+   box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+   margin-inline:0!important;background-color:var(--ljr-home-edge)!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-header-owner="global"][data-app-route="home"] #app>.topbar{
+   left:0!important;right:0!important;height:var(--ljr-head-height)!important;min-height:var(--ljr-head-height)!important;max-height:var(--ljr-head-height)!important;
+   background-image:linear-gradient(180deg,transparent 50%,var(--ljr-home-edge) 100%),url('../public/profile/home-header.webp')!important;
+   background-size:100% 100%,100% auto!important;background-position:center bottom,center top!important;background-repeat:no-repeat!important;
+   border:0!important;box-shadow:none!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-header-owner="global"][data-app-route="home"] #app>#screen{
+   top:var(--ljr-head-height)!important;left:0!important;right:0!important;padding-inline:0!important;margin:0!important;overflow-x:hidden!important;
+   animation:none!important;transition:none!important;transform:none!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-app-route="home"] #app>#screen>.stories{
+   padding-inline:16px!important;scroll-padding-inline:16px!important;overflow-x:auto!important;overflow-y:hidden!important;
+   overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;scroll-snap-type:none!important;
+   background-image:none!important;border:0!important;box-shadow:none!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-mobile-layout="v775"][data-app-route="video"] #app>#screen{
+   left:0!important;right:0!important;top:0!important;width:100%!important;min-width:0!important;max-width:100%!important;
+   margin:0!important;padding-inline:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+   transform:none!important;animation:none!important;transition:none!important;touch-action:pan-y pinch-zoom!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-mobile-layout="v775"][data-app-route="video"] #screen :is(.v17-tv,.v17-tv-hero){
+   box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+   margin-inline:0!important;left:0!important;right:0!important;transform:none!important;animation:none!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v17-tv-profile[data-v16-pinned]{
+   position:fixed!important;inset:auto!important;top:calc(var(--v16-visual-top,0px) + 26px + env(safe-area-inset-top,0px))!important;
+   right:calc(var(--v16-visual-right,0px) + 18px + env(safe-area-inset-right,0px))!important;
+   left:auto!important;bottom:auto!important;margin:0!important;transform:none!important;
+   transition:none!important;animation:none!important;z-index:130!important;pointer-events:auto!important;
+  }
+ }
+}
