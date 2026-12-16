@@ -240,7 +240,8 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
    background-image:none!important;border:0!important;box-shadow:none!important;
   }
   html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-mobile-layout="v775"][data-app-route="video"] #app>#screen{
-   left:0!important;right:0!important;top:0!important;width:100%!important;min-width:0!important;max-width:100%!important;
+   position:fixed!important;inset:0 0 var(--v774-nav-h,69px) 0!important;width:100%!important;min-width:0!important;max-width:100%!important;
+   height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;
    margin:0!important;padding-inline:0!important;overflow-x:hidden!important;overflow-y:auto!important;
    transform:none!important;animation:none!important;transition:none!important;touch-action:pan-y pinch-zoom!important;
   }
@@ -252,7 +253,7 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v17-tv-profile[data-v16-pinned]{
    position:fixed!important;inset:auto!important;top:calc(var(--v16-visual-top,0px) + 26px + env(safe-area-inset-top,0px))!important;
    right:calc(var(--v16-visual-right,0px) + 18px + env(safe-area-inset-right,0px))!important;
-   left:auto!important;bottom:auto!important;margin:0!important;transform:none!important;
+   left:auto!important;bottom:auto!important;margin:0!important;transform:none!important;translate:none!important;rotate:none!important;scale:none!important;
    transition:none!important;animation:none!important;z-index:130!important;pointer-events:auto!important;
   }
  }
