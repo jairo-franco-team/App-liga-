@@ -87,21 +87,26 @@ try{
   await page.evaluate(()=>window.LJR_MAIN_ROUTE.go('video'));
   const tvProfile=page.locator('body > .v17-tv-profile[data-v16-pinned]');
   await tvProfile.waitFor({state:'visible',timeout:15000});
-  await page.waitForFunction(()=>{const e=document.querySelector('#screen .v17-tv-hero');return e&&e.getBoundingClientRect().width>=document.documentElement.clientWidth-1});
+  // Width alone is insufficient while the forward-navigation animation is still translating the screen.
+  await page.waitForFunction(()=>{const e=document.querySelector('#screen');return e&&e.querySelector('.v17-tv-hero')&&!document.documentElement.classList.contains('ljr-route-staging')&&!e.getAnimations().some(a=>a.playState==='running')&&Math.abs(parseFloat(getComputedStyle(e).translate)||0)<.5});
+  await page.waitForTimeout(250);
+  const tvEdges=()=>page.evaluate(()=>({width:document.documentElement.clientWidth,rects:['#screen','.v17-tv','.v17-tv-hero'].map(s=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return {selector:s,left:r.left,right:r.right,width:r.width,position:c.position,translate:c.translate,transform:c.transform}})}));
+  const verifyEdges=async phase=>{const g=await tvEdges();assert.ok(g.rects.every(r=>Math.abs(r.left)<1&&Math.abs(r.right-g.width)<1),'TV fills viewport '+phase+' at '+width+': '+JSON.stringify(g));};
+  await verifyEdges('after entry');
   const before=await tvProfile.boundingBox();
   assert.ok(before&&before.width>0&&before.height>0,'Visible TV profile at '+width);
-  const geometry=await page.evaluate(()=>{const w=document.documentElement.clientWidth;return ['#screen','.v17-tv','.v17-tv-hero'].every(s=>{const r=document.querySelector(s).getBoundingClientRect();return Math.abs(r.left)<1&&Math.abs(r.right-w)<1})});
-  assert.ok(geometry,'TV fills viewport without side strip at '+width);
   // Wait for route transitions to settle before touching the actual surface.
   await page.waitForFunction(()=>{const e=document.querySelector('#screen'),hit=document.elementFromPoint(innerWidth/2,540);return e&&e.contains(hit)&&e.scrollHeight>e.clientHeight+100&&getComputedStyle(e).visibility==='visible'});
   await page.waitForTimeout(700);
   await swipeUp();
   if(await page.locator('#screen').evaluate(e=>e.scrollTop)<100){await page.waitForTimeout(250);await swipeUp()}
   try{await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop>=100,undefined,{timeout:10000})}catch(error){console.error('[Mobile TV] touch diagnostic',await page.evaluate(()=>{const e=document.querySelector('#screen'),hit=document.elementFromPoint(innerWidth/2,540);return {scrollTop:e.scrollTop,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,hit:hit?.outerHTML.slice(0,200),chain:Array.from((function*(n){while(n){yield n;n=n.parentElement}})(hit),n=>({tag:n.tagName,id:n.id,cls:String(n.className).slice(0,100),touch:getComputedStyle(n).touchAction,overflow:getComputedStyle(n).overflowY}))}}));throw error}
+  await verifyEdges('after swipe');
   const after=await tvProfile.boundingBox();
   assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'TV profile stays fixed during actual touch scroll at '+width+'px');
   await page.setViewportSize({width,height:780});
   await page.waitForTimeout(200);
+  await verifyEdges('after resize');
   const resized=await tvProfile.boundingBox();
   assert.ok(resized&&Math.abs(before.x-resized.x)<1&&Math.abs(before.y-resized.y)<1,'TV profile stays fixed after mobile browser viewport resize');
   assert.ok(await tvProfile.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),'TV profile remains tappable');
