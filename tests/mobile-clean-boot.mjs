@@ -44,6 +44,24 @@ try{
   }
   requestAnimationFrame(frame);
  },{delegated,themes});
+ // The app uses a fixed header. Every home story must start below it
+ // in both the mobile web build and the assets actually packaged in Android.
+ await page.goto('https://royal.test/App-liga-/?mode='+(native?'apk':'mobile')+'#/home',{waitUntil:'domcontentloaded'});
+ await page.locator('#screen>.stories .story-ring').first().waitFor();
+ for(const width of [360,390,412]){
+  await page.setViewportSize({width,height:915});
+  await page.waitForFunction(()=>{
+   const screen=document.querySelector('#screen'),header=document.querySelector('#app>.topbar'),ring=screen?.querySelector(':scope>.stories .story-ring');
+   return !!(header&&ring&&screen.scrollTop===0&&ring.getBoundingClientRect().top>=header.getBoundingClientRect().bottom-.5);
+  },undefined,{timeout:10000});
+  const reach=await page.locator('#screen>.stories').evaluate(rail=>{
+   const last=rail.querySelector('.story:last-of-type');rail.scrollLeft=rail.scrollWidth;
+   const edge=last.getBoundingClientRect(),viewport=document.documentElement.clientWidth;
+   return edge.width>0&&edge.left>=-1&&edge.right<=viewport+1;
+  });
+  assert.ok(reach,'Last story must be reachable at '+width+'px');
+ }
+ await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){
   await page.goto('https://royal.test/App-liga-/?mode=mobile#/'+route,{waitUntil:'domcontentloaded'});

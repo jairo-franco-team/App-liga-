@@ -13,6 +13,10 @@
  html body.ljr-v777 .v620-history-top .v35-tabs{height:44px!important;min-height:44px!important;border-bottom:1px solid #2a489b!important}
  html body.ljr-v777[data-mobile-layout="v775"] :is(.v41-head,.v27-teams-head).ljr-scroll-header{height:calc(156px + env(safe-area-inset-top,0px))!important;min-height:calc(156px + env(safe-area-inset-top,0px))!important;padding:calc(68px + env(safe-area-inset-top,0px)) 14px 10px!important}
  html body.ljr-v777[data-app-route="home"] #app>.topbar{height:calc(148px + env(safe-area-inset-top,0px))!important;min-height:calc(148px + env(safe-area-inset-top,0px))!important;max-height:calc(148px + env(safe-area-inset-top,0px))!important;background-size:cover!important}
+ /* Keep the home scroller below the painted global header, not the old 22vw chrome. */
+ html:not(.preview-desktop):not(.ljpc-forced-desktop) body.ljr-v777[data-mobile-layout="v775"][data-header-owner="global"][data-app-route="home"] #app>#screen{
+  top:var(--ljr-head-height)!important;
+ }
  html body.ljr-v777[data-app-route="home"] .ljr-chrome-actions{top:calc(34px + env(safe-area-inset-top,0px))!important}
  html body[data-app-route="scorers"]{--v959-head-h:calc(120px + env(safe-area-inset-top,0px))!important}
  html body[data-app-route="scorers"].v959-compact{--v959-head-h:calc(76px + env(safe-area-inset-top,0px))!important}
