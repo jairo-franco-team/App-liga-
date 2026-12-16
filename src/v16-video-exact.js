@@ -308,7 +308,7 @@ function v16SecondaryAction(){
   location.hash='#/match';
 }
 
-/* V1466e: keep the account in its own fixed header, outside the scroll viewport. */
+/* V1466d: retain one real account button outside moving TV content. */
 function v16MobileProfileEnabled(){
   const mode=(new URLSearchParams(location.search).get('mode')||'').toLowerCase();
   const root=document.documentElement;
@@ -318,41 +318,10 @@ function v16VisualProfile(){
   const viewport=window.visualViewport;
   const top=viewport?Math.max(0,viewport.offsetTop):0;
   const right=viewport?Math.max(0,document.documentElement.clientWidth-viewport.width-viewport.offsetLeft):0;
-  const body=document.body;
-  if(body?.querySelector(':scope > .v16-tv-fixed-header')&&body.style.getPropertyValue('--v16-tv-visual-top')!==top+'px')body.style.setProperty('--v16-tv-visual-top',top+'px');
   for(const button of document.querySelectorAll('body > .v17-tv-profile[data-v16-pinned],body > .v160-tv-layer > .v408-tv-profile[data-v16-tv-pinned]')){
     for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
       if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
     }
-  }
-}
-function v16RemoveFixedHeader(hero){
-  const header=document.querySelector('body > .v16-tv-fixed-header');
-  if(!header)return;
-  const brand=header.querySelector('.v17-tv-brand');
-  if(hero&&brand&&!hero.querySelector('.v17-tv-brand'))hero.appendChild(brand);
-  header.remove();
-}
-function v16EnsureFixedHeader(hero){
-  let header=document.querySelector('body > .v16-tv-fixed-header');
-  const original=hero.querySelector('.v17-tv-brand');
-  if(!header){
-    header=document.createElement('header');
-    header.className='v16-tv-fixed-header';
-    header.setAttribute('aria-label','Encabezado de Liga Juventino TV');
-    document.body.appendChild(header);
-  }
-  const existing=header.querySelector('.v17-tv-brand');
-  if(original){if(existing&&existing!==original)original.remove();else header.appendChild(original)}
-  else if(!existing){header.innerHTML='<div class="v17-tv-brand"><img class="v17-tv-logo" src="'+V16_VIDEO_LOGO+'" alt="Liga Municipal de Fútbol Juventino Rosas"><span class="v17-tv-brandline" aria-hidden="true"></span><strong class="v17-tv-brandtext">LIGA<br>JUVENTINO <em>TV</em></strong></div>'}
-  // The existing remote TV badge remains the primary artwork. Use a packaged
-  // league crest when its host is inaccessible (including an offline APK).
-  const logo=header.querySelector('.v17-tv-logo');
-  if(logo&&!logo.dataset.v16FallbackReady){
-    logo.dataset.v16FallbackReady='1';
-    const fallback=()=>{if(logo.dataset.v16Fallback==='1')return;logo.dataset.v16Fallback='1';logo.src=V16_VIDEO_LOGO_FALLBACK};
-    logo.addEventListener('error',fallback,{once:true});
-    if(logo.complete&&!logo.naturalWidth)fallback();
   }
 }
 function v16PinProfile(screen){
@@ -361,12 +330,19 @@ function v16PinProfile(screen){
   let pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
   const original=hero?.querySelector('.v17-tv-profile');
   if(!mobile){
-    v16RemoveFixedHeader(hero);
     if(pinned){if(hero&&!original){delete pinned.dataset.v16Pinned;hero.appendChild(pinned)}else pinned.remove()}
     return;
   }
   if(!hero)return;
-  v16EnsureFixedHeader(hero);
+  // The existing remote TV badge remains the primary artwork. Use a packaged
+  // league crest when its host is inaccessible (including an offline APK).
+  const logo=hero.querySelector('.v17-tv-logo');
+  if(logo&&!logo.dataset.v16FallbackReady){
+    logo.dataset.v16FallbackReady='1';
+    const fallback=()=>{if(logo.dataset.v16Fallback==='1')return;logo.dataset.v16Fallback='1';logo.src=V16_VIDEO_LOGO_FALLBACK};
+    logo.addEventListener('error',fallback,{once:true});
+    if(logo.complete&&!logo.naturalWidth)fallback();
+  }
   // Preserve the actual clickable node across feed/hero re-renders.
   if(pinned&&original&&pinned!==original)original.remove();
   if(!pinned){
@@ -401,9 +377,8 @@ function v16MaintainProfile(){
   const pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
   if(!v16IsVideo()){
     pinned?.remove();
-    v16RemoveFixedHeader();
   }else if(screen?.querySelector('.v17-tv-hero')){
-    if(!pinned||!document.querySelector('body > .v16-tv-fixed-header')||screen.querySelector('.v17-tv-profile,.v17-tv-brand')||!v16MobileProfileEnabled()){
+    if(!pinned||screen.querySelector('.v17-tv-profile')||!v16MobileProfileEnabled()){
       v16PinProfile(screen);
       v16SyncProfile();
     }
@@ -411,7 +386,7 @@ function v16MaintainProfile(){
   v16PinOverlayProfiles();
 }
 function v16PatchVideo(){
-  if(!v16IsVideo()){document.querySelector('body > .v17-tv-profile[data-v16-pinned]')?.remove();v16RemoveFixedHeader();v16StopAuto();return}
+  if(!v16IsVideo()){document.querySelector('body > .v17-tv-profile[data-v16-pinned]')?.remove();v16StopAuto();return}
   const screen=document.querySelector('#screen');
   if(!screen) return;
   if(!screen.querySelector('.v17-tv')){
