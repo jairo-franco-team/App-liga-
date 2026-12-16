@@ -307,8 +307,26 @@ function v16SecondaryAction(){
   location.hash='#/match';
 }
 
+/* Keep the original TV profile control out of the moving scroll surface.
+   The mobile shell already defines its fixed position and original dimensions. */
+function v16PinProfile(screen){
+  const mode=(new URLSearchParams(location.search).get('mode')||'').toLowerCase();
+  const mobile=mode!=='desktop'&&!document.documentElement.classList.contains('preview-desktop')&&!document.documentElement.classList.contains('ljpc-unified-pc')&&(['mobile','apk'].includes(mode)||window.innerWidth<1024);
+  const hero=screen.querySelector('.v17-tv-hero');
+  const pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
+  const original=hero?.querySelector('.v17-tv-profile');
+  if(!mobile){
+    if(pinned){if(hero&&!original){delete pinned.dataset.v16Pinned;hero.appendChild(pinned)}else pinned.remove()}
+    return;
+  }
+  if(original){
+    if(pinned&&pinned!==original)pinned.remove();
+    original.dataset.v16Pinned='1';
+    document.body.appendChild(original);
+  }
+}
 function v16PatchVideo(){
-  if(!v16IsVideo()){v16StopAuto();return}
+  if(!v16IsVideo()){document.querySelector('body > .v17-tv-profile[data-v16-pinned]')?.remove();v16StopAuto();return}
   const screen=document.querySelector('#screen');
   if(!screen) return;
   if(!screen.querySelector('.v17-tv')){
@@ -322,6 +340,7 @@ function v16PatchVideo(){
   }else{
     v16ApplySlide(false);
   }
+  v16PinProfile(screen);
   v16SyncProfile();
   v16StartAuto();
 }
@@ -373,6 +392,7 @@ window.setTimeout(()=>{if(v16IsVideo())v16SyncProfile()},500);
 window.setTimeout(()=>{if(v16IsVideo())v16SyncProfile()},1400);
 
 window.addEventListener('hashchange',v16Schedule);
+window.addEventListener('resize',v16Schedule);
 const v16Target=document.querySelector('#screen');
 if(v16Target){
   new MutationObserver(()=>{
