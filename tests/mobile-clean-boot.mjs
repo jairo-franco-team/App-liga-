@@ -61,6 +61,27 @@ try{
   });
   assert.ok(reach,'Last story must be reachable at '+width+'px');
  }
+ // Liga TV: move the actual scroll surface, not a mock, while the original
+ // profile button keeps the same viewport coordinates and remains clickable.
+ await page.goto('https://royal.test/App-liga-/?mode='+(native?'apk':'mobile')+'#/video',{waitUntil:'domcontentloaded'});
+ const tvProfile=page.locator('body > .v17-tv-profile[data-v16-pinned]');
+ await tvProfile.waitFor({state:'visible',timeout:15000});
+ for(const width of [360,390,412]){
+  await page.setViewportSize({width,height:915});
+  await page.locator('#screen').evaluate(e=>e.scrollTop=0);
+  await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop===0);
+  const before=await tvProfile.boundingBox();
+  assert.ok(before&&before.width>0&&before.height>0,'Visible TV profile at '+width);
+  await page.locator('#screen').evaluate(e=>e.scrollTop=280);
+  await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop>=200);
+  const after=await tvProfile.boundingBox();
+  assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'TV profile stays fixed when scrolling at '+width+'px');
+  assert.ok(await tvProfile.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),'TV profile remains tappable');
+ }
+ await page.screenshot({path:resolve(out,native?'native-tv-scroll.png':'web-tv-scroll.png')});
+ await tvProfile.click();
+ await page.waitForFunction(()=>!document.querySelector('body > .v17-tv-profile[data-v16-pinned]'));
+ console.log('[Mobile TV] profile position stable at 360/390/412px and removed after navigation');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){
