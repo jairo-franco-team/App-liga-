@@ -54,34 +54,58 @@ try{
    const screen=document.querySelector('#screen'),header=document.querySelector('#app>.topbar'),ring=screen?.querySelector(':scope>.stories .story-ring');
    return !!(header&&ring&&screen.scrollTop===0&&ring.getBoundingClientRect().top>=header.getBoundingClientRect().bottom-.5);
   },undefined,{timeout:10000});
-  const reach=await page.locator('#screen>.stories').evaluate(rail=>{
-   const last=rail.querySelector('.story:last-of-type');rail.scrollLeft=rail.scrollWidth;
-   const edge=last.getBoundingClientRect(),viewport=document.documentElement.clientWidth;
-   return edge.width>0&&edge.left>=-1&&edge.right<=viewport+1;
+  const edges=await page.locator('#screen>.stories').evaluate(rail=>{
+   const first=rail.querySelector('.story:first-of-type'),last=rail.querySelector('.story:last-of-type'),viewport=document.documentElement.clientWidth;
+   const header=document.querySelector('#app>.topbar'),screen=document.querySelector('#screen');
+   rail.scrollLeft=0;
+   const start=first.getBoundingClientRect(),bounds=rail.getBoundingClientRect(),h=header.getBoundingClientRect(),sc=screen.getBoundingClientRect();
+   rail.scrollLeft=rail.scrollWidth;
+   const end=last.getBoundingClientRect();
+   const colors=[document.body,document.querySelector('#app'),header,screen,rail].map(e=>getComputedStyle(e).backgroundColor);
+   rail.scrollLeft=0;
+   return {start:start.left,end:viewport-end.right,full:[bounds,h,sc].every(r=>Math.abs(r.left)<1&&Math.abs(r.right-viewport)<1),colors};
   });
-  assert.ok(reach,'Last story must be reachable at '+width+'px');
+  assert.ok(edges.full,'Home header, scroll area and stories fill both edges at '+width+'px: '+JSON.stringify(edges));
+  assert.ok(edges.start>=14&&edges.end>=14,'Both ends of story rail have visible gutters: '+JSON.stringify(edges));
+  assert.equal(new Set(edges.colors).size,1,'Home edge colors are continuous: '+JSON.stringify(edges));
  }
- // Liga TV: move the actual scroll surface, not a mock, while the original
- // profile button keeps the same viewport coordinates and remains clickable.
- await page.goto('https://royal.test/App-liga-/?mode='+(native?'apk':'mobile')+'#/video',{waitUntil:'domcontentloaded'});
- const tvProfile=page.locator('body > .v17-tv-profile[data-v16-pinned]');
- await tvProfile.waitFor({state:'visible',timeout:15000});
+ const cdp=await page.context().newCDPSession(page);
+ async function swipeUp(){
+  const w=page.viewportSize().width;
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:w/2,y:650}]});
+  for(let i=1;i<=12;i++){
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:w/2,y:650-i*30}]});
+   await page.waitForTimeout(16);
+  }
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ }
  for(const width of [360,390,412]){
   await page.setViewportSize({width,height:915});
-  await page.locator('#screen').evaluate(e=>e.scrollTop=0);
-  await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop===0);
+  await page.goto('https://royal.test/App-liga-/'+(native?'?mode=apk':'')+'#/home',{waitUntil:'domcontentloaded'});
+  await page.locator('#screen>.stories .story-ring').first().waitFor();
+  await page.waitForFunction(()=>!!window.LJR_MAIN_ROUTE?.go);
+  await page.evaluate(()=>window.LJR_MAIN_ROUTE.go('video'));
+  const tvProfile=page.locator('body > .v17-tv-profile[data-v16-pinned]');
+  await tvProfile.waitFor({state:'visible',timeout:15000});
+  await page.waitForFunction(()=>{const e=document.querySelector('#screen .v17-tv-hero');return e&&e.getBoundingClientRect().width>=document.documentElement.clientWidth-1});
   const before=await tvProfile.boundingBox();
   assert.ok(before&&before.width>0&&before.height>0,'Visible TV profile at '+width);
-  await page.locator('#screen').evaluate(e=>e.scrollTop=280);
-  await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop>=200);
+  const geometry=await page.evaluate(()=>{const w=document.documentElement.clientWidth;return ['#screen','.v17-tv','.v17-tv-hero'].every(s=>{const r=document.querySelector(s).getBoundingClientRect();return Math.abs(r.left)<1&&Math.abs(r.right-w)<1})});
+  assert.ok(geometry,'TV fills viewport without side strip at '+width);
+  await swipeUp();
+  await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop>=100,undefined,{timeout:10000});
   const after=await tvProfile.boundingBox();
-  assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'TV profile stays fixed when scrolling at '+width+'px');
+  assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'TV profile stays fixed during actual touch scroll at '+width+'px');
+  await page.setViewportSize({width,height:780});
+  await page.waitForTimeout(200);
+  const resized=await tvProfile.boundingBox();
+  assert.ok(resized&&Math.abs(before.x-resized.x)<1&&Math.abs(before.y-resized.y)<1,'TV profile stays fixed after mobile browser viewport resize');
   assert.ok(await tvProfile.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),'TV profile remains tappable');
+  await page.screenshot({path:resolve(out,(native?'native':'web')+'-tv-touch-'+width+'.png')});
+  await tvProfile.click();
+  await page.waitForFunction(()=>!document.querySelector('body > .v17-tv-profile[data-v16-pinned]'));
  }
- await page.screenshot({path:resolve(out,native?'native-tv-scroll.png':'web-tv-scroll.png')});
- await tvProfile.click();
- await page.waitForFunction(()=>!document.querySelector('body > .v17-tv-profile[data-v16-pinned]'));
- console.log('[Mobile TV] profile position stable at 360/390/412px and removed after navigation');
+ console.log('[Mobile TV] profile stable during actual touch, resize and navigation at 360/390/412px; home edges checked');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){
