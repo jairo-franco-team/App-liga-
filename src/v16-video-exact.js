@@ -309,6 +309,16 @@ function v16SecondaryAction(){
 
 /* Keep the original TV profile control out of the moving scroll surface.
    The mobile shell already defines its fixed position and original dimensions. */
+function v16VisualProfile(){
+  const button=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
+  if(!button)return;
+  const viewport=window.visualViewport;
+  const top=viewport?Math.max(0,viewport.offsetTop):0;
+  const right=viewport?Math.max(0,document.documentElement.clientWidth-viewport.width-viewport.offsetLeft):0;
+  for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
+    if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
+  }
+}
 function v16PinProfile(screen){
   const mode=(new URLSearchParams(location.search).get('mode')||'').toLowerCase();
   const mobile=mode!=='desktop'&&!document.documentElement.classList.contains('preview-desktop')&&!document.documentElement.classList.contains('ljpc-unified-pc')&&(['mobile','apk'].includes(mode)||window.innerWidth<1024);
@@ -324,6 +334,7 @@ function v16PinProfile(screen){
     original.dataset.v16Pinned='1';
     document.body.appendChild(original);
   }
+  v16VisualProfile();
 }
 function v16PatchVideo(){
   if(!v16IsVideo()){document.querySelector('body > .v17-tv-profile[data-v16-pinned]')?.remove();v16StopAuto();return}
@@ -393,6 +404,8 @@ window.setTimeout(()=>{if(v16IsVideo())v16SyncProfile()},1400);
 
 window.addEventListener('hashchange',v16Schedule);
 window.addEventListener('resize',v16Schedule);
+window.visualViewport?.addEventListener('resize',v16VisualProfile,{passive:true});
+window.visualViewport?.addEventListener('scroll',v16VisualProfile,{passive:true});
 const v16Target=document.querySelector('#screen');
 if(v16Target){
   new MutationObserver(()=>{
