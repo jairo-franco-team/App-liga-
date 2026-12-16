@@ -68,6 +68,9 @@ try{
   assert.ok(edges.full,'Home header, scroll area and stories fill both edges at '+width+'px: '+JSON.stringify(edges));
   assert.ok(edges.start>=14&&edges.end>=14,'Both ends of story rail have visible gutters: '+JSON.stringify(edges));
   assert.equal(new Set(edges.colors).size,1,'Home edge colors are continuous: '+JSON.stringify(edges));
+  const paint=await page.evaluate(()=>{const h=document.querySelector('#app>.topbar'),r=document.querySelector('#screen>.stories'),s=document.querySelector('#screen'),a=document.querySelector('#app');return {header:getComputedStyle(h).backgroundImage,attachment:getComputedStyle(h).backgroundAttachment,flat:[r,s,a].every(e=>getComputedStyle(e).backgroundImage==='none'),overlays:['::before','::after'].every(p=>getComputedStyle(r,p).display==='none'||getComputedStyle(r,p).content==='none')}});
+  assert.ok(paint.header.includes('radial-gradient')&&paint.attachment.split(',').every(x=>x.trim()==='scroll')&&paint.flat&&paint.overlays,'Home white-blue illumination stays in header; no rectangular moving rail backgrounds: '+JSON.stringify(paint));
+  await page.screenshot({path:resolve(out,(native?'native':'web')+'-home-glow-'+width+'.png')});
  }
  const cdp=await page.context().newCDPSession(page);
  async function swipeUp(){
