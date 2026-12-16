@@ -49,6 +49,23 @@ try {
   await page.mouse.move(iframeBox.x+Math.min(200,iframeBox.width/2),Math.min(850,iframeBox.y+150));
   await page.mouse.wheel(0,550);
   await page.waitForFunction(()=>window.scrollY>80,{},{timeout:5000});
+  if(width===1440){
+   for(const name of ['video highlights','spotlight videos']){
+    const sizes=await frame.locator('[data-name="'+name+' section"]').evaluate((section,name)=>{
+     const rail=section.querySelector('[data-name="'+name+' grid"]'), card=rail.firstElementChild;
+     const thumb=card.querySelector('[data-name="thumbnail container"]');
+     const title=card.querySelector('[data-name="video title"]');
+     const heading=section.querySelector('[data-name="section title"]');
+     const r=card.getBoundingClientRect(), i=thumb.getBoundingClientRect();
+     return {card:r.width,track:rail.getBoundingClientRect().width,gap:getComputedStyle(rail).columnGap,
+      height:r.height,ratio:i.width/i.height,cardType:getComputedStyle(title).fontSize,
+      cardWeight:getComputedStyle(title).fontWeight,headingType:getComputedStyle(heading).fontSize};
+    },name);
+    assert.ok(Math.abs(sizes.card-sizes.track/3.4)<=2&&Math.abs(sizes.ratio-16/9)<.025,JSON.stringify(sizes));
+    assert.equal(sizes.gap,'32px');assert.equal(sizes.cardType,'20px');
+    assert.equal(sizes.cardWeight,'400');assert.equal(sizes.headingType,'32px');
+   }
+  }
   const rail=frame.locator('[data-name="video highlights grid"]');
   const next=frame.locator('[data-name="video highlights section"] [data-name="next video button"]');
   if(await next.isEnabled()){
