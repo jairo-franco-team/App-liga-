@@ -11,8 +11,8 @@
       "dashboard": {
         "counts": {
           "Equipos": 6,
-          "Partidos Jugados": 42,
-          "Partidos Pendientes": 3,
+          "Partidos Jugados": 45,
+          "Partidos Pendientes": 1,
           "Jugadores": 125
         },
         "current_cedulas": [
@@ -140,8 +140,8 @@
       },
       "counts": {
         "Equipos": 6,
-        "Partidos Jugados": 42,
-        "Partidos Pendientes": 3,
+        "Partidos Jugados": 45,
+        "Partidos Pendientes": 1,
         "Jugadores": 125
       },
       "standings": [
@@ -162,74 +162,74 @@
             [
               "1",
               "LA ESPERANZA",
-              "14",
-              "12",
+              "15",
+              "13",
               "0",
               "2",
-              "26",
+              "27",
               "7",
-              "+19",
-              "36"
+              "+20",
+              "39"
             ],
             [
               "2",
               "DYNAMO",
-              "14",
-              "7",
+              "15",
+              "8",
               "3",
               "4",
-              "24",
+              "27",
               "13",
-              "+11",
-              "24"
+              "+14",
+              "27"
             ],
             [
               "3",
               "MANCHESTER",
-              "14",
+              "15",
               "6",
               "5",
-              "3",
+              "4",
               "24",
-              "18",
-              "+6",
+              "21",
+              "+3",
               "23"
             ],
             [
               "4",
               "TOROS DE CUENDA",
-              "14",
-              "5",
+              "15",
+              "6",
               "4",
               "5",
-              "14",
+              "16",
               "23",
-              "-9",
-              "19"
+              "-7",
+              "22"
             ],
             [
               "5",
               "BOAVISTA",
-              "14",
+              "15",
               "5",
               "2",
-              "7",
+              "8",
               "13",
-              "26",
-              "-13",
+              "28",
+              "-15",
               "14"
             ],
             [
               "6",
               "BOCA JRS",
-              "14",
+              "15",
               "0",
               "0",
-              "14",
+              "15",
               "0",
-              "14",
-              "-14",
-              "-42"
+              "15",
+              "-15",
+              "-45"
             ]
           ]
         }
@@ -247,7 +247,7 @@
               "1",
               "Hugo Armenta Buenavista",
               "DYNAMO",
-              "8"
+              "9"
             ],
             [
               "2",
@@ -257,253 +257,259 @@
             ],
             [
               "3",
-              "J. MARCOS ARCE SANCHEZ",
-              "LA ESPERANZA",
-              "4"
-            ],
-            [
-              "4",
-              "J. Carmen Subias Miranda",
-              "MANCHESTER",
-              "4"
-            ],
-            [
-              "5",
               "Gabriel Estrada Vilchis",
               "LA ESPERANZA",
               "4"
             ],
             [
-              "6",
-              "Jose Mendoza Pescador",
+              "4",
+              "J. MARCOS ARCE SANCHEZ",
               "LA ESPERANZA",
+              "4"
+            ],
+            [
+              "5",
+              "J. Carmen Subias Miranda",
+              "MANCHESTER",
+              "4"
+            ],
+            [
+              "6",
+              "Hilario Armenta Buenavista",
+              "DYNAMO",
               "3"
             ],
             [
               "7",
-              "Antonio Huichapa Lopez",
-              "MANCHESTER",
-              "3"
-            ],
-            [
-              "8",
               "Manuel Cerritos Arellano",
               "MANCHESTER",
               "3"
             ],
             [
+              "8",
+              "Antonio Huichapa Lopez",
+              "MANCHESTER",
+              "3"
+            ],
+            [
               "9",
-              "Roberto Perdomo Colin",
-              "DYNAMO",
-              "2"
+              "Jose Mendoza Pescador",
+              "LA ESPERANZA",
+              "3"
             ],
             [
               "10",
-              "Alberto Ramirez Campos",
-              "MANCHESTER",
+              "Enrique Mendoza Muñoz",
+              "TOROS DE CUENDA",
               "2"
             ],
             [
               "11",
-              "Miguel Merino Peña",
-              "LA ESPERANZA",
-              "2"
-            ],
-            [
-              "12",
-              "Jose Guadalupe Lopez Martinez",
-              "LA ESPERANZA",
-              "2"
-            ],
-            [
-              "13",
               "Gustavo Ramos Zalcedo",
               "BOAVISTA",
               "2"
             ],
             [
-              "14",
-              "Francisco Gutierrez Campos",
-              "TOROS DE CUENDA",
+              "12",
+              "Roberto Perdomo Colin",
+              "DYNAMO",
               "2"
             ],
             [
-              "15",
-              "Miguel ANgel Lopez Zarazua",
+              "13",
+              "Jose Guadalupe Lopez Martinez",
               "LA ESPERANZA",
               "2"
             ],
             [
-              "16",
+              "14",
               "ANTONIO GRANGENO RODRIGUEZ",
               "MANCHESTER",
               "2"
             ],
             [
+              "15",
+              "Alberto Ramirez Campos",
+              "MANCHESTER",
+              "2"
+            ],
+            [
+              "16",
+              "Miguel Merino Peña",
+              "LA ESPERANZA",
+              "2"
+            ],
+            [
               "17",
+              "Francisco Gutierrez Campos",
+              "TOROS DE CUENDA",
+              "2"
+            ],
+            [
+              "18",
+              "Miguel ANgel Lopez Zarazua",
+              "LA ESPERANZA",
+              "2"
+            ],
+            [
+              "19",
               "Marco Antonio Gasca Arzate",
               "BOAVISTA",
               "2"
             ],
             [
-              "18",
-              "Rogelio Garcia Aguirre",
-              "MANCHESTER",
-              "1"
-            ],
-            [
-              "19",
+              "20",
               "MAURO SILVA TORRES",
               "TOROS DE CUENDA",
               "1"
             ],
             [
-              "20",
-              "Alfredo Magueyal Chaires",
-              "LA ESPERANZA",
-              "1"
-            ],
-            [
               "21",
-              "Felipe Prieto Ramirez",
-              "MANCHESTER",
-              "1"
-            ],
-            [
-              "22",
-              "Armando Muñiz Bañales",
-              "DYNAMO",
-              "1"
-            ],
-            [
-              "23",
-              "Demetrio Campos Olivares",
-              "BOAVISTA",
-              "1"
-            ],
-            [
-              "24",
-              "Jose Manuel Vargas Palacios",
-              "TOROS DE CUENDA",
-              "1"
-            ],
-            [
-              "25",
-              "Jorge Duran Zarate",
-              "BOAVISTA",
-              "1"
-            ],
-            [
-              "26",
-              "J. ROSARIO ACOSTA SANTARROSA",
-              "TOROS DE CUENDA",
-              "1"
-            ],
-            [
-              "27",
-              "Fernando Montesinos Freyre",
-              "MANCHESTER",
-              "1"
-            ],
-            [
-              "28",
-              "Hilario Armenta Buenavista",
-              "DYNAMO",
-              "1"
-            ],
-            [
-              "29",
-              "Genaro Teran Vazquez",
-              "LA ESPERANZA",
-              "1"
-            ],
-            [
-              "30",
-              "Jose Jesus Lopez Leon",
-              "DYNAMO",
-              "1"
-            ],
-            [
-              "31",
-              "Jose Antonio Zarate Arellano",
-              "BOAVISTA",
-              "1"
-            ],
-            [
-              "32",
-              "Feliciano Palacios Lopez",
-              "LA ESPERANZA",
-              "1"
-            ],
-            [
-              "33",
-              "Florencio Franco Lerma",
-              "MANCHESTER",
-              "1"
-            ],
-            [
-              "34",
-              "FRANCISCO HERRERA MANTERO",
-              "TOROS DE CUENDA",
-              "1"
-            ],
-            [
-              "35",
-              "Enrique Mendoza Muñoz",
-              "TOROS DE CUENDA",
-              "1"
-            ],
-            [
-              "36",
-              "Antonio Mendoza Garcia",
-              "MANCHESTER",
-              "1"
-            ],
-            [
-              "37",
-              "Lazaro Ruvalcaba Almanza",
-              "BOAVISTA",
-              "1"
-            ],
-            [
-              "38",
-              "Eladio Ramirez Alberto",
-              "DYNAMO",
-              "1"
-            ],
-            [
-              "39",
-              "Octavio Ramos Espinoza",
-              "DYNAMO",
-              "1"
-            ],
-            [
-              "40",
-              "Benjamin Villafuerte Ramirez",
-              "MANCHESTER",
-              "1"
-            ],
-            [
-              "41",
               "Nicolas Muñoz Barajas",
               "TOROS DE CUENDA",
               "1"
             ],
             [
-              "42",
+              "22",
               "Rey David Lopez Paramo",
               "TOROS DE CUENDA",
               "1"
             ],
             [
-              "43",
+              "23",
               "Gumersindo Granados Ramirez",
               "LA ESPERANZA",
               "1"
             ],
             [
-              "44",
+              "24",
               "Raul Gomez Damian",
+              "MANCHESTER",
+              "1"
+            ],
+            [
+              "25",
+              "Rogelio Garcia Aguirre",
+              "MANCHESTER",
+              "1"
+            ],
+            [
+              "26",
+              "FRANCISCO HERRERA MANTERO",
+              "TOROS DE CUENDA",
+              "1"
+            ],
+            [
+              "27",
+              "Genaro Teran Vazquez",
+              "LA ESPERANZA",
+              "1"
+            ],
+            [
+              "28",
+              "Florencio Franco Lerma",
+              "MANCHESTER",
+              "1"
+            ],
+            [
+              "29",
+              "Feliciano Palacios Lopez",
+              "LA ESPERANZA",
+              "1"
+            ],
+            [
+              "30",
+              "Jorge Duran Zarate",
+              "BOAVISTA",
+              "1"
+            ],
+            [
+              "31",
+              "Alfredo Magueyal Chaires",
+              "LA ESPERANZA",
+              "1"
+            ],
+            [
+              "32",
+              "Felipe Prieto Ramirez",
+              "MANCHESTER",
+              "1"
+            ],
+            [
+              "33",
+              "Jose Antonio Zarate Arellano",
+              "BOAVISTA",
+              "1"
+            ],
+            [
+              "34",
+              "Jose Jesus Lopez Leon",
+              "DYNAMO",
+              "1"
+            ],
+            [
+              "35",
+              "Armando Muñiz Bañales",
+              "DYNAMO",
+              "1"
+            ],
+            [
+              "36",
+              "Demetrio Campos Olivares",
+              "BOAVISTA",
+              "1"
+            ],
+            [
+              "37",
+              "Fernando Montesinos Freyre",
+              "MANCHESTER",
+              "1"
+            ],
+            [
+              "38",
+              "Antonio Mendoza Garcia",
+              "MANCHESTER",
+              "1"
+            ],
+            [
+              "39",
+              "Jose Manuel Vargas Palacios",
+              "TOROS DE CUENDA",
+              "1"
+            ],
+            [
+              "40",
+              "Lazaro Ruvalcaba Almanza",
+              "BOAVISTA",
+              "1"
+            ],
+            [
+              "41",
+              "J. ROSARIO ACOSTA SANTARROSA",
+              "TOROS DE CUENDA",
+              "1"
+            ],
+            [
+              "42",
+              "Eladio Ramirez Alberto",
+              "DYNAMO",
+              "1"
+            ],
+            [
+              "43",
+              "Octavio Ramos Espinoza",
+              "DYNAMO",
+              "1"
+            ],
+            [
+              "44",
+              "Mario Hortelano Pirul",
+              "TOROS DE CUENDA",
+              "1"
+            ],
+            [
+              "45",
+              "Benjamin Villafuerte Ramirez",
               "MANCHESTER",
               "1"
             ]
@@ -1117,9 +1123,9 @@
               "44",
               "15",
               "TOROS DE CUENDA",
-              "-",
+              "2",
               "vs",
-              "-",
+              "0",
               "BOAVISTA",
               "Campo 2",
               "05/12/2026 14:30",
@@ -1129,9 +1135,9 @@
               "45",
               "15",
               "MANCHESTER",
-              "-",
+              "0",
               "vs",
-              "-",
+              "3",
               "DYNAMO",
               "Campo 1 (Empastado)",
               "05/12/2026 14:30",
@@ -1141,12 +1147,24 @@
               "43",
               "15",
               "BOCA JRS",
-              "-",
+              "0",
               "vs",
-              "-",
+              "1",
               "LA ESPERANZA",
               "Campo 1 (Empastado)",
               "05/12/2026 15:30",
+              "---"
+            ],
+            [
+              "copa-2026-veteranos50-final",
+              "Final",
+              "LA ESPERANZA",
+              "-",
+              "vs",
+              "-",
+              "DYNAMO",
+              "Campo 1 (Empastado)",
+              "19/12/2026 15:30",
               "---"
             ]
           ]
@@ -2980,6 +2998,15 @@
           "score": null,
           "source": "https://www.juventinorosasliga.com/cedula-arbitral/72/",
           "round": "14"
+        },
+        "43": {
+          "winner": "LA ESPERANZA",
+          "label": "GANA LA ESPERANZA",
+          "type": "administrative",
+          "default": true,
+          "score": null,
+          "source": "https://www.juventinorosasliga.com/cedula-arbitral/75/",
+          "round": "15"
         }
       },
       "public_sync_fields": {
@@ -3041,7 +3068,8 @@
         "42": "42",
         "43": "45",
         "44": "43",
-        "45": "44"
+        "45": "44",
+        "copa-2026-veteranos50-final": "46"
       }
     },
     "2": {
@@ -3051,8 +3079,8 @@
       "dashboard": {
         "counts": {
           "Equipos": 10,
-          "Partidos Jugados": 29,
-          "Partidos Pendientes": 15,
+          "Partidos Jugados": 34,
+          "Partidos Pendientes": 10,
           "Jugadores": 176
         },
         "current_cedulas": [
@@ -3203,8 +3231,8 @@
       },
       "counts": {
         "Equipos": 10,
-        "Partidos Jugados": 29,
-        "Partidos Pendientes": 15,
+        "Partidos Jugados": 34,
+        "Partidos Pendientes": 10,
         "Jugadores": 176
       },
       "standings": [
@@ -3225,121 +3253,121 @@
             [
               "1",
               "JUVENTUS",
-              "6",
-              "6",
+              "7",
+              "7",
               "0",
               "0",
-              "24",
-              "6",
-              "+18",
-              "18"
+              "27",
+              "7",
+              "+20",
+              "21"
             ],
             [
               "2",
               "PSV",
-              "6",
-              "3",
+              "7",
+              "4",
               "2",
               "1",
-              "18",
+              "19",
               "10",
-              "+8",
-              "11"
+              "+9",
+              "14"
             ],
             [
               "3",
               "POZOS FC",
-              "6",
-              "3",
+              "7",
+              "4",
               "0",
               "3",
-              "20",
-              "13",
-              "+7",
-              "9"
+              "29",
+              "14",
+              "+15",
+              "12"
             ],
             [
               "4",
               "BOAVISTA",
-              "5",
-              "3",
+              "6",
+              "4",
               "0",
               "2",
-              "10",
-              "7",
-              "+3",
-              "9"
-            ],
-            [
-              "5",
-              "CUENDA",
-              "6",
-              "2",
-              "3",
-              "1",
-              "14",
-              "14",
-              "0",
-              "9"
-            ],
-            [
-              "6",
-              "AGUILARES",
-              "5",
-              "2",
-              "2",
-              "1",
               "14",
               "9",
               "+5",
-              "8"
+              "12"
+            ],
+            [
+              "5",
+              "AGUILARES",
+              "6",
+              "3",
+              "2",
+              "1",
+              "17",
+              "9",
+              "+8",
+              "11"
+            ],
+            [
+              "6",
+              "CUENDA",
+              "7",
+              "2",
+              "3",
+              "2",
+              "15",
+              "17",
+              "-2",
+              "9"
             ],
             [
               "7",
               "AMERICA",
-              "6",
+              "7",
               "2",
               "2",
-              "2",
+              "3",
               "8",
-              "11",
-              "-3",
+              "12",
+              "-4",
               "8"
             ],
             [
               "8",
               "HURACAN",
-              "6",
+              "7",
               "1",
               "1",
-              "4",
-              "16",
-              "30",
-              "-14",
+              "5",
+              "18",
+              "34",
+              "-16",
               "4"
             ],
             [
               "9",
-              "FRANCO-TAVERA-JR",
-              "6",
+              "LEYENDAS FC",
+              "7",
               "0",
               "2",
-              "4",
+              "5",
               "8",
-              "19",
-              "-11",
+              "24",
+              "-16",
               "2"
             ],
             [
               "10",
-              "LEYENDAS FC",
-              "6",
+              "FRANCO-TAVERA-JR",
+              "7",
               "0",
               "2",
-              "4",
-              "8",
-              "21",
-              "-13",
+              "5",
+              "9",
+              "28",
+              "-19",
               "2"
             ]
           ]
@@ -3368,38 +3396,38 @@
             ],
             [
               "3",
-              "ARTURO CONTRERAS GAMUCERO",
-              "HURACAN",
-              "4"
+              "Jorge Ramirez Huerta",
+              "POZOS FC",
+              "5"
             ],
             [
               "4",
-              "Jorge Ramirez Huerta",
-              "POZOS FC",
-              "4"
-            ],
-            [
-              "5",
               "ISMAEL LERMA MENDOZA",
               "AGUILARES",
               "4"
             ],
             [
+              "5",
+              "ARTURO CONTRERAS GAMUCERO",
+              "HURACAN",
+              "4"
+            ],
+            [
               "6",
-              "RAMIRO CALDERON LOPEZ",
-              "POZOS FC",
-              "3"
+              "Juan Esteban Montecillo Solache",
+              "JUVENTUS",
+              "4"
             ],
             [
               "7",
-              "MIGUEL DARIO GARCIA RODRIGUEZ",
-              "CUENDA",
-              "3"
+              "RAMIRO CALDERON LOPEZ",
+              "POZOS FC",
+              "4"
             ],
             [
               "8",
-              "Juan Esteban Montecillo Solache",
-              "JUVENTUS",
+              "GERARDO JUAREZ RANGEL",
+              "HURACAN",
               "3"
             ],
             [
@@ -3410,452 +3438,524 @@
             ],
             [
               "10",
-              "GERARDO JUAREZ RANGEL",
-              "HURACAN",
+              "ALBERTO VILLAGOMEZ MANCERA",
+              "POZOS FC",
               "3"
             ],
             [
               "11",
-              "Javier Lara Valencia",
-              "JUVENTUS",
-              "2"
+              "MIGUEL DARIO GARCIA RODRIGUEZ",
+              "CUENDA",
+              "3"
             ],
             [
               "12",
-              "MIGUEL ANGEL OCHOA ALVAREZ",
-              "POZOS FC",
-              "2"
+              "David Guerrero Arellano",
+              "BOAVISTA",
+              "3"
             ],
             [
               "13",
-              "ALBERTO VILLAGOMEZ MANCERA",
-              "POZOS FC",
-              "2"
-            ],
-            [
-              "14",
-              "EDUARDO ZAVALA ACOSTA",
-              "AGUILARES",
-              "2"
-            ],
-            [
-              "15",
-              "ELEAZAR MORENO LERMA",
-              "AGUILARES",
-              "2"
-            ],
-            [
-              "16",
-              "Martin Hortelano Luna",
-              "HURACAN",
-              "2"
-            ],
-            [
-              "17",
-              "OMAR SANLUISEÑO GUZMAN",
-              "HURACAN",
-              "2"
-            ],
-            [
-              "18",
-              "JHONNY ALBERTO SALINAS SANCHEZ",
-              "AGUILARES",
-              "2"
-            ],
-            [
-              "19",
-              "Jose Luis Aguilar Solorzano",
-              "BOAVISTA",
-              "2"
-            ],
-            [
-              "20",
-              "ERNESTO RODRIGUEZ MENDOZA",
-              "BOAVISTA",
-              "2"
-            ],
-            [
-              "21",
-              "JOB CRUZ CENTENO GONZALEZ",
-              "FRANCO-TAVERA-JR",
-              "2"
-            ],
-            [
-              "22",
-              "Francisco Javier Herrera Pizano",
-              "CUENDA",
-              "2"
-            ],
-            [
-              "23",
-              "Josue Valentin Alvarez Rodriguez",
-              "PSV",
-              "2"
-            ],
-            [
-              "24",
-              "Fernando Alonso Calero Cerrito",
-              "CUENDA",
-              "2"
-            ],
-            [
-              "25",
-              "OCTAVIO SAUL JIMENEZ JUAREZ",
-              "POZOS FC",
-              "2"
-            ],
-            [
-              "26",
-              "Jose Guadalupe Delgado Lemus",
-              "HURACAN",
-              "2"
-            ],
-            [
-              "27",
-              "JUAN CERRITO CAMPOS",
-              "CUENDA",
-              "2"
-            ],
-            [
-              "28",
-              "JORGE ISLAS YAÑEZ",
-              "LEYENDAS FC",
-              "2"
-            ],
-            [
-              "29",
-              "Jose Guadalupe Moreno Huerta",
-              "JUVENTUS",
-              "2"
-            ],
-            [
-              "30",
-              "JOSE DAVID MARTINEZ FLORES",
-              "PSV",
-              "2"
-            ],
-            [
-              "31",
-              "J. REFUGIO ZARAZUA AGOSTADERO",
-              "AMERICA",
-              "2"
-            ],
-            [
-              "32",
-              "CONCEPCION CASTILLO MANZANARES",
-              "FRANCO-TAVERA-JR",
-              "2"
-            ],
-            [
-              "33",
-              "JOSE LUIS MIRANDA RODRIGUEZ",
-              "POZOS FC",
-              "2"
-            ],
-            [
-              "34",
-              "JESUS ALBERTO ANTONIO CASTRO OSPINO",
-              "POZOS FC",
-              "2"
-            ],
-            [
-              "35",
               "Adrian Moreno Razo",
               "JUVENTUS",
               "2"
             ],
             [
-              "36",
-              "JOSE JESUS SAUCEDO RODRIGUEZ",
+              "14",
+              "Martin Hortelano Luna",
+              "HURACAN",
+              "2"
+            ],
+            [
+              "15",
+              "MIGUEL ANGEL OCHOA ALVAREZ",
               "POZOS FC",
-              "1"
+              "2"
+            ],
+            [
+              "16",
+              "J. REFUGIO ZARAZUA AGOSTADERO",
+              "AMERICA",
+              "2"
+            ],
+            [
+              "17",
+              "JESUS ALBERTO ANTONIO CASTRO OSPINO",
+              "POZOS FC",
+              "2"
+            ],
+            [
+              "18",
+              "EDUARDO ZAVALA ACOSTA",
+              "AGUILARES",
+              "2"
+            ],
+            [
+              "19",
+              "Javier Lara Valencia",
+              "JUVENTUS",
+              "2"
+            ],
+            [
+              "20",
+              "OMAR SANLUISEÑO GUZMAN",
+              "HURACAN",
+              "2"
+            ],
+            [
+              "21",
+              "Jose Guadalupe Delgado Lemus",
+              "HURACAN",
+              "2"
+            ],
+            [
+              "22",
+              "Jose Luis Aguilar Solorzano",
+              "BOAVISTA",
+              "2"
+            ],
+            [
+              "23",
+              "FELICIANO CALERO SILVA",
+              "CUENDA",
+              "2"
+            ],
+            [
+              "24",
+              "Rafael Guerrero Pirul",
+              "JUVENTUS",
+              "2"
+            ],
+            [
+              "25",
+              "Jose Guadalupe Moreno Huerta",
+              "JUVENTUS",
+              "2"
+            ],
+            [
+              "26",
+              "Omar Olivares Paz",
+              "POZOS FC",
+              "2"
+            ],
+            [
+              "27",
+              "Francisco Javier Herrera Pizano",
+              "CUENDA",
+              "2"
+            ],
+            [
+              "28",
+              "Josue Valentin Alvarez Rodriguez",
+              "PSV",
+              "2"
+            ],
+            [
+              "29",
+              "ERNESTO RODRIGUEZ MENDOZA",
+              "BOAVISTA",
+              "2"
+            ],
+            [
+              "30",
+              "Fernando Alonso Calero Cerrito",
+              "CUENDA",
+              "2"
+            ],
+            [
+              "31",
+              "JHONNY ALBERTO SALINAS SANCHEZ",
+              "AGUILARES",
+              "2"
+            ],
+            [
+              "32",
+              "JOB CRUZ CENTENO GONZALEZ",
+              "FRANCO-TAVERA-JR",
+              "2"
+            ],
+            [
+              "33",
+              "ELEAZAR MORENO LERMA",
+              "AGUILARES",
+              "2"
+            ],
+            [
+              "34",
+              "Armando Muñiz Bañales",
+              "POZOS FC",
+              "2"
+            ],
+            [
+              "35",
+              "JUAN CERRITO CAMPOS",
+              "CUENDA",
+              "2"
+            ],
+            [
+              "36",
+              "Jesus Yovanny Pineda Mendoza",
+              "JUVENTUS",
+              "2"
             ],
             [
               "37",
-              "Eric Fernando Dongu Guerrero",
-              "AMERICA",
-              "1"
+              "JORGE ISLAS YAÑEZ",
+              "LEYENDAS FC",
+              "2"
             ],
             [
               "38",
+              "OCTAVIO SAUL JIMENEZ JUAREZ",
+              "POZOS FC",
+              "2"
+            ],
+            [
+              "39",
+              "Hugo Armenta Buenavista",
+              "POZOS FC",
+              "2"
+            ],
+            [
+              "40",
+              "JOSE DAVID MARTINEZ FLORES",
+              "PSV",
+              "2"
+            ],
+            [
+              "41",
+              "CONCEPCION CASTILLO MANZANARES",
+              "FRANCO-TAVERA-JR",
+              "2"
+            ],
+            [
+              "42",
+              "JOSE LUIS MIRANDA RODRIGUEZ",
+              "POZOS FC",
+              "2"
+            ],
+            [
+              "43",
               "Jose Roberto Ramirez Tovar",
               "LEYENDAS FC",
               "1"
             ],
             [
-              "39",
+              "44",
               "Jose Antonio Rubi Perez",
               "PSV",
               "1"
             ],
             [
-              "40",
+              "45",
               "Daniel Yañez Rangel",
               "PSV",
               "1"
             ],
             [
-              "41",
+              "46",
               "Cecilio Ramos Rangel",
               "BOAVISTA",
               "1"
             ],
             [
-              "42",
+              "47",
+              "JULIO CESAR PARDINI SANDOVAL",
+              "POZOS FC",
+              "1"
+            ],
+            [
+              "48",
               "Jose Eduardo Bravo Sandoval",
               "LEYENDAS FC",
               "1"
             ],
             [
-              "43",
+              "49",
               "JOSE MIGUEL RAMIREZ PEREZ",
               "AGUILARES",
               "1"
             ],
             [
-              "44",
+              "50",
               "Pedro Navarrete Soledad",
               "FRANCO-TAVERA-JR",
               "1"
             ],
             [
-              "45",
-              "FELICIANO CALERO SILVA",
-              "CUENDA",
-              "1"
-            ],
-            [
-              "46",
-              "Rafael Guerrero Pirul",
-              "JUVENTUS",
-              "1"
-            ],
-            [
-              "47",
+              "51",
               "Jorge Eduardo Martinez Moreno",
               "AMERICA",
               "1"
             ],
             [
-              "48",
+              "52",
               "JOSE MANUEL TORRES RODRIGUEZ",
               "AMERICA",
               "1"
             ],
             [
-              "49",
-              "Serafin Galindo De La Cruz",
-              "JUVENTUS",
+              "53",
+              "LUIS ENRIQUE CAMPOS BADILLO",
+              "HURACAN",
               "1"
             ],
             [
-              "50",
+              "54",
               "Alvaro Alberto Mata Garcia",
               "CUENDA",
               "1"
             ],
             [
-              "51",
-              "Jesus Yovanny Pineda Mendoza",
-              "JUVENTUS",
-              "1"
-            ],
-            [
-              "52",
-              "AGUSTIN AGOSTADERO PEREZ",
-              "FRANCO-TAVERA-JR",
-              "1"
-            ],
-            [
-              "53",
-              "GABRIEL ARRIAGA SANCHEZ",
-              "CUENDA",
-              "1"
-            ],
-            [
-              "54",
-              "Gerardo Belman Navarro",
-              "BOAVISTA",
-              "1"
-            ],
-            [
               "55",
-              "Hugo Armenta Buenavista",
+              "GERARDO ANTONIO CAZARES JUAREZ",
               "POZOS FC",
               "1"
             ],
             [
               "56",
+              "EDUARDO FLORES RUIZ",
+              "AGUILARES",
+              "1"
+            ],
+            [
+              "57",
+              "AGUSTIN AGOSTADERO PEREZ",
+              "FRANCO-TAVERA-JR",
+              "1"
+            ],
+            [
+              "58",
+              "MARTIN LOPEZ CERROBLANCO",
+              "HURACAN",
+              "1"
+            ],
+            [
+              "59",
+              "GABRIEL ARRIAGA SANCHEZ",
+              "CUENDA",
+              "1"
+            ],
+            [
+              "60",
+              "Gerardo Belman Navarro",
+              "BOAVISTA",
+              "1"
+            ],
+            [
+              "61",
               "SALVADOR Yañez Miranda",
               "LEYENDAS FC",
               "1"
             ],
             [
-              "57",
+              "62",
               "MARTIN ARMANDO TORRECILLAS RODRIGUEZ",
               "AGUILARES",
               "1"
             ],
             [
-              "58",
-              "Omar Olivares Paz",
-              "POZOS FC",
+              "63",
+              "HUMBERTO LERMA MORENO",
+              "AGUILARES",
               "1"
             ],
             [
-              "59",
+              "64",
               "JOSE DE AGUSTIN GUTIERREZ GONZALEZ",
               "BOAVISTA",
               "1"
             ],
             [
-              "60",
+              "65",
               "Sergio Arturo Sanchez Huizache",
               "AMERICA",
               "1"
             ],
             [
-              "61",
+              "66",
               "EMMANUEL PANTOJA CAPULIN",
               "PSV",
               "1"
             ],
             [
-              "62",
+              "67",
               "LUIS LOPEZ GASCA",
               "AGUILARES",
               "1"
             ],
             [
-              "63",
+              "68",
               "Jose Juan Perez Ortega",
               "LEYENDAS FC",
               "1"
             ],
             [
-              "64",
+              "69",
+              "Gabriel Cano Gonzalez",
+              "BOAVISTA",
+              "1"
+            ],
+            [
+              "70",
               "LUIS GAMEZ BUENAVISTA",
               "BOAVISTA",
               "1"
             ],
             [
-              "65",
+              "71",
+              "Giovanni Emanuel Flores Guerrero",
+              "PSV",
+              "1"
+            ],
+            [
+              "72",
               "DAVID GARCIA AGUIRRE",
               "AMERICA",
               "1"
             ],
             [
-              "66",
+              "73",
               "Jose Antonio Ramos Garcia",
               "JUVENTUS",
               "1"
             ],
             [
-              "67",
+              "74",
               "MARTIN ARCIA MARTINEZ",
               "CUENDA",
               "1"
             ],
             [
-              "68",
-              "David Guerrero Arellano",
+              "75",
+              "Ivan Fernando Avecilla Zapatero",
               "BOAVISTA",
               "1"
             ],
             [
-              "69",
+              "76",
               "EDGAR HERNANDEZ AUSTRIA",
               "AMERICA",
               "1"
             ],
             [
-              "70",
+              "77",
               "Jorge Alberto Sanchez Mendoza",
               "JUVENTUS",
               "1"
             ],
             [
-              "71",
+              "78",
               "Fernando Franco Mendoza",
               "HURACAN",
               "1"
             ],
             [
-              "72",
+              "79",
               "Efren Alberto Montoya",
               "LEYENDAS FC",
               "1"
             ],
             [
-              "73",
+              "80",
               "JAIME ARTURO VELASQUEZ HERNANDEZ",
               "JUVENTUS",
               "1"
             ],
             [
-              "74",
+              "81",
+              "JORGE ANTONIO GASCA LINARES",
+              "AGUILARES",
+              "1"
+            ],
+            [
+              "82",
               "PEDRO MONTOYA PERU",
               "HURACAN",
               "1"
             ],
             [
-              "75",
+              "83",
               "FRANCISCO JESUS AGUIRRE CANO",
               "PSV",
               "1"
             ],
             [
-              "76",
+              "84",
               "Jesus Humberto Moreno Banda",
               "BOAVISTA",
               "1"
             ],
             [
-              "77",
+              "85",
               "Salvador Fernando Valenzuela Rangel",
               "JUVENTUS",
               "1"
             ],
             [
-              "78",
+              "86",
               "SERGIO ROMEO MARTINEZ LOPEZ",
               "AGUILARES",
               "1"
             ],
             [
-              "79",
+              "87",
               "GABRIEL RUVALCABA ALMANZA",
               "PSV",
               "1"
             ],
             [
-              "80",
+              "88",
+              "JAVIER GODINEZ TIERRABLANCA",
+              "FRANCO-TAVERA-JR",
+              "1"
+            ],
+            [
+              "89",
               "ALFREDO HERRERA GONZALEZ",
               "CUENDA",
               "1"
             ],
             [
-              "81",
+              "90",
+              "Serafin Galindo De La Cruz",
+              "JUVENTUS",
+              "1"
+            ],
+            [
+              "91",
               "Israel Hernandez Almanza",
               "FRANCO-TAVERA-JR",
               "1"
             ],
             [
-              "82",
+              "92",
               "RICARDO PARIS REYES ESTRADA",
               "HURACAN",
               "1"
             ],
             [
-              "83",
+              "93",
               "HECTOR HUGO MANCERA DAMIAN",
               "FRANCO-TAVERA-JR",
               "1"
             ],
             [
-              "84",
+              "94",
               "FRANCISCO JAVIER RAMIREZ ALBERTO",
               "LEYENDAS FC",
+              "1"
+            ],
+            [
+              "95",
+              "JOSE JESUS SAUCEDO RODRIGUEZ",
+              "POZOS FC",
+              "1"
+            ],
+            [
+              "96",
+              "Eric Fernando Dongu Guerrero",
+              "AMERICA",
               "1"
             ]
           ]
@@ -3878,8 +3978,26 @@
             ],
             [
               "Amarilla",
+              "Martin Hortelano Luna",
+              "HURACAN",
+              "1"
+            ],
+            [
+              "Amarilla",
+              "JULIO CESAR SILLERO RODRIGUEZ",
+              "HURACAN",
+              "1"
+            ],
+            [
+              "Amarilla",
               "JULIO CESAR PARDINI SANDOVAL",
               "POZOS FC",
+              "1"
+            ],
+            [
+              "Roja",
+              "Juan Pablo Mendoza Macias",
+              "JUVENTUS",
               "1"
             ],
             [
@@ -4288,9 +4406,9 @@
               "adminfut-2-31",
               "7",
               "BOAVISTA",
-              "-",
+              "4",
               "vs",
-              "-",
+              "2",
               "HURACAN",
               "Fraccionamiento",
               "05/12/2026 14:30",
@@ -4300,9 +4418,9 @@
               "adminfut-2-32",
               "7",
               "PSV",
-              "-",
+              "1",
               "vs",
-              "-",
+              "0",
               "AMERICA",
               "Campo 1 (Empastado)",
               "05/12/2026 16:00",
@@ -4312,9 +4430,9 @@
               "adminfut-2-33",
               "7",
               "JUVENTUS",
-              "-",
+              "3",
               "vs",
-              "-",
+              "1",
               "CUENDA",
               "Campo 4",
               "05/12/2026 16:00",
@@ -4324,9 +4442,9 @@
               "adminfut-2-34",
               "7",
               "AGUILARES",
-              "-",
+              "3",
               "vs",
-              "-",
+              "0",
               "LEYENDAS FC",
               "Campo 2",
               "05/12/2026 16:00",
@@ -4336,9 +4454,9 @@
               "adminfut-2-35",
               "7",
               "POZOS FC",
-              "-",
+              "9",
               "vs",
-              "-",
+              "1",
               "FRANCO-TAVERA-JR",
               "Fraccionamiento",
               "05/12/2026 16:00",
@@ -4352,8 +4470,8 @@
               "vs",
               "-",
               "CUENDA",
-              "Campo 1 (Empastado)",
-              "12/12/2026 15:30",
+              "Campo 2",
+              "19/12/2026 16:00",
               "---"
             ],
             [
@@ -4364,8 +4482,8 @@
               "vs",
               "-",
               "PSV",
-              "Campo 2",
-              "12/12/2026 15:30",
+              "Campo 3",
+              "19/12/2026 14:30",
               "---"
             ],
             [
@@ -4376,8 +4494,8 @@
               "vs",
               "-",
               "LEYENDAS FC",
-              "Pozos",
-              "12/12/2026 15:30",
+              "Campo 2",
+              "19/12/2026 14:30",
               "---"
             ],
             [
@@ -4388,8 +4506,8 @@
               "vs",
               "-",
               "JUVENTUS",
-              "Campo 2",
-              "12/12/2026 17:00",
+              "Campo 3",
+              "19/12/2026 16:00",
               "---"
             ],
             [
@@ -4400,8 +4518,8 @@
               "vs",
               "-",
               "AGUILARES",
-              "Campo 1 (Empastado)",
-              "12/12/2026 17:00",
+              "Fraccionamiento",
+              "19/12/2026 16:00",
               "---"
             ],
             [
@@ -4425,7 +4543,7 @@
               "-",
               "LEYENDAS FC",
               "Campo 1 (Empastado)",
-              "19/12/2026 15:30",
+              "19/12/2026 12:30",
               "---"
             ],
             [
@@ -7448,19 +7566,19 @@
         "adminfut-2-30": "30",
         "adminfut-2-31": "31",
         "adminfut-2-32": "32",
-        "adminfut-2-33": "33",
-        "adminfut-2-34": "34",
-        "adminfut-2-35": "35",
-        "v35-j8-20261212-2": "36",
-        "v35-j8-20261212-3": "37",
-        "v35-j8-20261212-1": "38",
+        "adminfut-2-33": "35",
+        "adminfut-2-34": "33",
+        "adminfut-2-35": "34",
+        "v35-j8-20261212-2": "40",
+        "v35-j8-20261212-3": "36",
+        "v35-j8-20261212-1": "37",
         "v35-j8-20261212-5": "39",
-        "v35-j8-20261212-4": "40",
-        "adminfut-2-41": "41",
-        "adminfut-2-42": "42",
+        "v35-j8-20261212-4": "38",
+        "adminfut-2-41": "42",
+        "adminfut-2-42": "41",
         "adminfut-2-43": "43",
-        "adminfut-2-44": "44",
-        "adminfut-2-45": "45"
+        "adminfut-2-44": "45",
+        "adminfut-2-45": "44"
       }
     },
     "3": {
@@ -8217,20 +8335,44 @@
           "rows": [
             [
               "Amarilla",
-              "Ivan Alejandro Leon Solis",
-              "FRANCO FC",
-              "1"
+              "Jose Rosas Cardenas",
+              "SAN JOSE FC",
+              "2"
             ],
             [
               "Amarilla",
-              "Luis David Servin Escalante",
+              "Idelfonso Espitia Ruiz",
               "FRANCO FC",
-              "1"
+              "2"
             ],
             [
               "Amarilla",
-              "Jose Luis Mancera Ramirez",
-              "FRANCO FC",
+              "Jonatan Gabriel Maidana",
+              "HERMANOS",
+              "2"
+            ],
+            [
+              "Amarilla",
+              "Alejandro Moreno Banda",
+              "HERMANOS",
+              "2"
+            ],
+            [
+              "Amarilla",
+              "EMILIO GONZALEZ ZERON",
+              "LINCES",
+              "2"
+            ],
+            [
+              "Amarilla",
+              "MIGUEL ANGEL RAMIREZ LUNA",
+              "LINCES",
+              "2"
+            ],
+            [
+              "Amarilla",
+              "Daniel Montenegro Gutierrez",
+              "JUVENTUS",
               "1"
             ],
             [
@@ -8241,27 +8383,45 @@
             ],
             [
               "Amarilla",
+              "Luis David Servin Escalante",
+              "FRANCO FC",
+              "1"
+            ],
+            [
+              "Amarilla",
+              "Jesus Jaralillo Rico",
+              "ABEJAS",
+              "1"
+            ],
+            [
+              "Amarilla",
+              "Jose Luis Mancera Ramirez",
+              "FRANCO FC",
+              "1"
+            ],
+            [
+              "Amarilla",
+              "Ivan Alejandro Leon Solis",
+              "FRANCO FC",
+              "1"
+            ],
+            [
+              "Amarilla",
               "Emmanuel Dompablo Gonzalez",
               "JUVENTUS",
               "1"
             ],
             [
-              "Amarilla",
-              "Daniel Montenegro Gutierrez",
-              "JUVENTUS",
+              "Roja",
+              "Rafael Martinez Lara",
+              "TERRICOLAS",
               "1"
             ],
             [
-              "Amarilla",
-              "Jose Rosas Cardenas",
-              "SAN JOSE FC",
-              "2"
-            ],
-            [
-              "Amarilla",
-              "Alejandro Moreno Banda",
-              "HERMANOS",
-              "2"
+              "Roja",
+              "Idelfonso Espitia Ruiz",
+              "FRANCO FC",
+              "1"
             ],
             [
               "Roja",
@@ -8271,8 +8431,26 @@
             ],
             [
               "Roja",
+              "Jonatan Gabriel Maidana",
+              "HERMANOS",
+              "1"
+            ],
+            [
+              "Roja",
               "Alejandro Moreno Banda",
               "HERMANOS",
+              "1"
+            ],
+            [
+              "Roja",
+              "EMILIO GONZALEZ ZERON",
+              "LINCES",
+              "1"
+            ],
+            [
+              "Roja",
+              "MIGUEL ANGEL RAMIREZ LUNA",
+              "LINCES",
               "1"
             ]
           ]
@@ -14425,8 +14603,38 @@
           "rows": [
             [
               "Amarilla",
+              "Efren Alberto Montoya",
+              "SAN JOSE JRS",
+              "2"
+            ],
+            [
+              "Amarilla",
+              "Israel Hernandez Ariza",
+              "TAVERA FC",
+              "2"
+            ],
+            [
+              "Amarilla",
               "Jorge Luis Guzman Moreno",
               "TAPATIO",
+              "1"
+            ],
+            [
+              "Roja",
+              "Efren Alberto Montoya",
+              "SAN JOSE JRS",
+              "1"
+            ],
+            [
+              "Roja",
+              "Israel Hernandez Ariza",
+              "TAVERA FC",
+              "1"
+            ],
+            [
+              "Roja",
+              "Juan Yunuen Arellano Juarez",
+              "TAVERA FC",
               "1"
             ],
             [
@@ -14469,133 +14677,133 @@
               "VICTOR ALFONSO SILVA TOVAR",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "ROBERTO ALONSO CERRITO GARCIA",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "MISAEL RAMIREZ RAMIREZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "JOSE GUADALUPE PRIETO GONZALEZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "JOSE ALEJANDRO GONZALEZ MELENDEZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "JOHAN SANTIAGO GONZALEZ LAGUNA",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "JESUS GUADALUPE HORTELANO PIZANO",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "JESUS EMMANUEL ZARATE AGUILERA",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "GIOVANNI GONZALEZ HERRERA",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "GEREARDO ARRIAGA RAMIREZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "GABRIEL ARRIAGA SANCHEZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "FRANCISCO MONTOYA LAGUNA",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "FRANCISCO CERRITO JARALEÑO",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "EDWIN IMANOL CAMPOS GONZALEZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "EDUARDO VAZQUEZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "DIEGO PRIETO MONTOYA",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "DIEGO LOPEZ PIZANO",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "CESAR ALEJANDRO GARCIA RAMIREZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "CARLOS ARRIAGA OBRAJERO",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "ALEXIS MONTOYA",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "BENIGNO JUAN VALENZUELA",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "ABELARDO ALBERTO RAMIREZ",
               "Expulsado de la liga",
               "36 Jornadas",
-              "31"
+              "26"
             ],
             [
               "Juan Yunuen Arellano Juarez",
@@ -20377,8 +20585,8 @@
       "dashboard": {
         "counts": {
           "Equipos": 13,
-          "Partidos Jugados": 78,
-          "Partidos Pendientes": 2,
+          "Partidos Jugados": 80,
+          "Partidos Pendientes": 1,
           "Jugadores": 340
         },
         "current_cedulas": [
@@ -20558,8 +20766,8 @@
       },
       "counts": {
         "Equipos": 13,
-        "Partidos Jugados": 78,
-        "Partidos Pendientes": 2,
+        "Partidos Jugados": 80,
+        "Partidos Pendientes": 1,
         "Jugadores": 340
       },
       "standings": [
@@ -20759,14 +20967,14 @@
             ],
             [
               "3",
-              "Cesar Santiago Montoya Herrera",
-              "CAPIBARAS",
+              "Jose de Jesus Arellano Garcia",
+              "LA CANCHITA DEPORTES",
               "6"
             ],
             [
               "4",
-              "Jose de Jesus Arellano Garcia",
-              "LA CANCHITA DEPORTES",
+              "Cesar Santiago Montoya Herrera",
+              "CAPIBARAS",
               "6"
             ],
             [
@@ -20777,668 +20985,668 @@
             ],
             [
               "6",
-              "Andriv Giovanni Galindo Martinez",
-              "MAZACOTES FC",
-              "4"
-            ],
-            [
-              "7",
-              "Jose Guadalupe Valencia Luna",
-              "ATL. GALEANA",
-              "4"
-            ],
-            [
-              "8",
-              "Ivan Franco Montoya",
-              "CAPIBARAS",
-              "4"
-            ],
-            [
-              "9",
-              "Pedro Emanuel Figueroa Galvan",
-              "LA CUADRILLA",
-              "4"
-            ],
-            [
-              "10",
-              "Jose Luis Zuñiga Gonzalez",
-              "ALDAMA FC",
-              "4"
-            ],
-            [
-              "11",
               "Miguel Alejandro Alvarez Guerrero",
               "LA CANCHITA DEPORTES",
               "4"
             ],
             [
-              "12",
+              "7",
+              "Jose Luis Zuñiga Gonzalez",
+              "ALDAMA FC",
+              "4"
+            ],
+            [
+              "8",
+              "Pedro Emanuel Figueroa Galvan",
+              "LA CUADRILLA",
+              "4"
+            ],
+            [
+              "9",
               "Marco Yael Arce Ramirez",
               "CAPIBARAS",
               "4"
             ],
             [
-              "13",
-              "Ricardo Hernandez Hernandez",
-              "LA CUADRILLA",
-              "3"
+              "10",
+              "Andriv Giovanni Galindo Martinez",
+              "MAZACOTES FC",
+              "4"
             ],
             [
-              "14",
-              "Juan Pablo Rangel Toledo",
+              "11",
+              "Jose Guadalupe Valencia Luna",
               "ATL. GALEANA",
-              "3"
+              "4"
             ],
             [
-              "15",
-              "Edgar Manuel Landin Ibarra",
-              "ALDAMA FC",
-              "3"
+              "12",
+              "Ivan Franco Montoya",
+              "CAPIBARAS",
+              "4"
             ],
             [
-              "16",
+              "13",
               "Zair Emmanuel Garcia Garcia",
               "CAPIBARAS",
               "3"
             ],
             [
-              "17",
-              "Eric Antonio Medina Lopez",
-              "MALVINAS",
-              "3"
-            ],
-            [
-              "18",
-              "Adolfo Angel Alvarez Olvera",
-              "LA CANCHITA DEPORTES",
-              "3"
-            ],
-            [
-              "19",
-              "MAURICIO IGNACIO ROSALES OCHOA",
-              "DEP. MARAVILLAS",
-              "3"
-            ],
-            [
-              "20",
+              "14",
               "Serafin Galindo De La Cruz",
               "MAZACOTES FC",
               "3"
             ],
             [
-              "21",
-              "David Montoya Martinez",
-              "LA HUERTA",
-              "3"
-            ],
-            [
-              "22",
-              "Martin Ramirez Subias",
-              "LA CUADRILLA",
-              "3"
-            ],
-            [
-              "23",
-              "Edgar Ulises Prieto Montoya",
-              "LA HUERTA",
-              "3"
-            ],
-            [
-              "24",
+              "15",
               "Marco Antonio Gonzalez Arriaga",
               "CAPIBARAS",
               "3"
             ],
             [
-              "25",
+              "16",
+              "Ricardo Hernandez Hernandez",
+              "LA CUADRILLA",
+              "3"
+            ],
+            [
+              "17",
+              "Jose Alfredo Lopez Perez",
+              "ALDAMA FC",
+              "3"
+            ],
+            [
+              "18",
+              "Edgar Manuel Landin Ibarra",
+              "ALDAMA FC",
+              "3"
+            ],
+            [
+              "19",
+              "Martin Ramirez Subias",
+              "LA CUADRILLA",
+              "3"
+            ],
+            [
+              "20",
+              "Alen Cuauhtemoc Almanza Garcia",
+              "LA CANCHITA DEPORTES",
+              "3"
+            ],
+            [
+              "21",
+              "Eric Antonio Medina Lopez",
+              "MALVINAS",
+              "3"
+            ],
+            [
+              "22",
               "Marco Antonio Sillero Zarate",
               "ATL. GALEANA",
               "3"
             ],
             [
-              "26",
-              "Javier Ivan Guerrero Jimenez",
-              "ALDAMA FC",
+              "23",
+              "Juan Pablo Rangel Toledo",
+              "ATL. GALEANA",
               "3"
             ],
             [
-              "27",
+              "24",
+              "Edgar Ulises Prieto Montoya",
+              "LA HUERTA",
+              "3"
+            ],
+            [
+              "25",
               "Martin Vazquez Tierrablanca",
               "POPULARES",
               "3"
             ],
             [
-              "28",
-              "Manuel Romero Gallardo",
-              "MAZACOTES FC",
-              "3"
-            ],
-            [
-              "29",
+              "26",
               "Alejandro Montecino Ramos",
               "ATL. GALEANA",
               "3"
             ],
             [
+              "27",
+              "Manuel Romero Gallardo",
+              "MAZACOTES FC",
+              "3"
+            ],
+            [
+              "28",
+              "Javier Ivan Guerrero Jimenez",
+              "ALDAMA FC",
+              "3"
+            ],
+            [
+              "29",
+              "Adolfo Angel Alvarez Olvera",
+              "LA CANCHITA DEPORTES",
+              "3"
+            ],
+            [
               "30",
-              "Jesus Alexis Melendez Noria",
-              "LA HUERTA",
-              "2"
+              "MAURICIO IGNACIO ROSALES OCHOA",
+              "DEP. MARAVILLAS",
+              "3"
             ],
             [
               "31",
-              "Manuel Perez Rodriguez",
-              "MAZACOTES FC",
-              "2"
+              "David Montoya Martinez",
+              "LA HUERTA",
+              "3"
             ],
             [
               "32",
-              "Ivan Fernando Avecilla Zapatero",
-              "MAZACOTES FC",
-              "2"
-            ],
-            [
-              "33",
-              "Diego Tadeo Ramirez Coyote",
-              "PROMESAS FC",
-              "2"
-            ],
-            [
-              "34",
-              "Giovanni Emanuel Flores Guerrero",
-              "OSASUNA",
-              "2"
-            ],
-            [
-              "35",
-              "Luis Gerardo Gonzalez Ruiz",
-              "ATL. GALEANA",
-              "2"
-            ],
-            [
-              "36",
-              "Jesus Abraham Gamez Rivera",
-              "PROMESAS FC",
-              "2"
-            ],
-            [
-              "37",
-              "Luis Angel Pizano Escalante",
-              "LA CUADRILLA",
-              "2"
-            ],
-            [
-              "38",
-              "Fernando Merino Rodriguez",
-              "POPULARES",
-              "2"
-            ],
-            [
-              "39",
-              "Juan Carlos Lerma Cerritos",
-              "ALDAMA FC",
-              "2"
-            ],
-            [
-              "40",
-              "Juan Jose Obrajero Rodriguez",
-              "OSASUNA",
-              "2"
-            ],
-            [
-              "41",
-              "Santiago Mendoza Vazquez",
-              "CAPIBARAS",
-              "2"
-            ],
-            [
-              "42",
-              "Jesus Manuel Hortelano Cerritos",
-              "LA HUERTA",
-              "2"
-            ],
-            [
-              "43",
-              "VICTOR MANUEL SILVA NORIA",
-              "SAN ANTONIO JRS",
-              "2"
-            ],
-            [
-              "44",
-              "Oscar Ivan Ochoa Torres",
-              "LA CUADRILLA",
-              "2"
-            ],
-            [
-              "45",
-              "Rodolfo Ramirez Hernandez",
-              "LA CANCHITA DEPORTES",
-              "2"
-            ],
-            [
-              "46",
-              "Salvador Ramirez Martinez",
-              "OSASUNA",
-              "2"
-            ],
-            [
-              "47",
-              "JOSE OMAR BUENRROSTRO ROMERO",
-              "DEP. MARAVILLAS",
-              "2"
-            ],
-            [
-              "48",
-              "Edilberto Gomez Buenavista",
-              "LA CUADRILLA",
-              "2"
-            ],
-            [
-              "49",
-              "Alan Jesus Ramirez Vega",
-              "OSASUNA",
-              "2"
-            ],
-            [
-              "50",
-              "Jose Alfredo Lopez Perez",
-              "ALDAMA FC",
-              "2"
-            ],
-            [
-              "51",
-              "Emiliano Centeno Gamez",
-              "PROMESAS FC",
-              "2"
-            ],
-            [
-              "52",
-              "Edgar Roque Flores",
-              "ATL. GALEANA",
-              "2"
-            ],
-            [
-              "53",
-              "Eric Lopez Solorzano",
-              "ATL. GALEANA",
-              "2"
-            ],
-            [
-              "54",
-              "Luis Manuel Medina Lopez",
-              "MALVINAS",
-              "2"
-            ],
-            [
-              "55",
-              "Gustavo Ramirez Nuñez",
-              "MAZACOTES FC",
-              "2"
-            ],
-            [
-              "56",
-              "Jose Manuel Ramirez Armenta",
-              "PROMESAS FC",
-              "2"
-            ],
-            [
-              "57",
-              "Diego Jesus Grangeno Lopez",
-              "MALVINAS",
-              "2"
-            ],
-            [
-              "58",
-              "Alen Cuauhtemoc Almanza Garcia",
-              "LA CANCHITA DEPORTES",
-              "2"
-            ],
-            [
-              "59",
-              "ISRAEL HORTELANO CERRITO",
-              "SAN ANTONIO JRS",
-              "2"
-            ],
-            [
-              "60",
-              "Omar Hernandez Vazquez",
-              "POPULARES",
-              "2"
-            ],
-            [
-              "61",
-              "Victor Manuel Paramo Dongu",
-              "SAN ANTONIO JRS",
-              "2"
-            ],
-            [
-              "62",
-              "Juan Pablo Vasquez Pizano",
-              "MAZACOTES FC",
-              "2"
-            ],
-            [
-              "63",
-              "Alessandro Ortega Belman",
-              "ALDAMA FC",
-              "2"
-            ],
-            [
-              "64",
               "Diego Eduardo Arce Sanchez",
               "CAPIBARAS",
               "2"
             ],
             [
-              "65",
-              "Juan Jose Pizano Escalante",
-              "LA CUADRILLA",
+              "33",
+              "Santiago Mendoza Vazquez",
+              "CAPIBARAS",
               "2"
             ],
             [
-              "66",
+              "34",
+              "Fernando Merino Rodriguez",
+              "POPULARES",
+              "2"
+            ],
+            [
+              "35",
               "Eric Fernando Dongu Guerrero",
               "MALVINAS",
               "2"
             ],
             [
-              "67",
+              "36",
               "CRISTOPHER TONATIOH VILLAGOMEZ CUEVAS",
               "DEP. MARAVILLAS",
               "2"
             ],
             [
-              "68",
-              "Iker Rodrigo Avecilla Lopez",
-              "MAZACOTES FC",
+              "37",
+              "Salvador Ramirez Martinez",
+              "OSASUNA",
               "2"
             ],
             [
-              "69",
+              "38",
+              "Oscar Ivan Ochoa Torres",
+              "LA CUADRILLA",
+              "2"
+            ],
+            [
+              "39",
+              "Juan Jose Pizano Escalante",
+              "LA CUADRILLA",
+              "2"
+            ],
+            [
+              "40",
               "Nestor Huitzache Alvarado",
               "PROMESAS FC",
               "2"
             ],
             [
-              "70",
+              "41",
               "Sergio Alexis Flores Guerrero",
               "OSASUNA",
               "2"
             ],
             [
-              "71",
+              "42",
+              "Luis Manuel Medina Lopez",
+              "MALVINAS",
+              "2"
+            ],
+            [
+              "43",
               "Cristian Armenta Rico",
               "PROMESAS FC",
               "2"
             ],
             [
-              "72",
+              "44",
+              "Eric Lopez Solorzano",
+              "ATL. GALEANA",
+              "2"
+            ],
+            [
+              "45",
+              "ANGEL GABRIEL CERVANTES OJEDA",
+              "ALDAMA FC",
+              "2"
+            ],
+            [
+              "46",
+              "Edgar Roque Flores",
+              "ATL. GALEANA",
+              "2"
+            ],
+            [
+              "47",
               "JUAN ROBLES ROMERO",
               "DEP. MARAVILLAS",
               "2"
             ],
             [
-              "73",
+              "48",
+              "Rodolfo Ramirez Hernandez",
+              "LA CANCHITA DEPORTES",
+              "2"
+            ],
+            [
+              "49",
               "Dylan Guadalupe Aguilar Zarate",
               "MALVINAS",
               "2"
             ],
             [
+              "50",
+              "Jesus Alexis Melendez Noria",
+              "LA HUERTA",
+              "2"
+            ],
+            [
+              "51",
+              "Manuel Perez Rodriguez",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "52",
+              "Ivan Fernando Avecilla Zapatero",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "53",
+              "Emiliano Centeno Gamez",
+              "PROMESAS FC",
+              "2"
+            ],
+            [
+              "54",
+              "Diego Tadeo Ramirez Coyote",
+              "PROMESAS FC",
+              "2"
+            ],
+            [
+              "55",
+              "Alan Jesus Ramirez Vega",
+              "OSASUNA",
+              "2"
+            ],
+            [
+              "56",
+              "Giovanni Emanuel Flores Guerrero",
+              "OSASUNA",
+              "2"
+            ],
+            [
+              "57",
+              "Iker Rodrigo Avecilla Lopez",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "58",
+              "Luis Gerardo Gonzalez Ruiz",
+              "ATL. GALEANA",
+              "2"
+            ],
+            [
+              "59",
+              "Jesus Abraham Gamez Rivera",
+              "PROMESAS FC",
+              "2"
+            ],
+            [
+              "60",
+              "Edilberto Gomez Buenavista",
+              "LA CUADRILLA",
+              "2"
+            ],
+            [
+              "61",
+              "JOSE OMAR BUENRROSTRO ROMERO",
+              "DEP. MARAVILLAS",
+              "2"
+            ],
+            [
+              "62",
+              "Luis Angel Pizano Escalante",
+              "LA CUADRILLA",
+              "2"
+            ],
+            [
+              "63",
+              "VICTOR MANUEL SILVA NORIA",
+              "SAN ANTONIO JRS",
+              "2"
+            ],
+            [
+              "64",
+              "Jose Manuel Ramirez Armenta",
+              "PROMESAS FC",
+              "2"
+            ],
+            [
+              "65",
+              "Diego Jesus Grangeno Lopez",
+              "MALVINAS",
+              "2"
+            ],
+            [
+              "66",
+              "Juan Carlos Lerma Cerritos",
+              "ALDAMA FC",
+              "2"
+            ],
+            [
+              "67",
+              "ISRAEL HORTELANO CERRITO",
+              "SAN ANTONIO JRS",
+              "2"
+            ],
+            [
+              "68",
+              "Omar Hernandez Vazquez",
+              "POPULARES",
+              "2"
+            ],
+            [
+              "69",
+              "Gustavo Ramirez Nuñez",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "70",
+              "Victor Manuel Paramo Dongu",
+              "SAN ANTONIO JRS",
+              "2"
+            ],
+            [
+              "71",
+              "Enrique Lopez Aguilar",
+              "LA CANCHITA DEPORTES",
+              "2"
+            ],
+            [
+              "72",
+              "Juan Pablo Vasquez Pizano",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "73",
+              "Juan Jose Obrajero Rodriguez",
+              "OSASUNA",
+              "2"
+            ],
+            [
               "74",
-              "Carlos Daniel Tierrablanca Salinas",
-              "CAPIBARAS",
-              "1"
+              "Alessandro Ortega Belman",
+              "ALDAMA FC",
+              "2"
             ],
             [
               "75",
+              "Jesus Manuel Hortelano Cerritos",
+              "LA HUERTA",
+              "2"
+            ],
+            [
+              "76",
               "JUAN CARLOS SANCHEZ CENTENO",
               "LA CUADRILLA",
               "1"
             ],
             [
-              "76",
+              "77",
               "VICTOR MANUEL ARGUELLO ALBERTO",
               "DEP. MARAVILLAS",
               "1"
             ],
             [
-              "77",
+              "78",
               "Antonio Grangeno Paramo",
               "OSASUNA",
               "1"
             ],
             [
-              "78",
+              "79",
               "Andres Garcia Aguilera",
               "LA CANCHITA DEPORTES",
               "1"
             ],
             [
-              "79",
+              "80",
               "Abraham Armenta Gamez",
               "PROMESAS FC",
               "1"
             ],
             [
-              "80",
+              "81",
               "Ismael Hortelano Cerrito",
               "SAN ANTONIO JRS",
               "1"
             ],
             [
-              "81",
+              "82",
               "Jesus Gomez Valadez",
               "ALDAMA FC",
               "1"
             ],
             [
-              "82",
+              "83",
               "Alvaro Alberto Mata Garcia",
               "LA HUERTA",
               "1"
             ],
             [
-              "83",
+              "84",
               "Jorge Eduardo Martinez Moreno",
               "LA HUERTA",
               "1"
             ],
             [
-              "84",
+              "85",
               "Jesus Martin Hortelano Noria",
               "LA HUERTA",
               "1"
             ],
             [
-              "85",
+              "86",
               "Jesus Alejandro Gutierrez Reyes",
               "SAN ANTONIO JRS",
               "1"
             ],
             [
-              "86",
+              "87",
               "JOSE ARMANDO ARGUELLO ALBERTO",
               "DEP. MARAVILLAS",
               "1"
             ],
             [
-              "87",
+              "88",
               "Adrian Gonzalez Garcia",
               "POPULARES",
               "1"
             ],
             [
-              "88",
+              "89",
               "Jose Joel Hernandez Muñoz",
               "LA CANCHITA DEPORTES",
               "1"
             ],
             [
-              "89",
+              "90",
               "Adrian Arzate Guerrero",
               "OSASUNA",
               "1"
             ],
             [
-              "90",
+              "91",
               "JUAN DIEGO MENDOZA GASCA",
               "DEP. MARAVILLAS",
               "1"
             ],
             [
-              "91",
+              "92",
               "Pedro Buenavista Sandoval",
               "LA CUADRILLA",
               "1"
             ],
             [
-              "92",
+              "93",
               "IGNACIO FRANCISCO GUTIERREZ TORRES",
               "MAZACOTES FC",
               "1"
             ],
             [
-              "93",
+              "94",
               "Christopher Cano Vadillo",
               "MAZACOTES FC",
               "1"
             ],
             [
-              "94",
+              "95",
               "Juan Manuel Arcia Calero",
               "SAN ANTONIO JRS",
               "1"
             ],
             [
-              "95",
+              "96",
               "Uriel Emmanuel Morales Ramirez",
               "MAZACOTES FC",
               "1"
             ],
             [
-              "96",
+              "97",
               "JOSE GERARDO GARCIA PEREZ",
               "DEP. MARAVILLAS",
               "1"
             ],
             [
-              "97",
+              "98",
               "Cristian Eduardo Mares Ramirez",
               "POPULARES",
               "1"
             ],
             [
-              "98",
+              "99",
               "Daniel Yañez Rangel",
               "ALDAMA FC",
               "1"
             ],
             [
-              "99",
+              "100",
               "Aaron Aguilar Gutierrez",
               "SAN ANTONIO JRS",
               "1"
             ],
             [
-              "100",
+              "101",
               "Jose Manuel Lopez Diaz",
               "POPULARES",
               "1"
             ],
             [
-              "101",
+              "102",
               "Luis Jimenez Zarate",
               "MALVINAS",
               "1"
             ],
             [
-              "102",
+              "103",
               "Jesus Alfonso Calero Cerrito",
               "SAN ANTONIO JRS",
               "1"
             ],
             [
-              "103",
+              "104",
               "Cristian Martin Rodriguez Godinez",
               "ATL. GALEANA",
               "1"
             ],
             [
-              "104",
+              "105",
               "Jose Daniel Garcia Cano",
               "ATL. GALEANA",
               "1"
             ],
             [
-              "105",
+              "106",
               "Jose Emiliano Berdin Guerrero",
               "POPULARES",
               "1"
             ],
             [
-              "106",
+              "107",
               "Juan Pablo Mendoza Noria",
               "LA CANCHITA DEPORTES",
               "1"
             ],
             [
-              "107",
+              "108",
               "Jose Guadalupe Delgado Lemus",
               "MALVINAS",
               "1"
             ],
             [
-              "108",
+              "109",
               "Juan Leonardo Rico Ramos",
               "LA CUADRILLA",
               "1"
             ],
             [
-              "109",
+              "110",
               "Alex Yañez Chaires",
               "CAPIBARAS",
               "1"
             ],
             [
-              "110",
+              "111",
               "Moises Alvarez Rodriguez",
               "MAZACOTES FC",
               "1"
             ],
             [
-              "111",
+              "112",
               "Diego Armando Hurtado Grueso",
               "CAPIBARAS",
               "1"
             ],
             [
-              "112",
+              "113",
               "Juan Carlos Barron Cano",
               "ALDAMA FC",
               "1"
             ],
             [
-              "113",
+              "114",
               "Matias Armenta Lara",
               "PROMESAS FC",
               "1"
             ],
             [
-              "114",
+              "115",
               "Luis Angel Lera Morales",
               "POPULARES",
               "1"
             ],
             [
-              "115",
+              "116",
               "Jesus Alexander Garcia Centeno",
               "PROMESAS FC",
-              "1"
-            ],
-            [
-              "116",
-              "Enrique Lopez Aguilar",
-              "LA CANCHITA DEPORTES",
               "1"
             ],
             [
@@ -21527,50 +21735,50 @@
             ],
             [
               "131",
+              "Juan Pablo Almanza Rico",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "132",
               "Salvador Cortes Flores",
               "MALVINAS",
               "1"
             ],
             [
-              "132",
+              "133",
               "Jose Manuel Calero Cerrito",
               "OSASUNA",
               "1"
             ],
             [
-              "133",
+              "134",
               "Josue Valentin Alvarez Rodriguez",
               "MAZACOTES FC",
               "1"
             ],
             [
-              "134",
+              "135",
               "Pedro Cesar Olvera Calero",
               "ATL. GALEANA",
               "1"
             ],
             [
-              "135",
+              "136",
               "Melchor Montoya Cerrito",
               "SAN ANTONIO JRS",
               "1"
             ],
             [
-              "136",
+              "137",
               "Alexis Obrajero Vargas",
               "LA HUERTA",
               "1"
             ],
             [
-              "137",
+              "138",
               "Juan Paulo Cazares Servin",
               "LA CANCHITA DEPORTES",
-              "1"
-            ],
-            [
-              "138",
-              "ANGEL GABRIEL CERVANTES OJEDA",
-              "ALDAMA FC",
               "1"
             ],
             [
@@ -21611,110 +21819,128 @@
             ],
             [
               "145",
+              "Oscar Arellano Mancera",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "146",
               "Juan Ignacio Servin Linaldi",
               "POPULARES",
               "1"
             ],
             [
-              "146",
+              "147",
               "LUIS JONATHAN AGUILAR GERVACIO",
               "DEP. MARAVILLAS",
               "1"
             ],
             [
-              "147",
+              "148",
               "DIEGO ARMANDO SEBASTIAN DELGADO",
               "DEP. MARAVILLAS",
               "1"
             ],
             [
-              "148",
+              "149",
+              "Giovanni Adrian Lopez Romero",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "150",
               "Miguel Angel Herrera Rico",
               "LA CUADRILLA",
               "1"
             ],
             [
-              "149",
+              "151",
               "Oswaldo Gabriel Torres Solorzano",
               "OSASUNA",
               "1"
             ],
             [
-              "150",
+              "152",
               "CRISTIAN JESUS MONTENEGRO GASCA",
               "MAZACOTES FC",
               "1"
             ],
             [
-              "151",
+              "153",
               "Juan Pablo Rico Martinez",
               "PROMESAS FC",
               "1"
             ],
             [
-              "152",
+              "154",
               "Luis Martin Pizano Garcia",
               "LA CANCHITA DEPORTES",
               "1"
             ],
             [
-              "153",
+              "155",
               "Daniel Franco Lerma",
               "POPULARES",
               "1"
             ],
             [
-              "154",
+              "156",
               "Cristian Luna Perez",
               "PROMESAS FC",
               "1"
             ],
             [
-              "155",
+              "157",
               "Cristian Peralta Ariza",
               "ATL. GALEANA",
               "1"
             ],
             [
-              "156",
+              "158",
               "Juan Jose Ojodeagua Granados",
               "LA HUERTA",
               "1"
             ],
             [
-              "157",
+              "159",
               "Pedro Mendoza Zarate",
               "LA CANCHITA DEPORTES",
               "1"
             ],
             [
-              "158",
+              "160",
               "Cristian Mateo Gonzalez Jimenez",
               "POPULARES",
               "1"
             ],
             [
-              "159",
+              "161",
               "Gustavo Angel Hortelano Cerritos",
               "LA HUERTA",
               "1"
             ],
             [
-              "160",
+              "162",
               "EDGAR SEBASTIAN CORIA ARROYO",
               "DEP. MARAVILLAS",
               "1"
             ],
             [
-              "161",
+              "163",
               "Oscar Uriel Paramo Guerrero",
               "OSASUNA",
               "1"
             ],
             [
-              "162",
+              "164",
               "Jonathan Mares Olivares",
               "ATL. GALEANA",
+              "1"
+            ],
+            [
+              "165",
+              "Carlos Daniel Tierrablanca Salinas",
+              "CAPIBARAS",
               "1"
             ]
           ]
@@ -21731,21 +21957,21 @@
           "rows": [
             [
               "Amarilla",
-              "Pedro Eduardo Lopez Arce",
-              "CAPIBARAS",
+              "Edgar Roque Flores",
+              "ATL. GALEANA",
               "2"
             ],
             [
               "Amarilla",
-              "Luis Jimenez Zarate",
-              "MALVINAS",
-              "1"
+              "Gabriel Buenavista Sandoval",
+              "LA CUADRILLA",
+              "2"
             ],
             [
               "Amarilla",
-              "Gerardo Alejos Velazquez",
-              "MALVINAS",
-              "1"
+              "Pedro Eduardo Lopez Arce",
+              "CAPIBARAS",
+              "2"
             ],
             [
               "Amarilla",
@@ -21762,6 +21988,12 @@
             [
               "Amarilla",
               "Edgar Manuel Landin Ibarra",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "Amarilla",
+              "Francisco Vera Martinez",
               "ALDAMA FC",
               "1"
             ],
@@ -21797,6 +22029,12 @@
             ],
             [
               "Amarilla",
+              "Carlos Eduardo Tovar Calderon",
+              "MAZACOTES FC",
+              "1"
+            ],
+            [
+              "Amarilla",
               "Moises Alvarez Rodriguez",
               "MAZACOTES FC",
               "1"
@@ -21820,9 +22058,45 @@
               "1"
             ],
             [
+              "Amarilla",
+              "ANGEL GABRIEL CERVANTES OJEDA",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "Amarilla",
+              "Luis Jimenez Zarate",
+              "MALVINAS",
+              "1"
+            ],
+            [
+              "Amarilla",
+              "Gerardo Alejos Velazquez",
+              "MALVINAS",
+              "1"
+            ],
+            [
+              "Roja",
+              "Gabriel Buenavista Sandoval",
+              "LA CUADRILLA",
+              "2"
+            ],
+            [
               "Roja",
               "Pedro Eduardo Lopez Arce",
               "CAPIBARAS",
+              "1"
+            ],
+            [
+              "Roja",
+              "Orlando Herrera Guzman",
+              "ATL. GALEANA",
+              "1"
+            ],
+            [
+              "Roja",
+              "Edgar Roque Flores",
+              "ATL. GALEANA",
               "1"
             ]
           ]
@@ -22819,9 +23093,9 @@
               "copa-2026-intermedia-sf1",
               "Semifinales",
               "CAPIBARAS",
-              "-",
+              "0",
               "vs",
-              "-",
+              "4",
               "ALDAMA FC",
               "Campo 1 (Empastado)",
               "13/12/2026 08:00",
@@ -22831,12 +23105,24 @@
               "copa-2026-intermedia-sf2",
               "Semifinales",
               "LA CANCHITA DEPORTES",
-              "-",
+              "3",
               "vs",
-              "-",
+              "0",
               "LA CUADRILLA",
               "Campo 1 (Empastado)",
               "13/12/2026 10:00",
+              "---"
+            ],
+            [
+              "copa-2026-intermedia-final",
+              "Final",
+              "ALDAMA FC",
+              "-",
+              "vs",
+              "-",
+              "LA CANCHITA DEPORTES",
+              "Campo 1 (Empastado)",
+              "20/12/2026 10:00",
               "---"
             ]
           ]
@@ -27941,7 +28227,8 @@
         "adminfut-5-77": "77",
         "adminfut-5-78": "78",
         "copa-2026-intermedia-sf1": "79",
-        "copa-2026-intermedia-sf2": "80"
+        "copa-2026-intermedia-sf2": "80",
+        "copa-2026-intermedia-final": "81"
       }
     }
   },

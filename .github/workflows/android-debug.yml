@@ -5,6 +5,11 @@ permissions:
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_stable:
+        description: 'Publicar solo con una firma de Android compatible ya verificada'
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -130,7 +135,8 @@ jobs:
           retention-days: 30
 
       - name: Publish stable APK download
-        if: github.event_name != 'pull_request'
+        # Web pushes and validation builds must not replace the stable APK.
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_stable == true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
