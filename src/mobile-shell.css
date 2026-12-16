@@ -343,3 +343,37 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* V1466f: the match header has its own controls, not administration buttons.
+   Keep the original royal-blue gradient and sky-blue accents; never apply
+   this higher-priority paint to PC or to the notification sheet. */
+@layer ljr-mobile-shell {
+ @media screen {
+  html:is(.preview-mobile,.preview-apk):not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="match"] #screen .v28-top .v28-actions .v28-icon-btn {
+   background:transparent!important;box-shadow:none!important;border:0!important;
+   color:#79e7ff!important;-webkit-text-fill-color:#79e7ff!important;
+  }
+  html:is(.preview-mobile,.preview-apk):not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="match"] #screen .v28-top .v28-actions .v28-icon-btn svg {
+   fill:none!important;stroke:currentColor!important;
+  }
+  html:is(.preview-mobile,.preview-apk):not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="match"] #screen .v28-top .v28-actions [data-v28-notifications]:not(.has-active)::after {
+   background:currentColor!important;
+  }
+  html:is(.preview-mobile,.preview-apk):not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="match"] #screen .v28-top .v28-actions [data-v28-notifications].has-active {
+   color:#18e4ef!important;-webkit-text-fill-color:#18e4ef!important;
+  }
+  html:is(.preview-mobile,.preview-apk):not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="match"] #screen .v28-top .v28-tabs {
+   background:rgba(4,9,116,.22)!important;box-shadow:none!important;
+  }
+  html:is(.preview-mobile,.preview-apk):not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="match"] #screen .v28-top .v28-tabs>.v28-tab {
+   background:transparent!important;box-shadow:none!important;border:0!important;
+   color:#c2c4dd!important;-webkit-text-fill-color:#c2c4dd!important;
+  }
+  html:is(.preview-mobile,.preview-apk):not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="match"] #screen .v28-top .v28-tabs>.v28-tab.active {
+   color:#18e4ef!important;-webkit-text-fill-color:#18e4ef!important;
+  }
+  html:is(.preview-mobile,.preview-apk):not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="match"] #screen .v28-top .v28-tabs>.v28-tab.active::after {
+   background:#18e4ef!important;
+  }
+ }
+}

@@ -19,6 +19,46 @@ try{
  await page.goto('https://mobile.test/?mode=apk#/home',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot'));
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(1000)};
  const visible=async selector=>page.locator(selector).evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length&&getComputedStyle(n).display!=='none'&&getComputedStyle(n).visibility!=='hidden').length);
+
+ // Match details: the V1420 admin palette must not paint a dark/cyan square
+ // behind the three header icons or the active navigation tab.
+ await go('match');
+ await page.waitForSelector('.v28-top .v28-icon-btn');
+ const checkMatchPalette=async()=>{
+  const colors=await page.locator('.v28-top .v28-icon-btn').evaluateAll(nodes=>nodes.map(e=>({
+   background:getComputedStyle(e).backgroundColor, image:getComputedStyle(e).backgroundImage,
+   ink:getComputedStyle(e.querySelector('svg')).stroke,
+   color:getComputedStyle(e).color, active:e.classList.contains('has-active')
+  })));
+  assert.equal(colors.length,3);
+  for(const color of colors){
+   assert.equal(color.background,'rgba(0, 0, 0, 0)','match icon stays transparent');
+   assert.equal(color.image,'none');
+   assert.equal(color.color,color.active?'rgb(24, 228, 239)':'rgb(121, 231, 255)');
+   assert.equal(color.ink,color.color,'match glyph uses current color');
+  }
+  const tabs=await page.locator('.v28-tabs>.v28-tab').evaluateAll(nodes=>nodes.map(e=>({
+   active:e.classList.contains('active'),background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color,
+   fill:getComputedStyle(e).webkitTextFillColor,underline:getComputedStyle(e,'::after').backgroundColor
+  })));
+  assert.equal(tabs.length,3);assert.equal(tabs.filter(t=>t.active).length,1);
+  for(const tab of tabs){
+   assert.equal(tab.background,'rgba(0, 0, 0, 0)');
+   assert.equal(tab.color,tab.active?'rgb(24, 228, 239)':'rgb(194, 196, 221)');
+   assert.equal(tab.fill,tab.color);
+   if(tab.active)assert.equal(tab.underline,'rgb(24, 228, 239)');
+  }
+ };
+ await checkMatchPalette();
+ const bell=page.locator('[data-v28-notifications]');
+ const initialBell=await bell.evaluate(e=>e.classList.contains('has-active'));
+ for(const active of [false,true]){
+  await bell.evaluate((e,active)=>{e.classList.toggle('has-active',active);e.setAttribute('aria-pressed',String(active))},active);
+  await checkMatchPalette();
+ }
+ await bell.evaluate((e,active)=>{e.classList.toggle('has-active',active);e.setAttribute('aria-pressed',String(active))},initialBell);
+ await page.locator('[data-v28-tab="info"]').click();await checkMatchPalette();
+ await page.locator('[data-v28-tab="news"]').click();await checkMatchPalette();
  await go('teamDetail');assert.equal(await visible('#app>.topbar'),0,'team has just its original header');assert.equal(await page.locator('.v42-follow').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');const teamShare=await page.locator('.v42-share').boundingBox();assert.ok(Math.abs(teamShare.height-108/922*412)<1,'team action height follows the 922px reference');assert.ok(Math.abs(teamShare.width-teamShare.height)<1,'team Share is square');
  await go('playerDetail');assert.equal(await visible('#app>.topbar'),0,'player has just its own header');assert.equal(await visible('.v379-back'),1,'original player back survives');const playerCompare=await page.locator('.v386-compare').boundingBox(),playerShare=await page.locator('.v379-share').boundingBox();assert.ok(Math.abs(playerCompare.height-108/922*412)<1,'player action height follows the 922px reference');assert.ok(Math.abs(playerShare.width-playerShare.height)<1,'player Share is square');assert.ok(Math.abs(playerShare.height-playerCompare.height)<1,'player actions have equal height');
  for(const width of [360,393]){await page.setViewportSize({width,height:915});for(const route of ['teamDetail','playerDetail']){await go(route);await page.waitForFunction(()=>{const e=document.querySelector('#screen');return e&&Math.abs(e.getBoundingClientRect().x)<.5});const selector=route==='teamDetail'?'.v42-actions button':'.v386-compare,.v379-share';const boxes=await page.locator(selector).evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>{const b=e.getBoundingClientRect();return {x:b.x,right:b.right,height:b.height}}));assert.ok(boxes.length>=2&&boxes.every(b=>b.x>=0&&b.right<=width&&Math.abs(b.height-108/922*width)<1),route+' reference buttons fit '+width+'px phones: '+JSON.stringify(boxes))}}await page.setViewportSize({width:412,height:915});
@@ -50,5 +90,8 @@ try{
  await page.evaluate(()=>window.LJR_CMS.editor('page',null,{route:'moments',selector:'#admin-test-slot',mediaType:'video',image:'https://media.test/container.mp4'}));await page.locator('.liga-media-modal form button[type=submit]').last().click();await page.waitForTimeout(250);assert.equal(await page.locator('#admin-test-slot video').count(),1);
  await page.evaluate(()=>window.LJR_CMS.editor('page',window.LJR_CMS.records[0]));await page.locator('.liga-media-modal [name=mediaType]').last().selectOption('image');await page.locator('.liga-media-modal [name=image]').last().fill('https://mobile.test/app-icon.png');await page.locator('.liga-media-modal form button[type=submit]').last().click();await page.waitForTimeout(250);assert.equal(await page.locator('#admin-test-slot video').count(),0,'container removes previous player when switched to image');assert.equal(await page.locator('#admin-test-slot .v977-player').count(),0,'container removes stale controls');assert.equal(await page.evaluate(()=>window.LJR_CMS.records[0].payload.background),undefined,'file-only edits do not silently paint a white box');
  await page.evaluate(()=>window.LJR_CMS.help());assert.ok(await page.locator('.liga-media-modal').last().textContent().then(t=>t.includes('Performance Zone')&&t.includes('24 horas')&&t.includes('Mis publicaciones')));
+ await page.goto('https://mobile.test/?mode=mobile#/home',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot'));
+ await go('match');await page.waitForSelector('.v28-top .v28-icon-btn');await checkMatchPalette();
  assert.deepEqual(errors,[],'no runtime exceptions');console.log('PASS corrections: original headers, compact spacing, static More, all teams, Fantasy arrow, loader, authorised CMS video and guide');
 }finally{await browser.close()}
