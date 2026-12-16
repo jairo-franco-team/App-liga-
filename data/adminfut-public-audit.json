@@ -4,7 +4,7 @@
     "1": {
       "fixtures": {
         "status": "source-table-for-reconciliation",
-        "rows": 45,
+        "rows": 46,
         "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=2",
         "reportRows": [
           [
@@ -226,18 +226,6 @@
           [
             "19",
             "7",
-            "MANCHESTER",
-            "1",
-            "vs",
-            "-",
-            "BOCA JRS",
-            "",
-            "03/10/2026 15:30",
-            "MANUEL AGOSTADERO"
-          ],
-          [
-            "20",
-            "7",
             "DYNAMO",
             "2",
             "vs",
@@ -246,6 +234,18 @@
             "",
             "03/10/2026 15:30",
             "---"
+          ],
+          [
+            "20",
+            "7",
+            "MANCHESTER",
+            "1",
+            "vs",
+            "-",
+            "BOCA JRS",
+            "",
+            "03/10/2026 15:30",
+            "MANUEL AGOSTADERO"
           ],
           [
             "21",
@@ -262,24 +262,24 @@
           [
             "22",
             "8",
-            "LA ESPERANZA",
-            "4",
-            "vs",
-            "-",
-            "MANCHESTER",
-            "Campo 1 (Empastado)",
-            "10/10/2026 15:30",
-            "---"
-          ],
-          [
-            "23",
-            "8",
             "BOAVISTA",
             "1",
             "vs",
             "-",
             "BOCA JRS",
             "",
+            "10/10/2026 15:30",
+            "---"
+          ],
+          [
+            "23",
+            "8",
+            "LA ESPERANZA",
+            "4",
+            "vs",
+            "-",
+            "MANCHESTER",
+            "Campo 1 (Empastado)",
             "10/10/2026 15:30",
             "---"
           ],
@@ -370,24 +370,24 @@
           [
             "31",
             "11",
-            "MANCHESTER",
-            "3",
-            "vs",
-            "1",
-            "BOAVISTA",
-            "Campo 2",
-            "31/10/2026 15:00",
-            "---"
-          ],
-          [
-            "32",
-            "11",
             "DYNAMO",
             "1",
             "vs",
             "2",
             "LA ESPERANZA",
             "Campo 3",
+            "31/10/2026 15:00",
+            "---"
+          ],
+          [
+            "32",
+            "11",
+            "MANCHESTER",
+            "3",
+            "vs",
+            "1",
+            "BOAVISTA",
+            "Campo 2",
             "31/10/2026 15:00",
             "---"
           ],
@@ -406,24 +406,24 @@
           [
             "34",
             "12",
-            "BOAVISTA",
-            "2",
-            "vs",
-            "1",
-            "DYNAMO",
-            "Campo 3",
-            "07/11/2026 15:00",
-            "---"
-          ],
-          [
-            "35",
-            "12",
             "LA ESPERANZA",
             "1",
             "vs",
             "-",
             "TOROS DE CUENDA",
             "Campo 2",
+            "07/11/2026 15:00",
+            "---"
+          ],
+          [
+            "35",
+            "12",
+            "BOAVISTA",
+            "2",
+            "vs",
+            "1",
+            "DYNAMO",
+            "Campo 3",
             "07/11/2026 15:00",
             "---"
           ],
@@ -442,24 +442,24 @@
           [
             "37",
             "13",
-            "MANCHESTER",
-            "-",
-            "vs",
-            "3",
-            "LA ESPERANZA",
-            "Campo 1 (Empastado)",
-            "14/11/2026 15:00",
-            "---"
-          ],
-          [
-            "38",
-            "13",
             "DYNAMO",
             "1",
             "vs",
             "1",
             "TOROS DE CUENDA",
             "Campo 2",
+            "14/11/2026 15:00",
+            "---"
+          ],
+          [
+            "38",
+            "13",
+            "MANCHESTER",
+            "-",
+            "vs",
+            "3",
+            "LA ESPERANZA",
+            "Campo 1 (Empastado)",
             "14/11/2026 15:00",
             "---"
           ],
@@ -478,6 +478,18 @@
           [
             "40",
             "14",
+            "TOROS DE CUENDA",
+            "2",
+            "vs",
+            "2",
+            "MANCHESTER",
+            "Campo 2",
+            "21/11/2026 14:30",
+            "---"
+          ],
+          [
+            "41",
+            "14",
             "DYNAMO",
             "1",
             "vs",
@@ -488,7 +500,7 @@
             "---"
           ],
           [
-            "41",
+            "42",
             "14",
             "BOAVISTA",
             "-",
@@ -500,22 +512,10 @@
             "---"
           ],
           [
-            "42",
-            "14",
-            "TOROS DE CUENDA",
-            "2",
-            "vs",
-            "2",
-            "MANCHESTER",
-            "Campo 2",
-            "21/11/2026 14:30",
-            "---"
-          ],
-          [
             "43",
             "15",
             "TOROS DE CUENDA",
-            "-",
+            "2",
             "vs",
             "-",
             "BOAVISTA",
@@ -529,7 +529,7 @@
             "MANCHESTER",
             "-",
             "vs",
-            "-",
+            "3",
             "DYNAMO",
             "Campo 1 (Empastado)",
             "05/12/2026 14:30",
@@ -541,10 +541,22 @@
             "BOCA JRS",
             "-",
             "vs",
-            "-",
+            "1",
             "LA ESPERANZA",
-            "Campo 1 (Empastado)",
+            "",
             "05/12/2026 15:30",
+            "---"
+          ],
+          [
+            "46",
+            "16",
+            "LA ESPERANZA",
+            "-",
+            "vs",
+            "-",
+            "DYNAMO",
+            "Campo 1 (Empastado)",
+            "19/12/2026 15:30",
             "---"
           ]
         ]
@@ -659,12 +671,12 @@
           [
             "2",
             "1",
-            "AMERICA",
-            "1",
-            "vs",
+            "PSV",
             "4",
-            "AGUILARES",
-            "Campo 1 (Empastado)",
+            "vs",
+            "2",
+            "POZOS FC",
+            "Campo 2",
             "17/10/2026 16:30",
             "---"
           ],
@@ -683,24 +695,24 @@
           [
             "4",
             "1",
-            "BOAVISTA",
-            "4",
+            "AMERICA",
+            "1",
             "vs",
-            "2",
-            "FRANCO-TAVERA-JR",
-            "Fraccionamiento",
+            "4",
+            "AGUILARES",
+            "Campo 1 (Empastado)",
             "17/10/2026 16:30",
             "---"
           ],
           [
             "5",
             "1",
-            "PSV",
+            "BOAVISTA",
             "4",
             "vs",
             "2",
-            "POZOS FC",
-            "Campo 2",
+            "FRANCO-TAVERA-JR",
+            "Fraccionamiento",
             "17/10/2026 16:30",
             "---"
           ],
@@ -719,12 +731,12 @@
           [
             "7",
             "2",
-            "POZOS FC",
-            "5",
+            "LEYENDAS FC",
+            "-",
             "vs",
-            "1",
-            "CUENDA",
-            "Fraccionamiento",
+            "2",
+            "AMERICA",
+            "Campo 3",
             "24/10/2026 16:30",
             "---"
           ],
@@ -743,24 +755,24 @@
           [
             "9",
             "2",
-            "LEYENDAS FC",
-            "-",
-            "vs",
-            "2",
-            "AMERICA",
-            "Campo 3",
-            "24/10/2026 16:30",
-            "---"
-          ],
-          [
-            "10",
-            "2",
             "FRANCO-TAVERA-JR",
             "2",
             "vs",
             "4",
             "JUVENTUS",
             "Campo 1 (Empastado)",
+            "24/10/2026 16:30",
+            "---"
+          ],
+          [
+            "10",
+            "2",
+            "POZOS FC",
+            "5",
+            "vs",
+            "1",
+            "CUENDA",
+            "Fraccionamiento",
             "24/10/2026 16:30",
             "---"
           ],
@@ -791,6 +803,18 @@
           [
             "13",
             "3",
+            "CUENDA",
+            "3",
+            "vs",
+            "1",
+            "FRANCO-TAVERA-JR",
+            "Fraccionamiento",
+            "31/10/2026 16:30",
+            "---"
+          ],
+          [
+            "14",
+            "3",
             "AGUILARES",
             "1",
             "vs",
@@ -801,7 +825,7 @@
             "---"
           ],
           [
-            "14",
+            "15",
             "3",
             "POZOS FC",
             "1",
@@ -809,18 +833,6 @@
             "4",
             "JUVENTUS",
             "Campo 1 (Empastado)",
-            "31/10/2026 16:30",
-            "---"
-          ],
-          [
-            "15",
-            "3",
-            "CUENDA",
-            "3",
-            "vs",
-            "1",
-            "FRANCO-TAVERA-JR",
-            "Fraccionamiento",
             "31/10/2026 16:30",
             "---"
           ],
@@ -839,30 +851,6 @@
           [
             "17",
             "4",
-            "AMERICA",
-            "1",
-            "vs",
-            "-",
-            "BOAVISTA",
-            "Campo 3",
-            "07/11/2026 16:30",
-            "---"
-          ],
-          [
-            "18",
-            "4",
-            "JUVENTUS",
-            "3",
-            "vs",
-            "1",
-            "PSV",
-            "Campo 2",
-            "07/11/2026 16:30",
-            "---"
-          ],
-          [
-            "19",
-            "4",
             "AGUILARES",
             "1",
             "vs",
@@ -873,7 +861,7 @@
             "---"
           ],
           [
-            "20",
+            "18",
             "4",
             "POZOS FC",
             "8",
@@ -881,6 +869,30 @@
             "2",
             "HURACAN",
             "Fraccionamiento",
+            "07/11/2026 16:30",
+            "---"
+          ],
+          [
+            "19",
+            "4",
+            "AMERICA",
+            "1",
+            "vs",
+            "-",
+            "BOAVISTA",
+            "Campo 3",
+            "07/11/2026 16:30",
+            "---"
+          ],
+          [
+            "20",
+            "4",
+            "JUVENTUS",
+            "3",
+            "vs",
+            "1",
+            "PSV",
+            "Campo 2",
             "07/11/2026 16:30",
             "---"
           ],
@@ -899,18 +911,6 @@
           [
             "22",
             "5",
-            "JUVENTUS",
-            "3",
-            "vs",
-            "1",
-            "BOAVISTA",
-            "Campo 3",
-            "14/11/2026 16:30",
-            "---"
-          ],
-          [
-            "23",
-            "5",
             "HURACAN",
             "1",
             "vs",
@@ -921,19 +921,19 @@
             "---"
           ],
           [
-            "24",
+            "23",
             "5",
-            "CUENDA",
-            "2",
+            "JUVENTUS",
+            "3",
             "vs",
-            "2",
-            "LEYENDAS FC",
-            "Fraccionamiento",
+            "1",
+            "BOAVISTA",
+            "Campo 3",
             "14/11/2026 16:30",
             "---"
           ],
           [
-            "25",
+            "24",
             "5",
             "POZOS FC",
             "4",
@@ -941,6 +941,18 @@
             "1",
             "AMERICA",
             "Campo 1 (Empastado)",
+            "14/11/2026 16:30",
+            "---"
+          ],
+          [
+            "25",
+            "5",
+            "CUENDA",
+            "2",
+            "vs",
+            "2",
+            "LEYENDAS FC",
+            "Fraccionamiento",
             "14/11/2026 16:30",
             "---"
           ],
@@ -959,18 +971,6 @@
           [
             "27",
             "6",
-            "LEYENDAS FC",
-            "3",
-            "vs",
-            "6",
-            "HURACAN",
-            "Fraccionamiento",
-            "21/11/2026 16:00",
-            "---"
-          ],
-          [
-            "28",
-            "6",
             "FRANCO-TAVERA-JR",
             "1",
             "vs",
@@ -981,7 +981,7 @@
             "---"
           ],
           [
-            "29",
+            "28",
             "6",
             "JUVENTUS",
             "5",
@@ -989,6 +989,18 @@
             "1",
             "AGUILARES",
             "Campo 1 (Empastado)",
+            "21/11/2026 16:00",
+            "---"
+          ],
+          [
+            "29",
+            "6",
+            "LEYENDAS FC",
+            "3",
+            "vs",
+            "6",
+            "HURACAN",
+            "Fraccionamiento",
             "21/11/2026 16:00",
             "---"
           ],
@@ -1008,9 +1020,9 @@
             "31",
             "7",
             "BOAVISTA",
-            "-",
+            "4",
             "vs",
-            "-",
+            "2",
             "HURACAN",
             "Fraccionamiento",
             "05/12/2026 14:30",
@@ -1020,7 +1032,7 @@
             "32",
             "7",
             "PSV",
-            "-",
+            "1",
             "vs",
             "-",
             "AMERICA",
@@ -1031,73 +1043,73 @@
           [
             "33",
             "7",
-            "JUVENTUS",
-            "-",
+            "AGUILARES",
+            "3",
             "vs",
             "-",
-            "CUENDA",
-            "Campo 4",
+            "LEYENDAS FC",
+            "Campo 2",
             "05/12/2026 16:00",
             "---"
           ],
           [
             "34",
             "7",
-            "AGUILARES",
-            "-",
-            "vs",
-            "-",
-            "LEYENDAS FC",
-            "Campo 2",
-            "05/12/2026 16:00",
-            "---"
-          ],
-          [
-            "35",
-            "7",
             "POZOS FC",
-            "-",
+            "9",
             "vs",
-            "-",
+            "1",
             "FRANCO-TAVERA-JR",
             "Fraccionamiento",
             "05/12/2026 16:00",
             "---"
           ],
           [
-            "36",
-            "8",
-            "AMERICA",
-            "-",
+            "35",
+            "7",
+            "JUVENTUS",
+            "3",
             "vs",
-            "-",
+            "1",
             "CUENDA",
-            "Campo 1 (Empastado)",
-            "12/12/2026 15:30",
+            "Campo 4",
+            "05/12/2026 16:00",
             "---"
           ],
           [
-            "37",
+            "36",
             "8",
             "BOAVISTA",
             "-",
             "vs",
             "-",
             "PSV",
-            "Campo 2",
-            "12/12/2026 15:30",
+            "Campo 3",
+            "19/12/2026 14:30",
             "---"
           ],
           [
-            "38",
+            "37",
             "8",
             "POZOS FC",
             "-",
             "vs",
             "-",
             "LEYENDAS FC",
-            "Pozos",
-            "12/12/2026 15:30",
+            "Campo 2",
+            "19/12/2026 14:30",
+            "---"
+          ],
+          [
+            "38",
+            "8",
+            "FRANCO-TAVERA-JR",
+            "-",
+            "vs",
+            "-",
+            "AGUILARES",
+            "Fraccionamiento",
+            "19/12/2026 16:00",
             "---"
           ],
           [
@@ -1108,36 +1120,24 @@
             "vs",
             "-",
             "JUVENTUS",
-            "Campo 2",
-            "12/12/2026 17:00",
+            "Campo 3",
+            "19/12/2026 16:00",
             "---"
           ],
           [
             "40",
             "8",
-            "FRANCO-TAVERA-JR",
+            "AMERICA",
             "-",
             "vs",
             "-",
-            "AGUILARES",
-            "Campo 1 (Empastado)",
-            "12/12/2026 17:00",
+            "CUENDA",
+            "Campo 2",
+            "19/12/2026 16:00",
             "---"
           ],
           [
             "41",
-            "9",
-            "CUENDA",
-            "-",
-            "vs",
-            "-",
-            "BOAVISTA",
-            "Cuenda",
-            "19/12/2026 15:30",
-            "---"
-          ],
-          [
-            "42",
             "9",
             "PSV",
             "-",
@@ -1145,6 +1145,18 @@
             "-",
             "LEYENDAS FC",
             "Campo 1 (Empastado)",
+            "19/12/2026 12:30",
+            "---"
+          ],
+          [
+            "42",
+            "9",
+            "CUENDA",
+            "-",
+            "vs",
+            "-",
+            "BOAVISTA",
+            "Cuenda",
             "19/12/2026 15:30",
             "---"
           ],
@@ -1163,24 +1175,24 @@
           [
             "44",
             "9",
-            "FRANCO-TAVERA-JR",
-            "-",
-            "vs",
-            "-",
-            "HURACAN",
-            "Campo 4",
-            "19/12/2026 17:00",
-            "---"
-          ],
-          [
-            "45",
-            "9",
             "AMERICA",
             "-",
             "vs",
             "-",
             "JUVENTUS",
             "Campo 3",
+            "19/12/2026 17:00",
+            "---"
+          ],
+          [
+            "45",
+            "9",
+            "FRANCO-TAVERA-JR",
+            "-",
+            "vs",
+            "-",
+            "HURACAN",
+            "Campo 4",
             "19/12/2026 17:00",
             "---"
           ]
@@ -3006,7 +3018,7 @@
     "5": {
       "fixtures": {
         "status": "source-table-for-reconciliation",
-        "rows": 80,
+        "rows": 81,
         "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=4",
         "reportRows": [
           [
@@ -3084,18 +3096,6 @@
           [
             "7",
             "2",
-            "ATL. GALEANA",
-            "2",
-            "vs",
-            "1",
-            "SAN ANTONIO JRS",
-            "Campo 3",
-            "09/08/2026 08:00",
-            "---"
-          ],
-          [
-            "8",
-            "2",
             "LA CUADRILLA",
             "3",
             "vs",
@@ -3106,19 +3106,19 @@
             "---"
           ],
           [
-            "9",
+            "8",
             "2",
-            "DEP. MARAVILLAS",
-            "1",
+            "ATL. GALEANA",
+            "2",
             "vs",
             "1",
-            "LA HUERTA",
-            "Campo 1 (Empastado)",
-            "09/08/2026 10:00",
+            "SAN ANTONIO JRS",
+            "Campo 3",
+            "09/08/2026 08:00",
             "---"
           ],
           [
-            "10",
+            "9",
             "2",
             "MALVINAS",
             "5",
@@ -3126,6 +3126,18 @@
             "2",
             "OSASUNA",
             "Fraccionamiento",
+            "09/08/2026 10:00",
+            "---"
+          ],
+          [
+            "10",
+            "2",
+            "DEP. MARAVILLAS",
+            "1",
+            "vs",
+            "1",
+            "LA HUERTA",
+            "Campo 1 (Empastado)",
             "09/08/2026 10:00",
             "---"
           ],
@@ -3156,18 +3168,6 @@
           [
             "13",
             "3",
-            "MAZACOTES FC",
-            "2",
-            "vs",
-            "3",
-            "ATL. GALEANA",
-            "Campo 2",
-            "30/08/2026 08:00",
-            "---"
-          ],
-          [
-            "14",
-            "3",
             "ALDAMA FC",
             "3",
             "vs",
@@ -3178,19 +3178,19 @@
             "---"
           ],
           [
-            "15",
+            "14",
             "3",
-            "CAPIBARAS",
-            "3",
+            "MAZACOTES FC",
+            "2",
             "vs",
-            "-",
-            "DEP. MARAVILLAS",
-            "Tavera",
-            "30/08/2026 10:00",
+            "3",
+            "ATL. GALEANA",
+            "Campo 2",
+            "30/08/2026 08:00",
             "---"
           ],
           [
-            "16",
+            "15",
             "3",
             "OSASUNA",
             "-",
@@ -3202,19 +3202,19 @@
             "---"
           ],
           [
-            "17",
+            "16",
             "3",
-            "PROMESAS FC",
-            "4",
+            "CAPIBARAS",
+            "3",
             "vs",
-            "3",
-            "SAN ANTONIO JRS",
-            "Romerillo",
-            "30/08/2026 12:00",
+            "-",
+            "DEP. MARAVILLAS",
+            "Tavera",
+            "30/08/2026 10:00",
             "---"
           ],
           [
-            "18",
+            "17",
             "3",
             "LA HUERTA",
             "2",
@@ -3226,19 +3226,19 @@
             "---"
           ],
           [
-            "19",
+            "18",
+            "3",
+            "PROMESAS FC",
             "4",
-            "LA CANCHITA DEPORTES",
-            "7",
             "vs",
-            "1",
-            "MAZACOTES FC",
-            "Campo 2",
-            "06/09/2026 08:00",
+            "3",
+            "SAN ANTONIO JRS",
+            "Romerillo",
+            "30/08/2026 12:00",
             "---"
           ],
           [
-            "20",
+            "19",
             "4",
             "LA CUADRILLA",
             "1",
@@ -3250,19 +3250,19 @@
             "---"
           ],
           [
-            "21",
+            "20",
             "4",
-            "ATL. GALEANA",
+            "LA CANCHITA DEPORTES",
             "7",
             "vs",
-            "5",
-            "PROMESAS FC",
-            "Campo 4",
-            "06/09/2026 10:00",
+            "1",
+            "MAZACOTES FC",
+            "Campo 2",
+            "06/09/2026 08:00",
             "---"
           ],
           [
-            "22",
+            "21",
             "4",
             "DEP. MARAVILLAS",
             "-",
@@ -3270,6 +3270,18 @@
             "2",
             "ALDAMA FC",
             "Fraccionamiento",
+            "06/09/2026 10:00",
+            "---"
+          ],
+          [
+            "22",
+            "4",
+            "ATL. GALEANA",
+            "7",
+            "vs",
+            "5",
+            "PROMESAS FC",
+            "Campo 4",
             "06/09/2026 10:00",
             "---"
           ],
@@ -3324,6 +3336,18 @@
           [
             "27",
             "5",
+            "CAPIBARAS",
+            "5",
+            "vs",
+            "3",
+            "LA CUADRILLA",
+            "Tavera",
+            "20/09/2026 10:00",
+            "---"
+          ],
+          [
+            "28",
+            "5",
             "LA CANCHITA DEPORTES",
             "3",
             "vs",
@@ -3334,7 +3358,7 @@
             "FCO. ARMANDO ELIZALDE REYES"
           ],
           [
-            "28",
+            "29",
             "5",
             "ALDAMA FC",
             "6",
@@ -3342,18 +3366,6 @@
             "1",
             "MALVINAS",
             "Campo 1 (Empastado)",
-            "20/09/2026 10:00",
-            "---"
-          ],
-          [
-            "29",
-            "5",
-            "CAPIBARAS",
-            "5",
-            "vs",
-            "3",
-            "LA CUADRILLA",
-            "Tavera",
             "20/09/2026 10:00",
             "---"
           ],
@@ -3396,12 +3408,12 @@
           [
             "33",
             "6",
-            "MAZACOTES FC",
-            "6",
+            "OSASUNA",
+            "4",
             "vs",
-            "2",
-            "MALVINAS",
-            "Campo 2",
+            "4",
+            "PROMESAS FC",
+            "Fraccionamiento",
             "27/09/2026 10:00",
             "---"
           ],
@@ -3420,12 +3432,12 @@
           [
             "35",
             "6",
-            "OSASUNA",
-            "4",
+            "MAZACOTES FC",
+            "6",
             "vs",
-            "4",
-            "PROMESAS FC",
-            "Fraccionamiento",
+            "2",
+            "MALVINAS",
+            "Campo 2",
             "27/09/2026 10:00",
             "---"
           ],
@@ -3468,24 +3480,24 @@
           [
             "39",
             "7",
-            "SAN ANTONIO JRS",
-            "2",
-            "vs",
-            "5",
-            "CAPIBARAS",
-            "Romerillo",
-            "18/10/2026 10:00",
-            "---"
-          ],
-          [
-            "40",
-            "7",
             "MALVINAS",
             "1",
             "vs",
             "8",
             "LA CANCHITA DEPORTES",
             "Campo 1 (Empastado)",
+            "18/10/2026 10:00",
+            "---"
+          ],
+          [
+            "40",
+            "7",
+            "SAN ANTONIO JRS",
+            "2",
+            "vs",
+            "5",
+            "CAPIBARAS",
+            "Romerillo",
             "18/10/2026 10:00",
             "---"
           ],
@@ -3540,18 +3552,6 @@
           [
             "45",
             "8",
-            "DEP. MARAVILLAS",
-            "3",
-            "vs",
-            "1",
-            "MALVINAS",
-            "Campo 2",
-            "25/10/2026 10:00",
-            "---"
-          ],
-          [
-            "46",
-            "8",
             "ALDAMA FC",
             "1",
             "vs",
@@ -3562,7 +3562,7 @@
             "---"
           ],
           [
-            "47",
+            "46",
             "8",
             "CAPIBARAS",
             "3",
@@ -3570,6 +3570,18 @@
             "1",
             "PROMESAS FC",
             "Tavera",
+            "25/10/2026 10:00",
+            "---"
+          ],
+          [
+            "47",
+            "8",
+            "DEP. MARAVILLAS",
+            "3",
+            "vs",
+            "1",
+            "MALVINAS",
+            "Campo 2",
             "25/10/2026 10:00",
             "---"
           ],
@@ -3612,6 +3624,18 @@
           [
             "51",
             "9",
+            "MALVINAS",
+            "2",
+            "vs",
+            "2",
+            "ATL. GALEANA",
+            "Campo 2",
+            "01/11/2026 10:00",
+            "---"
+          ],
+          [
+            "52",
+            "9",
             "SAN ANTONIO JRS",
             "1",
             "vs",
@@ -3622,7 +3646,7 @@
             "---"
           ],
           [
-            "52",
+            "53",
             "9",
             "CAPIBARAS",
             "4",
@@ -3630,18 +3654,6 @@
             "-",
             "POPULARES",
             "Tavera",
-            "01/11/2026 10:00",
-            "---"
-          ],
-          [
-            "53",
-            "9",
-            "MALVINAS",
-            "2",
-            "vs",
-            "2",
-            "ATL. GALEANA",
-            "Campo 2",
             "01/11/2026 10:00",
             "---"
           ],
@@ -3660,24 +3672,24 @@
           [
             "55",
             "10",
-            "POPULARES",
-            "-",
-            "vs",
-            "5",
-            "ALDAMA FC",
-            "Campo 3",
-            "08/11/2026 08:00",
-            "---"
-          ],
-          [
-            "56",
-            "10",
             "PROMESAS FC",
             "2",
             "vs",
             "3",
             "MAZACOTES FC",
             "Campo 1 (Empastado)",
+            "08/11/2026 08:00",
+            "---"
+          ],
+          [
+            "56",
+            "10",
+            "POPULARES",
+            "-",
+            "vs",
+            "5",
+            "ALDAMA FC",
+            "Campo 3",
             "08/11/2026 08:00",
             "---"
           ],
@@ -3756,29 +3768,17 @@
           [
             "63",
             "11",
-            "LA CANCHITA DEPORTES",
-            "1",
-            "vs",
+            "LA HUERTA",
             "-",
-            "PROMESAS FC",
-            "",
+            "vs",
+            "3",
+            "CAPIBARAS",
+            "Tavera",
             "15/11/2026 10:00",
             "---"
           ],
           [
             "64",
-            "11",
-            "LA CUADRILLA",
-            "1",
-            "vs",
-            "2",
-            "ATL. GALEANA",
-            "Campo 3",
-            "15/11/2026 10:00",
-            "---"
-          ],
-          [
-            "65",
             "11",
             "DEP. MARAVILLAS",
             "4",
@@ -3790,31 +3790,31 @@
             "---"
           ],
           [
+            "65",
+            "11",
+            "LA CANCHITA DEPORTES",
+            "1",
+            "vs",
+            "-",
+            "PROMESAS FC",
+            "",
+            "15/11/2026 10:00",
+            "---"
+          ],
+          [
             "66",
             "11",
-            "LA HUERTA",
-            "-",
+            "LA CUADRILLA",
+            "1",
             "vs",
-            "3",
-            "CAPIBARAS",
-            "Tavera",
+            "2",
+            "ATL. GALEANA",
+            "Campo 3",
             "15/11/2026 10:00",
             "---"
           ],
           [
             "67",
-            "12",
-            "LA CANCHITA DEPORTES",
-            "10",
-            "vs",
-            "-",
-            "POPULARES",
-            "Fraccionamiento",
-            "22/11/2026 08:00",
-            "---"
-          ],
-          [
-            "68",
             "12",
             "OSASUNA",
             "1",
@@ -3826,7 +3826,7 @@
             "---"
           ],
           [
-            "69",
+            "68",
             "12",
             "ALDAMA FC",
             "1",
@@ -3838,19 +3838,19 @@
             "---"
           ],
           [
-            "70",
+            "69",
             "12",
-            "ATL. GALEANA",
-            "1",
+            "LA CANCHITA DEPORTES",
+            "10",
             "vs",
-            "3",
-            "CAPIBARAS",
-            "Tavera",
-            "22/11/2026 10:00",
+            "-",
+            "POPULARES",
+            "Fraccionamiento",
+            "22/11/2026 08:00",
             "---"
           ],
           [
-            "71",
+            "70",
             "12",
             "PROMESAS FC",
             "-",
@@ -3858,6 +3858,18 @@
             "1",
             "DEP. MARAVILLAS",
             "",
+            "22/11/2026 10:00",
+            "---"
+          ],
+          [
+            "71",
+            "12",
+            "ATL. GALEANA",
+            "1",
+            "vs",
+            "3",
+            "CAPIBARAS",
+            "Tavera",
             "22/11/2026 10:00",
             "---"
           ],
@@ -3912,24 +3924,24 @@
           [
             "76",
             "13",
-            "LA CUADRILLA",
-            "2",
-            "vs",
-            "-",
-            "SAN ANTONIO JRS",
-            "Romerillo",
-            "06/12/2026 10:00",
-            "---"
-          ],
-          [
-            "77",
-            "13",
             "PROMESAS FC",
             "5",
             "vs",
             "5",
             "MALVINAS",
             "",
+            "06/12/2026 10:00",
+            "---"
+          ],
+          [
+            "77",
+            "13",
+            "LA CUADRILLA",
+            "2",
+            "vs",
+            "-",
+            "SAN ANTONIO JRS",
+            "Romerillo",
             "06/12/2026 10:00",
             "---"
           ],
@@ -3951,7 +3963,7 @@
             "CAPIBARAS",
             "-",
             "vs",
-            "-",
+            "4",
             "ALDAMA FC",
             "Campo 1 (Empastado)",
             "13/12/2026 08:00",
@@ -3961,12 +3973,24 @@
             "80",
             "14",
             "LA CANCHITA DEPORTES",
-            "-",
+            "3",
             "vs",
             "-",
             "LA CUADRILLA",
-            "Campo 1 (Empastado)",
+            "",
             "13/12/2026 10:00",
+            "---"
+          ],
+          [
+            "81",
+            "15",
+            "ALDAMA FC",
+            "-",
+            "vs",
+            "-",
+            "LA CANCHITA DEPORTES",
+            "Campo 1 (Empastado)",
+            "20/12/2026 10:00",
             "---"
           ]
         ]
