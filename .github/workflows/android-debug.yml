@@ -5,6 +5,11 @@ permissions:
 
 on:
   workflow_dispatch:
+    inputs:
+      signing_preview:
+        description: 'Solo verificar y guardar una APK firmada, sin publicarla'
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -19,9 +24,9 @@ on:
 
 # Con pushes frecuentes, cancelar la compilación en curso impide crear la APK.
 # Dejar terminar una ejecución, con solo la más reciente pendiente en la cola.
-# Las ejecuciones manuales conservan su grupo propio para no bloquearse.
+# Las publicaciones de main comparten grupo; solo las vistas previas son independientes.
 concurrency:
-  group: android-debug-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'auto' }}
+  group: android-debug-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.signing_preview && github.run_id || 'auto' }}
   cancel-in-progress: false
 
 jobs:
@@ -66,7 +71,7 @@ jobs:
         run: npx cap sync android
 
       - name: Validate native APK features
-        run: node --test tests/calendar-event.test.mjs tests/android-video-capture.test.mjs tests/android-fcm-preflight.test.mjs tests/android-fcm-conditional-setup.test.mjs tests/android-asset-dedup.test.mjs
+        run: node --test tests/calendar-event.test.mjs tests/android-video-capture.test.mjs tests/android-fcm-preflight.test.mjs tests/android-fcm-conditional-setup.test.mjs tests/android-asset-dedup.test.mjs tests/android-release-signing.test.mjs
 
       - name: Check Firebase Android readiness without exposing credentials
         env:
@@ -129,19 +134,46 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Sign Android candidate and check existing stable APK
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_PREVIEW: ${{ inputs.signing_preview }}
+          LJR_ANDROID_SIGNING_SHA256: ${{ vars.LJR_ANDROID_SIGNING_SHA256 }}
+          LJR_ANDROID_KEYSTORE_B64: ${{ secrets.LJR_ANDROID_KEYSTORE_B64 }}
+          LJR_ANDROID_STORE_PASSWORD: ${{ secrets.LJR_ANDROID_STORE_PASSWORD }}
+          LJR_ANDROID_KEY_ALIAS: ${{ secrets.LJR_ANDROID_KEY_ALIAS }}
+          LJR_ANDROID_KEY_PASSWORD: ${{ secrets.LJR_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export APKSIGNER="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          export AAPT2="$(dirname "$APKSIGNER")/aapt2"
+          test -x "$AAPT2"
+          if [ "$SIGNING_PREVIEW" = true ]; then
+            previous=--preview
+          else
+            baseline="$(mktemp -d "$RUNNER_TEMP/liga-current.XXXXXX")"
+            trap 'rm -rf -- "$baseline"' EXIT
+            gh release download android-latest --pattern Liga-Juventino.apk --dir "$baseline"
+            previous="$baseline/Liga-Juventino.apk"
+          fi
+          node native/android/release-signing.mjs android/app/build/outputs/apk/debug/app-debug.apk Liga-Juventino.apk "$previous"
+
+      - name: Keep the signed candidate without publishing it
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.signing_preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: Liga-Juventino-APK-Firma-Candidata
+          path: Liga-Juventino.apk
+          if-no-files-found: error
+
       - name: Publish stable APK download
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !inputs.signing_preview
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk Liga-Juventino.apk
           APP_BUILD=$(sed -n 's/.*<meta name="app-build" content="\([^"]*\)".*/\1/p' index.html | head -n1)
-          NOTES="APK Android de Liga Juventino actualizado automáticamente desde main. Build: ${APP_BUILD:-desconocido}. Commit: ${GITHUB_SHA}. Incluye las funciones nativas actuales, entre ellas creación automática de partidos en Google Calendar. Estado de Push remoto APK: ${LJR_APK_FCM_STATUS:-pendiente de configuración y prueba en Android}."
-          if gh release view android-latest >/dev/null 2>&1; then
-            gh release upload android-latest Liga-Juventino.apk --clobber
-            gh release edit android-latest --title "Liga Juventino Android" --notes "$NOTES"
-          else
-            gh release create android-latest Liga-Juventino.apk \
-              --title "Liga Juventino Android" \
-              --notes "$NOTES"
-          fi
+          NOTES="APK Android de Liga Juventino. Build: ${APP_BUILD:-desconocido}. Commit: ${GITHUB_SHA}. Firma verificada contra la APK anterior. Estado Push remoto APK: ${LJR_APK_FCM_STATUS:-pendiente de configuración y prueba en Android}."
+          gh release upload android-latest Liga-Juventino.apk --clobber
+          gh release edit android-latest --title "Liga Juventino Android" --notes "$NOTES"
