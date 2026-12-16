@@ -226,8 +226,10 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
   html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-header-owner="global"][data-app-route="home"] #app>.topbar{
    left:0!important;right:0!important;height:var(--ljr-head-height)!important;min-height:var(--ljr-head-height)!important;max-height:var(--ljr-head-height)!important;
-   background-image:linear-gradient(180deg,transparent 50%,var(--ljr-home-edge) 100%),url('../public/profile/home-header.webp')!important;
-   background-size:100% 100%,100% auto!important;background-position:center bottom,center top!important;background-repeat:no-repeat!important;
+   /* Paint the glow into the header itself, never as a moving overlay on stories. */
+   background-image:linear-gradient(180deg,transparent 42%,rgba(4,6,92,.32) 68%,var(--ljr-home-edge) 100%),radial-gradient(ellipse at 100% 15%,rgba(232,247,255,.56) 0%,rgba(99,179,255,.32) 19%,rgba(25,87,226,.16) 40%,transparent 72%),url('../public/profile/home-header.webp')!important;
+   background-size:100% 100%,100% 100%,100% auto!important;background-position:center bottom,center center,center top!important;background-repeat:no-repeat!important;
+   background-attachment:scroll,scroll,scroll!important;background-blend-mode:normal!important;
    border:0!important;box-shadow:none!important;
   }
   html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-header-owner="global"][data-app-route="home"] #app>#screen{
@@ -238,7 +240,15 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
    padding-inline:16px!important;scroll-padding-inline:16px!important;overflow-x:auto!important;overflow-y:hidden!important;
    overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;scroll-snap-type:none!important;
    background-image:none!important;border:0!important;box-shadow:none!important;
+   background-attachment:scroll!important;background-clip:border-box!important;background-origin:padding-box!important;
+   mask-image:none!important;-webkit-mask-image:none!important;
   }
+  /* One continuous surface under the moving carousel and the card below it. */
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-app-route="home"] :is(#app,#app>#screen,#screen>.stories+.section.hero){
+   background-color:var(--ljr-home-edge)!important;background-image:none!important;background-attachment:scroll!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-app-route="home"] #screen>.stories::before,
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body.ljr-v777[data-mobile-layout="v775"][data-app-route="home"] #screen>.stories::after{content:none!important;display:none!important}
   html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-mobile-layout="v775"][data-app-route="video"] #app>#screen{
    position:fixed!important;inset:0 0 var(--v774-nav-h,69px) 0!important;width:100%!important;min-width:0!important;max-width:100%!important;
    height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;
