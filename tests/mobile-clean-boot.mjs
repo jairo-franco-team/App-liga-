@@ -98,6 +98,8 @@ try{
   await verifyEdges('after entry');
   const fixedHeader=page.locator('body > .v16-tv-fixed-header');
   await fixedHeader.waitFor({state:'visible'});
+  // External services are blocked by this test: the original TV logo must recover from the packaged crest.
+  await page.waitForFunction(()=>{const img=document.querySelector('body > .v16-tv-fixed-header .v17-tv-logo');return img?.dataset.v16Fallback==='1'&&img.complete&&img.naturalWidth>0},undefined,{timeout:10000});
   const verifyReservedHeader=async phase=>{const layout=await page.evaluate(()=>{const h=document.querySelector('body > .v16-tv-fixed-header'),s=document.querySelector('#screen'),a=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),hr=h.getBoundingClientRect(),sr=s.getBoundingClientRect(),ar=a.getBoundingClientRect();return {header:hr.toJSON(),screen:sr.toJSON(),account:ar.toJSON(),brandCount:document.querySelectorAll('.v17-tv-brand').length,clipped:getComputedStyle(s).overflowY==='auto'&&getComputedStyle(s).clipPath!=='none'}});assert.ok(Math.abs(layout.header.bottom-layout.screen.top)<1&&layout.account.top>=layout.header.top&&layout.account.bottom<=layout.header.bottom&&layout.brandCount===1&&layout.clipped,'TV account header is separate from scrolling content '+phase+' at '+width+'px: '+JSON.stringify(layout))};
   await verifyReservedHeader('after entry');
   const before=await tvProfile.boundingBox();

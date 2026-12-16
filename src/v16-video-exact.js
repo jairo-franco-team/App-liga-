@@ -1,6 +1,7 @@
 const V16_VIDEO_HERO='https://skyagent-artifacts.skywork.ai/image/5221463659472822263/2100485172215463936/2100485172215463937.png';
 const V16_VIDEO_SHOW='https://skyagent-artifacts.skywork.ai/image/5221463659472822263/2100485077397905408/2100485077397905409.png';
 const V16_VIDEO_LOGO='https://d2ol7oe51mr4n9.cloudfront.net/user_3JNvttsAwr0QjxhuX5O1uaa9bvv/720d1f82-1d59-4a7a-af69-9e7e8da0250a.png';
+const V16_VIDEO_LOGO_FALLBACK=new URL('../assets/reference/predictor-v36/liga-crest-white.webp',import.meta.url).href;
 
 const V16_EDITOR_PICKS=[
   {image:V16_VIDEO_SHOW,title:'GOLES CLÁSICOS',sub:'Jornada 2',watch:'Goles clásicos de la liga'},
@@ -344,6 +345,15 @@ function v16EnsureFixedHeader(hero){
   const existing=header.querySelector('.v17-tv-brand');
   if(original){if(existing&&existing!==original)original.remove();else header.appendChild(original)}
   else if(!existing){header.innerHTML='<div class="v17-tv-brand"><img class="v17-tv-logo" src="'+V16_VIDEO_LOGO+'" alt="Liga Municipal de Fútbol Juventino Rosas"><span class="v17-tv-brandline" aria-hidden="true"></span><strong class="v17-tv-brandtext">LIGA<br>JUVENTINO <em>TV</em></strong></div>'}
+  // The existing remote TV badge remains the primary artwork. Use a packaged
+  // league crest when its host is inaccessible (including an offline APK).
+  const logo=header.querySelector('.v17-tv-logo');
+  if(logo&&!logo.dataset.v16FallbackReady){
+    logo.dataset.v16FallbackReady='1';
+    const fallback=()=>{if(logo.dataset.v16Fallback==='1')return;logo.dataset.v16Fallback='1';logo.src=V16_VIDEO_LOGO_FALLBACK};
+    logo.addEventListener('error',fallback,{once:true});
+    if(logo.complete&&!logo.naturalWidth)fallback();
+  }
 }
 function v16PinProfile(screen){
   const mobile=v16MobileProfileEnabled();

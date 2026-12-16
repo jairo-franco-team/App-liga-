@@ -429,3 +429,12 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* TV mobile offline badge: use the packaged league crest on its own blue circle. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v16-tv-fixed-header .v17-tv-logo[data-v16-fallback="1"]{
+   box-sizing:border-box!important;padding:4px!important;background:#082478!important;border-radius:50%!important;object-fit:contain!important;
+  }
+ }
+}
