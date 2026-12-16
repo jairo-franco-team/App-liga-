@@ -292,3 +292,44 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* V1466e: reserve a dedicated fixed TV header and clip the scrolling viewport. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]:has(>.v16-tv-fixed-header){
+   --v16-tv-header-height:calc(84px + env(safe-area-inset-top,0px));
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v16-tv-fixed-header{
+   position:fixed!important;inset:auto 0 auto 0!important;top:var(--v16-tv-visual-top,0px)!important;
+   width:100%!important;height:var(--v16-tv-header-height)!important;box-sizing:border-box!important;
+   margin:0!important;padding:env(safe-area-inset-top,0px) 72px 0 18px!important;
+   display:flex!important;align-items:center!important;overflow:hidden!important;
+   background:linear-gradient(120deg,#091b76,#07235b)!important;border-bottom:1px solid #173777!important;
+   transform:none!important;transition:none!important;animation:none!important;z-index:899999!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v16-tv-fixed-header>.v17-tv-brand{
+   position:static!important;inset:auto!important;display:flex!important;align-items:center!important;
+   margin:0!important;gap:12px!important;transform:none!important;max-width:100%!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v16-tv-fixed-header .v17-tv-logo{
+   width:48px!important;height:48px!important;flex:0 0 48px!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v16-tv-fixed-header .v17-tv-brandline{flex:0 0 2px!important;}
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v16-tv-fixed-header .v17-tv-brandtext{
+   color:#fff!important;font-size:19px!important;white-space:nowrap!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"][data-mobile-layout="v775"]:has(>.v16-tv-fixed-header) #app>#screen{
+   top:calc(var(--v16-tv-visual-top,0px) + var(--v16-tv-header-height))!important;
+   overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;
+   clip-path:inset(0)!important;scroll-padding-top:0!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]:has(>.v16-tv-fixed-header)>.v17-tv-profile[data-v16-pinned]{
+   top:calc(var(--v16-visual-top,0px) + 23px + env(safe-area-inset-top,0px))!important;
+   width:38px!important;height:38px!important;padding:0!important;
+  }
+  /* The standalone TV overlay already reserves a topbar. */
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]:has(>.v160-tv-layer)>:is(.v16-tv-fixed-header,.v17-tv-profile[data-v16-pinned]){
+   visibility:hidden!important;pointer-events:none!important;
+  }
+ }
+}
