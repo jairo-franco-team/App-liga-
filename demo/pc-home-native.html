@@ -2962,6 +2962,18 @@ body.lj-desktop[data-app-route="home"] #ljpc-home-integrated-footer .ljpc-home-f
 @media(max-width:520px){:host #root .ucl [data-name="banner container"]{grid-template-columns:auto minmax(0,1fr)!important;gap:6px 10px!important;padding:10px 12px!important}:host #root .ucl [data-name="banner legal disclaimer"]{grid-column:1/-1!important}}
 
 
+/* Measured from the public desktop reference: a 3.4-card rail,
+   32px gutter and 16:9 images. Keep the league's own text and artwork. */
+@media (min-width:1101px){
+ :host #root .ucl :is([data-name="moments section container"],[data-name="news section container"],[data-name="video highlights section"],[data-name="spotlight videos section"]) [data-name="section title"]{font-size:32px!important;font-weight:700!important;line-height:1.2!important}
+ :host #root .ucl [data-name="article headline"]{font-size:24px!important;font-weight:400!important}
+ :host #root .ucl :is([data-name="video highlights grid"],[data-name="spotlight videos grid"]){gap:32px!important}
+ :host #root .ucl :is([data-name="video highlights grid"],[data-name="spotlight videos grid"])>a{flex:0 0 29.4118%!important;width:29.4118%!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+ :host #root .ucl :is([data-name="video highlights grid"],[data-name="spotlight videos grid"]) [data-name="card content wrapper"]{box-sizing:border-box!important;min-height:121px!important;padding:16px!important}
+ :host #root .ucl :is([data-name="video highlights grid"],[data-name="spotlight videos grid"]) [data-name="video title"]{font-size:20px!important;font-weight:400!important;line-height:1.2!important}
+}
+
+
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   
   .ucl { font-family: 'Inter', system-ui, sans-serif; --navy:#040c1c; --navy2:#0a1630; --card:#0b1a38; --card2:#0e2148; --line:#1c355f; --green:#3ee27f; --blue:#1d6bff; --text:#eef3ff; --muted:#9fb0cf; }
@@ -3265,7 +3277,7 @@ body.lj-desktop[data-app-route="home"] #ljpc-home-integrated-footer .ljpc-home-f
                     <span class="text-[8px] text-center leading-[9px]" data-kid="1-3-4-2-1-2" data-name="story label">
                         Momentos
                         <br data-kid="1-3-4-2-1-2-1" data-name="break tag"/>
-                        Priceless
+                        de la liga
                         <span class="text-[var(--green)]" data-kid="1-3-4-2-1-2-2" data-name="online indicator">
                             ●
                         </span>
@@ -3941,7 +3953,7 @@ body.lj-desktop[data-app-route="home"] #ljpc-home-integrated-footer .ljpc-home-f
                             Archivo de la liga
                         </div>
                         <h3 class="text-[10.5px] font-semibold leading-snug mt-0.5" data-kid="1-6-3-2-2-2-2" data-name="video title">
-                            Consulta los vídeos y momentos de la liga 1
+                            Consulta los vídeos y momentos de la liga
                         </h3>
                     </div>
                 </a>
