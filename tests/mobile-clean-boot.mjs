@@ -73,11 +73,11 @@ try{
   await page.screenshot({path:resolve(out,(native?'native':'web')+'-home-glow-'+width+'.png')});
  }
  const cdp=await page.context().newCDPSession(page);
- async function swipeUp(){
+ async function swipeUp(direction=1){
   const w=page.viewportSize().width;
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:w/2,y:540}]});
   for(let i=1;i<=12;i++){
-   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:w/2,y:540-i*30}]});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:w/2,y:540-direction*i*30}]});
    await page.waitForTimeout(16);
   }
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
@@ -98,13 +98,26 @@ try{
   await verifyEdges('after entry');
   const before=await tvProfile.boundingBox();
   assert.ok(before&&before.width>0&&before.height>0,'Visible TV profile at '+width);
+  // Re-rendering the hero can create its legacy control again. Preserve the original node.
+  await tvProfile.evaluate(e=>{e.dataset.v1466dIdentity='original';const clone=e.cloneNode(true);delete clone.dataset.v16Pinned;document.querySelector('.v17-tv-hero').append(clone)});
+  await page.waitForFunction(()=>document.querySelectorAll('.v17-tv-profile').length===1);
+  assert.equal(await tvProfile.getAttribute('data-v1466d-identity'),'original','Pinned TV account survives hero redraw');
   // Wait for route transitions to settle before touching the actual surface.
   await page.waitForFunction(()=>{const e=document.querySelector('#screen'),hit=document.elementFromPoint(innerWidth/2,540);return e&&e.contains(hit)&&e.scrollHeight>e.clientHeight+100&&getComputedStyle(e).visibility==='visible'});
   await page.waitForTimeout(700);
+  await page.evaluate(()=>{window.__v1466dFrames=[];window.__v1466dTracking=true;const frame=()=>{if(!window.__v1466dTracking)return;const b=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),r=b?.getBoundingClientRect(),v=visualViewport;window.__v1466dFrames.push(r?{x:r.x-(v?.offsetLeft||0),y:r.y-(v?.offsetTop||0),hit:b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}:null);requestAnimationFrame(frame)};requestAnimationFrame(frame)});
   await swipeUp();
   if(await page.locator('#screen').evaluate(e=>e.scrollTop)<100){await page.waitForTimeout(250);await swipeUp()}
   try{await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop>=100,undefined,{timeout:10000})}catch(error){console.error('[Mobile TV] touch diagnostic',await page.evaluate(()=>{const e=document.querySelector('#screen'),hit=document.elementFromPoint(innerWidth/2,540);return {scrollTop:e.scrollTop,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,hit:hit?.outerHTML.slice(0,200),chain:Array.from((function*(n){while(n){yield n;n=n.parentElement}})(hit),n=>({tag:n.tagName,id:n.id,cls:String(n.className).slice(0,100),touch:getComputedStyle(n).touchAction,overflow:getComputedStyle(n).overflowY}))}}));throw error}
   await verifyEdges('after swipe');
+  await swipeUp(-1);await swipeUp();await page.waitForTimeout(350);
+  const trace=await page.evaluate(()=>{window.__v1466dTracking=false;return window.__v1466dFrames});
+  const unstable=trace.filter(f=>!f||!f.hit||Math.abs(f.x-(trace[0]?.x||0))>=1.5||Math.abs(f.y-(trace[0]?.y||0))>=1.5);
+  assert.ok(trace.length>5&&!unstable.length,'TV account remains visible, tappable and fixed in sampled touch frames at '+width+'px: '+JSON.stringify(unstable.slice(0,8)));
+  const previousTransform=await page.evaluate(()=>{const e=document.body,prior=[e.style.getPropertyValue('transform'),e.style.getPropertyPriority('transform')];e.style.setProperty('transform','translateY(-40px)');return prior});
+  const rootMoved=await tvProfile.boundingBox();
+  await page.evaluate(([value,priority])=>{if(value)document.body.style.setProperty('transform',value,priority);else document.body.style.removeProperty('transform')},previousTransform);
+  assert.ok(rootMoved&&Math.abs(rootMoved.y-before.y)<1,'Body transform cannot carry TV account off the viewport');
   const after=await tvProfile.boundingBox();
   assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'TV profile stays fixed during actual touch scroll at '+width+'px');
   await page.setViewportSize({width,height:780});
@@ -114,10 +127,11 @@ try{
   assert.ok(resized&&Math.abs(before.x-resized.x)<1&&Math.abs(before.y-resized.y)<1,'TV profile stays fixed after mobile browser viewport resize');
   assert.ok(await tvProfile.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),'TV profile remains tappable');
   await page.screenshot({path:resolve(out,(native?'native':'web')+'-tv-touch-'+width+'.png')});
-  await tvProfile.click();
-  await page.waitForFunction(()=>!document.querySelector('body > .v17-tv-profile[data-v16-pinned]'));
+  await tvProfile.tap();
+  await page.waitForFunction(()=>!document.querySelector('body > .v17-tv-profile[data-v16-pinned]')&&/profile|accountLogin/.test(location.hash));
+  assert.equal(await page.locator('body > .v17-tv-profile').count(),0,'TV account is removed on navigation to login/profile');
  }
- console.log('[Mobile TV] profile stable during actual touch, resize and navigation at 360/390/412px; home edges checked');
+ console.log('[Mobile TV] fixed account verified across sampled touch frames, hero redraw, root transform, viewport resize and tap-to-profile at 360/390/412px; home edges checked');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){

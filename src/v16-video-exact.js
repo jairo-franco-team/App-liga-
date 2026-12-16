@@ -65,7 +65,7 @@ let v16TouchStartY=null;
 let v16LoadedOnce=false;
 
 function v16IsVideo(){
-  return (location.hash.replace('#/','')||'home')==='video';
+  return (location.hash.replace(/^#\/?/,'').split('?')[0]||'home')==='video';
 }
 
 function v16DotsMarkup(){
@@ -128,7 +128,7 @@ function v16VideoMarkup(){
 }
 
 function v16SyncProfile(){
-  const button=document.querySelector('.v17-tv-profile');
+  const button=document.querySelector('body > .v17-tv-profile[data-v16-pinned]')||document.querySelector('.v17-tv-profile');
   if(!button) return;
   let account=null;
   try{account=window.LJR_V569_AUTH?.currentAccount?.()||window.LJR_MAIN_ROUTE?.state?.user||null}catch(_){}
@@ -188,7 +188,7 @@ function v16SyncTvOverlayProfile(){
     if(img.getAttribute('src')!==photo) img.src=photo;
   }else if(window.LJR_CHROME?.avatar){
     const html=window.LJR_CHROME.avatar(account);
-    if(html) button.innerHTML=html;
+    if(html&&button.innerHTML!==html) button.innerHTML=html;
   }else{
     let initial=button.querySelector(':scope > .v16-tv-overlay-initial');
     if(!initial){
@@ -307,34 +307,73 @@ function v16SecondaryAction(){
   location.hash='#/match';
 }
 
-/* Keep the original TV profile control out of the moving scroll surface.
-   The mobile shell already defines its fixed position and original dimensions. */
+/* V1466d: retain one real account button outside moving TV content. */
+function v16MobileProfileEnabled(){
+  const mode=(new URLSearchParams(location.search).get('mode')||'').toLowerCase();
+  const root=document.documentElement;
+  return mode!=='desktop'&&!root.classList.contains('preview-desktop')&&!root.classList.contains('ljpc-forced-desktop')&&!root.classList.contains('ljpc-unified-pc')&&window.innerWidth<1024;
+}
 function v16VisualProfile(){
-  const button=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
-  if(!button)return;
   const viewport=window.visualViewport;
   const top=viewport?Math.max(0,viewport.offsetTop):0;
   const right=viewport?Math.max(0,document.documentElement.clientWidth-viewport.width-viewport.offsetLeft):0;
-  for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
-    if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
+  for(const button of document.querySelectorAll('body > .v17-tv-profile[data-v16-pinned],body > .v160-tv-layer > .v408-tv-profile[data-v16-tv-pinned]')){
+    for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
+      if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
+    }
   }
 }
 function v16PinProfile(screen){
-  const mode=(new URLSearchParams(location.search).get('mode')||'').toLowerCase();
-  const mobile=mode!=='desktop'&&!document.documentElement.classList.contains('preview-desktop')&&!document.documentElement.classList.contains('ljpc-unified-pc')&&(['mobile','apk'].includes(mode)||window.innerWidth<1024);
-  const hero=screen.querySelector('.v17-tv-hero');
-  const pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
+  const mobile=v16MobileProfileEnabled();
+  const hero=screen?.querySelector('.v17-tv-hero');
+  let pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
   const original=hero?.querySelector('.v17-tv-profile');
   if(!mobile){
     if(pinned){if(hero&&!original){delete pinned.dataset.v16Pinned;hero.appendChild(pinned)}else pinned.remove()}
     return;
   }
-  if(original){
-    if(pinned&&pinned!==original)pinned.remove();
-    original.dataset.v16Pinned='1';
-    document.body.appendChild(original);
+  if(!hero)return;
+  // Preserve the actual clickable node across feed/hero re-renders.
+  if(pinned&&original&&pinned!==original)original.remove();
+  if(!pinned){
+    pinned=original||document.createElement('button');
+    if(!original){
+      pinned.className='v17-tv-profile';
+      pinned.dataset.v16Route='profile';
+      pinned.setAttribute('aria-label','Perfil');
+      pinned.innerHTML='<img class="v17-tv-profile-icon" src="./profile-tv-reference.svg" alt="">';
+    }
+    pinned.type='button';
+    pinned.dataset.v16Pinned='1';
+    document.body.appendChild(pinned);
   }
   v16VisualProfile();
+}
+function v16PinOverlayProfiles(){
+  for(const layer of document.querySelectorAll('body > .v160-tv-layer')){
+    const header=layer.querySelector('.v408-tv-topbar');
+    const button=layer.querySelector('.v408-tv-profile');
+    if(!header||!button)continue;
+    if(v16MobileProfileEnabled()){
+      if(button.parentElement!==layer){button.dataset.v16TvPinned='1';layer.appendChild(button)}
+    }else if(button.dataset.v16TvPinned){
+      delete button.dataset.v16TvPinned;header.appendChild(button);
+    }
+  }
+  v16VisualProfile();
+}
+function v16MaintainProfile(){
+  const screen=document.querySelector('#screen');
+  const pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
+  if(!v16IsVideo()){
+    pinned?.remove();
+  }else if(screen?.querySelector('.v17-tv-hero')){
+    if(!pinned||screen.querySelector('.v17-tv-profile')||!v16MobileProfileEnabled()){
+      v16PinProfile(screen);
+      v16SyncProfile();
+    }
+  }
+  v16PinOverlayProfiles();
 }
 function v16PatchVideo(){
   if(!v16IsVideo()){document.querySelector('body > .v17-tv-profile[data-v16-pinned]')?.remove();v16StopAuto();return}
@@ -403,7 +442,10 @@ window.setTimeout(()=>{if(v16IsVideo())v16SyncProfile()},500);
 window.setTimeout(()=>{if(v16IsVideo())v16SyncProfile()},1400);
 
 window.addEventListener('hashchange',v16Schedule);
-window.addEventListener('resize',v16Schedule);
+window.addEventListener('resize',()=>{v16Schedule();v16MaintainProfile()});
+window.addEventListener('orientationchange',v16MaintainProfile);
+window.addEventListener('pageshow',v16MaintainProfile);
+window.addEventListener('scroll',v16VisualProfile,{passive:true,capture:true});
 window.visualViewport?.addEventListener('resize',v16VisualProfile,{passive:true});
 window.visualViewport?.addEventListener('scroll',v16VisualProfile,{passive:true});
 const v16Target=document.querySelector('#screen');
@@ -413,7 +455,7 @@ if(v16Target){
     if(!v16IsVideo()) v16StopAuto();
   }).observe(v16Target,{childList:true,subtree:false});
 }
-const v16TvOverlayObserver=new MutationObserver(()=>v16SyncTvOverlayProfile());
+const v16TvOverlayObserver=new MutationObserver(()=>{v16MaintainProfile();v16SyncTvOverlayProfile()});
 if(document.body)v16TvOverlayObserver.observe(document.body,{childList:true,subtree:true});
 v16SyncTvOverlayProfile();
 

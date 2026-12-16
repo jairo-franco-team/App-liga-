@@ -264,7 +264,31 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
    position:fixed!important;inset:auto!important;top:calc(var(--v16-visual-top,0px) + 26px + env(safe-area-inset-top,0px))!important;
    right:calc(var(--v16-visual-right,0px) + 18px + env(safe-area-inset-right,0px))!important;
    left:auto!important;bottom:auto!important;margin:0!important;transform:none!important;translate:none!important;rotate:none!important;scale:none!important;
-   transition:none!important;animation:none!important;z-index:130!important;pointer-events:auto!important;
+   transition:none!important;animation:none!important;z-index:900000!important;pointer-events:auto!important;
+   display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;box-sizing:border-box!important;
+  }
+ }
+}
+
+/* V1466d: viewport-owned TV account controls. The mobile root must not
+   establish a transformed fixed containing block during a route transition. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc):has(body[data-app-route="video"]>.v17-tv-profile[data-v16-pinned]),
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]:has(>.v17-tv-profile[data-v16-pinned]),
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc):has(body>.v160-tv-layer>.v408-tv-profile[data-v16-tv-pinned]),
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body:has(>.v160-tv-layer>.v408-tv-profile[data-v16-tv-pinned]),
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body>.v160-tv-layer:has(>.v408-tv-profile[data-v16-tv-pinned]){
+   transform:none!important;translate:none!important;rotate:none!important;scale:none!important;
+   filter:none!important;backdrop-filter:none!important;perspective:none!important;contain:none!important;will-change:auto!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body>.v160-tv-layer>.v408-tv-profile[data-v16-tv-pinned]{
+   position:fixed!important;inset:auto!important;
+   top:calc(var(--v16-visual-top,0px) + (clamp(82px,21.68vw,90px) - 27px)/2 + env(safe-area-inset-top,0px))!important;
+   right:calc(var(--v16-visual-right,0px) + 14px + env(safe-area-inset-right,0px))!important;
+   margin:0!important;transform:none!important;translate:none!important;rotate:none!important;scale:none!important;
+   z-index:60!important;transition:none!important;animation:none!important;pointer-events:auto!important;
+   visibility:visible!important;opacity:1!important;
   }
  }
 }
