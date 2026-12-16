@@ -37,6 +37,10 @@ try{
   try{
    await page.goto(target,{waitUntil:'domcontentloaded'});
    if(key==='quiz')await page.waitForFunction(()=>location.hash.split('?')[0]==='#/quizArena',{},{timeout:20000});
+   if(key==='positions'){
+    await page.waitForFunction(()=>location.hash.split('?')[0]==='#/pc-standings',{},{timeout:20000});
+    await page.getByRole('heading',{name:'Clasificación',exact:true}).first().waitFor({timeout:20000});
+   }
    const header=page.locator('#ljpc-unified-pc-header'),footer=page.locator('#ljpc-unified-pc-footer');
    await header.waitFor();await footer.waitFor();
    if(!standalone)await header.locator(':scope>.v26-global-bar').waitFor({timeout:30000});
@@ -47,6 +51,23 @@ try{
     assert.equal(top.rows,1);assert.equal(top.buttons,1);assert.equal(top.logins,1);assert.equal(top.loginInRow,true);assert.equal(top.pseudo,'none','Duplicate CSS topbar on '+key);assert.ok(Math.abs(top.height-36)<1&&Math.abs(top.gap)<1,'Topbar geometry '+JSON.stringify(top));
    }
    const metrics=await navMetrics(page);
+   const navAlignment=await header.locator('.ljpc-u-links>button,.ljpc-u-links>details>summary').evaluateAll(items=>items.map(el=>{
+    const box=el.getBoundingClientRect();
+    const content=[...el.childNodes].flatMap(node=>{
+     if(node.nodeType===Node.TEXT_NODE&&node.textContent.trim()){
+      const range=document.createRange();range.selectNodeContents(node);return [...range.getClientRects()];
+     }
+     return node.nodeType===Node.ELEMENT_NODE?[node.getBoundingClientRect()]:[];
+    }).filter(r=>r.width&&r.height);
+    const t=Math.min(...content.map(r=>r.top)),b=Math.max(...content.map(r=>r.bottom));
+    return {label:el.textContent.trim(),readable:content.length>0&&content.every(r=>
+     r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1),
+     centered:Math.abs((t+b-box.top-box.bottom)/2)<=5,
+     inViewport:box.left>=-1&&box.right<=document.documentElement.clientWidth+1&&box.height>=24};
+   }));
+   assert.equal(navAlignment.length,6,'Tab count on '+key);
+   assert.ok(navAlignment.every(x=>x.readable&&x.centered&&x.inViewport),
+    'Misaligned or clipped navigation on '+key+': '+JSON.stringify(navAlignment));
    if(!referenceNav)referenceNav=metrics;
    assert.deepEqual(metrics,referenceNav,'Navigation geometry/type drift on '+key);
    const group=header.locator('details[data-ljpc-u-group="Más"]'),summary=group.locator('summary'),panel=group.locator('.ljpc-u-dropdown');

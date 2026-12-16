@@ -200,7 +200,7 @@ function modalHTML(){
 }
 function mainHTML(){
  const tabNames=[['create','Crear equipo'],['advice','Noticias y consejos'],['rules','Reglas'],['prizes','Premios']];
- return '<div class="pcfy-heading"><div class="pcfy-kicker">‹ <a href="#/gamingPortal">Todos los juegos</a></div><div class="pcfy-heading-row"><div><h1>Fantasy Football</h1><p>Liga Juventino Rosas · Guanajuato · Temporada 2026</p></div><span>FANTASY DE LA LIGA</span></div></div>'+
+ return '<div class="pcfy-heading"><div class="pcfy-kicker">‹ <a href="./gaming/index.html?mode=desktop">Todos los juegos</a></div><div class="pcfy-heading-row"><div><h1>Fantasy Football</h1><p>Liga Juventino Rosas · Guanajuato · Temporada 2026</p></div><span>FANTASY DE LA LIGA</span></div></div>'+
  '<nav class="pcfy-tabs" aria-label="Apartados Fantasy">'+tabNames.map(([value,label])=>'<button type="button" data-pcfy-tab="'+value+'" class="'+(state.tab===value?'active':'')+'" aria-current="'+(state.tab===value?'page':'false')+'">'+label+'</button>').join('')+'</nav>'+
  '<div class="pcfy-body">'+(state.tab==='create'?buildHTML():otherTab())+'</div>'+modalHTML();
 }

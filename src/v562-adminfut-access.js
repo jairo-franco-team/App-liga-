@@ -179,7 +179,13 @@ function installMarkup(){
 function clickCompetitionTab(tab){
  [120,320,700].forEach(ms=>setTimeout(()=>document.querySelector('[data-comp-tab="'+tab+'"]')?.click(),ms));
 }
-function openPositions(){go('competition');clickCompetitionTab('standings')}
+function openPositions(){
+ const mode=location.search?new URLSearchParams(location.search).get('mode'):'';
+ // Desktop replaces the mobile competition tabs with dedicated public routes.
+ if(!window.Capacitor?.isNativePlatform?.()&&!['mobile','apk'].includes(mode)&&
+    (mode==='desktop'||window.innerWidth>=1024)){go('pc-standings');return}
+ go('competition');clickCompetitionTab('standings');
+}
 function openFixtures(){go('competition');clickCompetitionTab('fixtures')}
 function openDiscipline(kind){
  try{localStorage.setItem('v563-discipline-view',kind)}catch(_){}

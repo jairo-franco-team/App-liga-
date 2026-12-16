@@ -328,7 +328,8 @@ html.ljpc-pc-native-mode body.ljpc-native-route .ljpc-pc-legal{
  color:#8da6ca;font:550 10px Inter,Arial,sans-serif
 }
 @media(max-width:1000px){
- html.preview-desktop.ljpc-pc-native-mode body.ljpc-native-route{min-width:1024px!important}
+ /* Forced PC uses the actual viewport, not a clipped 1024px canvas. */
+ html.preview-desktop.ljpc-pc-native-mode body.ljpc-native-route{min-width:0!important}
  html.ljpc-pc-native-mode body.ljpc-native-route .ljpc-pc-wide{width:calc(100% - 35px)}
  html.ljpc-pc-native-mode body.ljpc-native-route #screen .v27-grid{
   grid-template-columns:repeat(4,minmax(0,1fr))!important

@@ -39,6 +39,9 @@ on:
       - 'gaming/**'
       - 'src/main.js'
       - 'src/desktop-parity-20261008.js'
+      - 'src/pc-native-reference-sections-20261011.css'
+      - 'src/pc-fantasy-uefa-builder-20261012.js'
+      - 'src/v562-adminfut-access.js'
 permissions:
   contents: read
 jobs:
