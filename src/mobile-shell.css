@@ -333,3 +333,13 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* Keep the Televisados header controls aligned while the list scrolls. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc)
+  body.ljr-v777.v440-televisados-open #app>.topbar .ljr-chrome-actions{
+   --ljr-control-top:calc(26px + env(safe-area-inset-top,0px));
+  }
+ }
+}
