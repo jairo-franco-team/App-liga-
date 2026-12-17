@@ -41,14 +41,28 @@ try{
     }
     if(route==='club-store'){
      const head=page.locator('.v510-store-head');await head.waitFor();
-     const separation=await head.evaluate(h=>{
-      const arrow=h.querySelector('.ljr-back-control svg,[data-v447-store-back] svg'),title=h.querySelector('.v989-store-title'),brand=h.querySelector('.v989-store-kicker'),subtitle=h.querySelector('.v989-store-subtitle');
-      const textBox=n=>{const range=document.createRange();range.selectNodeContents(n);return range.getBoundingClientRect()};
-      const a=arrow.getBoundingClientRect(),t=textBox(title),k=textBox(brand),s=textBox(subtitle),r=h.getBoundingClientRect();
-      const overlaps=(a,b)=>a.x<b.right&&a.right>b.x&&a.y<b.bottom&&a.bottom>b.y;
-      return {belowBrand:a.top>=k.bottom,clearTitle:!overlaps(a,t),subtitleVisible:s.bottom<=r.bottom+1};
-     });
-     assert.deepEqual(separation,{belowBrand:true,clearTitle:true,subtitleVisible:true},'Store: arrow clears the brand and title and the subtitle is not clipped at '+width+'px');
+     const checkStoreHeader=async phase=>{
+      const metrics=await head.evaluate(h=>{
+       const arrow=h.querySelector('.ljr-back-control svg,[data-v447-store-back] svg'),title=h.querySelector('.v989-store-title'),brand=h.querySelector('.v989-store-kicker'),subtitle=h.querySelector('.v989-store-subtitle'),button=h.querySelector('.v989-store-jump');
+       const rect=n=>n.getBoundingClientRect(),textBox=n=>{const range=document.createRange();range.selectNodeContents(n);return range.getBoundingClientRect()};
+       const a=rect(arrow),t=textBox(title),k=textBox(brand),s=textBox(subtitle),b=rect(button),r=rect(h),screen=rect(document.querySelector('#screen'));
+       const contains=(outer,inner)=>inner.top>=outer.top-1&&inner.left>=outer.left-1&&inner.right<=outer.right+1&&inner.bottom<=outer.bottom+1;
+       const overlaps=(a,b)=>a.x<b.right&&a.right>b.x&&a.y<b.bottom&&a.bottom>b.y;
+       const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
+       return {belowBrand:a.top>=k.bottom-1,clearTitle:!overlaps(a,t),brandVisible:contains(r,k),titleVisible:contains(r,t),subtitleVisible:contains(r,s),buttonVisible:contains(r,b)&&b.height>=30&&b.bottom<=r.bottom-6,buttonClickable:!!hit&&button.contains(hit),textOrder:k.bottom<=t.top+1&&t.bottom<=s.top+1&&s.bottom<=b.top+1,contentBelow:screen.top>=r.bottom-1,headerFits:r.left>=-1&&r.right<=innerWidth+1};
+      });
+      assert.ok(Object.values(metrics).every(Boolean),'Store at '+width+'px ('+phase+'): '+JSON.stringify(metrics));
+     };
+     await page.waitForFunction(()=>document.querySelector('.v510-store-head.ljr-scroll-header .ljr-back-control'));
+     await checkStoreHeader('top');
+     await page.evaluate(()=>{document.querySelector('#screen').scrollTop=260});await page.waitForTimeout(450);
+     await checkStoreHeader('scrolled');
+     await page.evaluate(()=>{document.querySelector('#screen').scrollTop=0});await page.waitForTimeout(450);
+     await checkStoreHeader('returned to top');
+     // The real button is not just visible: its original handler still focuses the category rail.
+     await head.locator('.v989-store-jump').click();
+     assert.ok(await page.locator('.v989-store-categories button.active').evaluate(e=>document.activeElement===e),'category jump still works');
+     await page.evaluate(()=>{document.querySelector('#screen').scrollTop=0});
     }
    }
   }

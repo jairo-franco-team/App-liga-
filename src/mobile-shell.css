@@ -357,31 +357,52 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
    align-self:center!important;
   }
 
-  /* Store directory (not individual club shop). The brand line stays above
-     the arrow, which sits beside the title. Keep subtitle inside the header. */
-  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head.ljr-scroll-header{
-   height:calc(124px + env(safe-area-inset-top,0px))!important;
-   min-height:calc(124px + env(safe-area-inset-top,0px))!important;
-   max-height:calc(124px + env(safe-area-inset-top,0px))!important;
+  /* V1466k — let the directory header reserve its real content height.
+     The old absolute copy + fixed 124px header cut off the category button.
+     Keep the original artwork; compact scroll still shows every label. */
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"] #app #screen .v510-store-head.ljr-scroll-header{
+   box-sizing:border-box!important;display:block!important;width:100%!important;
+   min-width:0!important;max-width:none!important;margin:0!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   padding:calc(16px + env(safe-area-inset-top,0px)) 14px 10px!important;
+   overflow:hidden!important;
   }
-  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head.ljr-scroll-header .ljr-chrome-left{
-   transform:translateY(20px)!important;transition:none!important;
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"] #app #screen .v510-store-head.ljr-scroll-header .ljr-chrome-left{
+   transform:translateY(4px)!important;transition:none!important;
   }
-  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head .v989-store-copy{
-   position:absolute!important;inset:calc(23px + env(safe-area-inset-top,0px)) 48px auto 12px!important;
-   width:auto!important;min-width:0!important;margin:0!important;padding:0!important;gap:0!important;
-   transform:none!important;
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"] #app #screen .v510-store-head.ljr-scroll-header .v989-store-copy{
+   position:relative!important;inset:auto!important;
+   display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+   width:100%!important;max-width:calc(100% - 44px)!important;
+   min-width:0!important;max-height:none!important;margin:0!important;padding:0!important;
+   gap:0!important;transform:none!important;overflow:visible!important;
   }
-  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head h1.v989-store-title{
-   box-sizing:border-box!important;width:100%!important;padding:0 0 0 44px!important;
-   margin:9px 0 8px!important;line-height:1.12!important;
-   white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"] #app #screen .v510-store-head.ljr-scroll-header .v989-store-kicker{
+   display:block!important;font-size:clamp(9px,2.6vw,11px)!important;
+   line-height:1.2!important;white-space:nowrap!important;
   }
-  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head .v989-store-kicker{
-   white-space:nowrap!important;line-height:1.2!important;
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"] #app #screen .v510-store-head.ljr-scroll-header h1.v989-store-title{
+   box-sizing:border-box!important;display:block!important;
+   width:100%!important;max-width:none!important;height:auto!important;
+   padding:0 0 0 44px!important;margin:6px 0 4px!important;
+   font-size:clamp(19px,5.6vw,24px)!important;line-height:1.14!important;
+   white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
   }
-  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"]:not(.ljr-header-compact) #screen .v510-store-head .v989-store-subtitle{
-   line-height:1.3!important;white-space:normal!important;
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"] #app #screen .v510-store-head.ljr-scroll-header .v989-store-subtitle{
+   display:block!important;font-size:clamp(10px,3.1vw,12px)!important;
+   line-height:1.28!important;white-space:normal!important;overflow:visible!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"] #app #screen .v510-store-head.ljr-scroll-header .v989-store-jump{
+   display:inline-flex!important;align-items:center!important;
+   justify-content:center!important;flex:none!important;
+   min-height:30px!important;height:auto!important;
+   padding:4px 12px!important;margin:5px 0 0!important;white-space:nowrap!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"].ljr-header-compact #app #screen .v510-store-head.ljr-scroll-header{
+   padding-top:calc(10px + env(safe-area-inset-top,0px))!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="club-store"].ljr-header-compact #app #screen .v510-store-head.ljr-scroll-header h1.v989-store-title{
+   padding:0 0 0 44px!important;font-size:clamp(19px,5.6vw,24px)!important;
   }
 
   /* No casing/size transformations or glyph animation on the five persistent
