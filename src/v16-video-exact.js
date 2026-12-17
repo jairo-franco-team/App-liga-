@@ -330,6 +330,14 @@ function v16TopLayer(button,enabled){
     }
   }catch(_){button.removeAttribute('popover')}
 }
+/* V1466m: never paint the viewport account over the actual startup artwork,
+   boot/route loader or modal. The selector also covers the splash fade-out. */
+function v16ProfileLoading(){
+  return document.documentElement.matches('.ljr-preboot,.ljr-route-staging,.ljr-insets-loading')||
+    document.body.classList.contains('v7-startup-lock')||
+    !!document.getElementById('v7Startup')||
+    !!document.querySelector('#screen .v17-tv-loading:not(.done)');
+}
 function v16VisualProfile(){
   const mobile=v16MobileProfileEnabled();
   const viewport=window.visualViewport;
@@ -339,10 +347,12 @@ function v16VisualProfile(){
   const top=zoomed?Math.max(0,viewport.offsetTop):0;
   const right=zoomed?Math.max(0,document.documentElement.clientWidth-viewport.width-viewport.offsetLeft):0;
   const overlay=document.querySelector('body > .v160-tv-layer');
-  const player=document.querySelector('.v16-player-modal');
+  const player=document.querySelector('.v16-player-modal,.v439-cast-sheet');
+  const loading=v16ProfileLoading();
+  const ready=v16IsVideo()&&document.body.dataset.appRoute==='video'&&!!document.querySelector('#screen .v17-tv-hero');
   for(const button of document.querySelectorAll('body > .v17-tv-profile[data-v16-pinned],body > .v160-tv-layer > .v408-tv-profile[data-v16-tv-pinned]')){
     const main=button.matches('.v17-tv-profile');
-    const suspended=!!player||(main&&!!overlay);
+    const suspended=loading||!!player||(main&&(!ready||!!overlay));
     button.toggleAttribute('data-v16-viewport-suspended',suspended);
     for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
       if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
@@ -493,6 +503,10 @@ if(v16Target){
 }
 const v16TvOverlayObserver=new MutationObserver(()=>{v16MaintainProfile();v16SyncTvOverlayProfile()});
 if(document.body)v16TvOverlayObserver.observe(document.body,{childList:true,subtree:true});
+// The routing/loading classes can change without inserting a DOM node.
+const v16ProfileStateObserver=new MutationObserver(v16VisualProfile);
+v16ProfileStateObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+if(document.body)v16ProfileStateObserver.observe(document.body,{attributes:true,attributeFilter:['class','data-app-route']});
 v16SyncTvOverlayProfile();
 
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',v16Schedule,{once:true});

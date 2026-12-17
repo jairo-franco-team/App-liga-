@@ -26,7 +26,7 @@ try{
   catch{missing.push(name);await route.fulfill({status:404,body:'Missing packaged asset'});}
  });
  await page.addInitScript(({delegated,themes})=>{
-  window.__cleanBoot={homeWrites:[],wrongFrames:[],frames:0};
+  window.__cleanBoot={homeWrites:[],wrongFrames:[],frames:0,tvBootFrames:0,tvBootLeaks:[]};
   const descriptor=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
   Object.defineProperty(Element.prototype,'innerHTML',{...descriptor,set(value){
    const route=document.body?.dataset.appRoute;
@@ -36,6 +36,11 @@ try{
   function frame(){
    const screen=document.getElementById('screen'),route=location.hash.replace(/^#\/?/,'').split('?')[0]||document.body?.dataset.appRoute;
    const expected=themes[route];
+   const startup=document.documentElement.matches('.ljr-preboot,.ljr-route-staging,.ljr-insets-loading')||document.body?.classList.contains('v7-startup-lock')||document.getElementById('v7Startup');
+   if(startup&&route==='video'){
+    window.__cleanBoot.tvBootFrames++;
+    for(const b of document.querySelectorAll('.v17-tv-profile')){const c=getComputedStyle(b);if(c.display!=='none'&&c.visibility!=='hidden'&&b.getBoundingClientRect().width>0)window.__cleanBoot.tvBootLeaks.push({stage:document.documentElement.className,startup:!!document.getElementById('v7Startup')});}
+   }
    if(screen&&expected&&screen.children.length&&screen.firstElementChild?.attributes.length&&getComputedStyle(screen).visibility==='visible'&&!screen.firstElementChild.matches('[data-ljr-reference-mount],[data-v569-auth-mount]')){
     window.__cleanBoot.frames++;
     if(screen.dataset.capturedDesign!==expected&&window.__cleanBoot.wrongFrames.length<30)window.__cleanBoot.wrongFrames.push({route,expected,actual:screen.dataset.capturedDesign});
@@ -72,6 +77,13 @@ try{
   assert.ok(paint.header.includes('radial-gradient')&&paint.attachment.split(',').every(x=>x.trim()==='scroll')&&paint.flat&&paint.overlays,'Home white-blue illumination stays in header; no rectangular moving rail backgrounds: '+JSON.stringify(paint));
   await page.screenshot({path:resolve(out,(native?'native':'web')+'-home-glow-'+width+'.png')});
  }
+ // Cold TV URL: the splash must never inherit the body-owned profile icon.
+ await page.goto('https://royal.test/App-liga-/?mode='+(native?'apk':'mobile')+'#/video',{waitUntil:'domcontentloaded'});
+ await page.locator('body > .v17-tv-profile[data-v16-pinned]').waitFor({state:'visible',timeout:15000});
+ const tvBootAudit=await page.evaluate(()=>window.__cleanBoot);
+ assert.ok(tvBootAudit.tvBootFrames>0,'Cold TV boot sampled actual loading frames');
+ assert.deepEqual(tvBootAudit.tvBootLeaks,[],'TV account is never painted over cold-start or route-loading artwork');
+ assert.equal(await page.locator('#v7Startup').count(),0,'Splash leaves before the account is shown');
  const cdp=await page.context().newCDPSession(page);
  async function swipeUp(direction=1){
   const w=page.viewportSize().width;
@@ -104,6 +116,13 @@ try{
   await verifyOriginalHeader('after entry');
   await page.waitForFunction(()=>{const img=document.querySelector('#screen .v17-tv-hero .v17-tv-logo');return img?.dataset.v16Fallback==='1'&&img.complete&&img.naturalWidth>0},undefined,{timeout:10000});
   const before=await tvProfile.boundingBox();
+  // Match/cast controls retain their design, with foreground content kept left of
+  // the icon's constant right-hand footprint rather than adding a header.
+  const clearance=await page.evaluate(()=>{
+   const b=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),r=b.getBoundingClientRect();
+   return {anchor:r.left,controls:[...document.querySelectorAll('#screen .v439-connect-trigger,#screen .v440-tv-tabs button,#screen .v440-tv-match .v440-tv-away,#screen .v428-tv-section>header>button')].map(e=>({name:e.className,right:e.getBoundingClientRect().right})).filter(e=>e.right>0)};
+  });
+  assert.ok(clearance.controls.length>2&&clearance.controls.every(e=>e.right<=clearance.anchor+1),'TV scroll controls and right-side team names stay left of fixed account at '+width+': '+JSON.stringify(clearance.controls.filter(e=>e.right>clearance.anchor+1).slice(0,8)));
   assert.ok(before&&before.width>0&&before.height>0,'Visible TV profile at '+width);
   assert.ok(await tvProfile.evaluate(e=>e.matches(':popover-open')&&getComputedStyle(e).position==='fixed'),'The real TV icon alone uses the viewport top layer');
   // Simulate Chrome's browser toolbar shifting the reported visual viewport
@@ -159,7 +178,7 @@ try{
   assert.equal(await page.locator('body > .v17-tv-profile').count(),0,'TV account is removed on navigation to login/profile');
   assert.equal(await page.locator('body > .v16-tv-fixed-header').count(),0,'TV fixed header is removed on navigation to login/profile');
  }
- console.log('[Mobile TV] original TV layout and CTAs clickable; raw viewport top-layer account lock verified across touch frames, redraw, transform, resize and login at 360/390/412px; home edges checked');
+ console.log('[Mobile TV] cold splash clean; TV account fixed in raw viewport coordinates, foreground controls clear at 360/390/412px; original layout, scroll, redraw, resize, login and home edges verified');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){

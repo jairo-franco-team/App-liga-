@@ -447,3 +447,32 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* V1466m: the account keeps the original 26px/18px viewport anchor, but
+   never sits over loading artwork. Only foreground TV content gets a small
+   right-hand clearance; no fixed bar, height change or background panel. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc):is(.ljr-preboot,.ljr-route-staging,.ljr-insets-loading) body[data-app-route="video"] .v17-tv-profile[data-v16-pinned],
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc):is(.ljr-preboot,.ljr-route-staging,.ljr-insets-loading) body>.v160-tv-layer>.v408-tv-profile[data-v16-tv-pinned],
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]:is(.v7-startup-lock,:has(>#v7Startup),.v439-cast-open) .v17-tv-profile[data-v16-pinned],
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body:is(.v7-startup-lock,:has(>#v7Startup),.v439-cast-open)>.v160-tv-layer>.v408-tv-profile[data-v16-tv-pinned],
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]:has(#screen .v17-tv-loading:not(.done))>.v17-tv-profile[data-v16-pinned]{
+   display:none!important;visibility:hidden!important;pointer-events:none!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"] #screen{
+   --v16-account-clearance:calc(64px + env(safe-area-inset-right,0px));
+   scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"] #screen .v428-tv-title,
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"] #screen .v440-tv-tabs{
+   padding-right:var(--v16-account-clearance)!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"] #screen .v440-tv-match{
+   padding-right:calc(var(--v16-account-clearance) - 12px)!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"] #screen .v428-tv-section>header{
+   padding-right:calc(var(--v16-account-clearance) - 12px)!important;
+  }
+ }
+}
