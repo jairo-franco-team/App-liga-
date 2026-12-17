@@ -314,14 +314,40 @@ function v16MobileProfileEnabled(){
   const root=document.documentElement;
   return mode!=='desktop'&&!root.classList.contains('preview-desktop')&&!root.classList.contains('ljpc-forced-desktop')&&!root.classList.contains('ljpc-unified-pc')&&window.innerWidth<1024;
 }
+/* V1466j: fixed controls must not follow changing visualViewport offsets on
+   ordinary Chrome/Android toolbar scroll. A manual, non-modal top-layer button
+   is also independent of transformed scrolling ancestors; older WebViews
+   retain the existing body-owned position:fixed fallback. */
+function v16TopLayer(button,enabled){
+  if(typeof button.showPopover!=='function'||typeof button.hidePopover!=='function')return;
+  try{
+    if(enabled){
+      if(button.getAttribute('popover')!=='manual')button.setAttribute('popover','manual');
+      if(!button.matches(':popover-open'))button.showPopover();
+    }else if(button.hasAttribute('popover')){
+      if(button.matches(':popover-open'))button.hidePopover();
+      button.removeAttribute('popover');
+    }
+  }catch(_){button.removeAttribute('popover')}
+}
 function v16VisualProfile(){
+  const mobile=v16MobileProfileEnabled();
   const viewport=window.visualViewport;
-  const top=viewport?Math.max(0,viewport.offsetTop):0;
-  const right=viewport?Math.max(0,document.documentElement.clientWidth-viewport.width-viewport.offsetLeft):0;
+  // Only a true pinch-zoom needs visual-viewport compensation. At normal 1x
+  // the browser toolbar can change the viewport, but not this fixed anchor.
+  const zoomed=viewport&&viewport.scale>1.01;
+  const top=zoomed?Math.max(0,viewport.offsetTop):0;
+  const right=zoomed?Math.max(0,document.documentElement.clientWidth-viewport.width-viewport.offsetLeft):0;
+  const overlay=document.querySelector('body > .v160-tv-layer');
+  const player=document.querySelector('.v16-player-modal');
   for(const button of document.querySelectorAll('body > .v17-tv-profile[data-v16-pinned],body > .v160-tv-layer > .v408-tv-profile[data-v16-tv-pinned]')){
+    const main=button.matches('.v17-tv-profile');
+    const suspended=!!player||(main&&!!overlay);
+    button.toggleAttribute('data-v16-viewport-suspended',suspended);
     for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
       if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
     }
+    v16TopLayer(button,mobile&&!suspended&&(!main||v16IsVideo()));
   }
 }
 function v16PinProfile(screen){
@@ -330,7 +356,7 @@ function v16PinProfile(screen){
   let pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
   const original=hero?.querySelector('.v17-tv-profile');
   if(!mobile){
-    if(pinned){if(hero&&!original){delete pinned.dataset.v16Pinned;hero.appendChild(pinned)}else pinned.remove()}
+    if(pinned){v16TopLayer(pinned,false);pinned.removeAttribute('data-v16-viewport-suspended');if(hero&&!original){delete pinned.dataset.v16Pinned;hero.appendChild(pinned)}else pinned.remove()}
     return;
   }
   if(!hero)return;
@@ -367,7 +393,7 @@ function v16PinOverlayProfiles(){
     if(v16MobileProfileEnabled()){
       if(button.parentElement!==layer){button.dataset.v16TvPinned='1';layer.appendChild(button)}
     }else if(button.dataset.v16TvPinned){
-      delete button.dataset.v16TvPinned;header.appendChild(button);
+      v16TopLayer(button,false);button.removeAttribute('data-v16-viewport-suspended');delete button.dataset.v16TvPinned;header.appendChild(button);
     }
   }
   v16VisualProfile();
@@ -455,7 +481,7 @@ window.addEventListener('hashchange',v16Schedule);
 window.addEventListener('resize',()=>{v16Schedule();v16MaintainProfile()});
 window.addEventListener('orientationchange',v16MaintainProfile);
 window.addEventListener('pageshow',v16MaintainProfile);
-window.addEventListener('scroll',v16VisualProfile,{passive:true,capture:true});
+// Scrolling content never rewrites the normal-size fixed account position.
 window.visualViewport?.addEventListener('resize',v16VisualProfile,{passive:true});
 window.visualViewport?.addEventListener('scroll',v16VisualProfile,{passive:true});
 const v16Target=document.querySelector('#screen');

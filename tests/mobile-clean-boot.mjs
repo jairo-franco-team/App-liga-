@@ -105,6 +105,18 @@ try{
   await page.waitForFunction(()=>{const img=document.querySelector('#screen .v17-tv-hero .v17-tv-logo');return img?.dataset.v16Fallback==='1'&&img.complete&&img.naturalWidth>0},undefined,{timeout:10000});
   const before=await tvProfile.boundingBox();
   assert.ok(before&&before.width>0&&before.height>0,'Visible TV profile at '+width);
+  assert.ok(await tvProfile.evaluate(e=>e.matches(':popover-open')&&getComputedStyle(e).position==='fixed'),'The real TV icon alone uses the viewport top layer');
+  // Simulate Chrome's browser toolbar shifting the reported visual viewport
+  // during normal 1x scrolling. The raw icon rect must not follow it.
+  await page.evaluate(()=>{
+   const v=visualViewport;Object.defineProperty(v,'offsetTop',{configurable:true,get:()=>123});
+   Object.defineProperty(v,'offsetLeft',{configurable:true,get:()=>7});
+   v.dispatchEvent(new Event('scroll'));v.dispatchEvent(new Event('resize'));
+  });
+  await page.waitForTimeout(100);
+  const toolbarShift=await tvProfile.boundingBox();
+  assert.ok(toolbarShift&&Math.abs(toolbarShift.y-before.y)<1&&Math.abs(toolbarShift.x-before.x)<1,'Normal browser toolbar offsets cannot move the TV icon');
+  await page.evaluate(()=>{delete visualViewport.offsetTop;delete visualViewport.offsetLeft;visualViewport.dispatchEvent(new Event('resize'))});
   // Re-rendering the hero can create its legacy control again. Preserve the original node.
   await tvProfile.evaluate(e=>{e.dataset.v1466dIdentity='original';const clone=e.cloneNode(true);delete clone.dataset.v16Pinned;document.querySelector('.v17-tv-hero').append(clone)});
   await page.waitForFunction(()=>document.querySelectorAll('.v17-tv-profile').length===1);
@@ -112,7 +124,7 @@ try{
   // Wait for route transitions to settle before touching the actual surface.
   await page.waitForFunction(()=>{const e=document.querySelector('#screen'),hit=document.elementFromPoint(innerWidth/2,540);return e&&e.contains(hit)&&e.scrollHeight>e.clientHeight+100&&getComputedStyle(e).visibility==='visible'});
   await page.waitForTimeout(700);
-  await page.evaluate(()=>{window.__v1466dFrames=[];window.__v1466dTracking=true;const frame=()=>{if(!window.__v1466dTracking)return;const b=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),r=b?.getBoundingClientRect(),v=visualViewport;window.__v1466dFrames.push(r?{x:r.x-(v?.offsetLeft||0),y:r.y-(v?.offsetTop||0),hit:b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}:null);requestAnimationFrame(frame)};requestAnimationFrame(frame)});
+  await page.evaluate(()=>{window.__v1466dFrames=[];window.__v1466dTracking=true;const frame=()=>{if(!window.__v1466dTracking)return;const b=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),r=b?.getBoundingClientRect(),v=visualViewport;window.__v1466dFrames.push(r?{x:r.x,y:r.y,hit:b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}:null);requestAnimationFrame(frame)};requestAnimationFrame(frame)});
   await swipeUp();
   if(await page.locator('#screen').evaluate(e=>e.scrollTop)<100){await page.waitForTimeout(250);await swipeUp()}
   try{await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop>=100,undefined,{timeout:10000})}catch(error){console.error('[Mobile TV] touch diagnostic',await page.evaluate(()=>{const e=document.querySelector('#screen'),hit=document.elementFromPoint(innerWidth/2,540);return {scrollTop:e.scrollTop,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,hit:hit?.outerHTML.slice(0,200),chain:Array.from((function*(n){while(n){yield n;n=n.parentElement}})(hit),n=>({tag:n.tagName,id:n.id,cls:String(n.className).slice(0,100),touch:getComputedStyle(n).touchAction,overflow:getComputedStyle(n).overflowY}))}}));throw error}
@@ -121,8 +133,8 @@ try{
   await swipeUp(-1);await swipeUp();await page.waitForTimeout(350);
   const trace=await page.evaluate(()=>{window.__v1466dTracking=false;return window.__v1466dFrames});
   const unstable=trace.filter(f=>!f||!f.hit||Math.abs(f.x-(trace[0]?.x||0))>=1.5||Math.abs(f.y-(trace[0]?.y||0))>=1.5);
-  assert.ok(trace.length>5&&!unstable.length,'TV account remains visible, tappable and fixed in sampled touch frames at '+width+'px: '+JSON.stringify(unstable.slice(0,8)));
-  const previousTransform=await page.evaluate(()=>{const e=document.body,prior=[e.style.getPropertyValue('transform'),e.style.getPropertyPriority('transform')];e.style.setProperty('transform','translateY(-40px)');return prior});
+  assert.ok(trace.length>5&&!unstable.length,'TV account remains visible, tappable and fixed in raw viewport coordinates across sampled touch frames at '+width+'px: '+JSON.stringify(unstable.slice(0,8)));
+  const previousTransform=await page.evaluate(()=>{const e=document.body,prior=[e.style.getPropertyValue('transform'),e.style.getPropertyPriority('transform')];e.style.setProperty('transform','translateY(-40px)','important');return prior});
   const rootMoved=await tvProfile.boundingBox();
   await page.evaluate(([value,priority])=>{if(value)document.body.style.setProperty('transform',value,priority);else document.body.style.removeProperty('transform')},previousTransform);
   assert.ok(rootMoved&&Math.abs(rootMoved.y-before.y)<1,'Body transform cannot carry TV account off the viewport');
@@ -147,7 +159,7 @@ try{
   assert.equal(await page.locator('body > .v17-tv-profile').count(),0,'TV account is removed on navigation to login/profile');
   assert.equal(await page.locator('body > .v16-tv-fixed-header').count(),0,'TV fixed header is removed on navigation to login/profile');
  }
- console.log('[Mobile TV] original TV layout and CTAs clickable; fixed account verified across touch frames, redraw, transform, resize and login at 360/390/412px; home edges checked');
+ console.log('[Mobile TV] original TV layout and CTAs clickable; raw viewport top-layer account lock verified across touch frames, redraw, transform, resize and login at 360/390/412px; home edges checked');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){

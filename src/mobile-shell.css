@@ -406,3 +406,20 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* V1466j: the existing account icon alone occupies the browser top layer.
+   No fixed header, padding, background or new scroll surface is introduced. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v17-tv-profile[data-v16-pinned]:popover-open,
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body>.v160-tv-layer>.v408-tv-profile[data-v16-tv-pinned]:popover-open{
+   position:fixed!important;left:auto!important;bottom:auto!important;
+   margin:0!important;max-width:none!important;max-height:none!important;
+   overflow:hidden!important;box-shadow:none!important;
+  }
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v17-tv-profile[data-v16-pinned][data-v16-viewport-suspended],
+  html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body>.v160-tv-layer>.v408-tv-profile[data-v16-tv-pinned][data-v16-viewport-suspended]{
+   display:none!important;visibility:hidden!important;pointer-events:none!important;
+  }
+ }
+}
