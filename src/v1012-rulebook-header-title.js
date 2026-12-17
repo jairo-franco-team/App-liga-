@@ -9,6 +9,10 @@
   if(!bar)return;
   const label=bar.querySelector('.v1012-rulebook-title');
   if(route()!=='rulebook'){label?.remove();return;}
+  // The legacy controller can leave an inline height from a prior route.
+  // On handset this header and the fixed scroll area now share a CSS height.
+  const handset=matchMedia('(max-width:1023px)').matches&&new URLSearchParams(location.search).get('mode')!=='desktop'&&!document.documentElement.matches('.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop');
+  if(handset)for(const property of ['height','min-height','max-height','margin','padding'])bar.style.removeProperty(property);
   if(label)return;
   const title=document.createElement('span');
   title.className='v1012-rulebook-title';

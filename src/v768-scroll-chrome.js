@@ -12,7 +12,7 @@
   let compact=false;
   const syncCompact=()=>{
     const route=document.body?.dataset.appRoute;
-    const enabled=matchMedia('(max-width:1023px)').matches&&!['competition','quiz','quizArena','moreLess','predictorSix','fantasy','video','simulator','more','teams','teamDetail','playerDetail'].includes(route);
+    const enabled=matchMedia('(max-width:1023px)').matches&&!['competition','quiz','quizArena','moreLess','predictorSix','fantasy','video','simulator','more','teams','teamDetail','playerDetail','rulebook'].includes(route);
     const top=Math.max(document.getElementById('screen')?.scrollTop||0,window.scrollY||0);
     const next=enabled&&(compact?top>24:top>100);
     if(next===compact)return false;

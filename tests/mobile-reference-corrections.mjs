@@ -65,6 +65,32 @@ try{
      await page.evaluate(()=>{document.querySelector('#screen').scrollTop=0});
     }
    }
+   // Reglamento owns one fixed header and a single clipped scroll surface.
+   await go('rulebook');await page.waitForSelector('.v102-rulebook-control-card');
+   const checkRulebook=async(initial)=>{
+    const metrics=await page.evaluate(initial=>{
+     const screen=document.querySelector('#screen'),head=document.querySelector('#app>.topbar'),
+       title=head.querySelector('.v1012-rulebook-title'),back=head.querySelector('.ljr-back-control'),
+       card=screen.querySelector('.v102-rulebook-control-card'),preview=screen.querySelector('.v60-pdf-shell'),
+       reader=screen.querySelector('.v102-rulebook-scroll'),links=[...card.querySelectorAll('.v60-actions>a')];
+     const r=e=>e.getBoundingClientRect(),h=r(head),s=r(screen),c=r(card),p=r(preview),t=r(title),b=r(back);
+     const inside=(o,x)=>x.top>=o.top-1&&x.bottom<=o.bottom+1&&x.left>=o.left-1&&x.right<=o.right+1;
+     const hit=e=>{const x=r(e),a=document.elementFromPoint(x.left+x.width/2,x.top+x.height/2);return !!a&&e.contains(a)};
+     const result={headerFixed:getComputedStyle(head).position==='fixed'&&Math.abs(h.top)<1,
+       screenBelow:Math.abs(s.top-h.bottom)<=1,headerText:inside(h,t)&&b.right<=t.left+1,
+       backClickable:hit(back),screenScroll:getComputedStyle(screen).overflowY==='auto',
+       oneScroller:getComputedStyle(reader).overflowY==='visible'};
+     if(initial)Object.assign(result,{atTop:screen.scrollTop<=1,cardBelow:c.top>=h.bottom+10,
+       separatedCards:p.top>=c.bottom+8,allPdfLinks:links.length===2&&links.every(a=>inside(s,r(a))&&hit(a)&&a.href.includes('.pdf'))});
+     else Object.assign(result,{scrolled:screen.scrollTop>50,cardMoved:c.top<h.bottom});
+     return result;
+    },initial);
+    assert.ok(Object.values(metrics).every(Boolean),'Rulebook '+width+'px '+(initial?'top':'scrolled')+': '+JSON.stringify(metrics));
+   };
+   await page.waitForSelector('.v1012-rulebook-title');await page.evaluate(()=>document.querySelector('#screen').scrollTop=0);
+   await page.waitForTimeout(300);await checkRulebook(true);
+   await page.evaluate(()=>document.querySelector('#screen').scrollTop=260);await page.waitForTimeout(350);await checkRulebook(false);
+   await page.evaluate(()=>document.querySelector('#screen').scrollTop=0);await page.waitForTimeout(300);await checkRulebook(true);
   }
   await page.setViewportSize({width:412,height:915});
  };
@@ -151,5 +177,5 @@ try{
  await page.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot'));
  await checkArrows();
  await go('match');await page.waitForSelector('.v28-top .v28-icon-btn');await checkMatchPalette();
- assert.deepEqual(errors,[],'no runtime exceptions');console.log('PASS corrections: original headers, compact spacing, static More, all teams, Fantasy arrow, loader, authorised CMS video and guide');
+ assert.deepEqual(errors,[],'no runtime exceptions');console.log('PASS corrections: rulebook fixed header and single scroll, original headers, compact spacing, static More, all teams, Fantasy arrow, loader, authorised CMS video and guide');
 }finally{await browser.close()}

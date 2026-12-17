@@ -476,3 +476,52 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* V1466n — Reglamento: a single opaque fixed header and one clipped scroll
+   surface. Both use the same height, including native Android safe insets.
+   The original cover, links and 46-page PDF are unchanged. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"]{
+   --ljr-rulebook-head-h:calc(96px + env(safe-area-inset-top,0px));
+   --ljr-head-height:var(--ljr-rulebook-head-h)!important;
+   --v768-head-h:var(--ljr-rulebook-head-h)!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"] #app>.topbar{
+   position:fixed!important;inset:0 0 auto!important;width:100%!important;
+   box-sizing:border-box!important;height:var(--ljr-rulebook-head-h)!important;
+   min-height:var(--ljr-rulebook-head-h)!important;max-height:var(--ljr-rulebook-head-h)!important;
+   margin:0!important;padding:0!important;overflow:hidden!important;transform:none!important;
+   isolation:isolate!important;transition:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"] #app>.topbar .ljr-chrome-actions{
+   top:calc(29px + env(safe-area-inset-top,0px))!important;bottom:auto!important;
+   left:14px!important;right:14px!important;transform:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"] #app>.topbar .v1012-rulebook-title{
+   top:calc(48px + env(safe-area-inset-top,0px))!important;
+   left:clamp(54px,14vw,70px)!important;right:54px!important;
+   transform:translateY(-50%)!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"] #app>.topbar::after{
+   inset:auto 0 0!important;width:auto!important;height:2px!important;transform:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"] #app>#screen{
+   position:fixed!important;inset:var(--ljr-rulebook-head-h) 0 var(--v774-nav-h,var(--ui-master-bottom-nav-h,69px)) 0!important;
+   box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+   margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+   transform:none!important;transition:none!important;overscroll-behavior-y:contain!important;scroll-padding-top:12px!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"] #app #screen .v102-modern-rulebook{
+   box-sizing:border-box!important;width:100%!important;min-height:0!important;height:auto!important;
+   margin:0 auto!important;padding:14px 12px 16px!important;transform:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"] #app #screen .v102-rulebook-control-card{
+   position:relative!important;inset:auto!important;margin-top:0!important;transform:none!important;
+  }
+  /* The preview is only one page. Do not trap swipes inside another scroller. */
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route="rulebook"] #app #screen .v102-rulebook-scroll{
+   height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+  }
+ }
+}
