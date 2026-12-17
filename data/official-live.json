@@ -14830,6 +14830,18 @@
           ],
           "rows": [
             [
+              "amistoso-20261220-zapata-san-jose-allende",
+              "AMISTOSO",
+              "DEP. ZAPATA",
+              "-",
+              "vs",
+              "-",
+              "SAN JOSÉ DE ALLENDE",
+              "Campo 3",
+              "20/12/2026 12:00",
+              "---"
+            ],
+            [
               "2",
               "1",
               "DEP. NOPALERO",
@@ -22153,6 +22165,30 @@
             "Árbitro"
           ],
           "rows": [
+            [
+              "amistoso-20261220-populares-malvinas",
+              "AMISTOSO",
+              "POPULARES",
+              "-",
+              "vs",
+              "-",
+              "MALVINAS",
+              "Campo 1 (Empastado)",
+              "20/12/2026 08:00",
+              "---"
+            ],
+            [
+              "amistoso-20261220-osasuna-barza",
+              "AMISTOSO",
+              "OSASUNA",
+              "-",
+              "vs",
+              "-",
+              "BARZA",
+              "Campo 3",
+              "20/12/2026 10:00",
+              "---"
+            ],
             [
               "2",
               "1",
