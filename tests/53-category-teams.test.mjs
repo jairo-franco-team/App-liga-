@@ -18,7 +18,7 @@ const expectedLive=Object.fromEntries(Object.entries(official.categories).map(([
  id,[...new Set([
   ...Object.keys(c.rosters||{}),
   ...(c.standings?.[0]?.rows||[]).map(r=>r[1]),
-  ...(c.fixtures||[]).flatMap(g=>(g.rows||[]).flatMap(r=>[r[2],r[6]]))
+  ...(c.fixtures||[]).flatMap(g=>(g.rows||[]).filter(r=>!/^amistoso$/i.test(String(r?.[1]||'').trim())).flatMap(r=>[r[2],r[6]]))
  ].filter(Boolean).map(normalize))].sort()
 ]));
 const liveKeys=Object.entries(expectedLive).flatMap(([id,names])=>names.map(name=>id+':'+name)).sort();
@@ -28,6 +28,12 @@ test('el registro historico y el reporte oficial vigente conservan sus propios p
  assert.deepEqual(Object.fromEntries(Object.entries(expectedLive).map(([id,names])=>[id,names.length])),{'1':6,'2':10,'3':11,'4':12,'5':13});
  assert.ok(season.categories['Veteranos 35+'].teams.some(t=>normalize(t)==='la trinidad'));
  assert.ok(!expectedLive['2'].includes('la trinidad'));
+ assert.ok(!expectedLive['4'].includes('san jose de allende'));
+ assert.ok(!expectedLive['5'].includes('barza'));
+ assert.ok(expectedLive['4'].includes('barza'));
+ const ids=Object.values(official.categories).flatMap(c=>c.fixtures.flatMap(g=>g.rows)).filter(r=>String(r[0]).startsWith('amistoso-20261220-'));
+ assert.equal(ids.length,3);
+ assert.ok(ids.every(r=>r[1]==='AMISTOSO'&&r[3]==='-'&&r[5]==='-'&&r[8].startsWith('20/12/2026 ')));
  assert.equal(official.categories['2'].counts.Equipos,10);
  assert.equal(official.categories['2'].public_sync_fields.standings.retrieved_on,'2026-12-14');
 });

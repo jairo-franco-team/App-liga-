@@ -34,7 +34,7 @@ function allTeams(){
  for(const [catId,c] of Object.entries(db?.categories||{})){
    const standingNames=(c.standings?.[0]?.rows||[]).map(r=>r[1]);
    const rosterNames=Object.keys(c.rosters||{});
-   const fixtureNames=(c.fixtures||[]).flatMap(g=>(g.rows||[]).flatMap(r=>[r[2],r[6]]));
+   const fixtureNames=(c.fixtures||[]).flatMap(g=>(g.rows||[]).filter(r=>!/^amistoso$/i.test(String(r?.[1]||'').trim())).flatMap(r=>[r[2],r[6]]));
    for(const name of [...standingNames,...rosterNames,...fixtureNames]){
      if(!name||out.some(x=>String(x.catId)===String(catId)&&norm(x.name)===norm(name)))continue;
      out.push({name,catId,category:c.name});

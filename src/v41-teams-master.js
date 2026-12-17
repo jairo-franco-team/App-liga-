@@ -43,7 +43,7 @@
     for(const [cid,c] of Object.entries(db.categories||{})){
       Object.keys(c?.rosters||{}).forEach(n=>add(n,cid));
       (c?.standings?.[0]?.rows||[]).forEach(r=>add(r?.[1],cid));
-      (c?.fixtures||[]).forEach(g=>(g?.rows||[]).forEach(r=>{add(r?.[2],cid);add(r?.[6],cid)}));
+      (c?.fixtures||[]).forEach(g=>(g?.rows||[]).forEach(r=>{if(/^amistoso$/i.test(String(r?.[1]||'').trim()))return;add(r?.[2],cid);add(r?.[6],cid)}));
     }
     return out.length?out:FALLBACK_TEAMS;
   }

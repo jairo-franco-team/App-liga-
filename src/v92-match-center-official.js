@@ -146,7 +146,7 @@ function stateFor(m,now=mexicoStamp()){
   if(live==='first'||live==='second'||live==='halftime')return {
     kind:'window',label:'PARTIDO EN DIRECTO',primary:'—',secondary:live==='halftime'?'Medio tiempo':'Cronómetro del operador',livePhase:live};
   if(live==='final')return {kind:'pending',label:'PARTIDO FINALIZADO',primary:'FINAL',secondary:'Esperando cédula oficial'};
-  if(now<start)return {kind:'scheduled',label:'PRÓXIMO PARTIDO OFICIAL',primary:clock(m.r[8]),secondary:dateOnly(m.r[8])};
+  if(now<start)return {kind:'scheduled',label:/^amistoso$/i.test(String(m.r[1]||'').trim())?'PRÓXIMO AMISTOSO':'PRÓXIMO PARTIDO OFICIAL',primary:clock(m.r[8]),secondary:dateOnly(m.r[8])};
   const auto=automaticPhase(m,now);
   if(auto.phase==='first'||auto.phase==='halftime'||auto.phase==='second')return {
     kind:'pending',label:'EN ESPERA DE CONFIRMACIÓN',primary:'VS',
@@ -374,7 +374,7 @@ function buildUpBody(m,state){
     '</nav>'+
     '<section class="v420-media-card">'+
       '<video autoplay muted loop playsinline preload="metadata" src="'+esc(MATCH_MEDIA+'v38-soccer-teams.mp4')+'"></video>'+
-      '<div><small>PARTIDO OFICIAL</small><b>'+esc(home)+' vs '+esc(away)+'</b><span>'+esc(r[7]||'Campo por confirmar')+'</span></div>'+
+      '<div><small>'+(/^amistoso$/i.test(String(r[1]||'').trim())?'PARTIDO AMISTOSO':'PARTIDO OFICIAL')+'</small><b>'+esc(home)+' vs '+esc(away)+'</b><span>'+esc(r[7]||'Campo por confirmar')+'</span></div>'+
     '</section>'+
     v526MatchExtras(m)+
   '</section>';

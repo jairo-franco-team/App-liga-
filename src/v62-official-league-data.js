@@ -133,7 +133,7 @@ function categoryTeams(c){
 
   Object.keys(c.rosters||{}).forEach(add);
   (c.standings?.[0]?.rows||[]).forEach(r=>add(r?.[1]));
-  (c.fixtures?.[0]?.rows||[]).forEach(r=>{add(r?.[2]);add(r?.[6])});
+  (c.fixtures?.[0]?.rows||[]).forEach(r=>{if(/^amistoso$/i.test(String(r?.[1]||'').trim()))return;add(r?.[2]);add(r?.[6])});
 
   /* No derivar equipos desde scorers: ese bloque puede ser una tabla de
      goleadores, un resumen por club o estadísticas agregadas según la fuente. */
