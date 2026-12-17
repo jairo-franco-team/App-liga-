@@ -78,13 +78,20 @@ try{
   const colors=await page.locator('.v28-top .v28-icon-btn').evaluateAll(nodes=>nodes.map(e=>({
    background:getComputedStyle(e).backgroundColor, image:getComputedStyle(e).backgroundImage,
    ink:getComputedStyle(e.querySelector('svg')).stroke,
-   color:getComputedStyle(e).color, active:e.classList.contains('has-active')
+   color:getComputedStyle(e).color, fill:getComputedStyle(e).webkitTextFillColor,
+   active:e.classList.contains('has-active'), badgeBackground:getComputedStyle(e,'::after').backgroundColor,
+   badgeFill:getComputedStyle(e,'::after').webkitTextFillColor
   })));
   assert.equal(colors.length,3);
   for(const color of colors){
    assert.equal(color.background,'rgba(0, 0, 0, 0)','match icon stays transparent');
    assert.equal(color.image,'none');
-   assert.equal(color.color,color.active?'rgb(24, 228, 239)':'rgb(121, 231, 255)');
+   assert.equal(color.color,'rgb(255, 255, 255)','match icon is white in both notification states');
+   assert.equal(color.fill,color.color,'match icon text fill stays white');
+   if(color.active){
+    assert.equal(color.badgeBackground,'rgb(255, 255, 255)','active notification badge remains white');
+    assert.equal(color.badgeFill,'rgb(11, 37, 197)','the checkmark stays legible on the white badge');
+   }
    assert.equal(color.ink,color.color,'match glyph uses current color');
   }
   const tabs=await page.locator('.v28-tabs>.v28-tab').evaluateAll(nodes=>nodes.map(e=>({
