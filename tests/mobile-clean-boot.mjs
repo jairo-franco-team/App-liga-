@@ -114,6 +114,21 @@ try{
    assert.ok(await page.locator('#screen').evaluate(e=>Math.abs(e.getBoundingClientRect().top)<1),'TV starts at the original viewport edge '+phase);
   };
   await verifyOriginalHeader('after entry');
+  // Reproduce stale V1466e markup: logo moved into an 84px fixed bar.
+  await page.evaluate(()=>{
+   const hero=document.querySelector('#screen .v17-tv-hero');
+   const brand=hero.querySelector('.v17-tv-brand');
+   const obsolete=document.createElement('header');
+   obsolete.className='v16-tv-fixed-header';
+   obsolete.style.cssText='position:fixed;inset:0 0 auto;height:84px;background:#091b76';
+   obsolete.appendChild(brand);document.body.appendChild(obsolete);
+  });
+  await page.waitForFunction(()=>!document.querySelector('body > .v16-tv-fixed-header')&&!!document.querySelector('#screen .v17-tv-hero .v17-tv-brand'));
+  await verifyOriginalHeader('after stale header recovery');
+  assert.ok(await page.locator('#screen .v17-tv-hero .v17-tv-brand').evaluate(e=>{
+   const c=getComputedStyle(e),hero=e.closest('.v17-tv-hero');
+   return c.position==='absolute'&&c.backgroundImage==='none'&&c.backgroundColor==='rgba(0, 0, 0, 0)'&&e.offsetParent===hero;
+  }),'Original brand is transparent and positioned inside its hero');
   await page.waitForFunction(()=>{const img=document.querySelector('#screen .v17-tv-hero .v17-tv-logo');return img?.dataset.v16Fallback==='1'&&img.complete&&img.naturalWidth>0},undefined,{timeout:10000});
   const before=await tvProfile.boundingBox();
   // Match/cast controls retain their design, with foreground content kept left of

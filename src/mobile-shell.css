@@ -525,3 +525,19 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* V1466o: no extra Liga TV bar or vertical space, including stale route markup.
+   The original hero, its image, brand, and existing button colors are untouched. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body[data-app-route="video"]>.v16-tv-fixed-header{
+   display:none!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;pointer-events:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body[data-app-route="video"][data-mobile-layout="v775"] #app>#screen{
+   top:0!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body[data-app-route="video"] #screen .v17-tv-hero .v17-tv-brand{
+   position:absolute!important;background:none!important;border:0!important;box-shadow:none!important;
+  }
+ }
+}

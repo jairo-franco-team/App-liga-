@@ -360,7 +360,19 @@ function v16VisualProfile(){
     v16TopLayer(button,mobile&&!suspended&&(!main||v16IsVideo()));
   }
 }
+/* V1466o: discard the obsolete full-width account header if an old
+   cached route left it in the DOM. The original logo/title belongs to the
+   hero and scrolls with it; only the actual account button is viewport-fixed. */
+function v16RestoreOriginalBrand(screen){
+  const header=document.querySelector('body > .v16-tv-fixed-header');
+  if(!header)return;
+  const hero=screen?.querySelector('.v17-tv-hero');
+  const brand=header.querySelector('.v17-tv-brand');
+  if(v16IsVideo()&&hero&&brand&&!hero.querySelector('.v17-tv-brand'))hero.appendChild(brand);
+  header.remove();
+}
 function v16PinProfile(screen){
+  if(v16MobileProfileEnabled())v16RestoreOriginalBrand(screen);
   const mobile=v16MobileProfileEnabled();
   const hero=screen?.querySelector('.v17-tv-hero');
   let pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
@@ -410,6 +422,7 @@ function v16PinOverlayProfiles(){
 }
 function v16MaintainProfile(){
   const screen=document.querySelector('#screen');
+  if(v16MobileProfileEnabled())v16RestoreOriginalBrand(screen);
   const pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
   if(!v16IsVideo()){
     pinned?.remove();
