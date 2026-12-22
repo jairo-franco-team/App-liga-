@@ -349,10 +349,14 @@ function v16VisualProfile(){
   const overlay=document.querySelector('body > .v160-tv-layer');
   const player=document.querySelector('.v16-player-modal,.v439-cast-sheet');
   const loading=v16ProfileLoading();
-  const ready=v16IsVideo()&&document.body.dataset.appRoute==='video'&&!!document.querySelector('#screen .v17-tv-hero');
+  const screen=document.querySelector('#screen');
+  const ready=v16IsVideo()&&document.body.dataset.appRoute==='video'&&!!screen?.querySelector('.v17-tv-hero');
+  // V1466p: keep the account anchored only at the top of Liga TV.
+  // It must not float above the slideshow, results or club videos on scroll.
+  const pastTop=mobile&&Math.max(0,screen?.scrollTop||0)>4;
   for(const button of document.querySelectorAll('body > .v17-tv-profile[data-v16-pinned],body > .v160-tv-layer > .v408-tv-profile[data-v16-tv-pinned]')){
     const main=button.matches('.v17-tv-profile');
-    const suspended=loading||!!player||(main&&(!ready||!!overlay));
+    const suspended=loading||!!player||(main&&(!ready||!!overlay||pastTop));
     button.toggleAttribute('data-v16-viewport-suspended',suspended);
     for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
       if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
@@ -504,7 +508,10 @@ window.addEventListener('hashchange',v16Schedule);
 window.addEventListener('resize',()=>{v16Schedule();v16MaintainProfile()});
 window.addEventListener('orientationchange',v16MaintainProfile);
 window.addEventListener('pageshow',v16MaintainProfile);
-// Scrolling content never rewrites the normal-size fixed account position.
+// The icon's position never moves; scrolling away from the top hides it.
+document.addEventListener('scroll',event=>{
+  if(event.target===document.querySelector('#screen'))v16VisualProfile();
+},{capture:true,passive:true});
 window.visualViewport?.addEventListener('resize',v16VisualProfile,{passive:true});
 window.visualViewport?.addEventListener('scroll',v16VisualProfile,{passive:true});
 const v16Target=document.querySelector('#screen');

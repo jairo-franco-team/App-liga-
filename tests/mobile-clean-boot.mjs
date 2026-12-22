@@ -131,13 +131,7 @@ try{
   }),'Original brand is transparent and positioned inside its hero');
   await page.waitForFunction(()=>{const img=document.querySelector('#screen .v17-tv-hero .v17-tv-logo');return img?.dataset.v16Fallback==='1'&&img.complete&&img.naturalWidth>0},undefined,{timeout:10000});
   const before=await tvProfile.boundingBox();
-  // Match/cast controls retain their design, with foreground content kept left of
-  // the icon's constant right-hand footprint rather than adding a header.
-  const clearance=await page.evaluate(()=>{
-   const b=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),r=b.getBoundingClientRect();
-   return {anchor:r.left,controls:[...document.querySelectorAll('#screen .v439-connect-trigger,#screen .v440-tv-tabs button,#screen .v440-tv-match .v440-tv-away,#screen .v428-tv-section>header>button')].map(e=>({name:e.className,right:e.getBoundingClientRect().right})).filter(e=>e.right>0)};
-  });
-  assert.ok(clearance.controls.length>2&&clearance.controls.every(e=>e.right<=clearance.anchor+1),'TV scroll controls and right-side team names stay left of fixed account at '+width+': '+JSON.stringify(clearance.controls.filter(e=>e.right>clearance.anchor+1).slice(0,8)));
+  assert.equal(await page.locator('#screen').evaluate(e=>getComputedStyle(e).getPropertyValue('--v16-account-clearance').trim()),'','The original TV content has no reserved account width');
   assert.ok(before&&before.width>0&&before.height>0,'Visible TV profile at '+width);
   assert.ok(await tvProfile.evaluate(e=>e.matches(':popover-open')&&getComputedStyle(e).position==='fixed'),'The real TV icon alone uses the viewport top layer');
   // Simulate Chrome's browser toolbar shifting the reported visual viewport
@@ -158,22 +152,32 @@ try{
   // Wait for route transitions to settle before touching the actual surface.
   await page.waitForFunction(()=>{const e=document.querySelector('#screen'),hit=document.elementFromPoint(innerWidth/2,540);return e&&e.contains(hit)&&e.scrollHeight>e.clientHeight+100&&getComputedStyle(e).visibility==='visible'});
   await page.waitForTimeout(700);
-  await page.evaluate(()=>{window.__v1466dFrames=[];window.__v1466dTracking=true;const frame=()=>{if(!window.__v1466dTracking)return;const b=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),r=b?.getBoundingClientRect(),v=visualViewport;window.__v1466dFrames.push(r?{x:r.x,y:r.y,hit:b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}:null);requestAnimationFrame(frame)};requestAnimationFrame(frame)});
+  await page.evaluate(()=>{window.__v1466dFrames=[];window.__v1466dTracking=true;const frame=()=>{if(!window.__v1466dTracking)return;const b=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),r=b?.getBoundingClientRect(),v=visualViewport;window.__v1466dFrames.push(r?{x:r.x,y:r.y,scroll:document.querySelector('#screen').scrollTop,visible:r.width>0&&r.height>0&&getComputedStyle(b).visibility==='visible',hit:b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}:null);requestAnimationFrame(frame)};requestAnimationFrame(frame)});
   await swipeUp();
   if(await page.locator('#screen').evaluate(e=>e.scrollTop)<100){await page.waitForTimeout(250);await swipeUp()}
   try{await page.waitForFunction(()=>document.querySelector('#screen')?.scrollTop>=100,undefined,{timeout:10000})}catch(error){console.error('[Mobile TV] touch diagnostic',await page.evaluate(()=>{const e=document.querySelector('#screen'),hit=document.elementFromPoint(innerWidth/2,540);return {scrollTop:e.scrollTop,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,hit:hit?.outerHTML.slice(0,200),chain:Array.from((function*(n){while(n){yield n;n=n.parentElement}})(hit),n=>({tag:n.tagName,id:n.id,cls:String(n.className).slice(0,100),touch:getComputedStyle(n).touchAction,overflow:getComputedStyle(n).overflowY}))}}));throw error}
   await verifyEdges('after swipe');
   await verifyOriginalHeader('after swipe');
+  await tvProfile.waitFor({state:'hidden'});
+  assert.equal(await tvProfile.getAttribute('data-v16-viewport-suspended'),'','Account is hidden when the header is scrolled off');
+  // Slide updates, viewport changes and DOM redraws must not resurrect the icon.
+  await page.evaluate(()=>{const b=document.querySelector('body > .v17-tv-profile[data-v16-pinned]'),clone=b.cloneNode(true);delete clone.dataset.v16Pinned;document.querySelector('.v17-tv-hero').append(clone);visualViewport.dispatchEvent(new Event('resize'))});
+  await page.waitForFunction(()=>document.querySelectorAll('.v17-tv-profile').length===1);
+  await tvProfile.waitFor({state:'hidden'});
   await swipeUp(-1);await swipeUp();await page.waitForTimeout(350);
   const trace=await page.evaluate(()=>{window.__v1466dTracking=false;return window.__v1466dFrames});
-  const unstable=trace.filter(f=>!f||!f.hit||Math.abs(f.x-(trace[0]?.x||0))>=1.5||Math.abs(f.y-(trace[0]?.y||0))>=1.5);
-  assert.ok(trace.length>5&&!unstable.length,'TV account remains visible, tappable and fixed in raw viewport coordinates across sampled touch frames at '+width+'px: '+JSON.stringify(unstable.slice(0,8)));
+  const floating=trace.filter(f=>f&&f.scroll>20&&(f.visible||f.hit));
+  const moved=trace.filter(f=>f&&f.visible&&(Math.abs(f.x-before.x)>=1.5||Math.abs(f.y-before.y)>=1.5));
+  assert.ok(trace.length>5&&trace.some(f=>f&&f.scroll>100)&&!floating.length&&!moved.length,'TV account never floats on scrolled content or moves while visible at '+width+'px: '+JSON.stringify({floating:floating.slice(0,8),moved:moved.slice(0,8)}));
+  await page.evaluate(()=>document.querySelector('#screen').scrollTo({top:0,behavior:'instant'}));
+  await tvProfile.waitFor({state:'visible'});
+  assert.equal(await tvProfile.getAttribute('data-v1466d-identity'),'original','Same account returns exclusively at the top');
   const previousTransform=await page.evaluate(()=>{const e=document.body,prior=[e.style.getPropertyValue('transform'),e.style.getPropertyPriority('transform')];e.style.setProperty('transform','translateY(-40px)','important');return prior});
   const rootMoved=await tvProfile.boundingBox();
   await page.evaluate(([value,priority])=>{if(value)document.body.style.setProperty('transform',value,priority);else document.body.style.removeProperty('transform')},previousTransform);
   assert.ok(rootMoved&&Math.abs(rootMoved.y-before.y)<1,'Body transform cannot carry TV account off the viewport');
   const after=await tvProfile.boundingBox();
-  assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'TV profile stays fixed during actual touch scroll at '+width+'px');
+  assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'TV profile returns to the same top anchor at '+width+'px');
   await page.setViewportSize({width,height:780});
   await page.waitForTimeout(200);
   await verifyEdges('after resize');
@@ -183,7 +187,10 @@ try{
    const target=page.locator(selector).first();await target.waitFor({state:'visible',timeout:10000});
    const hit=await target.evaluate(async e=>{const s=document.querySelector('#screen');s.scrollTo({top:s.scrollTop+e.getBoundingClientRect().top-s.getBoundingClientRect().top-12,behavior:'instant'});await new Promise(requestAnimationFrame);const r=e.getBoundingClientRect();return {hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),target:r.toJSON()}});
    assert.ok(hit.hit,'TV header cannot cover '+selector+' at '+width+'px: '+JSON.stringify(hit));
+   await tvProfile.waitFor({state:'hidden'});
   }
+  await page.evaluate(()=>document.querySelector('#screen').scrollTo({top:0,behavior:'instant'}));
+  await tvProfile.waitFor({state:'visible'});
   const resized=await tvProfile.boundingBox();
   assert.ok(resized&&Math.abs(before.x-resized.x)<1&&Math.abs(before.y-resized.y)<1,'TV profile stays fixed after mobile browser viewport resize');
   assert.ok(await tvProfile.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),'TV profile remains tappable');
@@ -193,7 +200,7 @@ try{
   assert.equal(await page.locator('body > .v17-tv-profile').count(),0,'TV account is removed on navigation to login/profile');
   assert.equal(await page.locator('body > .v16-tv-fixed-header').count(),0,'TV fixed header is removed on navigation to login/profile');
  }
- console.log('[Mobile TV] cold splash clean; TV account fixed in raw viewport coordinates, foreground controls clear at 360/390/412px; original layout, scroll, redraw, resize, login and home edges verified');
+ console.log('[Mobile TV] cold splash clean; account fixed only at top, hidden while scrolled, no duplicate after redraw, original controls and layout at 360/390/412px; resize, login and home edges verified');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){

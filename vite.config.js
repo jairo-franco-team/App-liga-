@@ -140,7 +140,7 @@ function copyStaticReferences() {
         let html = readFileSync(indexBuilt, 'utf8');
         // Each released HTML references a fresh, consistent set of local code.
         // An older service worker cannot return a cached script for this URL.
-        const release='20261222-v1466o-tv-original';
+        const release='20261222-v1466p-tv-top-only';
         if (!html.includes('v1166-meeting-officers.css')) {
           html = html.replace('</head>', '  <link rel="stylesheet" href="./src/v1166-meeting-officers.css" />\n</head>');
         }
