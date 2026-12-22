@@ -261,8 +261,8 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
    touch-action:pan-y pinch-zoom!important;
   }
   html:not(.preview-desktop):not(.ljpc-forced-desktop):not(.ljpc-unified-pc) body[data-app-route="video"]>.v17-tv-profile[data-v16-pinned]{
-   position:fixed!important;inset:auto!important;top:calc(var(--v16-visual-top,0px) + 26px + env(safe-area-inset-top,0px))!important;
-   right:calc(var(--v16-visual-right,0px) + 18px + env(safe-area-inset-right,0px))!important;
+   position:fixed!important;inset:auto!important;top:var(--v16-account-top,calc(26px + env(safe-area-inset-top,0px)))!important;
+   right:var(--v16-account-right,calc(18px + env(safe-area-inset-right,0px)))!important;
    left:auto!important;bottom:auto!important;margin:0!important;transform:none!important;translate:none!important;rotate:none!important;scale:none!important;
    transition:none!important;animation:none!important;z-index:900000!important;pointer-events:auto!important;
    display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;box-sizing:border-box!important;

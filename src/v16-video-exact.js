@@ -338,11 +338,30 @@ function v16ProfileLoading(){
     !!document.getElementById('v7Startup')||
     !!document.querySelector('#screen .v17-tv-loading:not(.done)');
 }
+/* V1466r: capture the main TV account's original CSS anchor once per
+   viewport width. Do not let visualViewport scroll, browser chrome or a
+   changing safe-area value recalculate its actual top/right coordinates.
+   A width/orientation change may establish a new device-safe anchor. */
+function v16ClearMainAnchor(button){
+  delete button.dataset.v16AnchorWidth;
+  button.style.removeProperty('--v16-account-top');
+  button.style.removeProperty('--v16-account-right');
+}
+function v16LockMainAnchor(button){
+  const width=String(document.documentElement.clientWidth);
+  if(button.dataset.v16AnchorWidth===width)return;
+  v16ClearMainAnchor(button);
+  const style=getComputedStyle(button),top=style.top,right=style.right;
+  if(!/^[-+]?\d+(?:\.\d+)?px$/.test(top)||!/^[-+]?\d+(?:\.\d+)?px$/.test(right))return;
+  button.style.setProperty('--v16-account-top',top);
+  button.style.setProperty('--v16-account-right',right);
+  button.dataset.v16AnchorWidth=width;
+}
 function v16VisualProfile(){
   const mobile=v16MobileProfileEnabled();
   const viewport=window.visualViewport;
-  // Only a true pinch-zoom needs visual-viewport compensation. At normal 1x
-  // the browser toolbar can change the viewport, but not this fixed anchor.
+  // Keep the pre-existing visual-viewport compensation for the standalone
+  // TV overlay only. The main Liga TV login never follows these offsets.
   const zoomed=viewport&&viewport.scale>1.01;
   const top=zoomed?Math.max(0,viewport.offsetTop):0;
   const right=zoomed?Math.max(0,document.documentElement.clientWidth-viewport.width-viewport.offsetLeft):0;
@@ -358,10 +377,13 @@ function v16VisualProfile(){
     const main=button.matches('.v17-tv-profile');
     const suspended=loading||!!player||(main&&(!ready||!!overlay));
     button.toggleAttribute('data-v16-viewport-suspended',suspended);
-    for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
-      if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
+    if(!main){
+      for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
+        if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
+      }
     }
     v16TopLayer(button,mobile&&!suspended&&(!main||v16IsVideo()));
+    if(main&&mobile&&!suspended)v16LockMainAnchor(button);
   }
 }
 /* V1466o: discard the obsolete full-width account header if an old
@@ -382,7 +404,7 @@ function v16PinProfile(screen){
   let pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
   const original=hero?.querySelector('.v17-tv-profile');
   if(!mobile){
-    if(pinned){v16TopLayer(pinned,false);pinned.removeAttribute('data-v16-viewport-suspended');if(hero&&!original){delete pinned.dataset.v16Pinned;hero.appendChild(pinned)}else pinned.remove()}
+    if(pinned){v16TopLayer(pinned,false);v16ClearMainAnchor(pinned);pinned.removeAttribute('data-v16-viewport-suspended');if(hero&&!original){delete pinned.dataset.v16Pinned;hero.appendChild(pinned)}else pinned.remove()}
     return;
   }
   if(!hero)return;

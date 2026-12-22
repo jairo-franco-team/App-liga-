@@ -145,6 +145,20 @@ try{
   const toolbarShift=await tvProfile.boundingBox();
   assert.ok(toolbarShift&&Math.abs(toolbarShift.y-before.y)<1&&Math.abs(toolbarShift.x-before.x)<1,'Normal browser toolbar offsets cannot move the TV icon');
   await page.evaluate(()=>{delete visualViewport.offsetTop;delete visualViewport.offsetLeft;visualViewport.dispatchEvent(new Event('resize'))});
+  // Even a browser reporting a non-unit scale and shifting offsets must not
+  // rewrite the main functional login's original fixed coordinates.
+  const originalAnchor=await tvProfile.evaluate(e=>({top:e.style.getPropertyValue('--v16-account-top'),right:e.style.getPropertyValue('--v16-account-right')}));
+  assert.ok(/^\d+(?:\.\d+)?px$/.test(originalAnchor.top)&&/^\d+(?:\.\d+)?px$/.test(originalAnchor.right),'The original top/right anchor is captured in pixels');
+  await page.evaluate(()=>{
+   const v=visualViewport;
+   for(const [k,val] of [['scale',1.15],['offsetTop',101],['offsetLeft',9],['width',innerWidth-65]])Object.defineProperty(v,k,{configurable:true,get:()=>val});
+   v.dispatchEvent(new Event('scroll'));v.dispatchEvent(new Event('resize'));
+  });
+  await page.waitForTimeout(100);
+  const zoomReported=await tvProfile.boundingBox();
+  assert.ok(zoomReported&&Math.abs(zoomReported.y-before.y)<1&&Math.abs(zoomReported.x-before.x)<1,'Reported viewport scale/offset changes cannot shift the main account');
+  assert.deepEqual(await tvProfile.evaluate(e=>({top:e.style.getPropertyValue('--v16-account-top'),right:e.style.getPropertyValue('--v16-account-right')})),originalAnchor,'Fixed pixel anchor is unchanged');
+  await page.evaluate(()=>{for(const k of ['scale','offsetTop','offsetLeft','width'])delete visualViewport[k];visualViewport.dispatchEvent(new Event('resize'))});
   // Re-rendering the hero can create its legacy control again. Preserve the original node.
   await tvProfile.evaluate(e=>{e.dataset.v1466dIdentity='original';const clone=e.cloneNode(true);delete clone.dataset.v16Pinned;document.querySelector('.v17-tv-hero').append(clone)});
   await page.waitForFunction(()=>document.querySelectorAll('.v17-tv-profile').length===1);
@@ -169,6 +183,13 @@ try{
   const unstable=trace.filter(f=>!f||!f.visible||!f.hit||Math.abs(f.x-before.x)>=1.5||Math.abs(f.y-before.y)>=1.5);
   assert.ok(trace.length>5&&trace.some(f=>f&&f.scroll>100)&&!unstable.length,'TV account is continuously visible, fixed and tappable in every touch-scroll frame at '+width+'px: '+JSON.stringify(unstable.slice(0,8)));
   assert.equal(await tvProfile.getAttribute('data-v1466d-identity'),'original','Same functional account stays visible throughout scrolling');
+  for(const target of [0,250,700,0,450]){
+   await page.evaluate(n=>document.querySelector('#screen').scrollTo({top:n,behavior:'instant'}),target);
+   await page.waitForTimeout(50);
+   const rect=await tvProfile.boundingBox();
+   assert.ok(rect&&Math.abs(rect.x-before.x)<1&&Math.abs(rect.y-before.y)<1,'Main account retains its entry anchor at scroll '+target);
+  }
+  assert.deepEqual(await tvProfile.evaluate(e=>({top:e.style.getPropertyValue('--v16-account-top'),right:e.style.getPropertyValue('--v16-account-right')})),originalAnchor,'Touch and programmatic scrolling never rewrite the anchor');
   const previousTransform=await page.evaluate(()=>{const e=document.body,prior=[e.style.getPropertyValue('transform'),e.style.getPropertyPriority('transform')];e.style.setProperty('transform','translateY(-40px)','important');return prior});
   const rootMoved=await tvProfile.boundingBox();
   await page.evaluate(([value,priority])=>{if(value)document.body.style.setProperty('transform',value,priority);else document.body.style.removeProperty('transform')},previousTransform);
@@ -198,7 +219,7 @@ try{
   assert.equal(await page.locator('body > .v17-tv-profile').count(),0,'TV account is removed on navigation to login/profile');
   assert.equal(await page.locator('body > .v16-tv-fixed-header').count(),0,'TV fixed header is removed on navigation to login/profile');
  }
- console.log('[Mobile TV] cold splash clean; same account continuously visible, fixed and tappable in every sampled scroll frame at 360/390/412px; no additional bar or reserved space; redraw, resize, scrolled login and home edges verified');
+ console.log('[Mobile TV] original pixel anchor locked against scroll, browser viewport offset/scale and redraw at 360/390/412px; same account continuously visible and tappable; no added bar or reserved space; resize, scrolled login and home edges verified');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){
