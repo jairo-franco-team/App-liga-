@@ -351,12 +351,12 @@ function v16VisualProfile(){
   const loading=v16ProfileLoading();
   const screen=document.querySelector('#screen');
   const ready=v16IsVideo()&&document.body.dataset.appRoute==='video'&&!!screen?.querySelector('.v17-tv-hero');
-  // V1466p: keep the account anchored only at the top of Liga TV.
-  // It must not float above the slideshow, results or club videos on scroll.
-  const pastTop=mobile&&Math.max(0,screen?.scrollTop||0)>4;
+  // V1466q: the functional account stays visible at the original viewport
+  // anchor throughout vertical scrolling. Only actual loaders/modals/routes
+  // can suspend it; scrolling the feed never does.
   for(const button of document.querySelectorAll('body > .v17-tv-profile[data-v16-pinned],body > .v160-tv-layer > .v408-tv-profile[data-v16-tv-pinned]')){
     const main=button.matches('.v17-tv-profile');
-    const suspended=loading||!!player||(main&&(!ready||!!overlay||pastTop));
+    const suspended=loading||!!player||(main&&(!ready||!!overlay));
     button.toggleAttribute('data-v16-viewport-suspended',suspended);
     for(const [key,value] of [['--v16-visual-top',top+'px'],['--v16-visual-right',right+'px']]){
       if(button.style.getPropertyValue(key)!==value)button.style.setProperty(key,value);
@@ -508,10 +508,7 @@ window.addEventListener('hashchange',v16Schedule);
 window.addEventListener('resize',()=>{v16Schedule();v16MaintainProfile()});
 window.addEventListener('orientationchange',v16MaintainProfile);
 window.addEventListener('pageshow',v16MaintainProfile);
-// The icon's position never moves; scrolling away from the top hides it.
-document.addEventListener('scroll',event=>{
-  if(event.target===document.querySelector('#screen'))v16VisualProfile();
-},{capture:true,passive:true});
+// Scrolling the content never changes the visibility or position of the account.
 window.visualViewport?.addEventListener('resize',v16VisualProfile,{passive:true});
 window.visualViewport?.addEventListener('scroll',v16VisualProfile,{passive:true});
 const v16Target=document.querySelector('#screen');

@@ -448,7 +448,7 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
  }
 }
 
-/* The account keeps the original 26px/18px viewport anchor only at the top.
+/* The account keeps the original 26px/18px viewport anchor throughout scroll.
    No extra clearance, fixed bar, or loading-screen overlay. */
 @layer ljr-mobile-shell {
  @media(max-width:1023px){
