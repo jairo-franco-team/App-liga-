@@ -53,6 +53,9 @@
   html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route='teams'] #screen .v27-team-tile>span:last-child {
    white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.25!important;
   }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route='suspensionTool'] #screen .v425-suspension {
+   box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;padding-inline:12px!important;
+  }
   html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route='suspensionTool'] #screen .v425-suspension .v425-panel {
    box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;margin:12px 0!important;padding:12px 0!important;
   }
@@ -114,6 +117,9 @@
   }
   html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route='publicationCenter'] #screen :is(.v1004-pub-primary,.v1004-pub-mini)>i {
    position:static!important;transform:none!important;margin:0!important;justify-self:center!important;color:#fff!important;line-height:1!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route='matchday'] #screen .v60-tool-page {
+   box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;padding-inline:12px!important;
   }
   html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop))[data-app-route='matchday'] #screen #v160-matchday-extra {
    box-sizing:border-box!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;background-image:none!important;border:0!important;outline:0!important;box-shadow:none!important;

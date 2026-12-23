@@ -33,7 +33,7 @@ try {
   await page.addScriptTag({content:helpers+renderer});
   await page.evaluate(()=>{document.querySelector('#screen').innerHTML=v64SuspensionView()});
   for(const css of ['src/v60-league-tools.css','src/v1059-suspension-selectors-polish.css',
-   'src/v1232-suspension-official-blue.css','src/v1321-suspension-android-fields.css']){
+   'src/v1232-suspension-official-blue.css','src/v1321-suspension-android-fields.css','src/v1466u-mobile-layout-repair.css']){
    await page.addStyleTag({path:resolve(root,css)});
   }
   await page.addScriptTag({path:resolve(root,'src/v1059-suspension-selectors-polish.js')});
