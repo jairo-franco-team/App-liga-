@@ -418,6 +418,13 @@ function v16RemoveOriginalHeader(screen,restore=false){
 function v16SetHeaderStyle(element,key,value){
   if(element.style.getPropertyValue(key)!==value)element.style.setProperty(key,value);
 }
+// The two original controls never move. Only the original hero artwork
+// dissolves into the actual feed background as the content scrolls.
+function v16SyncHeaderScroll(screen,header=document.querySelector('body > .v16-tv-original-header')){
+  if(!header||!screen||!v16IsVideo())return;
+  const blend=Math.min(1,Math.max(0,screen.scrollTop/64));
+  v16SetHeaderStyle(header,'--v16-tv-scroll-blend',blend.toFixed(3));
+}
 function v16SyncOriginalHeaderArtwork(hero){
   const header=document.querySelector('body > .v16-tv-original-header');
   const art=header?.querySelector('.v16-tv-header-art'),image=hero?.querySelector('.v17-tv-heroimage');
@@ -457,6 +464,7 @@ function v16EnsureOriginalHeader(screen){
     header.appendChild(brand);
   }
   if(!brand)return;
+  v16SyncHeaderScroll(screen,header);
   const logo=brand.querySelector('.v17-tv-logo');
   if(logo&&!logo.dataset.v16FallbackReady){
     logo.dataset.v16FallbackReady='1';
@@ -470,6 +478,8 @@ function v16EnsureOriginalHeader(screen){
   const current=header.querySelector('.v16-tv-header-art>img')?.getAttribute('src');
   if(hadBrand&&header.dataset.v16Geometry===geometry&&v16OriginalHeaderHero===hero&&source===current)return;
   header.dataset.v16Geometry=geometry;v16OriginalHeaderHero=hero;
+  const feed=screen.querySelector('.v17-tv-content')||screen.querySelector('.v17-tv');
+  if(feed)v16SetHeaderStyle(header,'--v16-tv-feed-background',getComputedStyle(feed).backgroundColor);
   // The height is only the portion already occupied by the original brand,
   // plus a small lower edge. It is not added to the hero or document flow.
   const b=getComputedStyle(brand),button=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
@@ -611,6 +621,11 @@ window.addEventListener('hashchange',v16Schedule);
 window.addEventListener('resize',()=>{v16Schedule();v16MaintainProfile()});
 window.addEventListener('orientationchange',v16MaintainProfile);
 window.addEventListener('pageshow',v16MaintainProfile);
+// Only paint changes while scrolling; the left brand and right account
+// keep their original coordinates, size, visibility and actions.
+document.addEventListener('scroll',e=>{
+  if(e.target?.id==='screen')v16SyncHeaderScroll(e.target);
+},{capture:true,passive:true});
 // Scrolling the content never changes the visibility or position of the account.
 window.visualViewport?.addEventListener('resize',v16VisualProfile,{passive:true});
 window.visualViewport?.addEventListener('scroll',v16VisualProfile,{passive:true});

@@ -116,11 +116,13 @@ try{
    assert.equal(await fixedBrand.count(),1,'Original TV brand is in the fixed original top slice '+phase);
    const info=await page.evaluate(()=>{
     const h=document.querySelector('body > .v16-tv-original-header'),s=document.querySelector('#screen'),hero=s.querySelector('.v17-tv-hero'),brand=h.querySelector('.v17-tv-brand'),art=h.querySelector('.v16-tv-header-art'),r=h.getBoundingClientRect(),b=brand.getBoundingClientRect(),title=hero.querySelector('.v17-tv-title').getBoundingClientRect(),style=getComputedStyle(h),heroStyle=getComputedStyle(hero);
-    return {top:r.top,left:r.left,right:r.right,bottom:r.bottom,brandBottom:b.bottom,screenTop:s.getBoundingClientRect().top,heroTop:hero.getBoundingClientRect().top+s.scrollTop,titleTop:title.top+s.scrollTop,width:document.documentElement.clientWidth,position:style.position,background:style.backgroundColor,artHeight:art.offsetHeight,heroHeight:hero.offsetHeight,artSame:getComputedStyle(art).backgroundImage===heroStyle.backgroundImage,shadeSame:getComputedStyle(art.querySelector('.v16-tv-header-shade')).backgroundImage===getComputedStyle(hero,'::after').backgroundImage,hit:h.contains(document.elementFromPoint(innerWidth/2,8))};
+    return {top:r.top,left:r.left,right:r.right,bottom:r.bottom,brandBottom:b.bottom,screenTop:s.getBoundingClientRect().top,heroTop:hero.getBoundingClientRect().top+s.scrollTop,titleTop:title.top+s.scrollTop,width:document.documentElement.clientWidth,position:style.position,background:style.backgroundColor,backgroundImage:style.backgroundImage,border:style.borderBottomWidth,shadow:style.boxShadow,feedBackground:getComputedStyle(s.querySelector('.v17-tv-content')).backgroundColor,scroll:s.scrollTop,artOpacity:Number(getComputedStyle(art).opacity),artHeight:art.offsetHeight,heroHeight:hero.offsetHeight,artSame:getComputedStyle(art).backgroundImage===heroStyle.backgroundImage,shadeSame:getComputedStyle(art.querySelector('.v16-tv-header-shade')).backgroundImage===getComputedStyle(hero,'::after').backgroundImage,hit:h.contains(document.elementFromPoint(innerWidth/2,8))};
    });
    assert.ok(Math.abs(info.top)<1&&Math.abs(info.left)<1&&Math.abs(info.right-info.width)<1&&info.position==='fixed'&&info.hit,'Original header remains fixed and masks scrolling content '+phase+': '+JSON.stringify(info));
    assert.ok(info.bottom>=info.brandBottom&&info.bottom<info.titleTop&&Math.abs(info.screenTop)<1&&Math.abs(info.heroTop)<1,'No additional vertical layout height or displaced hero '+phase+': '+JSON.stringify(info));
-   assert.ok(info.artHeight===info.heroHeight&&info.artSame&&info.shadeSame&&info.background!=='rgba(0, 0, 0, 0)','Original hero artwork/gradient remains an opaque matching crop '+phase+': '+JSON.stringify(info));
+   assert.ok(info.artHeight===info.heroHeight&&info.artSame&&info.shadeSame,'Initial hero artwork stays aligned with the original hero '+phase+': '+JSON.stringify(info));
+   assert.ok(info.background==='rgba(0, 0, 0, 0)'&&info.backgroundImage.includes(info.feedBackground)&&info.backgroundImage.includes('rgba(0, 0, 0, 0)')&&info.border==='0px'&&info.shadow==='none','Scrolled top uses the existing feed blue and a soft lower edge, not an extra strip '+phase+': '+JSON.stringify(info));
+   assert.ok(Math.abs(info.artOpacity-(1-Math.min(1,Math.max(0,info.scroll/64))))<.025,'Only the decorative artwork fades with scroll, never the controls '+phase+': '+JSON.stringify(info));
   };
   await originalHeader.waitFor({state:'visible'});
   await verifyOriginalHeader('after entry');
@@ -221,6 +223,11 @@ try{
   await verifyOriginalHeader('deep scrolled content');
   await fixedBrand.tap();
   await page.waitForFunction(()=>document.querySelector('#screen').scrollTop<=2);
+  await page.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.v16-tv-header-art')).opacity)>.96);
+  await verifyOriginalHeader('returned to the initial artwork');
+  await page.evaluate(()=>document.querySelector('#screen').scrollTo({top:32,behavior:'instant'}));
+  await page.waitForFunction(()=>Math.abs(Number(getComputedStyle(document.querySelector('.v16-tv-header-art')).opacity)-.5)<.025);
+  await verifyOriginalHeader('partial scroll blends without changing the layout');
   await page.evaluate(()=>document.querySelector('#screen').scrollTo({top:350,behavior:'instant'}));
   await page.waitForFunction(()=>document.querySelector('#screen').scrollTop>100);
   await tvProfile.waitFor({state:'visible'});
@@ -233,7 +240,7 @@ try{
   assert.equal(await page.locator('body > .v17-tv-profile').count(),0,'TV account is removed on navigation to login/profile');
   assert.equal(await page.locator('body > .v16-tv-fixed-header,body > .v16-tv-original-header').count(),0,'TV header is removed on navigation to login/profile');
  }
- console.log('[Mobile TV] original hero top slice, left brand and account remain fixed together at 360/390/412px with no extra layout height; opaque original artwork prevents overlap with scrolled controls; brand return-to-top and scrolled account functional; resize, redraw and splash verified');
+ console.log('[Mobile TV] original brand and account fixed at 360/390/412px; original hero artwork blends into the existing feed blue without a separate strip, border or extra height; initial/mid/deep/return scroll appearance, brand and profile actions, resize, redraw and splash verified');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){

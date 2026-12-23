@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const base=process.argv[2]||'https://jairo-franco-team.github.io/App-liga-/';
-const release='20261222-v1466s-tv-original-header';
+const release='20261222-v1466t-tv-seamless-scroll';
 async function load(url){
  let last;
  for(let i=0;i<4;i++){
