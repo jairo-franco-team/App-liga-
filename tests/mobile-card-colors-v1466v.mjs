@@ -37,10 +37,13 @@ try{
     const before=getComputedStyle(card,'::before'),cs=getComputedStyle(card);
     return {pseudo:before.content,edge:getComputedStyle(edge).display,bg:cs.backgroundColor,image:cs.backgroundImage,border:cs.borderTopColor,panel:getComputedStyle(edge.parentElement).backgroundImage,paper:getComputedStyle(document.querySelector('[data-design-paper] .ljr-design-edge')).display,selected:getComputedStyle(document.querySelector('[aria-selected]')).backgroundColor};
    });
+   // Let legacy hover/border transitions settle so the desktop snapshot compares final styles.
+   await page.waitForTimeout(400);
    const original=await styles();
    await page.addStyleTag({content:repair});
+   await page.waitForTimeout(400);
    const result=await styles();
-   if(pc){assert.deepEqual(result,original,'desktop cascade changed');await page.close();count++;continue;}
+   if(pc){assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--ljr-mobile-card-color-v1466v').trim()),'','PC must not receive mobile layer');assert.deepEqual(result,original,'desktop cascade changed');await page.close();count++;continue;}
    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--ljr-mobile-card-color-v1466v').trim()),'1');
    assert.equal(result.pseudo,'none','old cyan strip remains');
    assert.equal(result.edge,'none','rainbow edge remains');
