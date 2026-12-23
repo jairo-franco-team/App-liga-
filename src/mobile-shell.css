@@ -527,3 +527,37 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
 }
+
+/* V1466s: keep only the original top slice of the Liga TV hero visible as
+   a fixed header. No added bar, margin, border, or vertical layout space.
+   Its live image/gradient are sampled from the original hero, which retains
+   its full size and scrolls behind the opaque slice. */
+@layer ljr-mobile-shell {
+ @media(max-width:1023px){
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body[data-app-route="video"]>.v16-tv-original-header{
+   position:fixed!important;inset:0 0 auto!important;z-index:899999!important;
+   height:var(--v16-original-header-height,0px)!important;min-height:0!important;max-height:none!important;
+   margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;
+   background:#03105a!important;color:#fff!important;overflow:hidden!important;
+   pointer-events:auto!important;box-sizing:border-box!important;
+   transform:none!important;translate:none!important;animation:none!important;transition:none!important;
+  }
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body[data-app-route="video"]>.v16-tv-original-header[data-v16-viewport-suspended]{
+   visibility:hidden!important;pointer-events:none!important;
+  }
+  body[data-app-route="video"]>.v16-tv-original-header .v16-tv-header-art{
+   position:absolute!important;inset:0 0 auto!important;width:100%!important;overflow:hidden!important;pointer-events:none!important;
+  }
+  body[data-app-route="video"]>.v16-tv-original-header .v16-tv-header-art>img,
+  body[data-app-route="video"]>.v16-tv-original-header .v16-tv-header-shade{
+   position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;pointer-events:none!important;
+  }
+  body[data-app-route="video"]>.v16-tv-original-header .v16-tv-header-art>img{transition:opacity .22s ease}
+  body[data-app-route="video"]>.v16-tv-original-header.is-changing .v16-tv-header-art>img{opacity:.18}
+  body[data-app-route="video"]>.v16-tv-original-header>.v17-tv-brand{
+   position:absolute!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;
+   z-index:4!important;cursor:pointer!important;pointer-events:auto!important;
+  }
+ }
+ @media(min-width:1024px){body>.v16-tv-original-header{display:none!important}}
+}

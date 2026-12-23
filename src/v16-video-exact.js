@@ -228,7 +228,7 @@ function v16ApplySlide(animate=true){
   const secondary=root.querySelector('[data-v16-secondary]');
   if(!image||!title||!desc||!primary||!secondary) return;
 
-  if(animate) hero?.classList.add('is-changing');
+  if(animate){hero?.classList.add('is-changing');v16SyncOriginalHeaderArtwork(hero)}
   window.setTimeout(()=>{
     image.src=slide.image;
     image.alt=slide.alt;
@@ -238,7 +238,8 @@ function v16ApplySlide(animate=true){
     primary.innerHTML=slide.cta;
     secondary.textContent=slide.secondary;
     root.querySelectorAll('.v17-tv-dot').forEach((dot,i)=>dot.classList.toggle('active',i===v16Slide));
-    if(animate) requestAnimationFrame(()=>hero?.classList.remove('is-changing'));
+    v16SyncOriginalHeaderArtwork(hero);
+    if(animate) requestAnimationFrame(()=>{hero?.classList.remove('is-changing');v16SyncOriginalHeaderArtwork(hero)});
   },animate?120:0);
 }
 
@@ -370,7 +371,9 @@ function v16VisualProfile(){
   const loading=v16ProfileLoading();
   const screen=document.querySelector('#screen');
   const ready=v16IsVideo()&&document.body.dataset.appRoute==='video'&&!!screen?.querySelector('.v17-tv-hero');
-  // V1466q: the functional account stays visible at the original viewport
+  const originalHeader=document.querySelector('body > .v16-tv-original-header');
+  originalHeader?.toggleAttribute('data-v16-viewport-suspended',!mobile||loading||!!player||!!overlay||!ready);
+  // The functional account stays visible at the original viewport
   // anchor throughout vertical scrolling. Only actual loaders/modals/routes
   // can suspend it; scrolling the feed never does.
   for(const button of document.querySelectorAll('body > .v17-tv-profile[data-v16-pinned],body > .v160-tv-layer > .v408-tv-profile[data-v16-tv-pinned]')){
@@ -386,9 +389,8 @@ function v16VisualProfile(){
     if(main&&mobile&&!suspended)v16LockMainAnchor(button);
   }
 }
-/* V1466o: discard the obsolete full-width account header if an old
-   cached route left it in the DOM. The original logo/title belongs to the
-   hero and scrolls with it; only the actual account button is viewport-fixed. */
+/* Remove ONLY the obsolete added bar if an old cached route left it.
+   V1466s reuses the existing top slice of the hero without adding height. */
 function v16RestoreOriginalBrand(screen){
   const header=document.querySelector('body > .v16-tv-fixed-header');
   if(!header)return;
@@ -397,6 +399,85 @@ function v16RestoreOriginalBrand(screen){
   if(v16IsVideo()&&hero&&brand&&!hero.querySelector('.v17-tv-brand'))hero.appendChild(brand);
   header.remove();
 }
+/* V1466s: retain the original hero's top artwork/brand as a clipped fixed
+   surface. The real hero and scroll surface keep their full, original
+   geometry, so the header creates no extra row and never covers the login
+   in a scrolling card. The actual brand node is moved, not duplicated. */
+let v16OriginalHeaderHero=null;
+function v16RemoveOriginalHeader(screen,restore=false){
+  v16OriginalHeaderHero=null;
+  const header=document.querySelector('body > .v16-tv-original-header');
+  if(!header)return;
+  const brand=header.querySelector('.v17-tv-brand'),hero=screen?.querySelector('.v17-tv-hero');
+  if(restore&&hero&&brand&&!hero.querySelector('.v17-tv-brand')){
+    brand.removeAttribute('data-v16-tv-brand-home');brand.removeAttribute('role');brand.removeAttribute('tabindex');
+    hero.appendChild(brand);
+  }
+  header.remove();
+}
+function v16SetHeaderStyle(element,key,value){
+  if(element.style.getPropertyValue(key)!==value)element.style.setProperty(key,value);
+}
+function v16SyncOriginalHeaderArtwork(hero){
+  const header=document.querySelector('body > .v16-tv-original-header');
+  const art=header?.querySelector('.v16-tv-header-art'),image=hero?.querySelector('.v17-tv-heroimage');
+  if(!art||!image||!hero)return;
+  const paint=art.querySelector('img'),shade=art.querySelector('.v16-tv-header-shade');
+  const imageSrc=image.getAttribute('src');
+  if(imageSrc&&paint.getAttribute('src')!==imageSrc)paint.setAttribute('src',imageSrc);
+  const h=getComputedStyle(hero),g=getComputedStyle(hero,'::after'),i=getComputedStyle(image);
+  v16SetHeaderStyle(art,'height',hero.offsetHeight+'px');
+  v16SetHeaderStyle(art,'background-image',h.backgroundImage);
+  v16SetHeaderStyle(art,'background-color',h.backgroundColor);
+  v16SetHeaderStyle(shade,'background-image',g.backgroundImage);
+  v16SetHeaderStyle(shade,'background-color',g.backgroundColor);
+  v16SetHeaderStyle(paint,'object-fit',i.objectFit);
+  v16SetHeaderStyle(paint,'object-position',i.objectPosition);
+  header.classList.toggle('is-changing',hero.classList.contains('is-changing'));
+}
+function v16EnsureOriginalHeader(screen){
+  if(!v16MobileProfileEnabled()||!v16IsVideo())return;
+  const hero=screen?.querySelector('.v17-tv-hero');
+  if(!hero)return;
+  let header=document.querySelector('body > .v16-tv-original-header');
+  const original=hero.querySelector('.v17-tv-brand');
+  if(!header&&!original)return;
+  if(!header){
+    header=document.createElement('header');header.className='v16-tv-original-header';
+    header.setAttribute('data-v16-viewport-suspended','');
+    header.setAttribute('aria-label','Encabezado de Liga Juventino TV');
+    header.innerHTML='<div class="v16-tv-header-art" aria-hidden="true"><img alt=""><div class="v16-tv-header-shade"></div></div>';
+    document.body.appendChild(header);
+  }
+  let brand=header.querySelector('.v17-tv-brand');
+  const hadBrand=!!brand;
+  if(brand&&original&&brand!==original)original.remove();
+  if(!brand&&original){
+    brand=original;brand.setAttribute('data-v16-tv-brand-home','');brand.setAttribute('role','button');brand.tabIndex=0;
+    header.appendChild(brand);
+  }
+  if(!brand)return;
+  const logo=brand.querySelector('.v17-tv-logo');
+  if(logo&&!logo.dataset.v16FallbackReady){
+    logo.dataset.v16FallbackReady='1';
+    const fallback=()=>{if(logo.dataset.v16Fallback==='1')return;logo.dataset.v16Fallback='1';logo.src=V16_VIDEO_LOGO_FALLBACK};
+    logo.addEventListener('error',fallback,{once:true});if(logo.complete&&!logo.naturalWidth)fallback();
+  }
+  // Avoid reading layout on every unrelated feed mutation. Recalculate only
+  // on a new hero/brand, viewport geometry change or source artwork change.
+  const geometry=window.innerWidth+'x'+window.innerHeight;
+  const source=hero.querySelector('.v17-tv-heroimage')?.getAttribute('src');
+  const current=header.querySelector('.v16-tv-header-art>img')?.getAttribute('src');
+  if(hadBrand&&header.dataset.v16Geometry===geometry&&v16OriginalHeaderHero===hero&&source===current)return;
+  header.dataset.v16Geometry=geometry;v16OriginalHeaderHero=hero;
+  // The height is only the portion already occupied by the original brand,
+  // plus a small lower edge. It is not added to the hero or document flow.
+  const b=getComputedStyle(brand),button=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
+  const p=button?getComputedStyle(button):null;
+  const bottom=Math.max((parseFloat(b.top)||0)+brand.offsetHeight,p?(parseFloat(p.top)||0)+(parseFloat(p.height)||0):0);
+  if(bottom>0)v16SetHeaderStyle(header,'--v16-original-header-height',Math.ceil(bottom+6)+'px');
+  v16SyncOriginalHeaderArtwork(hero);
+}
 function v16PinProfile(screen){
   if(v16MobileProfileEnabled())v16RestoreOriginalBrand(screen);
   const mobile=v16MobileProfileEnabled();
@@ -404,19 +485,11 @@ function v16PinProfile(screen){
   let pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
   const original=hero?.querySelector('.v17-tv-profile');
   if(!mobile){
+    v16RemoveOriginalHeader(screen,true);
     if(pinned){v16TopLayer(pinned,false);v16ClearMainAnchor(pinned);pinned.removeAttribute('data-v16-viewport-suspended');if(hero&&!original){delete pinned.dataset.v16Pinned;hero.appendChild(pinned)}else pinned.remove()}
     return;
   }
   if(!hero)return;
-  // The existing remote TV badge remains the primary artwork. Use a packaged
-  // league crest when its host is inaccessible (including an offline APK).
-  const logo=hero.querySelector('.v17-tv-logo');
-  if(logo&&!logo.dataset.v16FallbackReady){
-    logo.dataset.v16FallbackReady='1';
-    const fallback=()=>{if(logo.dataset.v16Fallback==='1')return;logo.dataset.v16Fallback='1';logo.src=V16_VIDEO_LOGO_FALLBACK};
-    logo.addEventListener('error',fallback,{once:true});
-    if(logo.complete&&!logo.naturalWidth)fallback();
-  }
   // Preserve the actual clickable node across feed/hero re-renders.
   if(pinned&&original&&pinned!==original)original.remove();
   if(!pinned){
@@ -431,6 +504,7 @@ function v16PinProfile(screen){
     pinned.dataset.v16Pinned='1';
     document.body.appendChild(pinned);
   }
+  v16EnsureOriginalHeader(screen);
   v16VisualProfile();
 }
 function v16PinOverlayProfiles(){
@@ -451,17 +525,17 @@ function v16MaintainProfile(){
   if(v16MobileProfileEnabled())v16RestoreOriginalBrand(screen);
   const pinned=document.querySelector('body > .v17-tv-profile[data-v16-pinned]');
   if(!v16IsVideo()){
-    pinned?.remove();
+    pinned?.remove();v16RemoveOriginalHeader(screen);
   }else if(screen?.querySelector('.v17-tv-hero')){
     if(!pinned||screen.querySelector('.v17-tv-profile')||!v16MobileProfileEnabled()){
       v16PinProfile(screen);
       v16SyncProfile();
-    }
+    }else v16EnsureOriginalHeader(screen);
   }
   v16PinOverlayProfiles();
 }
 function v16PatchVideo(){
-  if(!v16IsVideo()){document.querySelector('body > .v17-tv-profile[data-v16-pinned]')?.remove();v16StopAuto();return}
+  if(!v16IsVideo()){document.querySelector('body > .v17-tv-profile[data-v16-pinned]')?.remove();v16RemoveOriginalHeader();v16StopAuto();return}
   const screen=document.querySelector('#screen');
   if(!screen) return;
   if(!screen.querySelector('.v17-tv')){
@@ -484,7 +558,14 @@ function v16Schedule(){
   requestAnimationFrame(()=>{v16PatchVideo();requestAnimationFrame(v16PatchVideo)});
 }
 
+function v16BrandReturnTop(){
+  if(v16IsVideo())document.querySelector('#screen')?.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('[data-v16-tv-brand-home]')){e.preventDefault();v16BrandReturnTop()}
+},true);
 document.addEventListener('click',e=>{
+  if(e.target.closest?.('[data-v16-tv-brand-home]')){e.preventDefault();v16BrandReturnTop();return}
   const slide=e.target.closest('[data-v16-slide]');
   if(slide){e.preventDefault();v16GoTo(slide.dataset.v16Slide);return}
 

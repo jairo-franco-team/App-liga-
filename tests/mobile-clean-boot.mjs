@@ -39,7 +39,7 @@ try{
    const startup=document.documentElement.matches('.ljr-preboot,.ljr-route-staging,.ljr-insets-loading')||document.body?.classList.contains('v7-startup-lock')||document.getElementById('v7Startup');
    if(startup&&route==='video'){
     window.__cleanBoot.tvBootFrames++;
-    for(const b of document.querySelectorAll('.v17-tv-profile')){const c=getComputedStyle(b);if(c.display!=='none'&&c.visibility!=='hidden'&&b.getBoundingClientRect().width>0)window.__cleanBoot.tvBootLeaks.push({stage:document.documentElement.className,startup:!!document.getElementById('v7Startup')});}
+    for(const b of document.querySelectorAll('.v17-tv-profile,.v16-tv-original-header')){const c=getComputedStyle(b);if(c.display!=='none'&&c.visibility!=='hidden'&&b.getBoundingClientRect().width>0)window.__cleanBoot.tvBootLeaks.push({stage:document.documentElement.className,startup:!!document.getElementById('v7Startup')});}
    }
    if(screen&&expected&&screen.children.length&&screen.firstElementChild?.attributes.length&&getComputedStyle(screen).visibility==='visible'&&!screen.firstElementChild.matches('[data-ljr-reference-mount],[data-v569-auth-mount]')){
     window.__cleanBoot.frames++;
@@ -108,28 +108,35 @@ try{
   const tvEdges=()=>page.evaluate(()=>({width:document.documentElement.clientWidth,rects:['#screen','.v17-tv','.v17-tv-hero'].map(s=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return {selector:s,left:r.left,right:r.right,width:r.width,position:c.position,translate:c.translate,transform:c.transform}})}));
   const verifyEdges=async phase=>{const g=await tvEdges();assert.ok(g.rects.every(r=>Math.abs(r.left)<1&&Math.abs(r.right-g.width)<1),'TV fills viewport '+phase+' at '+width+': '+JSON.stringify(g));};
   await verifyEdges('after entry');
+  const originalHeader=page.locator('body > .v16-tv-original-header');
+  const fixedBrand=originalHeader.locator('.v17-tv-brand');
   const verifyOriginalHeader=async phase=>{
-   assert.equal(await page.locator('body > .v16-tv-fixed-header').count(),0,'No separate fixed bar '+phase);
-   assert.equal(await page.locator('#screen .v17-tv-hero .v17-tv-brand').count(),1,'Original TV brand stays in the hero '+phase);
-   assert.ok(await page.locator('#screen').evaluate(e=>Math.abs(e.getBoundingClientRect().top)<1),'TV starts at the original viewport edge '+phase);
+   assert.equal(await page.locator('body > .v16-tv-fixed-header').count(),0,'No obsolete additional fixed bar '+phase);
+   assert.equal(await page.locator('.v17-tv-brand').count(),1,'Only the original TV brand exists '+phase);
+   assert.equal(await fixedBrand.count(),1,'Original TV brand is in the fixed original top slice '+phase);
+   const info=await page.evaluate(()=>{
+    const h=document.querySelector('body > .v16-tv-original-header'),s=document.querySelector('#screen'),hero=s.querySelector('.v17-tv-hero'),brand=h.querySelector('.v17-tv-brand'),art=h.querySelector('.v16-tv-header-art'),r=h.getBoundingClientRect(),b=brand.getBoundingClientRect(),title=hero.querySelector('.v17-tv-title').getBoundingClientRect(),style=getComputedStyle(h),heroStyle=getComputedStyle(hero);
+    return {top:r.top,left:r.left,right:r.right,bottom:r.bottom,brandBottom:b.bottom,screenTop:s.getBoundingClientRect().top,heroTop:hero.getBoundingClientRect().top+s.scrollTop,titleTop:title.top+s.scrollTop,width:document.documentElement.clientWidth,position:style.position,background:style.backgroundColor,artHeight:art.offsetHeight,heroHeight:hero.offsetHeight,artSame:getComputedStyle(art).backgroundImage===heroStyle.backgroundImage,shadeSame:getComputedStyle(art.querySelector('.v16-tv-header-shade')).backgroundImage===getComputedStyle(hero,'::after').backgroundImage,hit:h.contains(document.elementFromPoint(innerWidth/2,8))};
+   });
+   assert.ok(Math.abs(info.top)<1&&Math.abs(info.left)<1&&Math.abs(info.right-info.width)<1&&info.position==='fixed'&&info.hit,'Original header remains fixed and masks scrolling content '+phase+': '+JSON.stringify(info));
+   assert.ok(info.bottom>=info.brandBottom&&info.bottom<info.titleTop&&Math.abs(info.screenTop)<1&&Math.abs(info.heroTop)<1,'No additional vertical layout height or displaced hero '+phase+': '+JSON.stringify(info));
+   assert.ok(info.artHeight===info.heroHeight&&info.artSame&&info.shadeSame&&info.background!=='rgba(0, 0, 0, 0)','Original hero artwork/gradient remains an opaque matching crop '+phase+': '+JSON.stringify(info));
   };
+  await originalHeader.waitFor({state:'visible'});
   await verifyOriginalHeader('after entry');
-  // Reproduce stale V1466e markup: logo moved into an 84px fixed bar.
+  // Recover any stale V1466e markup without reintroducing its additional row.
   await page.evaluate(()=>{
-   const hero=document.querySelector('#screen .v17-tv-hero');
-   const brand=hero.querySelector('.v17-tv-brand');
+   const brand=document.querySelector('body > .v16-tv-original-header .v17-tv-brand');
    const obsolete=document.createElement('header');
    obsolete.className='v16-tv-fixed-header';
    obsolete.style.cssText='position:fixed;inset:0 0 auto;height:84px;background:#091b76';
    obsolete.appendChild(brand);document.body.appendChild(obsolete);
   });
-  await page.waitForFunction(()=>!document.querySelector('body > .v16-tv-fixed-header')&&!!document.querySelector('#screen .v17-tv-hero .v17-tv-brand'));
+  await page.waitForFunction(()=>!document.querySelector('body > .v16-tv-fixed-header')&&!!document.querySelector('body > .v16-tv-original-header .v17-tv-brand'));
   await verifyOriginalHeader('after stale header recovery');
-  assert.ok(await page.locator('#screen .v17-tv-hero .v17-tv-brand').evaluate(e=>{
-   const c=getComputedStyle(e),hero=e.closest('.v17-tv-hero');
-   return c.position==='absolute'&&c.backgroundImage==='none'&&c.backgroundColor==='rgba(0, 0, 0, 0)'&&e.offsetParent===hero;
-  }),'Original brand is transparent and positioned inside its hero');
-  await page.waitForFunction(()=>{const img=document.querySelector('#screen .v17-tv-hero .v17-tv-logo');return img?.dataset.v16Fallback==='1'&&img.complete&&img.naturalWidth>0},undefined,{timeout:10000});
+  assert.ok(await fixedBrand.evaluate(e=>{const c=getComputedStyle(e);return c.position==='absolute'&&c.backgroundImage==='none'&&c.backgroundColor==='rgba(0, 0, 0, 0)'&&e.getAttribute('role')==='button'}),'Original logo retains its transparent appearance and functional return-to-top control');
+  await page.waitForFunction(()=>{const img=document.querySelector('body > .v16-tv-original-header .v17-tv-logo');return img?.dataset.v16Fallback==='1'&&img.complete&&img.naturalWidth>0},undefined,{timeout:10000});
+  const brandBefore=await fixedBrand.boundingBox();
   const before=await tvProfile.boundingBox();
   assert.equal(await page.locator('#screen').evaluate(e=>getComputedStyle(e).getPropertyValue('--v16-account-clearance').trim()),'','The original TV content has no reserved account width');
   assert.ok(before&&before.width>0&&before.height>0,'Visible TV profile at '+width);
@@ -194,20 +201,27 @@ try{
   const rootMoved=await tvProfile.boundingBox();
   await page.evaluate(([value,priority])=>{if(value)document.body.style.setProperty('transform',value,priority);else document.body.style.removeProperty('transform')},previousTransform);
   assert.ok(rootMoved&&Math.abs(rootMoved.y-before.y)<1,'Body transform cannot carry TV account off the viewport');
+  const brandAfter=await fixedBrand.boundingBox();
+  assert.ok(brandBefore&&brandAfter&&Math.abs(brandBefore.x-brandAfter.x)<1&&Math.abs(brandBefore.y-brandAfter.y)<1,'The left logo/name also stays fixed at the original coordinate');
   const after=await tvProfile.boundingBox();
   assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'TV profile stays at the same viewport anchor during scrolling at '+width+'px');
   await page.setViewportSize({width,height:780});
   await page.waitForTimeout(200);
   await verifyEdges('after resize');
   await verifyOriginalHeader('after resize');
-  // The legacy viewport is full-height; the only fixed TV control must not cover either CTA's hit target.
+  // Move each CTA just below the original fixed crop and verify it can be tapped.
   for(const selector of ['.v17-tv-cta.secondary','.v439-connect-trigger']){
    const target=page.locator(selector).first();await target.waitFor({state:'visible',timeout:10000});
-   const hit=await target.evaluate(async e=>{const s=document.querySelector('#screen');s.scrollTo({top:s.scrollTop+e.getBoundingClientRect().top-s.getBoundingClientRect().top-12,behavior:'instant'});await new Promise(requestAnimationFrame);const r=e.getBoundingClientRect();return {hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),target:r.toJSON()}});
+   const hit=await target.evaluate(async e=>{const s=document.querySelector('#screen');const boundary=document.querySelector('body > .v16-tv-original-header').getBoundingClientRect().bottom;s.scrollTo({top:s.scrollTop+e.getBoundingClientRect().top-boundary-12,behavior:'instant'});await new Promise(requestAnimationFrame);const r=e.getBoundingClientRect();return {hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),target:r.toJSON()}});
    assert.ok(hit.hit,'TV header cannot cover '+selector+' at '+width+'px: '+JSON.stringify(hit));
    await tvProfile.waitFor({state:'visible'});
   }
   await page.evaluate(()=>{const s=document.querySelector('#screen');s.scrollTo({top:Math.min(350,s.scrollHeight-s.clientHeight),behavior:'instant'})});
+  await page.waitForFunction(()=>document.querySelector('#screen').scrollTop>100);
+  await verifyOriginalHeader('deep scrolled content');
+  await fixedBrand.tap();
+  await page.waitForFunction(()=>document.querySelector('#screen').scrollTop<=2);
+  await page.evaluate(()=>document.querySelector('#screen').scrollTo({top:350,behavior:'instant'}));
   await page.waitForFunction(()=>document.querySelector('#screen').scrollTop>100);
   await tvProfile.waitFor({state:'visible'});
   const resized=await tvProfile.boundingBox();
@@ -217,9 +231,9 @@ try{
   await tvProfile.tap();
   await page.waitForFunction(()=>!document.querySelector('body > .v17-tv-profile[data-v16-pinned]')&&/profile|accountLogin/.test(location.hash));
   assert.equal(await page.locator('body > .v17-tv-profile').count(),0,'TV account is removed on navigation to login/profile');
-  assert.equal(await page.locator('body > .v16-tv-fixed-header').count(),0,'TV fixed header is removed on navigation to login/profile');
+  assert.equal(await page.locator('body > .v16-tv-fixed-header,body > .v16-tv-original-header').count(),0,'TV header is removed on navigation to login/profile');
  }
- console.log('[Mobile TV] original pixel anchor locked against scroll, browser viewport offset/scale and redraw at 360/390/412px; same account continuously visible and tappable; no added bar or reserved space; resize, scrolled login and home edges verified');
+ console.log('[Mobile TV] original hero top slice, left brand and account remain fixed together at 360/390/412px with no extra layout height; opaque original artwork prevents overlap with scrolled controls; brand return-to-top and scrolled account functional; resize, redraw and splash verified');
  await page.setViewportSize({width:412,height:915});
  // All initial delegated URLs must mount their actual module without Home.
  for(const route of delegated){
