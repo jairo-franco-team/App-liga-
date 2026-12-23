@@ -69,3 +69,6 @@ try {
 
 // Regressions for the other reported handset visual surfaces.
 await import('./mobile-layout-v1466u.mjs');
+
+// V1466v: color, duplicated decorative layers and real alerts buttons.
+await import('./mobile-card-colors-v1466v.mjs');
