@@ -66,3 +66,6 @@ try {
   await page.close();
  }
 }finally{await browser.close()}
+
+// Regressions for the other reported handset visual surfaces.
+await import('./mobile-layout-v1466u.mjs');
