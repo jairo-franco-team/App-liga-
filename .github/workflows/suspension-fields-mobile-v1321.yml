@@ -7,11 +7,17 @@ on:
     paths:
       - 'src/v1321-suspension-android-fields.css'
       - 'tests/suspension-android-fields-v1321.mjs'
+      - 'tests/mobile-layout-v1466u.mjs'
+      - 'tests/mobile-card-colors-v1466v.mjs'
+      - 'src/v1466u-mobile-layout-repair.css'
       - '.github/workflows/suspension-fields-mobile-v1321.yml'
   pull_request:
     paths:
       - 'src/v1321-suspension-android-fields.css'
       - 'tests/suspension-android-fields-v1321.mjs'
+      - 'tests/mobile-layout-v1466u.mjs'
+      - 'tests/mobile-card-colors-v1466v.mjs'
+      - 'src/v1466u-mobile-layout-repair.css'
       - '.github/workflows/suspension-fields-mobile-v1321.yml'
   workflow_dispatch:
 permissions:
