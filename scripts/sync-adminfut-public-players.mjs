@@ -10,7 +10,29 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUp
 const decode=s=>String(s||'').replace(/&(?:amp|nbsp|quot|ntilde|Ntilde|aacute|eacute|iacute|oacute|uacute);/g,x=>({'&amp;':'&','&nbsp;':' ','&quot;':'"','&ntilde;':'ñ','&Ntilde;':'Ñ','&aacute;':'á','&eacute;':'é','&iacute;':'í','&oacute;':'ó','&uacute;':'ú'}[x]||x)).replace(/&#(\d+);/g,(_,x)=>String.fromCodePoint(Number(x)));
 const clean=s=>decode(String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')).trim();
 const pause=ms=>new Promise(f=>setTimeout(f,ms));
-async function readPage(url){for(let i=0;i<3;i++){try{const r=await fetch(url,{headers:{accept:'text/html,application/json','user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'},signal:AbortSignal.timeout(25000)});if(r.status===429){const retry=Math.min(60000,Math.max(15000,Number(r.headers.get('retry-after')||0)*1000));if(i<2)await pause(retry);throw Error('HTTP 429')}if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}catch(e){if(i===2)throw Error('Fallo de lectura '+new URL(url).pathname+': '+e.message);await pause(1400*(i+1))}}}
+// Conservative per-run budget: do not attempt additional requests after 429.
+function createPublicReadGate({limit=40,fetchImpl=fetch}={}){
+ let requests=0,blocked='';
+ const stopReason=()=>blocked||(requests>=limit?'Presupuesto de consultas alcanzado':'');
+ return {
+  canRead:()=>!stopReason(),
+  stats:()=>({requests,limit,stoppedReason:stopReason()||null}),
+  async read(url){
+   if(stopReason())throw Error(stopReason());
+   requests++;
+   const response=await fetchImpl(url,{headers:{accept:'text/html,application/json','user-agent':'Liga Juventino Rosas audit (public reports)'},signal:AbortSignal.timeout(25000)});
+   if(response.status===429){blocked='HTTP 429: fuente limitada; se detienen las consultas hasta la próxima revisión programada';throw Error(blocked);}
+   if(!response.ok)throw Error('HTTP '+response.status);
+   return await response.text();
+  }
+ };
+}
+function registrationOrder(date=new Date()){
+ const priority=['5','4','1','2','3'];
+ const day=Math.floor(date.getTime()/86400000)-Math.floor(Date.UTC(2026,11,25)/86400000);
+ const offset=((day%priority.length)+priority.length)%priority.length;
+ return [...priority.slice(offset),...priority.slice(0,offset)].map(id=>CATS.find(([category])=>category===id));
+}
 async function batch(list,count,action){let i=0;await Promise.all(Array.from({length:count},async()=>{while(i<list.length){const x=list[i++];await action(x);await pause(420)}}))}
 function teamOptions(html){const sel=html.match(/<select\b(?=[^>]*name=["']equipo["'])[^>]*>([\s\S]*?)<\/select>/i)?.[1]||'';return [...sel.matchAll(/<option\b[^>]*value=["'](\d+)["'][^>]*>([\s\S]*?)<\/option>/gi)].map(x=>({id:x[1],team:clean(x[2])})).filter(x=>x.team)}
 function parsePlayers(html){const table=html.match(/<table\b[^>]*>[\s\S]*?<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i)?.[1]||'';const players=[],seen=new Set();for(const tr of table.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)||[]){const cell=[...tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(x=>x[1]);if(cell.length<5)continue;
@@ -106,7 +128,7 @@ function mergeOfficialFixtures(c,rows,counters){
  }
  return changed;
 }
-async function syncDirectReports(d,counters){
+async function syncDirectReports(d,counters,gate){
  const report={};
  for(const [category,season] of CATS){
   const c=d.categories?.[category];if(!c)continue;
@@ -121,7 +143,8 @@ async function syncDirectReports(d,counters){
   ];
   await batch(options,1,async ([key,url,headers])=>{
    try{
-    const html=await readPage(url);const t=tableFor(html,headers);
+    if(!gate.canRead()){out[key]={status:'deferred',source:url};return;}
+    const html=await gate.read(url);const t=tableFor(html,headers);
     if(!t||!t.rows.length){
       const headings=[...html.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m=>clean(m[1])).filter(x=>/gole|tarjet|castig|disciplina|jugador/i.test(x)).slice(0,12);
       const classes=[...new Set([...html.matchAll(/\bclass=["']([^"']+)["']/gi)].flatMap(m=>m[1].split(/\s+/)).filter(x=>/card|player|jugador|gole|tarjet|castig|ranking|stat|badge/i.test(x)))].slice(0,60);
@@ -154,32 +177,69 @@ function applyOwnedPortraits(d,replacements,counters){
  }
 }
 
-async function main(){const a=resolve(ROOT,'data/official-live.json'),b=resolve(ROOT,'public/data/official-live.json'),sa=await readFile(a,'utf8'),sb=await readFile(b,'utf8');if(sa!==sb)throw Error('La fuente canónica difiere de la pública: se detiene para no sobrescribir cambios.');const d=JSON.parse(sa),tasks=[];
- const counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0,tables:0,scores:0,cedulas:0},cats={};
+async function main(){
+ const a=resolve(ROOT,'data/official-live.json'),b=resolve(ROOT,'public/data/official-live.json'),sa=await readFile(a,'utf8'),sb=await readFile(b,'utf8');
+ if(sa!==sb)throw Error('La fuente canónica difiere de la pública: se detiene para no sobrescribir cambios.');
+ const d=JSON.parse(sa),counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0,tables:0,scores:0,cedulas:0},cats={};
+ const gate=createPublicReadGate(),now=new Date(),order=registrationOrder(now);
  const portraitManifest=JSON.parse(await readFile(resolve(ROOT,'public/data/pc-player-photos.json'),'utf8'));
- // The older mirror is not authoritative for a fresh AdminFut audit.
- const officialReport=await syncDirectReports(d,counters);
- const auditPath=resolve(ROOT,'data/adminfut-public-audit.json');let previous={};try{previous=JSON.parse(await readFile(auditPath,'utf8'))}catch{}
- let mismatches=previous.cedulaScoreDifferences||[],cedulasCount=previous.cedulasChecked||120;
- try{
-  for(const [category,season]of CATS){const url=SITE+'/reportes/registro/?categoria='+category+'&temporada='+season;const options=teamOptions(await readPage(url));if(options.length<3)throw Error('Registro de equipos incompleto: '+category);for(const x of options)tasks.push({...x,category,season})}
-  const results=[];let registrationStopped=false;await batch(tasks,1,async item=>{if(registrationStopped)return;const url=SITE+'/reportes/registro/?categoria='+item.category+'&temporada='+item.season+'&equipo='+item.id;try{results.push({...item,players:parsePlayers(await readPage(url))});await pause(900)}catch(e){console.warn('Registro categoría '+item.category+': '+e.message);if(e.message.includes('HTTP 429'))registrationStopped=true}});
-  if(results.length){
-   for(const r of results.sort((x,y)=>x.category.localeCompare(y.category)||x.team.localeCompare(y.team))){const c=d.categories[r.category];if(!c)continue;if(!cats[r.category])cats[r.category]={teams:0,players:0};cats[r.category].teams++;cats[r.category].players+=r.players.length;if(r.players.length)mergeTeam(c,r.team,r.players,counters,portraitManifest.replacements)}
-  }
-  if(registrationStopped)throw Error('HTTP 429: se conservan los registros ya confirmados y se respeta el límite de acceso.');
-  const cedulas=Object.entries(d.categories).flatMap(([category,c])=>(c.cedulas||[]).map(x=>({...x,category})));
-  const foundMismatches=[];
-  await batch(cedulas,3,async c=>{const html=await readPage(SITE+'/cedula-arbitral/'+c.id+'/');const score=parseCedulaScore(html,c.local,c.away);if(!score)return;const rows=d.categories[c.category].fixtures?.[0]?.rows||[];const found=rows.filter(r=>norm(r[2])===norm(c.local)&&norm(r[6])===norm(c.away));if(found.length===1&&(found[0][3]!==score[0]||found[0][5]!==score[1]))foundMismatches.push({category:c.category,id:c.id,home:c.local,away:c.away,score,previous:[found[0][3],found[0][5]]})});
-  foundMismatches.sort((x,y)=>Number(x.category)-Number(y.category)||x.id-y.id);
-  mismatches=foundMismatches;cedulasCount=cedulas.length;
- }catch(e){console.warn('Aviso:',e.message)}
- const report={source:SITE,directReports:officialReport,categories:Object.keys(cats).length?cats:(previous.categories||{}),cedulasChecked:cedulasCount,cedulaScoreDifferences:mismatches};
+ const officialReport=await syncDirectReports(d,counters,gate);
+ const auditPath=resolve(ROOT,'data/adminfut-public-audit.json');let previous={};
+ try{previous=JSON.parse(await readFile(auditPath,'utf8'))}catch{}
+ const coverage=Object.fromEntries(CATS.map(([id])=>[id,{status:'deferred',listed:0,verified:0,failed:0}]));
+ let listedTeams=0;
+ const canReadRegistration=()=>gate.canRead()&&gate.stats().requests<gate.stats().limit-4;
+ // The same daily budget is shared by all public reports, team lists and player pages.
+ // Rotating categories within that budget gives previously deferred categories a turn.
+ for(const [category,season] of order){
+  if(!canReadRegistration())break;
+  const state=coverage[category],c=d.categories[category];if(!c)continue;
+  const base=SITE+'/reportes/registro/?categoria='+category+'&temporada='+season;
+  try{
+   const options=teamOptions(await gate.read(base));
+   if(options.length<3){state.status='unverified-list';continue;}
+   state.listed=options.length;listedTeams+=options.length;state.status='partial';
+   // Rotate the team start as well, so a larger category can be covered across days.
+   const teamOffset=Math.floor(now.getTime()/86400000)%options.length;
+   const teamOrder=[...options.slice(teamOffset),...options.slice(0,teamOffset)];
+   for(const item of teamOrder){
+    if(!canReadRegistration())break;
+    await pause(900);
+    try{
+     const players=parsePlayers(await gate.read(base+'&equipo='+item.id));
+     if(!players.length){state.failed++;continue;}
+     mergeTeam(c,item.team,players,counters,portraitManifest.replacements);
+     cats[category]??={teams:0,players:0};cats[category].teams++;cats[category].players+=players.length;state.verified++;
+    }catch(e){state.failed++;console.warn('Registro categoría '+category+': '+e.message);}
+   }
+   if(state.verified===state.listed&&state.failed===0)state.status='complete';
+  }catch(e){state.status='unavailable';console.warn('Listado categoría '+category+': '+e.message);}
+ }
+ // Cédulas use only spare budget, never 158 consecutive requests. Previous
+ // completed checks remain historical and are not reported as fresh coverage.
+ const cedulas=Object.entries(d.categories).flatMap(([category,c])=>(c.cedulas||[]).map(x=>({...x,category})));
+ const day=Math.floor(now.getTime()/86400000),offset=cedulas.length?(day*4)%cedulas.length:0;
+ const sample=[...cedulas.slice(offset),...cedulas.slice(0,offset)].slice(0,4);
+ let attempted=0,verified=0;const foundMismatches=[];
+ for(const c of sample){
+  if(!gate.canRead())break;
+  await pause(900);attempted++;
+  try{
+   const html=await gate.read(SITE+'/cedula-arbitral/'+c.id+'/');const score=parseCedulaScore(html,c.local,c.away);if(!score)continue;
+   const rows=d.categories[c.category].fixtures?.[0]?.rows||[];const found=rows.filter(r=>norm(r[2])===norm(c.local)&&norm(r[6])===norm(c.away));
+   if(found.length!==1)continue;
+   verified++;
+   if(found[0][3]!==score[0]||found[0][5]!==score[1])foundMismatches.push({category:c.category,id:c.id,home:c.local,away:c.away,score,previous:[found[0][3],found[0][5]]});
+  }catch(e){console.warn('Cédula no verificada: '+e.message);}
+ }
+ const report={source:SITE,directReports:officialReport,categories:cats,registrationCoverage:coverage,registrationPriority:order.map(([id])=>id),requestBudget:gate.stats(),
+  cedulasChecked:Number(previous.cedulasChecked)||0,cedulaScoreDifferences:previous.cedulaScoreDifferences||[],
+  cedulasAudit:{total:cedulas.length,attempted,verified,status:verified===cedulas.length&&cedulas.length>0?'complete':attempted?'partial':'deferred',newDifferences:foundMismatches}};
  applyOwnedPortraits(d,portraitManifest.replacements,counters);
  const changed=Object.values(counters).some(x=>x>0),reportChanged=JSON.stringify(report)!==JSON.stringify(previous);
- if(changed){const text=JSON.stringify(d,null,2)+'\n';await writeFile(a,text);await writeFile(b,text)}
+ if(changed){const text=JSON.stringify(d,null,2)+'\n';await writeFile(a,text);await writeFile(b,text);}
  if(reportChanged)await writeFile(auditPath,JSON.stringify(report,null,2)+'\n');
- console.log(JSON.stringify({teams:tasks.length,cedulas:cedulasCount,updates:counters,cedulaDifferences:mismatches.length,changed:changed||reportChanged}));
+ console.log(JSON.stringify({listedTeams,registrationCoverage:coverage,requestBudget:gate.stats(),cedulasAudit:report.cedulasAudit,updates:counters,changed:changed||reportChanged}));
 }
-export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures};
+export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder};
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1});

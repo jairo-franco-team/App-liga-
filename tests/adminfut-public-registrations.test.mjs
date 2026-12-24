@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore} from '../scripts/sync-adminfut-public-players.mjs';
+import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder} from '../scripts/sync-adminfut-public-players.mjs';
 const html='<select name="equipo"><option value="">Todos</option><option value="25">FRANCO FC</option><option value="21">JUVENTUS</option></select>'+
 '<table class="table"><thead><tr><th>Jugador</th><th>Documento (CURP)</th></tr></thead><tbody>'+
 '<tr><td><img src="https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/foto-01" alt="Jugador"></td><td><strong>José García</strong></td><td><code>SENSITIVE_DOCUMENT_SHOULD_NOT_BE_STORED</code></td><td>9</td><td>Delantero</td><td>34 años</td></tr>'+
@@ -47,4 +47,28 @@ test('AdminFut keeps verified owned portraits until a replacement is mirrored',(
  mergeTeam(c,'FRANCO FC',incoming,counters,{[external]:replacement});
  assert.equal(c.player_profiles['FRANCO FC'][0].photo,replacement);
  assert.equal(counters.photo,1);
+});
+
+test('daily registration priority rotates all five categories without repeated full scans',()=>{
+ const start=Date.UTC(2026,11,25);
+ const first=Array.from({length:5},(_,i)=>registrationOrder(new Date(start+i*86400000))[0][0]);
+ assert.deepEqual(first,['5','4','1','2','3']);
+ for(let i=0;i<5;i++)assert.equal(new Set(registrationOrder(new Date(start+i*86400000)).map(([id])=>id)).size,5);
+});
+test('public read budget stops immediately on HTTP 429 and never retries',async()=>{
+ let calls=0;
+ const gate=createPublicReadGate({limit:40,fetchImpl:async()=>{calls++;return {ok:false,status:429};}});
+ await assert.rejects(gate.read('https://example.invalid/a'),/HTTP 429/);
+ assert.equal(gate.canRead(),false);
+ await assert.rejects(gate.read('https://example.invalid/b'),/HTTP 429/);
+ assert.equal(calls,1);assert.equal(gate.stats().requests,1);
+});
+test('public read budget never exceeds the conservative cap',async()=>{
+ let calls=0;
+ const gate=createPublicReadGate({limit:2,fetchImpl:async()=>{calls++;return {ok:true,status:200,text:async()=>'public report'};}});
+ assert.equal(await gate.read('https://example.invalid/a'),'public report');
+ await gate.read('https://example.invalid/b');
+ assert.equal(gate.canRead(),false);
+ await assert.rejects(gate.read('https://example.invalid/c'),/Presupuesto/);
+ assert.equal(calls,2);
 });
