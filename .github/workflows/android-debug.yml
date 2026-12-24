@@ -26,7 +26,7 @@ on:
 # Dejar terminar una ejecución, con solo la más reciente pendiente en la cola.
 # Las ejecuciones manuales conservan su grupo propio para no bloquearse.
 concurrency:
-  group: android-debug-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'auto' }}
+  group: android-debug-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.publish_stable && 'publish-stable' || github.event_name == 'workflow_dispatch' && github.run_id || 'auto' }}
   cancel-in-progress: false
 
 jobs:
@@ -126,6 +126,66 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Sign and verify stable Android upgrade (manual release only)
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_stable == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LJR_ANDROID_KEYSTORE_B64: ${{ secrets.LJR_ANDROID_KEYSTORE_B64 }}
+          LJR_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.LJR_ANDROID_KEYSTORE_PASSWORD }}
+          LJR_ANDROID_KEY_ALIAS: ${{ secrets.LJR_ANDROID_KEY_ALIAS }}
+          LJR_ANDROID_KEY_PASSWORD: ${{ secrets.LJR_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in LJR_ANDROID_KEYSTORE_B64 LJR_ANDROID_KEYSTORE_PASSWORD LJR_ANDROID_KEY_ALIAS LJR_ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Falta el secreto de firma estable $name. Se conserva la APK publicada."
+              exit 1
+            fi
+          done
+          export LC_ALL=C
+          build_tools=$(find "${ANDROID_HOME:?ANDROID_HOME no configurado}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
+          test -x "$build_tools/apksigner"
+          test -x "$build_tools/aapt"
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          temp=$(mktemp -d "$RUNNER_TEMP/liga-signing.XXXXXX")
+          trap 'rm -rf "$temp"' EXIT
+          umask 077
+          printf '%s' "$LJR_ANDROID_KEYSTORE_B64" | base64 -d > "$temp/keystore"
+          gh release download android-latest --pattern Liga-Juventino.apk --dir "$temp"
+          previous="$temp/Liga-Juventino.apk"
+          signer() {
+            "$build_tools/apksigner" verify --print-certs "$1" |
+              sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest: ([[:xdigit:]]+)$/\1/p' |
+              tr '[:upper:]' '[:lower:]' | sort -u
+          }
+          metadata() {
+            "$build_tools/aapt" dump badging "$1" |
+              sed -n "s/^package: name='\([^']*\)' versionCode='\([0-9]*\)'.*/\1 \2/p"
+          }
+          previous_signers=$(signer "$previous")
+          test -n "$previous_signers"
+          previous_meta=$(metadata "$previous")
+          read -r previous_package previous_version <<< "$previous_meta"
+          test -n "$previous_package"
+          test -n "$previous_version"
+          "$build_tools/apksigner" sign \
+            --ks "$temp/keystore" \
+            --ks-key-alias "$LJR_ANDROID_KEY_ALIAS" \
+            --ks-pass env:LJR_ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:LJR_ANDROID_KEY_PASSWORD \
+            --out "$temp/signed.apk" "$apk"
+          new_signers=$(signer "$temp/signed.apk")
+          new_meta=$(metadata "$temp/signed.apk")
+          read -r new_package new_version <<< "$new_meta"
+          if [ -z "$new_signers" ] || [ "$new_signers" != "$previous_signers" ] ||
+             [ "$new_package" != "$previous_package" ] ||
+             [ -z "$new_version" ] || [ "$new_version" -le "$previous_version" ]; then
+            echo "::error::Firma, identificador o versionCode incompatible con la APK anterior. Publicación bloqueada."
+            exit 1
+          fi
+          mv "$temp/signed.apk" "$apk"
+          echo "APK verificada: misma firma y paquete, versionCode superior."
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -143,11 +203,6 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk Liga-Juventino.apk
           APP_BUILD=$(sed -n 's/.*<meta name="app-build" content="\([^"]*\)".*/\1/p' index.html | head -n1)
           NOTES="APK Android de Liga Juventino actualizado automáticamente desde main. Build: ${APP_BUILD:-desconocido}. Commit: ${GITHUB_SHA}. Incluye las funciones nativas actuales, entre ellas creación automática de partidos en Google Calendar. Estado de Push remoto APK: ${LJR_APK_FCM_STATUS:-pendiente de configuración y prueba en Android}."
-          if gh release view android-latest >/dev/null 2>&1; then
-            gh release upload android-latest Liga-Juventino.apk --clobber
-            gh release edit android-latest --title "Liga Juventino Android" --notes "$NOTES"
-          else
-            gh release create android-latest Liga-Juventino.apk \
-              --title "Liga Juventino Android" \
-              --notes "$NOTES"
-          fi
+          # La verificación de firma previa es obligatoria; no crear ni sustituir una base desconocida.
+          gh release upload android-latest Liga-Juventino.apk --clobber
+          gh release edit android-latest --title "Liga Juventino Android" --notes "$NOTES"
