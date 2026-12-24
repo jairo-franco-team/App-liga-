@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - 'scripts/sync-adminfut-public-players.mjs'
+      - 'tests/adminfut-public-registrations.test.mjs'
+      - 'public/data/pc-player-photos.json'
   schedule:
     - cron: '18 12 * * *'
 
@@ -19,7 +21,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  local-regression:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar registros y fotos sin consultar servidor externo
+        run: node --test tests/adminfut-public-registrations.test.mjs tests/cloudinary-scorer-portraits.test.mjs
   sync:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:

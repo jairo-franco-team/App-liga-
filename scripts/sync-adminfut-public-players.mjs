@@ -18,8 +18,19 @@ function parsePlayers(html){const table=html.match(/<table\b[^>]*>[\s\S]*?<tbody
  const name=clean(cell[1]),position=clean(cell[4]),dorsal=clean(cell[3]);if(!name||seen.has(norm(name))||/selecciona una categoria/i.test(norm(name)))continue;seen.add(norm(name));
  let photo='';const src=cell[0].match(/<img\b[^>]*src=["']([^"']+)/i)?.[1];if(src){try{const u=new URL(decode(src));if(u.protocol==='https:'&&u.hostname==='res.cloudinary.com'&&u.pathname.includes('/jugadores/'))photo=u.href}catch{}}
  players.push({name,...(position?{position}:{}),...(dorsal&&dorsal!=='—'&&dorsal!=='-'?{dorsal}:{}),...(photo?{photo}:{})})}return players}
-function mergeTeam(c,team,players,counters){c.rosters||={};c.player_profiles||={};const rk=Object.keys(c.rosters).find(x=>norm(x)===norm(team))||team,pk=Object.keys(c.player_profiles).find(x=>norm(x)===norm(team))||team;const roster=c.rosters[rk]||[],profiles=c.player_profiles[pk]||[],known=new Map(roster.map((name,index)=>[norm(name),index])),byName=new Map(profiles.map(p=>[norm(p.name),p]));
- for(const p of players){const k=norm(p.name);if(!known.has(k)){known.set(k,roster.length);roster.push(p.name);counters.added++}else if(roster[known.get(k)]!==p.name){roster[known.get(k)]=p.name;counters.names=(counters.names||0)+1}let q=byName.get(k);if(!q){q={name:p.name,position:p.position||'No especificada',dorsal:p.dorsal||'—'};profiles.push(q);byName.set(k,q);counters.profiles++}else if(q.name!==p.name){q.name=p.name;counters.names=(counters.names||0)+1}for(const attr of ['photo','position','dorsal'])if(p[attr]&&q[attr]!==p[attr]){q[attr]=p[attr];counters[attr]++}}
+const isOwnedPortrait=url=>typeof url==='string'&&/^https:\/\/res\.cloudinary\.com\/lnuaqdst\/image\/upload\/v\d+\/liga-juventino-rosas\/jugadores\/[^/?#]+$/.test(url);
+function preferVerifiedPortrait(current,incoming,replacements={}){
+ if(!incoming)return current;
+ const own=replacements[incoming];
+ if(isOwnedPortrait(own))return own;
+ if(isOwnedPortrait(incoming))return incoming;
+ // Existing verified library portrait stays until a new source photo is mirrored
+ // and explicitly mapped to this library. Never replace it with a raw external URL.
+ if(isOwnedPortrait(current))return current;
+ return incoming;
+}
+function mergeTeam(c,team,players,counters,portraitReplacements={}){c.rosters||={};c.player_profiles||={};const rk=Object.keys(c.rosters).find(x=>norm(x)===norm(team))||team,pk=Object.keys(c.player_profiles).find(x=>norm(x)===norm(team))||team;const roster=c.rosters[rk]||[],profiles=c.player_profiles[pk]||[],known=new Map(roster.map((name,index)=>[norm(name),index])),byName=new Map(profiles.map(p=>[norm(p.name),p]));
+ for(const p of players){const k=norm(p.name);if(!known.has(k)){known.set(k,roster.length);roster.push(p.name);counters.added++}else if(roster[known.get(k)]!==p.name){roster[known.get(k)]=p.name;counters.names=(counters.names||0)+1}let q=byName.get(k);if(!q){q={name:p.name,position:p.position||'No especificada',dorsal:p.dorsal||'—'};profiles.push(q);byName.set(k,q);counters.profiles++}else if(q.name!==p.name){q.name=p.name;counters.names=(counters.names||0)+1}for(const attr of ['photo','position','dorsal']){const next=attr==='photo'?preferVerifiedPortrait(q.photo,p.photo,portraitReplacements):p[attr];if(next&&q[attr]!==next){q[attr]=next;counters[attr]++}}}
  const seenRoster=new Set();c.rosters[rk]=roster.filter(name=>{const k=norm(name);if(!k||seenRoster.has(k))return false;seenRoster.add(k);return true});
  const seenProfiles=new Set();c.player_profiles[pk]=profiles.filter(p=>{const k=norm(p?.name);if(!k||seenProfiles.has(k))return false;seenProfiles.add(k);return true});}
 function syncGreenMirror(d,green,counters){
@@ -139,12 +150,13 @@ async function syncDirectReports(d,counters){
 function applyOwnedPortraits(d,replacements,counters){
  for(const c of Object.values(d.categories||{}))for(const rows of Object.values(c.player_profiles||{}))for(const p of rows){
   const own=replacements?.[p.photo];
-  if(typeof own==='string'&&/^https:\/\/res\.cloudinary\.com\/lnuaqdst\/image\/upload\/v\d+\/liga-juventino-rosas\/jugadores\/[^/?#]+$/.test(own)&&own!==p.photo){p.photo=own;counters.photo++;}
+  if(isOwnedPortrait(own)&&own!==p.photo){p.photo=own;counters.photo++;}
  }
 }
 
 async function main(){const a=resolve(ROOT,'data/official-live.json'),b=resolve(ROOT,'public/data/official-live.json'),sa=await readFile(a,'utf8'),sb=await readFile(b,'utf8');if(sa!==sb)throw Error('La fuente canónica difiere de la pública: se detiene para no sobrescribir cambios.');const d=JSON.parse(sa),tasks=[];
  const counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0,tables:0,scores:0,cedulas:0},cats={};
+ const portraitManifest=JSON.parse(await readFile(resolve(ROOT,'public/data/pc-player-photos.json'),'utf8'));
  // The older mirror is not authoritative for a fresh AdminFut audit.
  const officialReport=await syncDirectReports(d,counters);
  const auditPath=resolve(ROOT,'data/adminfut-public-audit.json');let previous={};try{previous=JSON.parse(await readFile(auditPath,'utf8'))}catch{}
@@ -153,7 +165,7 @@ async function main(){const a=resolve(ROOT,'data/official-live.json'),b=resolve(
   for(const [category,season]of CATS){const url=SITE+'/reportes/registro/?categoria='+category+'&temporada='+season;const options=teamOptions(await readPage(url));if(options.length<3)throw Error('Registro de equipos incompleto: '+category);for(const x of options)tasks.push({...x,category,season})}
   const results=[];let registrationStopped=false;await batch(tasks,1,async item=>{if(registrationStopped)return;const url=SITE+'/reportes/registro/?categoria='+item.category+'&temporada='+item.season+'&equipo='+item.id;try{results.push({...item,players:parsePlayers(await readPage(url))});await pause(900)}catch(e){console.warn('Registro categoría '+item.category+': '+e.message);if(e.message.includes('HTTP 429'))registrationStopped=true}});
   if(results.length){
-   for(const r of results.sort((x,y)=>x.category.localeCompare(y.category)||x.team.localeCompare(y.team))){const c=d.categories[r.category];if(!c)continue;if(!cats[r.category])cats[r.category]={teams:0,players:0};cats[r.category].teams++;cats[r.category].players+=r.players.length;if(r.players.length)mergeTeam(c,r.team,r.players,counters)}
+   for(const r of results.sort((x,y)=>x.category.localeCompare(y.category)||x.team.localeCompare(y.team))){const c=d.categories[r.category];if(!c)continue;if(!cats[r.category])cats[r.category]={teams:0,players:0};cats[r.category].teams++;cats[r.category].players+=r.players.length;if(r.players.length)mergeTeam(c,r.team,r.players,counters,portraitManifest.replacements)}
   }
   if(registrationStopped)throw Error('HTTP 429: se conservan los registros ya confirmados y se respeta el límite de acceso.');
   const cedulas=Object.entries(d.categories).flatMap(([category,c])=>(c.cedulas||[]).map(x=>({...x,category})));
@@ -163,7 +175,6 @@ async function main(){const a=resolve(ROOT,'data/official-live.json'),b=resolve(
   mismatches=foundMismatches;cedulasCount=cedulas.length;
  }catch(e){console.warn('Aviso:',e.message)}
  const report={source:SITE,directReports:officialReport,categories:Object.keys(cats).length?cats:(previous.categories||{}),cedulasChecked:cedulasCount,cedulaScoreDifferences:mismatches};
- const portraitManifest=JSON.parse(await readFile(resolve(ROOT,'public/data/pc-player-photos.json'),'utf8'));
  applyOwnedPortraits(d,portraitManifest.replacements,counters);
  const changed=Object.values(counters).some(x=>x>0),reportChanged=JSON.stringify(report)!==JSON.stringify(previous);
  if(changed){const text=JSON.stringify(d,null,2)+'\n';await writeFile(a,text);await writeFile(b,text)}

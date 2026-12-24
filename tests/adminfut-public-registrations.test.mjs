@@ -33,3 +33,18 @@ test('audits official referee reports without CURP or player documents',()=>{
  assert.deepEqual(parseCedulaScore(sample,'HERMANOS','GALACTICOS'),['1','0']);
  assert.equal(parseCedulaScore(sample,'Franco FC','Juventus'),null);
 });
+test('AdminFut keeps verified owned portraits until a replacement is mirrored',()=>{
+ const old='https://res.cloudinary.com/lnuaqdst/image/upload/v1/liga-juventino-rosas/jugadores/jose.webp';
+ const replacement='https://res.cloudinary.com/lnuaqdst/image/upload/v2/liga-juventino-rosas/jugadores/jose-new.webp';
+ const external='https://res.cloudinary.com/rdk7ndhb/image/upload/v2/jugadores/jose';
+ const c={rosters:{'FRANCO FC':['José García']},player_profiles:{'FRANCO FC':[{name:'José García',photo:old,position:'Defensa',dorsal:'—'}]}};
+ const counters={added:0,profiles:0,photo:0,position:0,dorsal:0};
+ const incoming=[{name:'José García',photo:external,position:'Delantero',dorsal:'9'}];
+ mergeTeam(c,'FRANCO FC',incoming,counters,{});
+ assert.equal(c.player_profiles['FRANCO FC'][0].photo,old);
+ assert.equal(c.player_profiles['FRANCO FC'][0].position,'Delantero');
+ assert.equal(counters.photo,0);
+ mergeTeam(c,'FRANCO FC',incoming,counters,{[external]:replacement});
+ assert.equal(c.player_profiles['FRANCO FC'][0].photo,replacement);
+ assert.equal(counters.photo,1);
+});
