@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport} from '../scripts/sync-adminfut-public-players.mjs';
+import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint} from '../scripts/sync-adminfut-public-players.mjs';
 const html='<select name="equipo"><option value="">Todos</option><option value="25">FRANCO FC</option><option value="21">JUVENTUS</option></select>'+
 '<table class="table"><thead><tr><th>Jugador</th><th>Documento (CURP)</th></tr></thead><tbody>'+
 '<tr><td><img src="https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/foto-01" alt="Jugador"></td><td><strong>José García</strong></td><td><code>SENSITIVE_DOCUMENT_SHOULD_NOT_BE_STORED</code></td><td>9</td><td>Delantero</td><td>34 años</td></tr>'+
@@ -94,4 +94,39 @@ test('AdminFut preserves verified fixture rows on an unavailable source without 
  const attempt={status:'rate-limited',error:'HTTP 429'};
  assert.deepEqual(retainVerifiedReport(verified,attempt),{...verified,lastAttempt:attempt});
  assert.deepEqual(retainVerifiedReport(null,attempt),attempt);
+});
+
+test('registration checkpoint accumulates unique verified teams across days and strips non-sports fields',()=>{
+ const first=new Date('2026-12-24T12:00:00Z'),second=new Date('2026-12-25T12:00:00Z');
+ const candidates=[{id:'1',team:'A'},{id:'2',team:'B'},{id:'3',team:'C'}];
+ const source={categories:{'1':{rosters:{A:['Jugador A']},player_profiles:{}}}};
+ const cache=normalizeRegistrationCheckpoint(null,first);
+ assert.equal(updateRegistrationList(cache,'1','2',candidates,first),true);
+ assert.equal(rememberRegistrationTeam(cache,'1',candidates[0],source.categories['1'],[{name:'Jugador A',photo:'https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/a',CURP:'never store',phone:'never store'}],first),true);
+ assert.doesNotMatch(JSON.stringify(cache),/CURP|phone|never store/);
+ const restored=normalizeRegistrationCheckpoint(JSON.parse(JSON.stringify(cache)),second);
+ assert.ok(recentTeamObservation(restored,'1',candidates[0],source.categories['1'],second));
+ assert.equal(rememberRegistrationTeam(restored,'1',candidates[1],source.categories['1'],[{name:'Jugador B'}],second),true);
+ const d=structuredClone(source),counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0};
+ const summary=applyRegistrationCheckpoint(d,restored,counters,{},second);
+ assert.equal(summary['1'].verified,2);
+ assert.equal(summary['1'].status,'partial-recent-window');
+ assert.equal(summary['1'].oldestObservation,'2026-12-24');
+ assert.deepEqual(d.categories['1'].rosters.B,['Jugador B']);
+ assert.equal(source.categories['1'].rosters.B,undefined);
+});
+test('registration checkpoint invalidates edited canonical roster, changed team list, and expired data',()=>{
+ const now=new Date('2026-12-24T12:00:00Z'),next=new Date('2026-12-25T12:00:00Z');
+ const options=[{id:'1',team:'A'},{id:'2',team:'B'},{id:'3',team:'C'}],c={rosters:{A:['Original']},player_profiles:{}};
+ const cache=normalizeRegistrationCheckpoint(null,now);
+ updateRegistrationList(cache,'1','2',options,now);
+ rememberRegistrationTeam(cache,'1',options[0],c,[{name:'Nuevo'}],now);
+ const changed=structuredClone(c);changed.rosters.A.push('Edición manual');
+ assert.equal(recentTeamObservation(cache,'1',options[0],changed,next),null);
+ const d={categories:{'1':changed}},counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0};
+ assert.equal(applyRegistrationCheckpoint(d,cache,counters,{},next)['1'].verified,0);
+ assert.deepEqual(d.categories['1'].rosters.A,['Original','Edición manual']);
+ assert.equal(updateRegistrationList(cache,'1','2',[{id:'1',team:'Otro'},...options.slice(1)],next),true);
+ assert.equal(cache.categories['1'].observations['1'],undefined);
+ assert.deepEqual(normalizeRegistrationCheckpoint(cache,new Date('2027-01-10T12:00:00Z')).categories,{});
 });

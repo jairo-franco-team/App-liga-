@@ -46,12 +46,47 @@ jobs:
           node-version: '22'
       - name: Probar importacion deportiva sin datos personales
         run: node --test tests/adminfut-public-registrations.test.mjs
+      - name: Recuperar observaciones deportivas recientes (solo revisión)
+        id: registration-checkpoint
+        shell: bash
+        run: |
+          BRANCH=refs/heads/audit/adminfut-registration-checkpoint
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BRANCH"
+            git show FETCH_HEAD:registration-checkpoint.json > "$RUNNER_TEMP/adminfut-registration-checkpoint.json"
+            echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            code=$?
+            if [[ "$code" != "2" ]]; then exit "$code"; fi
+            echo 'parent=' >> "$GITHUB_OUTPUT"
+          fi
       - name: Revisar todos los equipos, fotos y cedulas oficiales
+        env:
+          ADMINFUT_REGISTRATION_CHECKPOINT: ${{ runner.temp }}/adminfut-registration-checkpoint.json
         run: node scripts/sync-adminfut-public-players.mjs
       - name: Validar que ambas copias de datos sean identicas
         run: |
           cmp data/official-live.json public/data/official-live.json
           node -e "const d=require('./data/official-live.json'); if(!['1','2','3','4','5'].every(k=>d.categories[k])) process.exit(1)"
+      - name: Conservar progreso verificado en rama de auditoría sin publicar
+        env:
+          CHECKPOINT_PARENT: ${{ steps.registration-checkpoint.outputs.parent }}
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          BLOB=$(git hash-object -w "$RUNNER_TEMP/adminfut-registration-checkpoint.json")
+          TREE=$(printf '100644 blob %s\tregistration-checkpoint.json\n' "$BLOB" | git mktree)
+          PARENT=()
+          if [[ -n "$CHECKPOINT_PARENT" ]]; then
+            PARENT=(-p "$CHECKPOINT_PARENT")
+            if [[ "$(git rev-parse "$CHECKPOINT_PARENT^{tree}")" == "$TREE" ]]; then
+              echo 'El progreso verificado no cambió.'
+              exit 0
+            fi
+          fi
+          COMMIT=$(git commit-tree "$TREE" "${PARENT[@]}" -m 'audit: conservar observaciones deportivas recientes')
+          git push origin "$COMMIT:refs/heads/audit/adminfut-registration-checkpoint"
       - name: Preparar propuesta de cambios deportivos para revisión
         id: publish
         shell: bash
