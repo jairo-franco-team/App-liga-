@@ -41,14 +41,30 @@ function parsePlayers(html){const table=html.match(/<table\b[^>]*>[\s\S]*?<tbody
  let photo='';const src=cell[0].match(/<img\b[^>]*src=["']([^"']+)/i)?.[1];if(src){try{const u=new URL(decode(src));if(u.protocol==='https:'&&u.hostname==='res.cloudinary.com'&&u.pathname.includes('/jugadores/'))photo=u.href}catch{}}
  players.push({name,...(position?{position}:{}),...(dorsal&&dorsal!=='—'&&dorsal!=='-'?{dorsal}:{}),...(photo?{photo}:{})})}return players}
 const isOwnedPortrait=url=>typeof url==='string'&&/^https:\/\/res\.cloudinary\.com\/lnuaqdst\/image\/upload\/v\d+\/liga-juventino-rosas\/jugadores\/[^/?#]+$/.test(url);
+// AdminFut renders the same public Cloudinary image at 120 px in its cards.
+// Strip only this known, non-content-changing transformation; keep versions,
+// cloud names, paths and all genuine changes distinct.
+function portraitAsset(url){
+ if(typeof url!=='string')return url;
+ return url.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)w_120,c_limit,f_auto,q_auto\/(v\d+\/jugadores\/[^?#]+)$/,'$1$2');
+}
+function mappedPortrait(url,replacements={}){
+ if(!url)return undefined;
+ const exact=replacements[url];
+ if(isOwnedPortrait(exact))return exact;
+ const original=replacements[portraitAsset(url)];
+ return isOwnedPortrait(original)?original:undefined;
+}
 function preferVerifiedPortrait(current,incoming,replacements={}){
  if(!incoming)return current;
- const own=replacements[incoming];
- if(isOwnedPortrait(own))return own;
+ const own=mappedPortrait(incoming,replacements);
+ if(own)return own;
  if(isOwnedPortrait(incoming))return incoming;
  // Existing verified library portrait stays until a new source photo is mirrored
  // and explicitly mapped to this library. Never replace it with a raw external URL.
  if(isOwnedPortrait(current))return current;
+ // A resizing URL is not a new portrait. Retain the original-quality URL.
+ if(current&&portraitAsset(current)===portraitAsset(incoming))return current;
  return incoming;
 }
 function mergeTeam(c,team,players,counters,portraitReplacements={}){c.rosters||={};c.player_profiles||={};const rk=Object.keys(c.rosters).find(x=>norm(x)===norm(team))||team,pk=Object.keys(c.player_profiles).find(x=>norm(x)===norm(team))||team;const roster=c.rosters[rk]||[],profiles=c.player_profiles[pk]||[],known=new Map(roster.map((name,index)=>[norm(name),index])),byName=new Map(profiles.map(p=>[norm(p.name),p]));
@@ -128,7 +144,7 @@ function mergeOfficialFixtures(c,rows,counters){
  }
  return changed;
 }
-async function syncDirectReports(d,counters,gate){
+async function syncDirectReports(d,counters,gate,previous={}){
  const report={};
  for(const [category,season] of CATS){
   const c=d.categories?.[category];if(!c)continue;
@@ -143,36 +159,46 @@ async function syncDirectReports(d,counters,gate){
   ];
   await batch(options,1,async ([key,url,headers])=>{
    try{
-    if(!gate.canRead()){out[key]={status:'deferred',source:url};return;}
+    if(!gate.canRead()){out[key]=retainVerifiedReport(previous[category]?.[key],{status:'deferred',source:url});return;}
     const html=await gate.read(url);const t=tableFor(html,headers);
     if(!t||!t.rows.length){
       const headings=[...html.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m=>clean(m[1])).filter(x=>/gole|tarjet|castig|disciplina|jugador/i.test(x)).slice(0,12);
       const classes=[...new Set([...html.matchAll(/\bclass=["']([^"']+)["']/gi)].flatMap(m=>m[1].split(/\s+/)).filter(x=>/card|player|jugador|gole|tarjet|castig|ranking|stat|badge/i.test(x)))].slice(0,60);
       const links=[...new Set([...html.matchAll(/href=["']([^"']+)["']/gi)].map(m=>decode(m[1])).filter(x=>/^\/(?:tabla-[a-z-]+|goleadores|reportes\/[^?#]+)\/?(?:\?[^#]*)?$/i.test(x)).map(x=>x.split('?')[0]))].slice(0,30);
-      out[key]={status:'unverified-format-or-empty',source:url,headings,classes,links};return;
+      out[key]=retainVerifiedReport(previous[category]?.[key],{status:'unverified-format-or-empty',source:url,headings,classes,links});return;
     }
     const known=new Set([...(c.standings||[]).flatMap(b=>b.rows||[]).map(r=>norm(r[1])),...Object.keys(c.rosters||{}).map(norm),...(c.fixtures||[]).flatMap(b=>b.rows||[]).flatMap(r=>[norm(r[2]),norm(r[6])])]);
     if(key==='fixtures'){
-     if(!t.rows.every(r=>known.has(norm(r[2]))&&known.has(norm(r[6])))){out[key]={status:'unverified-team-mismatch',source:url};return;}
+     if(!t.rows.every(r=>known.has(norm(r[2]))&&known.has(norm(r[6])))){out[key]=retainVerifiedReport(previous[category]?.[key],{status:'unverified-team-mismatch',source:url});return;}
      out[key]={status:'source-table-for-reconciliation',rows:t.rows.length,source:url,reportRows:t.rows};return;
     }
     const valid=key==='standings'?t.rows.length>=Math.max(3,known.size-1)&&t.rows.length<=known.size&&new Set(t.rows.map(r=>norm(r[1]))).size===t.rows.length&&t.rows.every(r=>known.has(norm(r[1]))&&r.slice(2).every(v=>/^[+-]?\d+$/.test(v))):
       key==='scorers'?t.rows.every(r=>known.has(norm(r[2]))&&numeric(r[3])&&!known.has(norm(r[1]))):
       key==='cards'?t.rows.every(r=>known.has(norm(r[2]))&&numeric(r[3])):
       t.rows.every(r=>known.has(norm(r[1]))&&r[0]);
-    if(!valid){out[key]={status:'unverified-category-or-schema',source:url};return;}
+    if(!valid){out[key]=retainVerifiedReport(previous[category]?.[key],{status:'unverified-category-or-schema',source:url});return;}
     if(JSON.stringify(c[key])!==JSON.stringify([t])){c[key]=[t];counters.tables++;c.public_sync_fields??={};c.public_sync_fields[key]={retrieved_on:new Date().toISOString().slice(0,10),source:url,note:'Direct official report; review before publication.'};}
     out[key]={status:'verified-table',rows:t.rows.length,source:url};
-   }catch(e){out[key]={status:'unavailable',source:url,error:String(e.message).slice(0,200)}}
+   }catch(e){
+    const attempt={status:String(e.message).includes('HTTP 429')?'rate-limited':'unavailable',source:url,error:String(e.message).slice(0,200)};
+    out[key]=retainVerifiedReport(previous[category]?.[key],attempt);
+   }
   });
   console.log('[AdminFut category '+category+'] '+JSON.stringify(out));
  }
  return report;
 }
 
+// Preserve the last verified report (including fixture rows) on a failed
+// or deferred request. The current attempt is explicitly marked as stale.
+function retainVerifiedReport(previous,attempt){
+ if(previous&&previous.source===attempt.source&&['verified-table','source-table-for-reconciliation'].includes(previous.status))
+  return {...previous,lastAttempt:attempt};
+ return attempt;
+}
 function applyOwnedPortraits(d,replacements,counters){
  for(const c of Object.values(d.categories||{}))for(const rows of Object.values(c.player_profiles||{}))for(const p of rows){
-  const own=replacements?.[p.photo];
+  const own=mappedPortrait(p.photo,replacements);
   if(isOwnedPortrait(own)&&own!==p.photo){p.photo=own;counters.photo++;}
  }
 }
@@ -183,9 +209,9 @@ async function main(){
  const d=JSON.parse(sa),counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0,tables:0,scores:0,cedulas:0},cats={};
  const gate=createPublicReadGate(),now=new Date(),order=registrationOrder(now);
  const portraitManifest=JSON.parse(await readFile(resolve(ROOT,'public/data/pc-player-photos.json'),'utf8'));
- const officialReport=await syncDirectReports(d,counters,gate);
  const auditPath=resolve(ROOT,'data/adminfut-public-audit.json');let previous={};
  try{previous=JSON.parse(await readFile(auditPath,'utf8'))}catch{}
+ const officialReport=await syncDirectReports(d,counters,gate,previous.directReports||{});
  const coverage=Object.fromEntries(CATS.map(([id])=>[id,{status:'deferred',listed:0,verified:0,failed:0}]));
  let listedTeams=0;
  const canReadRegistration=()=>gate.canRead()&&gate.stats().requests<gate.stats().limit-4;
@@ -241,5 +267,5 @@ async function main(){
  if(reportChanged)await writeFile(auditPath,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({listedTeams,registrationCoverage:coverage,requestBudget:gate.stats(),cedulasAudit:report.cedulasAudit,updates:counters,changed:changed||reportChanged}));
 }
-export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder};
+export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport};
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1});

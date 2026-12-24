@@ -18,11 +18,11 @@ async function apiBase(){
  basePromise=(async()=>{
   try{
    // La misma URL HTTPS sirve para avisos globales, Push y envíos de la directiva.
-   const r=await fetch('./data/notifications-client.json',{cache:'no-store'});
+   const r=await fetch('./data/notifications-client.json',{cache:'no-store',signal:AbortSignal.timeout?.(10000)});
    const v=r.ok?await r.json():{};
    let address=String(v.apiBaseUrl||'').trim();
    if(!address){
-    const fallback=await fetch('./push-config.json',{cache:'no-store'});
+    const fallback=await fetch('./push-config.json',{cache:'no-store',signal:AbortSignal.timeout?.(10000)});
     const legacy=fallback.ok?await fallback.json():{};
     address=String(legacy.apiBase||'').trim();
    }
@@ -39,9 +39,9 @@ async function apiBase(){
 }
 async function server(path,opts={}){
  const base=await apiBase();if(!base)throw Error('El servidor de notificaciones todavía no está configurado.');
- const res=await fetch(base+'/api/push/'+path,{...opts,headers:{'Content-Type':'application/json'},cache:'no-store'});
+ const res=await fetch(base+'/api/push/'+path,{...opts,headers:{'Content-Type':'application/json'},cache:'no-store',signal:opts.signal||AbortSignal.timeout?.(12000)});
  let data;try{data=await res.json()}catch{data={}}
- if(!res.ok)throw Error(data.error||'Error del servidor ('+res.status+')');
+ if(!res.ok){const err=Error(data.error||'Error del servidor ('+res.status+')');err.status=res.status;throw err;}
  return data;
 }
 function isNativeApk(){return window.Capacitor?.isNativePlatform?.()===true;}
@@ -108,7 +108,8 @@ async function syncState(root){
  const label=$('[data-v1082-state]',root),toggle=$('[data-v1082-toggle]',root);
  const testButton=$('[data-v1082-self-test]',root);
  if(!label||!toggle)return;
- toggle.disabled=false;
+ // Do not leave a stale "active" action available while checking the server.
+ toggle.disabled=true;toggle.textContent='Activar avisos';delete toggle.dataset.active;delete toggle.dataset.retry;
  if(testButton)testButton.disabled=true;
  if(!supported()){
   const native=isNativeApk();
@@ -123,8 +124,9 @@ async function syncState(root){
  }
  const base=await apiBase();
  if(!base){
-  label.textContent='Servidor de envío no configurado';toggle.disabled=true;
-  status(root,'Los avisos locales siguen disponibles. Las notificaciones con la app cerrada requieren un servidor Web Push.');
+  label.textContent='Servidor de envío no configurado';
+  toggle.dataset.retry='true';toggle.textContent='Reintentar conexión';toggle.disabled=false;
+  status(root,'Los avisos locales siguen disponibles. El envío con la app cerrada requiere configurar el servidor. Puedes volver a comprobarlo.');
   return;
  }
  // Verificar primero el backend aunque este navegador todavía no esté suscrito.
@@ -133,10 +135,12 @@ async function syncState(root){
  try{
   config=await server('public-key');
   if(!config?.publicKey)throw Error('Sin clave pública VAPID');
- }catch(_){
+ }catch(error){
   label.textContent='Servidor Push no disponible';
-  toggle.disabled=true;
-  status(root,'No se pudo conectar al servidor de notificaciones. Revisa tu conexión y vuelve a intentarlo. Los avisos de la página siguen disponibles.');
+  toggle.dataset.retry='true';toggle.textContent='Reintentar conexión';toggle.disabled=false;
+  status(root,error?.status===404
+   ?'El servicio de notificaciones no está publicado en la dirección configurada (HTTP 404). Los avisos de la página siguen disponibles; puedes volver a comprobar el servidor.'
+   :'No se pudo conectar al servidor de notificaciones. Los avisos de la página siguen disponibles. Pulsa Reintentar conexión para comprobarlo sin activar ni enviar avisos.');
   return;
  }
  try{
@@ -147,6 +151,7 @@ async function syncState(root){
    toggle.disabled=true;return;
   }
   const enabled=!!sub;
+  toggle.disabled=false;
   if(testButton)testButton.disabled=!enabled||Notification.permission!=='granted';
   toggle.dataset.active=String(enabled);
   toggle.textContent=enabled?'Desactivar avisos':'Activar avisos';
@@ -162,7 +167,7 @@ async function syncState(root){
   }
  }catch(_){
   label.textContent='No fue posible comprobar la suscripción';
-  toggle.disabled=true;
+  toggle.dataset.retry='true';toggle.textContent='Reintentar conexión';toggle.disabled=false;
   status(root,'Comprueba tu conexión y permisos de Chrome antes de volver a intentar.');
  }
 }
@@ -258,24 +263,27 @@ document.addEventListener('click',async event=>{
  if(!button||working)return;
  const root=button.closest('[data-v1082-push]');if(!root)return;
  event.preventDefault();working=true;
+ const retry=button.hasAttribute('data-v1082-toggle')&&button.dataset?.retry==='true';
  root.querySelectorAll('button').forEach(b=>b.disabled=true);
- status(root,'Guardando preferencias…');
+ status(root,retry?'Comprobando conexión…':'Guardando preferencias…');
  let message='',failed=false;
  try{
-  if(button.hasAttribute('data-v1082-self-test'))await selfTest(root);
+  if(retry){basePromise=null;}
+  else if(button.hasAttribute('data-v1082-self-test'))await selfTest(root);
   else if(button.hasAttribute('data-v1082-save'))await saveFilters(root);
   else{
    const sub=await subscription();
    if(sub)await disable(root);else await enable(root);
   }
-  message=$('[data-v1082-status]',root)?.textContent||'';
+  if(!retry)message=$('[data-v1082-status]',root)?.textContent||'';
  }catch(err){
   failed=true;
   message='⚠ '+String(err?.message||'No se pudo completar. Revisa conexión y permisos.');
  }
  finally{
-  working=false;root.querySelectorAll('button').forEach(b=>b.disabled=false);
+  root.querySelectorAll('button').forEach(b=>b.disabled=false);
   try{await syncState(root)}catch(_){}
+  working=false;
   // Mostrar al usuario el resultado de SU acción; la consulta de estado no lo borra.
   if(failed||(message&&!$('[data-v1082-toggle]',root)?.disabled))status(root,message);
  }

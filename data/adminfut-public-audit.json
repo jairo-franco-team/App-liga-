@@ -1245,6 +1245,10 @@
           "card",
           "card-header",
           "card-body",
+          "player-card-small",
+          "player-avatar-placeholder",
+          "badge",
+          "player-avatar",
           "card-footer"
         ],
         "links": [
@@ -4069,9 +4073,9 @@
         "classes": [
           "bi-person-vcard",
           "player-card-small",
-          "player-avatar",
-          "badge",
           "player-avatar-placeholder",
+          "badge",
+          "player-avatar",
           "card",
           "card-header",
           "card-body",
@@ -4112,171 +4116,40 @@
   },
   "cedulasChecked": 158,
   "cedulaScoreDifferences": [],
-  "reconciliation": {
+  "registrationCoverage": {
     "1": {
-      "sourceRows": 45,
-      "visibleRows": 45,
-      "archived": 0,
-      "protectedConflicts": [
-        {
-          "fixture": "9",
-          "previous": [
-            "3",
-            "0"
-          ],
-          "source": [
-            "3",
-            "-"
-          ]
-        },
-        {
-          "fixture": "18",
-          "previous": [
-            "2",
-            "0"
-          ],
-          "source": [
-            "2",
-            "-"
-          ]
-        },
-        {
-          "fixture": "21",
-          "previous": [
-            "0",
-            "2"
-          ],
-          "source": [
-            "-",
-            "2"
-          ]
-        }
-      ],
-      "champion": null
+      "status": "checked",
+      "verified": 6,
+      "failed": 0
     },
     "2": {
-      "sourceRows": 45,
-      "visibleRows": 46,
-      "archived": 46,
-      "protectedConflicts": [],
-      "champion": null
+      "status": "checked",
+      "verified": 10,
+      "failed": 0
     },
     "3": {
-      "sourceRows": 58,
-      "visibleRows": 58,
-      "archived": 13,
-      "protectedConflicts": [
-        {
-          "fixture": "23",
-          "previous": [
-            "1",
-            "0"
-          ],
-          "source": [
-            "1",
-            "-"
-          ]
-        },
-        {
-          "fixture": "21",
-          "previous": [
-            "1",
-            "0"
-          ],
-          "source": [
-            "1",
-            "-"
-          ]
-        },
-        {
-          "fixture": "26",
-          "previous": [
-            "1",
-            "0"
-          ],
-          "source": [
-            "1",
-            "-"
-          ]
-        },
-        {
-          "fixture": "29",
-          "previous": [
-            "3",
-            "0"
-          ],
-          "source": [
-            "3",
-            "-"
-          ]
-        }
-      ],
-      "champion": {
-        "team": "LINCES",
-        "runner_up": "SAN JOSE FC",
-        "fixture_id": "copa-2026-primera-final",
-        "score": [
-          3,
-          6
-        ],
-        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=3"
-      }
+      "status": "checked",
+      "verified": 11,
+      "failed": 0
     },
     "4": {
-      "sourceRows": 69,
-      "visibleRows": 69,
-      "archived": 23,
-      "protectedConflicts": [
-        {
-          "fixture": "28",
-          "previous": [
-            "0",
-            "3"
-          ],
-          "source": [
-            "-",
-            "3"
-          ]
-        },
-        {
-          "fixture": "36",
-          "previous": [
-            "12",
-            "0"
-          ],
-          "source": [
-            "12",
-            "-"
-          ]
-        }
-      ],
-      "champion": {
-        "team": "TAVERA FC",
-        "runner_up": "SAN JOSE JRS",
-        "fixture_id": "adminfut-4-69",
-        "score": [
-          2,
-          4
-        ],
-        "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5"
-      }
+      "status": "partial",
+      "verified": 3,
+      "failed": 1
     },
     "5": {
-      "sourceRows": 80,
-      "visibleRows": 80,
-      "archived": 29,
-      "protectedConflicts": [],
-      "champion": null
+      "status": "deferred",
+      "verified": 0,
+      "failed": 0
     }
   },
-  "applied": {
-    "sourceRows": 297,
-    "oldRows": 305,
-    "changed": 149,
-    "addedPlayers": 24,
-    "filledPhotos": 74,
-    "protectedScores": 9,
-    "awarded": 2
+  "cedulasAudit": {
+    "total": 158,
+    "attempted": 0,
+    "verified": 0,
+    "status": "deferred",
+    "newDifferences": []
   },
-  "registrationCoverage": "partial due to source rate limit"
+  "auditDateUtc": "2026-12-24",
+  "listedTeams": 52
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder} from '../scripts/sync-adminfut-public-players.mjs';
+import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport} from '../scripts/sync-adminfut-public-players.mjs';
 const html='<select name="equipo"><option value="">Todos</option><option value="25">FRANCO FC</option><option value="21">JUVENTUS</option></select>'+
 '<table class="table"><thead><tr><th>Jugador</th><th>Documento (CURP)</th></tr></thead><tbody>'+
 '<tr><td><img src="https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/foto-01" alt="Jugador"></td><td><strong>José García</strong></td><td><code>SENSITIVE_DOCUMENT_SHOULD_NOT_BE_STORED</code></td><td>9</td><td>Delantero</td><td>34 años</td></tr>'+
@@ -71,4 +71,27 @@ test('public read budget never exceeds the conservative cap',async()=>{
  assert.equal(gate.canRead(),false);
  await assert.rejects(gate.read('https://example.invalid/c'),/Presupuesto/);
  assert.equal(calls,2);
+});
+
+test('AdminFut does not replace full portraits with resized copies of the same Cloudinary asset',()=>{
+ const original='https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/foto-01';
+ const thumbnail=original.replace('/upload/','/upload/w_120,c_limit,f_auto,q_auto/');
+ const own='https://res.cloudinary.com/lnuaqdst/image/upload/v2/liga-juventino-rosas/jugadores/owned.webp';
+ const c={rosters:{'FRANCO FC':['José García']},player_profiles:{'FRANCO FC':[{name:'José García',photo:original}]}};
+ const counter={added:0,profiles:0,photo:0,position:0,dorsal:0};
+ const player={name:'José García',photo:thumbnail};
+ mergeTeam(c,'FRANCO FC',[player],counter);
+ assert.equal(c.player_profiles['FRANCO FC'][0].photo,original);
+ assert.equal(counter.photo,0);
+ assert.notEqual(portraitAsset(thumbnail.replace('/v1/','/v2/')),original);
+ assert.notEqual(portraitAsset(thumbnail.replace('/rdk7ndhb/','/other/')),original);
+ mergeTeam(c,'FRANCO FC',[player],counter,{[original]:own});
+ assert.equal(c.player_profiles['FRANCO FC'][0].photo,own);
+ assert.equal(counter.photo,1);
+});
+test('AdminFut preserves verified fixture rows on an unavailable source without claiming a new verification',()=>{
+ const verified={status:'source-table-for-reconciliation',rows:1,reportRows:[['1','Final','A','1','vs','0','B','','','']]};
+ const attempt={status:'rate-limited',error:'HTTP 429'};
+ assert.deepEqual(retainVerifiedReport(verified,attempt),{...verified,lastAttempt:attempt});
+ assert.deepEqual(retainVerifiedReport(null,attempt),attempt);
 });

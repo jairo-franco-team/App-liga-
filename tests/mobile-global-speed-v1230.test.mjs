@@ -56,16 +56,16 @@ test('archivos versionados provienen de caché y no descargan una segunda vez',a
  });
  assert.equal(await response,w.cached);
  assert.equal(w.calls.length,0);
- assert.equal(w.lookups[0].options.cacheName,'liga-juventino-v20261222-v1466t-tv-seamless-scroll');
+ assert.equal(w.lookups[0].options.cacheName,'liga-juventino-v20261224-v1466x-audit-recovery');
 });
 test('nuevos recursos de la versión publicada no reutilizan caché HTTP antigua',async()=>{
  const w=mockWorker({cacheHit:false});
  let response;
- w.handlers.fetch({request:{method:'GET',url:'https://liga.example/assets/index-new.css?release=20261222-v1466t-tv-seamless-scroll',mode:'cors',headers:{has:()=>false}},respondWith:p=>{response=p},waitUntil:()=>{}});
+ w.handlers.fetch({request:{method:'GET',url:'https://liga.example/assets/index-new.css?release=20261224-v1466x-audit-recovery',mode:'cors',headers:{has:()=>false}},respondWith:p=>{response=p},waitUntil:()=>{}});
  assert.equal((await response).ok,true);
  assert.equal(w.calls.length,1);
  assert.equal(w.calls[0].opts.cache,'no-cache');
- assert.equal(w.lookups[0].options.cacheName,'liga-juventino-v20261222-v1466t-tv-seamless-scroll');
+ assert.equal(w.lookups[0].options.cacheName,'liga-juventino-v20261224-v1466x-audit-recovery');
 });
 test('página principal y JSON de partidos no usan caché antigua',async()=>{
  const w=mockWorker();
