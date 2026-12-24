@@ -1,12 +1,12 @@
 name: Sincronizar fichas publicas de jugadores AdminFut
 on:
   workflow_dispatch:
+  # Editing this workflow alone does not repeat a rate-limited source read.
   push:
     branches:
       - main
     paths:
       - 'scripts/sync-adminfut-public-players.mjs'
-      - '.github/workflows/adminfut-public-audit.yml'
   schedule:
     - cron: '18 12 * * *'
 
@@ -57,8 +57,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          BRANCH="audit/adminfut-public-${{ github.run_id }}"
+          BRANCH="audit/adminfut-public-${{ github.run_id }}-${{ github.run_attempt }}"
           git push origin "HEAD:refs/heads/$BRANCH"
-          gh pr create --base main --head "$BRANCH" \
+          COMPARE="https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
+          if PR_RESULT=$(gh pr create --draft --base main --head "$BRANCH" \
             --title "Auditoría AdminFut: fichas, fotos y cédulas públicas" \
-            --body "Propuesta automática pendiente de revisión humana. Solo datos deportivos públicos de las cinco categorías; ninguna CURP, documento o fecha de nacimiento. Verificar altas, cambios de equipo y diferencias en cédulas antes de fusionar. Los marcadores y puntos no se aplican automáticamente."
+            --body "Propuesta automática pendiente de revisión humana. Solo datos deportivos públicos; verificar cobertura y altas antes de fusionar. Los marcadores y puntos no se aplican automáticamente." 2>&1); then
+            printf 'Propuesta en borrador: %s\n' "$PR_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$PR_RESULT" == *"GitHub Actions is not permitted to create or approve pull requests"* ]]; then
+            echo "::warning::La política del repositorio impide abrir PR desde Actions. La propuesta está guardada; requiere apertura y revisión humana."
+            printf 'Propuesta guardada (PR no abierto por política de GitHub): %s\n' "$COMPARE" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '%s\n' "$PR_RESULT" >&2
+            exit 1
+          fi

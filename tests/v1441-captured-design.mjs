@@ -117,7 +117,7 @@ try{
  assert.equal(await page.locator('video[data-pip-test]').count(),0,'Closing a route does not resurrect its old player');
  await page.evaluate(()=>{delete window.documentPictureInPicture;delete document.pictureInPictureEnabled;delete document.pictureInPictureElement;});
  await go(page,'players');const pick=page.locator('select').first();const values=await pick.locator('option').evaluateAll(es=>es.map(e=>e.value));if(values.length>1){await pick.selectOption(values[1]);await page.waitForTimeout(350);assert.equal(await pick.inputValue(),values[1],'Original player selector still filters');}
- await go(page,'ligaControl');assert.ok(await page.locator('.ljr-cms-entry .ljr-design-edge').count()>=2,'Several original CMS controls have a fine rainbow frame');
+ await go(page,'ligaControl');const cmsEdges=page.locator('.ljr-cms-entry .ljr-design-edge');assert.ok(await cmsEdges.count()>=2,'Original CMS decoration hooks remain available');assert.ok(await cmsEdges.evaluateAll(es=>es.every(e=>getComputedStyle(e).display==='none'&&getComputedStyle(e).pointerEvents==='none')),'Mobile cards never show an overlapping rainbow frame');
  const title=page.locator('.ljr-cms-quick-title').first();assert.equal(await title.evaluate(e=>getComputedStyle(e).wordBreak),'normal','CMS words do not break mid-word');
  for(const [api,name] of [['openNotice','notice'],['openReview','review'],['openPages','pages']]){
   await page.evaluate(method=>window.LJR_EDITOR_CENTER[method](),api);const dialog=page.locator('[data-captured-dialog]').last();await dialog.waitFor();assert.match(await dialog.evaluate(e=>getComputedStyle(e).backgroundImage),/url/,'Original '+name+' dialog uses design');
@@ -169,5 +169,5 @@ try{
   }
   assert.deepEqual(actualPaint,originalPaint,route+' retains original backgrounds and control colors');
  }
- console.log('V1442: 30 complete routes, proportional backgrounds, white WebKit ink, independent tables, original selectors and PiP actions; at 412px, five complete mobile routes at 360px, solid controls, rainbow frames, editors, original selector, avatar, document and 14 protected routes verified.');
+ console.log('V1442: 30 complete routes, proportional backgrounds, white WebKit ink, independent tables, original selectors and PiP actions; at 412px, five complete mobile routes at 360px, solid controls, hidden decorative card frames, editors, original selector, avatar, document and 14 protected routes verified.');
 }finally{await browser.close();}

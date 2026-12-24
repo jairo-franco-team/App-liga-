@@ -189,7 +189,8 @@
 
 /* V1466v — Quitar la pintura duplicada de tarjetas (no de fondos, cabeceras,
    escudos, documentos exportables ni estados interactivos).
-   La franja V712 y el anillo cromático V1441 son adornos independientes. */
+   La franja V712 y el anillo cromático V1441 son adornos independientes.
+   V1466w: respetar el arte original del Resumen de Administración, que ya tiene su propia superficie sin marco. */
 @layer ljr-mobile-repairs {
  @media screen and (max-width:1023px) {
   html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop,.lightmode)) {
@@ -200,7 +201,7 @@
   html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop,.lightmode)) :is(#screen,[data-captured-dialog],[data-captured-block]) .ljr-design-edge[aria-hidden="true"]:not([data-design-paper],[data-design-paper] *) {
    display:none!important;background:none!important;mask:none!important;pointer-events:none!important;
   }
-  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop,.lightmode)) :is(#screen,[data-captured-dialog],[data-captured-block]) :is([data-design-card="panel"],[data-design-card="row"]):not([data-design-surface="clear"],[data-design-surface="line"],[aria-selected="true"],[aria-pressed="true"],.active,.is-active):not([data-design-paper],[data-design-paper] *) {
+  html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop,.lightmode)) :is(#screen,[data-captured-dialog],[data-captured-block]) :is([data-design-card="panel"],[data-design-card="row"]):not([data-design-surface="clear"],[data-design-surface="line"],[aria-selected="true"],[aria-pressed="true"],.active,.is-active):not(.v562-panel:has(.v562-sync-grid)):not([data-design-paper],[data-design-paper] *) {
    background-color:var(--ljr-card-solid)!important;background-image:none!important;border-color:var(--ljr-card-outline)!important;box-shadow:none!important;
   }
   html:not(:is(.preview-desktop,.ljpc-forced-desktop,.ljpc-unified-pc,.ljpc-header-free-desktop)) body:not(:is(.lj-desktop,.preview-desktop,.lightmode)) #screen .v63-alerts-page:not([data-design-paper],[data-design-paper] *) {

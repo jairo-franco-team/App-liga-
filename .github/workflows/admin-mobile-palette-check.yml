@@ -34,6 +34,8 @@ on:
       - 'index.html'
       - 'src/v1441-captured-design.js'
       - 'src/v1441-captured-design.css'
+      - 'src/v1466u-mobile-layout-repair.css'
+      - 'tests/mobile-card-colors-v1466v.mjs'
       - 'src/v1442-picture-in-picture.*'
       - 'src/reference-icons.js'
       - 'tests/picture-in-picture-controls.test.mjs'
