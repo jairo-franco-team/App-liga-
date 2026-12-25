@@ -7,6 +7,7 @@ if(window.LJR_ADVERTISEMENTS)return;
 const PREFIX='content:ad-', CATALOG='data/advertisements.json';
 const PUBLIC_CATALOG='https://jairo-franco-team.github.io/App-liga-/'+CATALOG;
 const EDIT_CATALOG='https://github.com/jairo-franco-team/App-liga-/edit/main/public/'+CATALOG;
+const FREE_EDITOR='https://jairo-franco-team.github.io/App-liga-/anuncios.html';
 const ROUTES=['home','news','competition'];
 const ROUTE_NAMES={home:'Inicio',news:'Noticias',competition:'Partidos',all:'Inicio, noticias y partidos'};
 const LIMIT=3;
@@ -37,6 +38,8 @@ function normalize(raw){
  return {id,title,body,image,url,placement,from,to,priority,enabled:true};
 }
 function eligible(items,route,day=leagueDay()){
+ // La pestaña Partidos de PC utiliza una ruta nativa distinta de móvil.
+ if(route==='pc-fixtures')route='competition';
  if(!ROUTES.includes(route))return [];
  const seen=new Set();
  return items.map(normalize).filter(x=>x&&(x.placement==='all'||x.placement===route)&&(!x.from||x.from<=day)&&(!x.to||x.to>=day))
@@ -127,8 +130,9 @@ function manager(){
  const m=media().modal('Anuncios y publicidad','<div class="ljr-ad-admin">'+
  '<p>Coloca publicidad propia en la app y en la web. No se contrata ninguna red de anuncios. Los anuncios aparecen solo durante su vigencia.</p>'+
  '<button type="button" data-ad-new>Crear anuncio</button><div data-ad-list aria-live="polite"></div>'+
- '<p>Alternativa gratuita: <a data-ad-github target="_blank" rel="noopener noreferrer">Editar catálogo público en GitHub</a>. Requiere permiso de escritura en el repositorio; los cambios se muestran cuando Pages los publique.</p></div>');
+ '<p>Alternativa gratuita: <a data-ad-free-editor target="_blank" rel="noopener noreferrer">Editor de publicidad sin código</a>. Prepara y copia tu catálogo; solo la cuenta autorizada en GitHub puede publicarlo.</p><p><a data-ad-github target="_blank" rel="noopener noreferrer">Abrir archivo en GitHub</a></p></div>');
  $('[data-ad-github]',m).href=EDIT_CATALOG;
+ $('[data-ad-free-editor]',m).href=FREE_EDITOR;
  const list=$('[data-ad-list]',m),status=$('[data-status]',m);
  $('[data-ad-new]',m).onclick=()=>editor(null,load);
  async function load(){
@@ -164,6 +168,7 @@ function mountAdmin(){
  }
 }
 function start(){
+ if(!$('#screen'))return; // En el editor independiente solo se usan validadores.
  const obs=new MutationObserver(queue);obs.observe(document.body,{subtree:true,childList:true});
  for(const event of ['hashchange','liga:content','liga:admin'])window.addEventListener(event,queue);
  window.addEventListener('online',()=>{refreshCatalog();cms()?.refresh?.()});
