@@ -123,3 +123,13 @@ test('Push: retry button only checks server state; it never subscribes, disables
  assert.equal(checks,1);
  assert.equal(label.textContent,'Servidor no disponible');
 });
+
+
+test('Push: URL única de Railway para fuente, web compilada, demo y APK',()=>{
+ const primary=['data/notifications-client.json','public/data/notifications-client.json','demo/data/notifications-client.json'];
+ const fallback=['public/push-config.json','demo/push-config.json'];
+ const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+ const expected="https://liga-avisos-api-production-dc421c8a.up.railway.app";
+ for(const path of primary)assert.equal(read(path).apiBaseUrl,expected,path);
+ for(const path of fallback)assert.equal(read(path).apiBase,expected,path);
+});

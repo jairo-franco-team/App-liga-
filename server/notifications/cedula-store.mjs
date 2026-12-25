@@ -240,7 +240,7 @@ export function registerCedulaRoutes({app,pool,admin,requirePermission,apiError}
   try{
    const row=await readMetadata(pool,req.params.id);
    if(!row||row.status!=='published')return err(res,404,'No hay cédula publicada para generar QR');
-   const base=(process.env.CEDULAS_PUBLIC_BASE_URL||'https://liga-avisos-api-production.up.railway.app').replace(/\/+$/,'');
+   const base=(process.env.CEDULAS_PUBLIC_BASE_URL||'https://liga-avisos-api-production-dc421c8a.up.railway.app').replace(/\/+$/,'');
    if(!/^https:\/\/[a-z0-9.-]+$/i.test(base))return err(res,503,'URL pública no configurada');
    const png=await QRCode.toBuffer(base+'/cedulas/verify/'+row.id,{type:'png',margin:2,width:320,errorCorrectionLevel:'M'});
    res.type('png').send(png);

@@ -1,8 +1,8 @@
 // Smoke test seguro: no utiliza credenciales ni lee/escribe datos de juntas.
 import assert from 'node:assert/strict';
 
-const base='https://liga-avisos-api-production.up.railway.app';
-const origin='https://jairofrancog7-star.github.io';
+const base='https://liga-avisos-api-production-dc421c8a.up.railway.app';
+const origin='https://jairo-franco-team.github.io';
 
 async function get(path,options={}){
  const timeout=AbortSignal.timeout(12000);

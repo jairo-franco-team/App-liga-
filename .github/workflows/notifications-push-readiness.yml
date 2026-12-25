@@ -10,6 +10,11 @@ on:
       - 'demo/src/v1082-push-notifications.js'
       - 'tests/notification-push-*.test.mjs'
       - 'server/notifications/index.mjs'
+      - 'data/notifications-client.json'
+      - 'public/data/notifications-client.json'
+      - 'demo/data/notifications-client.json'
+      - 'public/push-config.json'
+      - 'demo/push-config.json'
 
 permissions:
   contents: read
@@ -34,7 +39,7 @@ jobs:
           node --test tests/notification-push-readiness-v1225.test.mjs tests/notification-push-confirmation-v1226.test.mjs tests/notification-push-self-test-v1227.test.mjs
       - name: Probar API Web Push real (sin enviar avisos ni exponer claves)
         env:
-          PUSH_API_URL: https://liga-avisos-api-production.up.railway.app
+          PUSH_API_URL: https://liga-avisos-api-production-dc421c8a.up.railway.app
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -61,7 +66,8 @@ jobs:
           const health=await get('/health/ready');
           assert.equal(health.ready,true,'Backend sin readiness');
           assert.equal(health.database,'connected','PostgreSQL desconectado');
-          assert.equal(health.schedulerEnabled,true,'Programador interno desactivado');
+          assert.equal(typeof health.schedulerEnabled,'boolean','Estado del programador ausente');
+          if(!health.schedulerEnabled) console.log('::warning title=Prueba gratuita::Programador interno desactivado; solo se verifica conectividad y Web Push, sin envío automático.');
           assert.equal(health.pushEnabled,true,'Web Push sin configurar');
           const key=await get('/api/push/public-key');
           assert.ok(typeof key.publicKey==='string'&&key.publicKey.length>70,'VAPID pública ausente');
@@ -80,6 +86,6 @@ jobs:
           });
           assert.equal(denied.status,400,'La prueba privada debe rechazar dispositivos no registrados');
           console.log('OK: prueba privada protegida (400 sin suscripción).');
-          console.log('OK: HTTPS, PostgreSQL, programador y VAPID listos.');
+          console.log('OK: HTTPS, PostgreSQL y VAPID listos. Programador: '+String(health.schedulerEnabled)+'');
           console.log('Nota: esta prueba NO confirma suscripciones ni entrega real en Android cerrado.');
           NODE
