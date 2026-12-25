@@ -10,6 +10,12 @@ on:
       - 'index.html'
       - 'public/sw.js'
       - 'tests/pc-editorial-browser-20261213.mjs'
+      - 'tests/league-advertisements-browser.mjs'
+      - 'src/league-advertisements.js'
+      - 'src/league-advertisements.css'
+      - 'public/anuncios.html'
+      - 'public/anuncios-editor.js'
+      - 'public/anuncios-editor.css'
       - 'scripts/build-native-pc-home.mjs'
       - 'src/pc-home-uefa-colors-scroll-fast-20261012.css'
       - '.github/workflows/pc-editorial-rea-audit.yml'
@@ -63,6 +69,7 @@ jobs:
           node tests/pc-category-surfaces-v26.mjs || status=1
           node tests/pc-history-data-v25.mjs || status=1
           node tests/pc-more-menu-browser-20261214.mjs || status=1
+          node tests/league-advertisements-browser.mjs || status=1
           node tests/pc-editorial-browser-20261213.mjs || status=1
           node tests/pc-simulator-browser-20261213.mjs || status=1
           node tests/pc-fantasy-browser-v20.mjs || status=1

@@ -50,3 +50,19 @@ test('native app reads the same GitHub Pages public catalog',()=>{
  assert.match(source,/media\(\)\.api\('content\/'\+encodeURIComponent\(id\),\{method:'PUT'/);
  assert.match(source,/if\(!media\(\)\?\.admin\)/);
 });
+
+test('PC Partidos shares the same placement as mobile',()=>{
+ const match={...base,placement:'competition'};
+ assert.deepEqual(ids(eligible([match],'pc-fixtures','2026-12-25')),['a']);
+ assert.deepEqual(ids(eligible([match],'competition','2026-12-25')),['a']);
+ assert.equal(eligible([match],'home','2026-12-25').length,0);
+});
+test('free editor has no remote-write code or tokens, uses canonical github edit link',()=>{
+ const html=read('public/anuncios.html'),js=read('public/anuncios-editor.js');
+ assert.match(html,/github\.com\/jairo-franco-team\/App-liga-\/edit\/main\/public\/data\/advertisements\.json/);
+ assert.match(html,/anuncios-editor\.js/);
+ assert.match(js,/checkCatalog/);
+ assert.match(js,/navigator\.clipboard\.writeText/);
+ assert.doesNotMatch(js,/method\s*:\s*['"](?:PUT|POST|DELETE|PATCH)['"]/);
+ assert.match(source,/data-ad-free-editor/);
+});

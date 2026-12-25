@@ -6,6 +6,9 @@ La publicación directa usa únicamente el CMS existente y su control de permiso
 
 ## Alternativa con GitHub Pages
 
+Abre https://jairo-franco-team.github.io/App-liga-/anuncios.html para editar el catálogo sin programar. Carga la lista publicada, crea, edita, pausa o retira anuncios; copia el JSON, abre GitHub y pega el contenido. Solo tu cuenta con permiso de escritura puede confirmar el cambio. El editor no realiza escrituras remotas ni pide credenciales; revisa posibles cambios recientes en GitHub antes de confirmar. La pantalla nativa de Partidos PC y la de móvil comparten la misma ubicación publicitaria.
+
+
 Si el CMS no está disponible, editar `public/data/advertisements.json` con la cuenta GitHub que tiene permiso en el repositorio. Publicar mediante el flujo habitual de Pages. El APK consulta ese mismo archivo público en línea sin tener que recompilar para cada anuncio; requiere instalar una versión del APK que incluya este módulo. No se muestra publicidad estática si no se puede descargar el catálogo.
 
 Ejemplo (no incluido en el catálogo real):
