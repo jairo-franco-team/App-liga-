@@ -1,0 +1,13 @@
+/* Publicidad propia: únicamente en flujo de contenido, sin posición fija. */
+#screen .ljr-advertisements{box-sizing:border-box;display:grid;gap:12px;width:100%;max-width:1080px;margin:16px auto;padding:0 16px;min-width:0;position:relative}
+#screen .ljr-ad-card{box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #4275b8;border-radius:12px;background:#102c66;color:#fff;min-width:0;overflow:hidden;text-align:left}
+#screen .ljr-ad-image,.ljr-ad-form~[data-ad-preview-box] .ljr-ad-image{display:block;width:min(38%,220px);max-height:150px;object-fit:contain;border-radius:6px;flex:none}
+#screen .ljr-ad-copy{min-width:0;flex:1;overflow-wrap:anywhere}
+#screen .ljr-ad-label,.ljr-ad-label{font-size:11px;letter-spacing:.06em;color:#c2dcff}
+#screen .ljr-ad-title{margin:5px 0;font-size:17px;line-height:1.2;color:#fff}
+#screen .ljr-ad-body{margin:4px 0 8px;font-size:14px;line-height:1.4;color:#e1ecff}
+#screen .ljr-ad-link,.ljr-ad-link{display:inline-block;padding:8px 12px;border-radius:6px;background:#2158a5;color:#fff;text-decoration:none;font-weight:600;font-size:13px}
+.ljr-ad-admin{display:grid;gap:12px}.ljr-ad-admin a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+.ljr-ad-admin-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid #6483bd}.ljr-ad-admin-row strong,.ljr-ad-admin-row small{grid-column:1/-1;overflow-wrap:anywhere}
+[data-ad-preview-box] .ljr-ad-card{display:flex;gap:12px;padding:12px;background:#102c66;color:#fff;border-radius:10px;overflow-wrap:anywhere}
+@media(max-width:480px){#screen .ljr-advertisements{padding:0 12px}#screen .ljr-ad-card{gap:10px;padding:10px}#screen .ljr-ad-image{width:32%;max-height:112px}#screen .ljr-ad-title{font-size:15px}}

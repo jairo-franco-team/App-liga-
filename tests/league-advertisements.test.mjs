@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const root=new URL('../',import.meta.url);
+const read=p=>readFileSync(new URL(p,root),'utf8');
+const source=read('src/league-advertisements.js'),index=read('index.html');
+const window={},document={readyState:'loading',addEventListener(){},baseURI:'https://jairo-franco-team.github.io/App-liga-/'};
+const location={protocol:'https:'};
+vm.runInNewContext(source,{window,document,location,URL,Date,Intl});
+const {normalize,eligible,sharedRecords,leagueDay,catalogUrl}=window.LJR_ADVERTISEMENTS;
+const base={id:'a',title:'Negocio local',body:'Apoya al fútbol',enabled:true,placement:'all',from:'2026-12-25',to:'2026-12-31',priority:1};
+const ids=items=>Array.from(items,x=>x.id);
+test('ads are integrated once and empty by default across bundled builds',()=>{
+ assert.equal((index.match(/src\/league-advertisements\.js\?/g)||[]).length,1);
+ assert.equal((index.match(/src\/league-advertisements\.css\?/g)||[]).length,1);
+ assert.deepEqual(JSON.parse(read('public/data/advertisements.json')),{version:1,items:[]});
+ assert.match(source,/screen\.append\(section\)/);
+ assert.doesNotMatch(read('src/league-advertisements.css'),/position\s*:\s*(?:fixed|sticky)/);
+});
+test('dates, routes, pause, priority and limits are respected',()=>{
+ assert.deepEqual(ids(eligible([base],'home','2026-12-25')),['a']);
+ assert.deepEqual(ids(eligible([base],'competition','2026-12-31')),['a']);
+ assert.equal(eligible([base],'news','2027-01-01').length,0);
+ assert.equal(eligible([base],'news','2026-12-24').length,0);
+ assert.equal(eligible([base],'profile','2026-12-25').length,0);
+ assert.equal(eligible([{...base,enabled:false}],'home','2026-12-25').length,0);
+ assert.equal(eligible([{...base,placement:'news'}],'home','2026-12-25').length,0);
+ assert.deepEqual(ids(eligible([base,{...base,id:'b',priority:9},{...base,id:'c',priority:4},{...base,id:'d',priority:2},{...base,id:'c'}],'home','2026-12-25')),['b','c','d']);
+});
+test('rejects malformed dates, dangerous links, and empty advertisements',()=>{
+ for(const patch of [{url:'javascript:alert(1)'},{image:'data:image/svg+xml,x'},{url:'http://example.com'},{image:'https://a:b@example.com/x'},{from:'2026-02-30'},{from:'2027-01-01'},{title:''},{body:''},{placement:'profile'}]){
+  assert.equal(normalize({...base,...patch}),null,JSON.stringify(patch));
+ }
+ assert.equal(normalize({...base,url:'https://example.com'}).url,'https://example.com/');
+ assert.equal(leagueDay(new Date('2026-12-25T03:00:00Z')),'2026-12-24');
+});
+test('only explicitly published ad records are consumed and are isolated from general news',()=>{
+ const record={id:'content:ad-1',kind:'news',published:true,payload:base};
+ assert.deepEqual(ids(sharedRecords([record,{...record,id:'content:1'},{...record,id:'content:ad-2',published:false}])),['content:ad-1']);
+ const cms=read('src/v776-admin-content.js'),editor=read('src/v1075-admin-editor-center.js');
+ assert.match(cms,/advertisements=data\.items\.filter\(isAdvertisement\);records=data\.items\.filter\(x=>!isAdvertisement\(x\)\)/);
+ assert.match(editor,/!String\(x\.id\|\|''\)\.startsWith\('content:ad-'\)/);
+});
+test('native app reads the same GitHub Pages public catalog',()=>{
+ assert.equal(catalogUrl(),'https://jairo-franco-team.github.io/App-liga-/data/advertisements.json');
+ window.Capacitor={isNativePlatform:()=>true};
+ document.baseURI='https://localhost/';
+ assert.equal(catalogUrl(),'https://jairo-franco-team.github.io/App-liga-/data/advertisements.json');
+ assert.match(source,/media\(\)\.api\('content\/'\+encodeURIComponent\(id\),\{method:'PUT'/);
+ assert.match(source,/if\(!media\(\)\?\.admin\)/);
+});

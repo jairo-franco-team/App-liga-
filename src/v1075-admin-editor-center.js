@@ -482,7 +482,7 @@ function openReview(){
    await verified();
    const result=await media().api('content?admin=1');
    if(!Array.isArray(result?.items))throw Error('El servidor no devolvió un listado válido.');
-   records=result.items.filter(x=>x?.kind==='news');ready=true;paint();
+   records=result.items.filter(x=>x?.kind==='news'&&!String(x.id||'').startsWith('content:ad-'));ready=true;paint();
   }catch(err){
    const message='No se pueden consultar los avisos: '+(err?.message||'Error de conexión');
    meta.textContent=message;
