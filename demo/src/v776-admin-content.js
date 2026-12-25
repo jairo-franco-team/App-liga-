@@ -3,7 +3,8 @@
  const base=window.LJR_MEDIA_BASE||location.origin,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const cats={'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'};
  const kindNames={news:'Noticias',scorers:'Tabla de goleo',standings:'Tabla de posiciones',fixture:'Jornadas y resultados',sanction:'Sancionados',document:'Cédulas y documentos',transmission:'Transmisiones',product:'Tienda',player:'Jugadores',team:'Equipos',page:'Textos, imágenes y diseño',design:'Diseños guardados'};
- let records=[],rawData=null,loaded=false,timer,applying=false;
+ let records=[],advertisements=[],rawData=null,loaded=false,timer,applying=false;
+ const isAdvertisement=x=>x?.kind==='news'&&typeof x.id==='string'&&x.id.startsWith('content:ad-');
  const route=()=>location.hash.replace(/^#\/?/,'').split('?')[0]||'home';
  const media=()=>window.LJR_MEDIA;
  const api=(p,o={})=>media()?media().api(p,o):fetch(base+'/api/'+p,o).then(async r=>{const x=await r.json();if(!r.ok)throw Error(x.error);return x});
@@ -11,7 +12,7 @@
  const active=kind=>records.filter(x=>x.kind===kind&&x.published);
  const catOptions=(id='3')=>Object.entries(cats).map(([v,n])=>'<option value="'+v+'" '+(v===id?'selected':'')+'>'+n+'</option>').join('');
  const snapshot=()=>rawData||window.LJR_OFFICIAL_API?.getData?.()||window.LJR_OFFICIAL_DATA||{};
- async function refresh(){try{const data=await api('content');if(!Array.isArray(data.items))throw Error('La respuesta de contenido no es válida. Se conserva la última información disponible.');records=data.items;loaded=true;window.LJR_OFFICIAL_API?.applyContent?.();window.LJR_V508_OFFICIAL?.applyContent?.();apply();window.dispatchEvent(new Event('liga:content'))}catch(err){console.warn('Contenido de la liga:',err.message)}}
+ async function refresh(){try{const data=await api('content');if(!Array.isArray(data.items))throw Error('La respuesta de contenido no es válida. Se conserva la última información disponible.');advertisements=data.items.filter(isAdvertisement);records=data.items.filter(x=>!isAdvertisement(x));loaded=true;window.LJR_OFFICIAL_API?.applyContent?.();window.LJR_V508_OFFICIAL?.applyContent?.();apply();window.dispatchEvent(new Event('liga:content'))}catch(err){console.warn('Contenido de la liga:',err.message)}}
  function applyOfficialData(original){
   if(!original)return original;rawData=original;const db=structuredClone(original);
   for(const rec of records.filter(x=>x.published)){
@@ -108,7 +109,7 @@
     const response=await api('content?admin=1');
     if(!n.isConnected||list.dataset.cmsRequest!==token)return;
     if(!Array.isArray(response?.items))throw Error('El servidor no devolvió los registros.');
-    const all=response.items;
+    const all=response.items.filter(x=>!isAdvertisement(x));
     progress.remove();
     const items=all.filter(x=>x.kind===kind);
     if(!items.length){const empty=document.createElement('p');empty.className='cms-load-feedback';empty.textContent='Aún no hay registros de esta sección. Pulsa el botón de arriba para comenzar.';list.append(empty)}
@@ -194,7 +195,7 @@
   modal('Editar esta página','<p>Toca el texto, imagen o tarjeta que quieres cambiar. Después podrás subir su imagen, modificar el texto o ajustar sus colores.</p><button data-pick-element>Seleccionar elemento</button>').querySelector('[data-pick-element]').onclick=function(){this.closest('.liga-media-modal').querySelector('[data-close]').click();document.body.classList.add('cms-picking');const cancel=document.createElement('button');cancel.textContent='Cancelar selección';cancel.style.cssText='position:fixed;bottom:20px;left:20px;z-index:999999;padding:14px;background:#153962;color:white;border:2px solid #7ee5f3;border-radius:12px';document.body.append(cancel);const cleanup=()=>{document.body.classList.remove('cms-picking');document.removeEventListener('click',handler,true);document.removeEventListener('keydown',escape);cancel.remove()};const escape=e=>{if(e.key==='Escape')cleanup()};cancel.onclick=e=>{e.stopPropagation();cleanup()};document.addEventListener('keydown',escape);const handler=e=>{const target=e.target.closest('img,video,h1,h2,h3,p,small,b,span,button,article,section');if(!target||!(target.closest('#screen')||target.closest('#app>.topbar')||target.closest('.bottom-nav'))||target.closest('.ljr-cms-entry'))return;e.preventDefault();e.stopImmediatePropagation();cleanup();const nodes=[];let t=target;const chrome=!target.closest('#screen');while(t&&(chrome?t.id!=='app':t.id!=='screen')){const siblings=[...t.parentElement.children].filter(x=>x.tagName===t.tagName);nodes.unshift(t.tagName.toLowerCase()+':nth-of-type('+(siblings.indexOf(t)+1)+')');t=t.parentElement}const selector=target.dataset.cmsSelector||((chrome?'#app > ':'')+nodes.join(' > ')),old=records.find(x=>x.kind==='page'&&x.payload.route===route()&&x.payload.selector===selector);editor('page',old,{route:route(),selector,chrome,original:target.childElementCount===0?target.textContent.trim():'',text:target.childElementCount===0?target.textContent.trim():undefined,image:target instanceof HTMLImageElement?target.src:'',radius:parseFloat(getComputedStyle(target).borderRadius)||0})};document.addEventListener('click',handler,true)};
  }
  async function inbox(n){try{const data=await api('feedback');const list=n.querySelector('[data-cms-list]');list.innerHTML='<h3>Buzón de ayuda</h3>'+data.items.map(x=>'<article class="cms-record-row"><div><b>'+esc(x.name)+'</b><p>'+esc(x.message)+'</p><small>'+new Date(x.created).toLocaleString('es-MX')+'</small></div><select data-feedback="'+esc(x.id)+'">'+['nuevo','revisado','resuelto'].map(s=>'<option '+(s===x.status?'selected':'')+'>'+s+'</option>').join('')+'</select></article>').join('');list.querySelectorAll('[data-feedback]').forEach(s=>s.onchange=async()=>{try{await api('feedback/'+s.dataset.feedback,{method:'PUT',body:{status:s.value}})}catch(err){n.querySelector('[data-status]').textContent=err.message}})}catch(err){n.querySelector('[data-status]').textContent=err.message}}
- window.LJR_CMS={open,refresh,applyOfficialData,editPage,editor,upload,help:adminHelp,get records(){return records},get loaded(){return loaded},esc,cats};
+ window.LJR_CMS={open,refresh,applyOfficialData,editPage,editor,upload,help:adminHelp,get records(){return records},get advertisements(){return advertisements},get loaded(){return loaded},esc,cats};
  addEventListener('hashchange',()=>{clearTimeout(timer);timer=setTimeout(apply,100)});addEventListener('liga:admin',apply);
  const root=document.querySelector('#screen');if(root)new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(apply,70)}).observe(root,{childList:true,subtree:true});
  if(document.querySelector('[data-media-page]')){fetch('/league-data.json').then(r=>r.json()).then(db=>{window.LJR_OFFICIAL_DATA=db;rawData=db;refresh()}).catch(()=>refresh())}else refresh();setInterval(refresh,60000);
