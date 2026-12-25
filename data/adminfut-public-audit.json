@@ -4097,59 +4097,109 @@
     }
   },
   "categories": {
+    "5": {
+      "teams": 10,
+      "players": 261
+    }
+  },
+  "registrationCoverage": {
     "1": {
-      "teams": 6,
-      "players": 128
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "reused": 0,
+      "failed": 0
     },
     "2": {
-      "teams": 10,
-      "players": 288
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "reused": 0,
+      "failed": 0
     },
     "3": {
-      "teams": 11,
-      "players": 292
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "reused": 0,
+      "failed": 0
     },
     "4": {
-      "teams": 3,
-      "players": 88
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "reused": 0,
+      "failed": 0
+    },
+    "5": {
+      "status": "partial",
+      "listed": 13,
+      "verified": 10,
+      "reused": 0,
+      "failed": 0
     }
+  },
+  "cumulativeRegistrationCoverage": {
+    "1": {
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "players": 0,
+      "listCheckedOn": null,
+      "oldestObservation": null
+    },
+    "2": {
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "players": 0,
+      "listCheckedOn": null,
+      "oldestObservation": null
+    },
+    "3": {
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "players": 0,
+      "listCheckedOn": null,
+      "oldestObservation": null
+    },
+    "4": {
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "players": 0,
+      "listCheckedOn": null,
+      "oldestObservation": null
+    },
+    "5": {
+      "status": "partial-recent-window",
+      "listed": 13,
+      "verified": 10,
+      "players": 261,
+      "listCheckedOn": "2026-12-25",
+      "oldestObservation": "2026-12-25"
+    }
+  },
+  "registrationPriority": [
+    "5",
+    "4",
+    "1",
+    "2",
+    "3"
+  ],
+  "requestBudget": {
+    "requests": 40,
+    "limit": 40,
+    "stoppedReason": "Presupuesto de consultas alcanzado"
   },
   "cedulasChecked": 158,
   "cedulaScoreDifferences": [],
-  "registrationCoverage": {
-    "1": {
-      "status": "checked",
-      "verified": 6,
-      "failed": 0
-    },
-    "2": {
-      "status": "checked",
-      "verified": 10,
-      "failed": 0
-    },
-    "3": {
-      "status": "checked",
-      "verified": 11,
-      "failed": 0
-    },
-    "4": {
-      "status": "partial",
-      "verified": 3,
-      "failed": 1
-    },
-    "5": {
-      "status": "deferred",
-      "verified": 0,
-      "failed": 0
-    }
-  },
   "cedulasAudit": {
     "total": 158,
-    "attempted": 0,
+    "attempted": 4,
     "verified": 0,
-    "status": "deferred",
+    "status": "partial",
     "newDifferences": []
-  },
-  "auditDateUtc": "2026-12-24",
-  "listedTeams": 52
+  }
 }
