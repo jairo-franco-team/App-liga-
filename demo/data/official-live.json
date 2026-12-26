@@ -15823,8 +15823,7 @@
           "Gustavo Adolfo Garibay Vera",
           "Arturo Lopez Sierra",
           "Jesus Leonardo Aparicio Rodriguez",
-          "Sergio Ojeda Campos",
-          "Ismael Juarez Aldavera S"
+          "Sergio Ojeda Campos"
         ],
         "SAN JOSE JRS": [
           "Daniel Valencia Pescador",
@@ -15887,8 +15886,7 @@
           "JAIRO FRANCO GARDUÑO",
           "LUIS ENRIQUE VALADEZ NORIA",
           "YAEL ORLANDO CHAVEZ HERNANDEZ",
-          "PASCUAL GIRON PALACIOS",
-          "TELESFORO FREYRE VALADEZ S"
+          "PASCUAL GIRON PALACIOS"
         ],
         "TAPATIO": [
           "Emmanuel Rodriguez Ramirez",
@@ -28961,5 +28959,26 @@
     "verified_scorers_categories": [
       "3"
     ]
+  },
+  "verified_registration_aliases": [
+    {
+      "category": "4",
+      "team": "CELTICOS",
+      "name": "Ismael Juarez Aldavera",
+      "alias": "Ismael Juarez Aldavera S",
+      "verified_on": "2026-12-26"
+    },
+    {
+      "category": "4",
+      "team": "DEP. NOPALERO",
+      "name": "TELESFORO FREYRE VALADEZ",
+      "alias": "TELESFORO FREYRE VALADEZ S",
+      "verified_on": "2026-12-26"
+    }
+  ],
+  "player_registry_revision": {
+    "verified_at": "2026-12-26T07:20:00Z",
+    "source": "https://www.juventinorosasliga.com/reportes/registro/",
+    "scope": "sports-registrations-only"
   }
 }
