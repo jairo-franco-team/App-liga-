@@ -16,8 +16,11 @@ function fixture(){
    "apply plugin: 'com.android.application'\nandroid { namespace 'mx.ligajuventino.app' }\ndependencies { implementation 'androidx.core:core:1.13.1' }");
  fs.writeFileSync(path.join(app,'src/main/AndroidManifest.xml'),
    '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="Liga"></application></manifest>');
- fs.writeFileSync(path.join(root,'native/android/LigaFirebaseMessagingService.java'),
-   'package mx.ligajuventino.app; public class LigaFirebaseMessagingService {}');
+ for(const name of ['LigaFirebaseMessagingService','LigaFcmEnrollment','LigaFcmPlugin'])
+  fs.writeFileSync(path.join(root,'native/android',name+'.java'),'package mx.ligajuventino.app; public class '+name+' {}');
+ const javaDir=path.join(app,'src/main/java/mx/ligajuventino/app');
+ fs.mkdirSync(javaDir,{recursive:true});
+ fs.writeFileSync(path.join(javaDir,'MainActivity.java'),'class MainActivity { void onCreate(){ registerPlugin(LigaNotificationsPlugin.class); }}');
  const files=[
   'android/build.gradle',
   'android/app/build.gradle',
@@ -26,8 +29,8 @@ function fixture(){
  return {root,read,files,clean:()=>fs.rmSync(root,{recursive:true,force:true})};
 }
 const fake=()=>({
- project_info:{project_number:'123456789012',project_id:'liga-jr-pruebas'},
- client:[{client_info:{mobilesdk_app_id:'1:123456789012:android:abcdef0123456789',
+ project_info:{project_number:'780257730759',project_id:'liga-juventino-rosas-avisos'},
+ client:[{client_info:{mobilesdk_app_id:'1:780257730759:android:90d1e1d0bf3c5046a09ee2',
   android_client_info:{package_name:'mx.ligajuventino.app'}},
   api_key:[{current_key:'synthetic-key-only-for-unit-tests'}]}]
 });
@@ -48,6 +51,8 @@ test('Firebase de otro paquete o JSON corrupto falla sin escribir ficheros',()=>
   const wrong=fake();wrong.client[0].client_info.android_client_info.package_name='mx.otra.app';
   assert.throws(()=>configureOptionalFirebase({root:f.root,encoded:encode(wrong)}),/mx\.ligajuventino\.app/);
   assert.throws(()=>configureOptionalFirebase({root:f.root,encoded:'broken?'}),/Base64/);
+  const wrongProject=fake();wrongProject.project_info.project_id='liga-distinta';
+  assert.throws(()=>configureOptionalFirebase({root:f.root,encoded:encode(wrongProject)}),/proyecto Firebase Spark/);
   assert.deepEqual(f.files.map(f.read),before);
   assert.equal(fs.existsSync(path.join(f.root,'android/app/google-services.json')),false);
  }finally{f.clean()}
@@ -69,19 +74,27 @@ test('Firebase válido configura SDK y receptor pero deshabilita auto-registro',
   assert.match(manifest,/com\.google\.firebase\.MESSAGING_EVENT/);
   assert.ok(fs.existsSync(path.join(f.root,'android/app/google-services.json')));
   assert.ok(fs.existsSync(path.join(f.root,'android/app/src/main/java/mx/ligajuventino/app/LigaFirebaseMessagingService.java')));
+  const java='android/app/src/main/java/mx/ligajuventino/app/';
+  assert.match(f.read(java+'MainActivity.java'),/registerPlugin\(LigaFcmPlugin.class\)/);
+  assert.ok(fs.existsSync(path.join(f.root,java+'LigaFcmPlugin.java')));
+  assert.ok(fs.existsSync(path.join(f.root,java+'LigaFcmEnrollment.java')));
   configureOptionalFirebase({root:f.root,encoded:secret});
+  assert.equal(f.read(java+'MainActivity.java').split('registerPlugin(LigaFcmPlugin.class);').length,2);
   assert.equal(f.read('android/build.gradle').split('com.google.gms:google-services:').length,2);
   assert.equal(f.read('android/app/build.gradle').split('com.google.firebase:firebase-messaging').length,2);
   assert.equal(manifest.includes('firebase_messaging_auto_init_enabled'),true);
  }finally{f.clean()}
 });
 
-test('Receptor de origen solo recibe avisos oficiales, no emite tokens ni tráfico',()=>{
+test('Receptor de origen solo recibe avisos oficiales data-only con consentimiento vigente',()=>{
  const source=fs.readFileSync(new URL('../native/android/LigaFirebaseMessagingService.java',import.meta.url),'utf8');
  assert.match(source,/FirebaseMessagingService/);
  assert.match(source,/"official"\.equals\(data\.get\("type"\)\)/);
  assert.match(source,/"notifications"\.equals\(data\.get\("route"\)\)/);
  assert.match(source,/POST_NOTIFICATIONS/);
  assert.match(source,/putExtra\("ljr_route", "notifications"\)/);
+ assert.match(source,/LigaFcmEnrollment.mayDisplay/);
+ assert.match(source,/message.getNotification\(\) != null/);
+ assert.match(source,/LigaFcmEnrollment.refresh/);
  assert.doesNotMatch(source,/Log\.|getToken\(|https?:\/\/|\.send\(|FirebaseMessaging\.getInstance/);
 });
