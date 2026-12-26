@@ -75,3 +75,27 @@ test('PC native child suppression does not hide the public ad module',()=>{
  assert.match(css,/pointer-events:auto!important;position:relative!important/);
  assert.match(css,/max-height:none!important;min-height:0!important/);
 });
+
+test('own media supports picture, animated GIF and direct video with legacy compatibility',()=>{
+ const gif=normalize({...base,body:'',mediaType:'gif',mediaUrl:'https://example.com/ad.gif'});
+ assert.equal(gif.mediaType,'gif');assert.equal(gif.image,'https://example.com/ad.gif');
+ const video=normalize({...base,body:'',mediaType:'video',mediaUrl:'https://example.com/ad.mp4'});
+ assert.equal(video.mediaType,'video');assert.equal(video.mediaUrl,'https://example.com/ad.mp4');assert.equal(video.image,'');
+ const old=normalize({...base,image:'https://example.com/old.gif'});assert.equal(old.mediaType,'gif');
+ assert.equal(normalize({...base,mediaType:'iframe',mediaUrl:'https://example.com/'}),null);
+ assert.equal(normalize({...base,mediaType:'video',mediaUrl:'javascript:alert(1)'}),null);
+ assert.match(source,/v.controls=true;v.playsInline=true;v.preload/);assert.doesNotMatch(source,/v.autoplay\s*=\s*true/);
+});
+test('prepared own file accepts only permitted types and a bounded size',()=>{
+ const prepare=window.LJR_ADVERTISEMENTS.describeFile;
+ for(const [name,type,expected] of [['local.JPG','image/jpeg','image'],['promo.gif','image/gif','gif'],['clip.mp4','video/mp4','video'],['clip.webm','video/webm','video']]){
+  const x=prepare({name,type,size:1024},'test');
+  assert.equal(x.type,expected);assert.match(x.url,/https:\/\/jairo-franco-team\.github\.io\/App-liga-\/ads-media\/ad-test\./);
+ }
+ assert.throws(()=>prepare({name:'fake.html',type:'text/html',size:500},'test'));
+ assert.throws(()=>prepare({name:'script.jpg',type:'text/html',size:500},'test'));
+ assert.throws(()=>prepare({name:'big.mp4',type:'video/mp4',size:21*1024*1024},'test'));
+ assert.match(source,/method:'HEAD'/);
+ assert.match(source,/Primero sube el archivo preparado a GitHub/);
+ assert.match(source,/mediaFieldsMarkup\(\)\+/);
+});

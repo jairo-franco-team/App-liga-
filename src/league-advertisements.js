@@ -8,6 +8,12 @@ const PREFIX='content:ad-', CATALOG='data/advertisements.json';
 const PUBLIC_CATALOG='https://jairo-franco-team.github.io/App-liga-/'+CATALOG;
 const EDIT_CATALOG='https://github.com/jairo-franco-team/App-liga-/edit/main/public/'+CATALOG;
 const FREE_EDITOR='https://jairo-franco-team.github.io/App-liga-/anuncios.html';
+const ASSET_BASE='https://jairo-franco-team.github.io/App-liga-/ads-media/';
+const ASSET_UPLOAD='https://github.com/jairo-franco-team/App-liga-/upload/main/public/ads-media';
+const MEDIA_TYPES=['image','gif','video'];
+const MEDIA_NAMES={image:'Imagen',gif:'GIF animado',video:'Video'};
+const FILE_LIMIT=20*1024*1024;
+const FILE_FORMATS={jpg:['image','image/jpeg'],jpeg:['image','image/jpeg'],png:['image','image/png'],webp:['image','image/webp'],gif:['gif','image/gif'],mp4:['video','video/mp4'],webm:['video','video/webm']};
 const ROUTES=['home','news','competition'];
 const ROUTE_NAMES={home:'Inicio',news:'Noticias',competition:'Partidos',all:'Inicio, noticias y partidos'};
 const LIMIT=3;
@@ -29,13 +35,91 @@ function leagueDay(now=new Date()){
 }
 function normalize(raw){
  if(!raw||typeof raw!=='object')return null;
- const id=clean(raw.id,100),title=clean(raw.title,100),body=clean(raw.body,240),image=safeUrl(raw.image),url=safeUrl(raw.url);
+ const id=clean(raw.id,100),title=clean(raw.title,100),body=clean(raw.body,240),url=safeUrl(raw.url);
+ const supplied=raw.mediaUrl||raw.image||raw.video||'',mediaUrl=safeUrl(supplied);
+ const inferred=raw.video?'video':/\.gif(?:[?#]|$)/i.test(String(supplied))?'gif':/\.(?:mp4|webm)(?:[?#]|$)/i.test(String(supplied))?'video':'image';
+ const mediaType=raw.mediaType||inferred;
  const from=clean(raw.from,10),to=clean(raw.to,10),placement=raw.placement;
- if(!id||!title||(!body&&!image)||!Object.hasOwn(ROUTE_NAMES,placement)||raw.enabled!==true)return null;
+ if(!id||!title||(!body&&!mediaUrl)||!Object.hasOwn(ROUTE_NAMES,placement)||raw.enabled!==true||!MEDIA_TYPES.includes(mediaType))return null;
  if((from&&!validDate(from))||(to&&!validDate(to))||(from&&to&&from>to))return null;
- if((raw.url&&!url)||(raw.image&&!image))return null;
+ if((raw.url&&!url)||(supplied&&!mediaUrl)||(raw.image&&!safeUrl(raw.image))||(raw.video&&!safeUrl(raw.video)))return null;
  const priority=Math.max(0,Math.min(99,Math.trunc(Number(raw.priority)||0)));
- return {id,title,body,image,url,placement,from,to,priority,enabled:true};
+ // image conserva compatibilidad con APK anteriores para imagen/GIF.
+ const image=mediaType==='video'?'':mediaUrl;
+ return {id,title,body,image,mediaType,mediaUrl,url,placement,from,to,priority,enabled:true};
+}
+function describeFile(file,nonce){
+ if(!file||!Number.isFinite(file.size)||file.size<=0||file.size>FILE_LIMIT)throw Error('Selecciona un archivo de hasta 20 MB.');
+ const ext=String(file.name||'').toLowerCase().split('.').pop(),format=FILE_FORMATS[ext];
+ if(!format||file.type&&file.type!=='application/octet-stream'&&file.type!==format[1])throw Error('Formato no admitido. Usa JPG, PNG, WebP, GIF, MP4 o WebM.');
+ const token=String(nonce||crypto.randomUUID()).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60);
+ if(!token)throw Error('No se pudo preparar el archivo.');
+ const filename='ad-'+token+'.'+(ext==='jpeg'?'jpg':ext);
+ return {filename,type:format[0],mime:format[1],url:ASSET_BASE+filename};
+}
+function mediaFieldsMarkup(){
+ return '<label>Formato del anuncio<select name="mediaType"><option value="image">Imagen</option><option value="gif">GIF animado</option><option value="video">Video MP4 / WebM</option></select></label>'+
+ '<label>Enlace HTTPS del archivo propio (opcional)<input name="mediaUrl" type="url" maxlength="1000" placeholder="https://..."></label>'+
+ '<label>Elegir archivo de tu dispositivo (hasta 20 MB)<input type="file" data-ad-file accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm"></label>'+
+ '<div class="ljr-ad-file-tools" data-ad-file-tools hidden><p data-ad-file-status role="status" aria-live="polite"></p><p>Guarda el archivo preparado, súbelo a tu carpeta de GitHub y confirma el cambio. Cuando Pages lo publique, comprueba el archivo.</p>'+
+ '<button type="button" data-ad-file-download>Guardar archivo preparado</button> <a data-ad-file-upload target="_blank" rel="noopener noreferrer">Subir archivo a GitHub</a> <button type="button" data-ad-file-verify>Comprobar archivo publicado</button> <button type="button" data-ad-file-clear>Quitar archivo seleccionado</button></div>';
+}
+function bindMediaFields(form,onChange=()=>{}){
+ const picker=$('[data-ad-file]',form),tools=$('[data-ad-file-tools]',form),status=$('[data-ad-file-status]',form),verify=$('[data-ad-file-verify]',form);
+ const url=form.elements.mediaUrl,type=form.elements.mediaType,download=$('[data-ad-file-download]',form);
+ let pending=null,objectUrl='',verified=false;
+ const clear=(clearUrl=false)=>{
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  if(clearUrl&&pending&&url.value===pending.url)url.value='';
+  objectUrl='';pending=null;verified=false;picker.value='';tools.hidden=true;status.textContent='';download.disabled=true;verify.disabled=true;
+ };
+ $('[data-ad-file-upload]',form).href=ASSET_UPLOAD;
+ picker.onchange=()=>{
+  const file=picker.files?.[0];clear(true);
+  if(!file){onChange();return}
+  try{
+   const details=describeFile(file);pending={...details,file};
+   objectUrl=URL.createObjectURL(file);type.value=details.type;url.value=details.url;tools.hidden=false;
+   status.textContent='Archivo preparado: '+details.filename+'. Vista previa local; todavía no está publicado.';
+   verify.disabled=false;download.disabled=false;
+  }catch(e){tools.hidden=false;status.textContent=e.message;verify.disabled=true}
+  onChange();
+ };
+ download.onclick=()=>{
+  if(!pending)return;
+  const a=element('a');a.href=objectUrl;a.download=pending.filename;document.body.append(a);a.click();a.remove();
+ };
+ verify.onclick=async()=>{
+  if(!pending)return;
+  const current=pending;verify.disabled=true;status.textContent='Comprobando archivo en GitHub Pages…';
+  try{
+   const r=await fetch(current.url,{method:'HEAD',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
+   if(!r.ok)throw Error('Aún no está disponible');
+   const mime=(r.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
+   if(mime!==current.mime)throw Error('El archivo publicado no coincide con el formato elegido');
+   if(pending!==current)return;
+   verified=true;status.textContent='Archivo publicado y listo para anexarlo al anuncio. Ahora guarda el anuncio.';
+  }catch(e){if(pending===current)status.textContent=e.message+'. Revisa el nombre del archivo y espera a que termine GitHub Pages.'}
+  finally{if(pending===current)verify.disabled=false}
+ };
+ $('[data-ad-file-clear]',form).onclick=()=>{clear(true);onChange()};
+ url.addEventListener('input',()=>{if(pending&&url.value!==pending.url)clear()});
+ form.addEventListener('reset',()=>clear());
+ return {reset:clear,localUrl:value=>pending&&value===pending.url?objectUrl:'',ensureReady:()=>{
+  if(pending&&url.value===pending.url&&(!verified||type.value!==pending.type))throw Error('Primero sube el archivo preparado a GitHub y comprueba que esté publicado, con el formato correcto.');
+ }};
+}
+function createMediaNode(ad,localPreview=''){
+ const src=localPreview||ad.mediaUrl||ad.image;if(!src)return null;
+ if(ad.mediaType==='video'){
+  const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=localPreview?'metadata':'none';v.muted=true;
+  v.src=src;v.setAttribute('aria-label','Video publicitario: '+ad.title);
+  v.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Video no disponible.');v.replaceWith(msg)},{once:true});
+  return v;
+ }
+ const im=element('img','ljr-ad-image');im.alt=ad.title;im.loading=localPreview?'eager':'lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.src=src;
+ im.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Imagen no disponible.');im.replaceWith(msg)},{once:true});
+ return im;
 }
 function eligible(items,route,day=leagueDay()){
  // La pestaña Partidos de PC utiliza una ruta nativa distinta de móvil.
@@ -54,12 +138,10 @@ const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'ho
 function element(tag,cls,text){
  const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;
 }
-function card(ad){
+function card(ad,localPreview=''){
  const art=element('article','ljr-ad-card');
- if(ad.image){
-  const im=element('img','ljr-ad-image');im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.src=ad.image;
-  im.addEventListener('error',()=>im.remove(),{once:true});art.append(im);
- }
+ const visual=createMediaNode(ad,localPreview);
+ if(visual){art.classList.add('ljr-ad-has-media');art.append(visual)}
  const copy=element('div','ljr-ad-copy');
  copy.append(element('small','ljr-ad-label','Publicidad'),element('h3','ljr-ad-title',ad.title));
  if(ad.body)copy.append(element('p','ljr-ad-body',ad.body));
@@ -93,17 +175,20 @@ function queue(){
  if(scheduled)return;scheduled=true;
  requestAnimationFrame(()=>{scheduled=false;render();mountAdmin()});
 }
-function formPayload(form){
- const f=new FormData(form);const p={title:clean(f.get('title'),100),body:clean(f.get('body'),240),image:clean(f.get('image'),1000),url:clean(f.get('url'),1000),placement:f.get('placement'),from:clean(f.get('from'),10),to:clean(f.get('to'),10),priority:Number(f.get('priority'))||0,enabled:f.get('enabled')==='on'};
- if(!normalize({...p,id:'preview',enabled:true}))throw Error('Completa título y texto o imagen HTTPS; revisa las fechas y enlaces.');
- return p;
+function formPayload(form,validateFile){
+ const f=new FormData(form);const p={title:clean(f.get('title'),100),body:clean(f.get('body'),240),mediaType:f.get('mediaType'),mediaUrl:clean(f.get('mediaUrl'),1000),url:clean(f.get('url'),1000),placement:f.get('placement'),from:clean(f.get('from'),10),to:clean(f.get('to'),10),priority:Number(f.get('priority'))||0,enabled:f.get('enabled')==='on'};
+ const n=normalize({...p,id:'preview',enabled:true});
+ if(!n)throw Error('Completa título y texto o archivo HTTPS; revisa el formato, las fechas y los enlaces.');
+ if(validateFile)validateFile();
+ const {id,...payload}=n;
+ return {...payload,enabled:p.enabled};
 }
 function editor(record,onSaved){
  if(!media()?.admin)return;
  const m=media().modal(record?'Editar anuncio':'Nuevo anuncio',
  '<form class="cms-form ljr-ad-form"><label>Título o negocio<input name="title" required maxlength="100"></label>'+
  '<label>Texto del anuncio<textarea name="body" maxlength="240" rows="3"></textarea></label>'+
- '<label>Enlace HTTPS de la imagen (opcional)<input name="image" type="url" maxlength="1000"></label>'+
+ mediaFieldsMarkup()+
  '<label>Enlace HTTPS del negocio (opcional)<input name="url" type="url" maxlength="1000"></label>'+
  '<label>Pantalla<select name="placement"><option value="home">Inicio</option><option value="news">Noticias</option><option value="competition">Partidos</option><option value="all">Todas las anteriores</option></select></label>'+
  '<label>Desde (opcional)<input name="from" type="date"></label><label>Hasta (opcional)<input name="to" type="date"></label>'+
@@ -111,14 +196,19 @@ function editor(record,onSaved){
  '<label class="liga-remember"><input name="enabled" type="checkbox"> Publicar anuncio</label>'+
  '<button type="submit">Guardar anuncio</button><button type="button" data-ad-preview>Vista previa</button></form><div data-ad-preview-box></div>');
  const form=$('form',m),status=$('[data-status]',m),p=record?.payload||{};
- for(const k of ['title','body','image','url','placement','from','to','priority'])if(p[k]!=null)form.elements[k].value=p[k];
+ const existing=normalize({...p,id:record?.id||'preview',enabled:true})||p;
+ for(const k of ['title','body','mediaType','mediaUrl','url','placement','from','to','priority'])if(existing[k]!=null)form.elements[k].value=existing[k];
+ if(!form.elements.mediaUrl.value&&p.image)form.elements.mediaUrl.value=p.image;
  form.elements.enabled.checked=Boolean(record?.published&&p.enabled);
- $('[data-ad-preview]',m).onclick=()=>{try{const ad=normalize({...formPayload(form),id:'preview',enabled:true});$('[data-ad-preview-box]',m).replaceChildren(card(ad));status.textContent='Vista previa; todavía no se ha publicado.'}catch(e){status.textContent=e.message}};
+ const preview=()=>{try{const ad=normalize({...formPayload(form),id:'preview',enabled:true});$('[data-ad-preview-box]',m).replaceChildren(card(ad,files.localUrl(ad.mediaUrl)));status.textContent='Vista previa; todavía no se ha publicado.'}catch(e){status.textContent=e.message}};
+ const files=bindMediaFields(form,preview);
+ $('[data-ad-preview]',m).onclick=preview;
+ m.addEventListener('media-close',()=>files.reset(),{once:true});
  form.onsubmit=async ev=>{
   ev.preventDefault();const b=$('[type=submit]',form);if(!media()?.admin){status.textContent='Inicia sesión de administración.';return}
   b.disabled=true;status.textContent='Guardando…';
   try{
-   const payload=formPayload(form),id=record?.id||PREFIX+crypto.randomUUID();
+   const payload=formPayload(form,files.ensureReady),id=record?.id||PREFIX+crypto.randomUUID();
    await media().api('content/'+encodeURIComponent(id),{method:'PUT',body:{kind:'news',payload,revision:record?.revision||0,published:payload.enabled}});
    await cms()?.refresh?.();queue();status.textContent='Guardado en el servidor. '+(payload.enabled?'Se mostrará según la vigencia elegida.':'Anuncio desactivado.');
    b.textContent='Guardado';onSaved?.();
@@ -128,7 +218,7 @@ function editor(record,onSaved){
 function manager(){
  if(!media()?.admin)return media()?.login?.(manager);
  const m=media().modal('Anuncios y publicidad','<div class="ljr-ad-admin">'+
- '<p>Coloca publicidad propia en la app y en la web. No se contrata ninguna red de anuncios. Los anuncios aparecen solo durante su vigencia.</p>'+
+ '<p>Coloca tus propias imágenes, GIF animados y videos en la app y en la web. No se contrata ninguna red de anuncios. Los anuncios aparecen solo durante su vigencia.</p>'+
  '<button type="button" data-ad-new>Crear anuncio</button><div data-ad-list aria-live="polite"></div>'+
  '<p>Alternativa gratuita: <a data-ad-free-editor target="_blank" rel="noopener noreferrer">Editor de publicidad sin código</a>. Prepara y copia tu catálogo; solo la cuenta autorizada en GitHub puede publicarlo.</p><p><a data-ad-github target="_blank" rel="noopener noreferrer">Abrir archivo en GitHub</a></p></div>');
  $('[data-ad-github]',m).href=EDIT_CATALOG;
@@ -176,6 +266,6 @@ function start(){
  setInterval(()=>{if(!document.hidden){refreshCatalog();queue()}},5*60*1000);
  refreshCatalog();queue();
 }
-window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl};
+window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,MEDIA_NAMES};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

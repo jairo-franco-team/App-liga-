@@ -23,3 +23,14 @@ html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements
  min-width:0!important;height:auto!important;max-height:none!important;min-height:0!important;
  margin:16px auto!important;padding:0 12px!important;overflow:visible!important;
 }
+
+/* Material propio: imágenes, GIF y video aparecen dentro de la tarjeta, nunca
+   en la barra superior. Controles nativos de video, sin reproducción automática. */
+#screen .ljr-ad-card.ljr-ad-has-media,[data-ad-preview-box] .ljr-ad-card.ljr-ad-has-media{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#screen .ljr-ad-has-media .ljr-ad-image,#screen .ljr-ad-video,[data-ad-preview-box] .ljr-ad-has-media .ljr-ad-image,[data-ad-preview-box] .ljr-ad-video{display:block;max-width:100%;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:8px;background:#091b42}
+#screen .ljr-ad-video,[data-ad-preview-box] .ljr-ad-video{aspect-ratio:16/9;max-height:340px}
+.ljr-ad-file-tools{display:grid;gap:8px;padding:10px;border:1px solid #6483bd;border-radius:8px;overflow-wrap:anywhere}
+.ljr-ad-file-tools[hidden]{display:none!important}
+.ljr-ad-file-tools a{color:inherit;text-decoration:underline;font-weight:600}
+.ljr-ad-media-error{font-size:.85rem;color:inherit}
+@media(max-width:480px){#screen .ljr-ad-has-media .ljr-ad-image,#screen .ljr-ad-video{max-height:220px}}

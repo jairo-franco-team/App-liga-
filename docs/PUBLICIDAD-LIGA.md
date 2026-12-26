@@ -1,6 +1,6 @@
 # Publicidad propia de Liga Juventino
 
-En la administración autenticada, abrir **Anuncios y publicidad** (también disponible desde Patrocinadores → Publicidad). Crear un anuncio, añadir título, texto o imagen HTTPS, enlace del comercio opcional, pantalla, fechas y prioridad. Activar **Publicar anuncio** para compartirlo. Desmarcarlo para pausarlo o pulsar **Retirar**. No se muestra nada durante la carga ni cuando no hay anuncios activos. La vigencia se calcula con la zona horaria de Ciudad de México.
+En la administración autenticada, abrir **Anuncios y publicidad** (también disponible desde Patrocinadores → Publicidad). Crear un anuncio, añadir título, texto o imagen/GIF/video HTTPS, enlace del comercio opcional, pantalla, fechas y prioridad. Activar **Publicar anuncio** para compartirlo. Desmarcarlo para pausarlo o pulsar **Retirar**. No se muestra nada durante la carga ni cuando no hay anuncios activos. La vigencia se calcula con la zona horaria de Ciudad de México.
 
 La publicación directa usa únicamente el CMS existente y su control de permisos en el servidor. No incorpora AdMob, anuncios automáticos, analítica publicitaria, SMS, pagos o una cuenta adicional. No se publican datos de convenios, teléfonos internos o notas privadas de Patrocinadores.
 
@@ -33,3 +33,13 @@ Ejemplo (no incluido en el catálogo real):
 ```
 
 Las pantallas válidas son `home`, `news`, `competition` y `all` (las 3 anteriores). Hasta tres anuncios por pantalla; mayor prioridad primero. Fechas ISO YYYY-MM-DD, ambas inclusive; vacío significa sin límite. Los enlaces de imagen y destino deben usar HTTPS sin credenciales. Mantener el catálogo en cien entradas como máximo, IDs únicos, sin datos personales o privados. Los anuncios del CMS se gestionan desde el CMS; los del archivo se gestionan desde GitHub.
+
+## Archivos de publicidad propios
+
+- Elige Imagen (JPG, PNG, WebP), GIF animado o Video (MP4, WebM). Puedes pegar el enlace HTTPS directo de un archivo propio ya alojado.
+- Para un archivo del teléfono o PC, selecciónalo en el editor (máximo 20 MB por archivo preparado). Verás una vista previa local. Guarda el archivo preparado con su nombre único, abre **Subir archivo a GitHub**, elige ese archivo y confirma el cambio en el repositorio autorizado. No hay una subida automática ni se solicitan tokens.
+- Cuando GitHub Pages publique el archivo, vuelve al editor y pulsa **Comprobar archivo publicado**. Solo después guarda el anuncio. Si editas el catálogo estático, copia y confirma también el JSON en GitHub; si usas el CMS autenticado, guarda el anuncio allí.
+- Los GIF se muestran animados. Los videos tienen controles y se reproducen al tocarlos; no se inicia sonido ni reproducción automáticamente. Los anuncios desaparecen cuando están desactivados o fuera de vigencia.
+- Los archivos alojados en el repositorio y los enlaces del catálogo son públicos: no subas datos privados ni material que no tengas permiso de publicar.
+
+Todos los formatos usan la misma configuración en PC, móvil y el APK que incorpore el módulo actualizado. Los APK anteriores siguen pudiendo mostrar la imagen/GIF mediante el campo legado; para video necesitan actualizarse.
