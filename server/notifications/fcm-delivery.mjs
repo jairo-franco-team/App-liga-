@@ -48,9 +48,9 @@ export function buildFcmApprovedMessage({notice,token,approvalVerified}){
   throw new Error('Token de dispositivo inválido');
  return {message:{
    token,
-   notification:{title:n.title,body:n.body},
-   data:{route:'notifications',noticeId:String(n.id),type:'official'},
-   android:{priority:'HIGH',notification:{channel_id:'liga_partidos'}}
+   // Data-only: Android must check current opt-in even when the app is closed.
+   data:{route:'notifications',noticeId:String(n.id),type:'official',title:n.title,body:n.body},
+   android:{priority:'HIGH',ttl:'21600s'}
  }};
 }
 
