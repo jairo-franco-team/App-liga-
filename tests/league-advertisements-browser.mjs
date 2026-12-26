@@ -121,6 +121,34 @@ try{
    assert.equal(await champions.locator('.ljr-champion-poster').count(),0);
   }
   await champions.getByLabel('Categoría del campeón').selectOption('3');
+  const summary=page.locator('#ljr-league-summary');
+  await summary.locator('.ljr-summary-stat').first().waitFor({state:'visible',timeout:20000});
+  await summary.locator('select[aria-label="Categoría del resumen oficial"]').selectOption('3');
+  assert.deepEqual(await summary.locator('.ljr-summary-stat strong').allTextContents(),['11','58','0','292']);
+  await summary.getByRole('button',{name:'Finales / Liguilla',exact:true}).click();
+  assert.match(await summary.locator('.ljr-summary-row').filter({hasText:'ERNESTO BALTAZAR SOSA ARREDONDO'}).innerText(),/2 goles/);
+  await summary.getByRole('button',{name:'Temporada regular',exact:true}).click();
+  assert.match(await summary.locator('.ljr-summary-row').filter({hasText:'ERNESTO BALTAZAR SOSA ARREDONDO'}).innerText(),/4 goles/);
+  await summary.locator('select[aria-label="Categoría del resumen oficial"]').selectOption('4');
+  assert.deepEqual(await summary.locator('.ljr-summary-stat strong').allTextContents(),['12','69','0','330']);
+  await champions.getByRole('heading',{name:'TAVERA FC',exact:true}).waitFor({state:'visible'});
+  await summary.getByRole('button',{name:'Resultados',exact:true}).click();
+  assert.equal(await summary.getByRole('link',{name:'Ver cédula'}).getAttribute('href'),'https://www.juventinorosasliga.com/cedula-arbitral/622/');
+  await summary.getByRole('button',{name:'Reportes',exact:true}).click();
+  await summary.getByRole('button',{name:'Descargar CSV'}).waitFor({state:'visible',timeout:20000});
+  await summary.locator('select[aria-label="Jornada del reporte"]').selectOption({label:'Final'});
+  assert.ok(await summary.locator('.ljr-summary-report-list .ljr-summary-row').count()>0);
+  await summary.getByRole('button',{name:'Goleo',exact:true}).click();
+  await summary.locator('select[aria-label="Categoría del resumen oficial"]').selectOption('3');
+  await champions.getByRole('heading',{name:'LINCES',exact:true}).waitFor({state:'visible'});
+  if(mode==='mobile'){
+   const mini=page.locator('#screen .v65-home-table');
+   await mini.waitFor({state:'visible',timeout:15000});
+   const fit=await mini.evaluate(e=>({height:e.getBoundingClientRect().height,w:e.getBoundingClientRect().width,scroll:e.scrollWidth,crests:[...e.querySelectorAll('.v65-table-logo img')].map(x=>[x.getBoundingClientRect().width,x.getBoundingClientRect().height])}));
+   assert.ok(fit.height<530&&fit.scroll<=fit.w+4&&fit.crests.length>0&&fit.crests.every(([w,h])=>w<=33&&h<=33),'Compact home standings '+JSON.stringify(fit));
+  }
+  console.log('PASS official league dashboard, phase goleo, results, reports and compact standings '+mode+' '+width+'px');
+
   await reserved.screenshot({path:'pc-audit/advertisement-empty-'+mode+'-'+width+'.png'});
   console.log('PASS reserved local advertisement '+width+'px',JSON.stringify(slot));
   // Test the attributed format with synthetic media: no requests to the reference host.
@@ -184,3 +212,4 @@ try{
   await page.close();
  }
 }finally{await browser?.close();server.kill('SIGTERM')}
+
