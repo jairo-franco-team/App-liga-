@@ -18738,7 +18738,8 @@
           {
             "name": "Alexander Ariza Zermeño",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_4.34.06_PM_f3vwhn"
           },
           {
             "name": "Agustin Batres Rubio",
@@ -18766,7 +18767,8 @@
           {
             "name": "Jose Manuel Gomez Hernandez",
             "position": "Mediocampista",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_4.40.06_PM_qhjkba"
           },
           {
             "name": "Dave Ricardo Guerrero Ramirez",
@@ -18800,7 +18802,8 @@
           {
             "name": "Juan Martin Manzanarez Lopez",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_4.34.06_PM_1_iy0n1w"
           },
           {
             "name": "Christopher Alexis Merino Dompablo",
@@ -18817,7 +18820,8 @@
           {
             "name": "Juan Palacio Aguilar",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-11-06_at_4.34.05_PM_wwghzd"
           },
           {
             "name": "Esau Perez Hernandez",
@@ -18888,7 +18892,8 @@
           {
             "name": "Efren Alberto Montoya",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416319/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-10-23_at_2.15.53_PM_eexjik.jpg"
           },
           {
             "name": "Carlos Armando Avila Robles",
@@ -18915,7 +18920,8 @@
           {
             "name": "Alberto Gasca Cuevas",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-23_at_9.46.15_AM_sbsjrw"
           },
           {
             "name": "Juan Yasbeth Landin Ramirez",
@@ -19034,7 +19040,8 @@
           {
             "name": "SALVADOR Yañez Miranda",
             "position": "Defensa",
-            "dorsal": "—"
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416316/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-10-22_at_2.16.48_PM_rbrhju.jpg"
           }
         ],
         "SAN JUAN FC": [
@@ -28977,8 +28984,8 @@
     }
   ],
   "player_registry_revision": {
-    "verified_at": "2026-12-26T07:20:00Z",
-    "source": "https://www.juventinorosasliga.com/reportes/registro/",
+    "verified_at": "2026-12-26T16:49:41.192Z",
+    "source": "https://www.juventinorosasliga.com",
     "scope": "sports-registrations-only"
   }
 }
