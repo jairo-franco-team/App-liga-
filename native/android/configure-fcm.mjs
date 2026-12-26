@@ -5,21 +5,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {validateAndroidFirebaseConfig} from '../../scripts/android-fcm-preflight.mjs';
+import {parseAndroidFirebaseSecret} from '../../scripts/android-fcm-preflight.mjs';
 
 const plugin="classpath 'com.google.gms:google-services:4.4.4'";
 const bom="implementation platform('com.google.firebase:firebase-bom:34.11.0')";
 const messaging="implementation 'com.google.firebase:firebase-messaging'";
 
-export function configureOptionalFirebase({encoded='',root='.'}={}){
- const source=String(encoded||'').trim();
- if(!source)return {configured:false,autoRegistration:false};
- if(source.length>655360||!/^[A-Za-z0-9+/=\s]+$/.test(source))
-  throw Error('Configuración Firebase Base64 inválida');
- let config;
- try{config=JSON.parse(Buffer.from(source,'base64').toString('utf8'))}
- catch{throw Error('Configuración Firebase JSON inválida')}
- validateAndroidFirebaseConfig(config);
+export function configureOptionalFirebase({encoded='',json='',root='.'}={}){
+ const config=parseAndroidFirebaseSecret({encoded,json});
+ if(!config)return {configured:false,autoRegistration:false};
 
  const android=path.join(root,'android');
  const app=path.join(android,'app');
@@ -35,10 +29,15 @@ export function configureOptionalFirebase({encoded='',root='.'}={}){
   throw Error('Estructura Android incompatible con Firebase: no modificar la compilación');
 
  let gradle=gradleSource;
- if(!gradle.includes('com.google.gms:google-services:')){
+ // Capacitor already declares a Google Services classpath in its stock template.
+ // Normalize one literal declaration to our tested version; reject ambiguous declarations.
+ const servicesClasspath=/classpath\s+['"]com\.google\.gms:google-services:[^'"\r\n]+['"]/g;
+ const declared=(gradle.match(servicesClasspath)||[]);
+ if(declared.length===1)gradle=gradle.replace(servicesClasspath,plugin);
+ else if(declared.length===0&&!gradle.includes('com.google.gms:google-services:')){
   gradle=gradle.replace(/(buildscript\s*\{[\s\S]*?dependencies\s*\{)/,
    '$1\n        '+plugin);
- }
+ }else throw Error('Declaración Google Services ambigua; no modificar la compilación');
  let appBuild=appSource;
  if(!appBuild.includes('com.google.firebase:firebase-bom:'))
   appBuild=appBuild.replace(/dependencies\s*\{/,'dependencies {\n    '+bom);
@@ -65,14 +64,21 @@ export function configureOptionalFirebase({encoded='',root='.'}={}){
     !appBuild.includes("apply plugin: 'com.google.gms.google-services'")||
     !xml.includes('android:value="false"')||!xml.includes('LigaFirebaseMessagingService'))
   throw Error('No se pudo preparar Firebase sin riesgos');
- const java=path.join(root,'native/android/LigaFirebaseMessagingService.java');
- const service=fs.readFileSync(java,'utf8');
- const javaDest=path.join(app,'src/main/java/mx/ligajuventino/app/LigaFirebaseMessagingService.java');
- fs.mkdirSync(path.dirname(javaDest),{recursive:true});
+ const javaDir=path.join(app,'src/main/java/mx/ligajuventino/app');
+ const activityFile=path.join(javaDir,'MainActivity.java');
+ let activity=fs.readFileSync(activityFile,'utf8');
+ const nativeFiles=['LigaFirebaseMessagingService.java','LigaFcmEnrollment.java','LigaFcmPlugin.java'];
+ const nativeSources=nativeFiles.map(name=>[name,fs.readFileSync(path.join(root,'native/android',name),'utf8')]);
+ const anchor='registerPlugin(LigaNotificationsPlugin.class);';
+ if(!activity.includes(anchor))throw Error('MainActivity no compatible con integración FCM');
+ if(!activity.includes('registerPlugin(LigaFcmPlugin.class);'))
+  activity=activity.replace(anchor,anchor+'\n        registerPlugin(LigaFcmPlugin.class);');
+ fs.mkdirSync(javaDir,{recursive:true});
  fs.writeFileSync(rootGradle,gradle);
  fs.writeFileSync(appGradle,appBuild);
  fs.writeFileSync(manifest,xml);
- fs.writeFileSync(javaDest,service);
+ fs.writeFileSync(activityFile,activity);
+ for(const [name,source] of nativeSources)fs.writeFileSync(path.join(javaDir,name),source);
  fs.writeFileSync(path.join(app,'google-services.json'),JSON.stringify(config));
  return {configured:true,autoRegistration:false};
 }
@@ -80,9 +86,10 @@ export function configureOptionalFirebase({encoded='',root='.'}={}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const result=configureOptionalFirebase({
   encoded:process.env.FIREBASE_ANDROID_CONFIG_B64||'',
+  json:process.env.FIREBASE_ANDROID_CONFIG_JSON||'',
   root:process.cwd()
  });
  console.log(result.configured
-  ? 'SDK y receptor Firebase preparados sin alta automática de tokens; aún falta consentimiento, servidor y prueba real.'
+  ? 'SDK, receptor y alta/baja Firebase preparados sin alta automática; faltan despliegue y prueba real.'
   : 'Firebase no configurado: APK local sin dependencias FCM y sin cambios.');
 }

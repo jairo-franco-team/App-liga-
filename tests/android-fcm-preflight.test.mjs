@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ANDROID_APP_ID,validateAndroidFirebaseConfig,reportReadiness} from '../scripts/android-fcm-preflight.mjs';
+import {ANDROID_APP_ID,validateAndroidFirebaseConfig,reportReadiness,parseAndroidFirebaseSecret,LEAGUE_FIREBASE_PROJECT,LEAGUE_FIREBASE_NUMBER,LEAGUE_FIREBASE_APP} from '../scripts/android-fcm-preflight.mjs';
 
 const fakeConfig=()=>({
   project_info:{project_number:'123456789012',project_id:'liga-jr-pruebas'},
@@ -28,6 +28,27 @@ test('Firebase preflight: rechaza duplicados y archivo incompleto',()=>{
 test('El informe nunca confunde APK compilada con Push remoto recibido',()=>{
   assert.match(reportReadiness(),/pendiente/);
   assert.match(reportReadiness({configured:true}),/requiere integración FCM/);
-  assert.match(reportReadiness({configured:true,receiver:true,sender:true}),/falta confirmar recepción física/);
+  assert.match(reportReadiness({configured:true,receiver:true,sender:true}),/requiere integración FCM/);
+  assert.match(reportReadiness({configured:true,receiver:true,sender:true,enrollment:true}),/falta confirmar recepción física/);
   assert.doesNotMatch(reportReadiness(),/Push remoto confirmado/i);
+});
+
+const leagueConfig=()=>{
+ const value=fakeConfig();
+ value.project_info={project_number:LEAGUE_FIREBASE_NUMBER,project_id:LEAGUE_FIREBASE_PROJECT};
+ value.client[0].client_info.mobilesdk_app_id=LEAGUE_FIREBASE_APP;
+ return value;
+};
+test('Firebase: acepta JSON directo o Base64 compatible, y permite ausencia de ambos',()=>{
+ const value=leagueConfig();
+ const json=JSON.stringify(value,null,2);
+ assert.deepEqual(parseAndroidFirebaseSecret({json}),value);
+ assert.deepEqual(parseAndroidFirebaseSecret({encoded:Buffer.from(json).toString('base64')}),value);
+ assert.equal(parseAndroidFirebaseSecret(),null);
+});
+test('Firebase: rechaza ambos secretos, JSON inválido y proyecto ajeno sin mostrar valores',()=>{
+ assert.throws(()=>parseAndroidFirebaseSecret({json:'private-not-json'}),/no es JSON válido/);
+ assert.throws(()=>parseAndroidFirebaseSecret({json:'{}',encoded:'e30='}),/exactamente un secreto/);
+ assert.throws(()=>parseAndroidFirebaseSecret({json:JSON.stringify(fakeConfig())}),/proyecto Firebase Spark/);
+ assert.throws(()=>parseAndroidFirebaseSecret({json:'x'.repeat(49153)}),/48 KiB/);
 });

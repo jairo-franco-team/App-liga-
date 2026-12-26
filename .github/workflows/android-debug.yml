@@ -76,6 +76,7 @@ jobs:
       - name: Check Firebase Android readiness without exposing credentials
         env:
           FIREBASE_ANDROID_CONFIG_B64: ${{ secrets.FIREBASE_ANDROID_CONFIG_B64 }}
+          FIREBASE_ANDROID_CONFIG_JSON: ${{ secrets.FIREBASE_ANDROID_CONFIG_JSON }}
         run: node scripts/android-fcm-preflight.mjs
 
       - name: Configure native APK features and version
@@ -86,6 +87,7 @@ jobs:
       - name: Prepare optional Firebase SDK (never auto-enroll devices)
         env:
           FIREBASE_ANDROID_CONFIG_B64: ${{ secrets.FIREBASE_ANDROID_CONFIG_B64 }}
+          FIREBASE_ANDROID_CONFIG_JSON: ${{ secrets.FIREBASE_ANDROID_CONFIG_JSON }}
         run: node native/android/configure-fcm.mjs
 
       - name: Build baseline debug APK for exact size comparison

@@ -45,6 +45,81 @@ async function server(path,opts={}){
  return data;
 }
 function isNativeApk(){return window.Capacitor?.isNativePlatform?.()===true;}
+function nativeFcm(){
+ return isNativeApk()&&window.Capacitor?.isPluginAvailable?.('LigaFcm')===true
+  ?window.Capacitor.Plugins?.LigaFcm:null;
+}
+async function nativeEnable(root,plugin){
+ const next=getValues(root);
+ if(!next.types.length)throw Error('Selecciona al menos un tipo de aviso.');
+ const permission=window.Capacitor.Plugins?.LigaNotifications;
+ if(!permission)throw Error('Permisos Android no disponibles.');
+ let state=await permission.checkPermission();
+ if(!state?.granted&&!state?.blocked)state=await permission.requestPermission();
+ if(!state?.granted)throw Error('Permite las notificaciones en los ajustes de Android.');
+ const ack=await plugin.enable({consent:true,preferences:next});
+ if(!ack?.active)throw Error('El servidor no confirmó el alta Android.');
+ save(next);
+ status(root,'Suscripción Android confirmada. Aún falta comprobar la recepción de un aviso real.');
+}
+async function nativeDisable(root,plugin){
+ const ack=await plugin.disable();
+ if(ack?.pendingRevocation){
+  status(root,'Avisos bloqueados en este teléfono. No se confirmó la baja del servidor; pulsa Completar baja cuando tengas conexión.');
+ }else{
+  if(ack?.consented!==false||ack?.active!==false)throw Error('No se confirmó la baja Android.');
+  status(root,'Avisos desactivados y baja del servidor confirmada.');
+ }
+}
+async function nativeSave(root,plugin){
+ const next=getValues(root);
+ if(!next.types.length)throw Error('Selecciona al menos un tipo de aviso.');
+ const state=await plugin.state();
+ if(state?.pendingRevocation)throw Error('Completa la baja pendiente antes de activar avisos.');
+ if(state?.consented&&!state?.active){await nativeEnable(root,plugin);return;}
+ if(state?.active){
+  const ack=await plugin.update({preferences:next});
+  if(!ack?.active)throw Error('No se confirmó la actualización de filtros Android.');
+  save(next);status(root,'Filtros confirmados por el servidor Android.');
+ }else{save(next);status(root,'Filtros guardados en el dispositivo; activa avisos para registrarlos.');}
+}
+async function syncNativeState(root,label,toggle,testButton){
+ const plugin=nativeFcm(),saveButton=$('[data-v1082-save]',root);
+ if(testButton){testButton.hidden=true;testButton.disabled=true;}
+ if(saveButton){saveButton.textContent='Guardar filtros';saveButton.disabled=false;}
+ if(!plugin){
+  label.textContent='APK Android · Push remoto no configurado';
+  toggle.disabled=true;
+  status(root,'Esta compilación conserva los avisos locales. Falta la configuración Firebase de Android; no se confirma recepción al cerrar la APK.');
+  return;
+ }
+ try{
+  const state=await plugin.state();
+  if(state?.pendingRevocation){
+   label.textContent='Baja del servidor pendiente';toggle.textContent='Completar baja';
+   toggle.dataset.nativeAction='disable';toggle.disabled=false;
+   if(saveButton)saveButton.disabled=true;
+   status(root,'Avisos bloqueados localmente. Completa la baja cuando el servidor esté disponible.');
+  }else if(state?.consented){
+   label.textContent=state.active?'Suscripción Android guardada':'Alta Android sin confirmar';
+   toggle.dataset.nativeAction='disable';toggle.textContent='Desactivar avisos';toggle.disabled=false;
+   if(saveButton){saveButton.textContent=state.active?'Guardar filtros':'Reintentar alta';saveButton.disabled=!state.available;}
+   status(root,!state.permission?'Permiso de Android bloqueado; puedes desactivar la suscripción.':
+    !state.available?'Servidor remoto no disponible; puedes desactivar localmente.':
+    state.active?'Registro confirmado; la recepción con APK cerrada requiere prueba real.':'Reintenta el alta o desactiva el registro.');
+  }else{
+   label.textContent=state?.available?'Android Firebase disponible':'Servidor Android aún no disponible';
+   toggle.textContent=state?.available?'Activar avisos':'Reintentar conexión';
+   toggle.dataset.nativeAction=state?.available?'enable':'retry';toggle.disabled=false;
+   status(root,state?.available?'Activa voluntariamente el registro de este teléfono para recibir avisos oficiales.':'Los avisos locales siguen disponibles. No se registrará el teléfono hasta activar el servicio.');
+  }
+ }catch{
+  label.textContent='No se pudo comprobar el estado Android';toggle.textContent='Reintentar conexión';
+  toggle.dataset.nativeAction='retry';toggle.disabled=false;
+  if(saveButton)saveButton.disabled=true;
+  status(root,'Comprueba la conexión; no se confirmó ningún cambio de suscripción.');
+ }
+}
 function supported(){return !isNativeApk()&&isSecureContext&&'Notification'in window&&'serviceWorker'in navigator&&'PushManager'in window;}
 function keyBytes(str){
  const padding='='.repeat((4-str.length%4)%4),bin=atob((str+padding).replace(/-/g,'+').replace(/_/g,'/'));
@@ -109,8 +184,9 @@ async function syncState(root){
  const testButton=$('[data-v1082-self-test]',root);
  if(!label||!toggle)return;
  // Do not leave a stale "active" action available while checking the server.
- toggle.disabled=true;toggle.textContent='Activar avisos';delete toggle.dataset.active;delete toggle.dataset.retry;
+ toggle.disabled=true;toggle.textContent='Activar avisos';delete toggle.dataset.active;delete toggle.dataset.retry;delete toggle.dataset.nativeAction;
  if(testButton)testButton.disabled=true;
+ if(isNativeApk()){await syncNativeState(root,label,toggle,testButton);return;}
  if(!supported()){
   const native=isNativeApk();
   label.textContent=native?'APK Android · falta Push remoto nativo':'Web Push no compatible con este navegador';
@@ -263,12 +339,22 @@ document.addEventListener('click',async event=>{
  if(!button||working)return;
  const root=button.closest('[data-v1082-push]');if(!root)return;
  event.preventDefault();working=true;
- const retry=button.hasAttribute('data-v1082-toggle')&&button.dataset?.retry==='true';
+ const retry=button.hasAttribute('data-v1082-toggle')&&(button.dataset?.retry==='true'||button.dataset?.nativeAction==='retry');
  root.querySelectorAll('button').forEach(b=>b.disabled=true);
  status(root,retry?'Comprobando conexión…':'Guardando preferencias…');
  let message='',failed=false;
  try{
-  if(retry){basePromise=null;}
+  if(isNativeApk()){
+   const plugin=nativeFcm();
+   if(button.hasAttribute('data-v1082-save')){
+    if(plugin)await nativeSave(root,plugin);
+    else{save(getValues(root));status(root,'Filtros guardados localmente; Push remoto no configurado.');}
+   }else if(button.dataset.nativeAction==='retry'){/* syncState will recheck without enrolment */}
+   else if(plugin&&button.dataset.nativeAction==='disable')await nativeDisable(root,plugin);
+   else if(plugin&&button.dataset.nativeAction==='enable')await nativeEnable(root,plugin);
+   else throw Error('Push remoto Android no disponible.');
+  }
+  else if(retry){basePromise=null;}
   else if(button.hasAttribute('data-v1082-self-test'))await selfTest(root);
   else if(button.hasAttribute('data-v1082-save'))await saveFilters(root);
   else{
