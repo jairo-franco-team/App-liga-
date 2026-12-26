@@ -42,22 +42,27 @@ try{
   await page.close();
  }
  // Render actual compiled app. Only the test browser sees the test advertisement.
- for(const width of [360,412,980,1440]){
-  const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
+ for(const width of [360,412,691,980,1440]){
+  const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
   const mode=width<500?'mobile':'desktop';
   await page.route('**/data/advertisements.json*',r=>r.fulfill({json:{version:1,items:[ad]}}));
   await page.goto(base+'?mode='+mode+'#/home',{waitUntil:'domcontentloaded'});
   const card=page.locator('#screen .ljr-ad-card').first();
   await card.waitFor({state:'visible',timeout:40000});
   await card.scrollIntoViewIfNeeded();
-  const geometry=await card.evaluate(node=>{const r=node.getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth,position:getComputedStyle(node).position}});
+  const geometry=await card.evaluate(node=>{const r=node.getBoundingClientRect(),parent=node.parentElement,style=getComputedStyle(parent);return {left:r.left,right:r.right,width:innerWidth,position:getComputedStyle(node).position,slotDisplay:style.display,slotVisibility:style.visibility,slotHeight:parent.getBoundingClientRect().height}});
   assert.ok(geometry.left>=-2&&geometry.right<=geometry.width+2,'Advertisement overflow '+width+': '+JSON.stringify(geometry));
   assert.ok(!['fixed','sticky'].includes(geometry.position));
+  assert.equal(geometry.slotDisplay,'grid');assert.equal(geometry.slotVisibility,'visible');assert.ok(geometry.slotHeight>0);
   assert.equal(await page.locator('#screen [data-ljr-advertisements]').count(),1);
   assert.equal(await card.getByRole('link',{name:'Más información'}).getAttribute('href'),'https://example.com/');
   await card.screenshot({path:'pc-audit/advertisement-'+width+'.png'});
   await page.goto(base+'?mode='+mode+'#/'+(mode==='desktop'?'pc-fixtures':'competition'),{waitUntil:'domcontentloaded'});
   await page.locator('#screen .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
+  if(width===360||width===1440){
+   await page.goto(base+'?mode='+mode+'#/news',{waitUntil:'domcontentloaded'});
+   await page.locator('#screen .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
+  }
   console.log('PASS compiled app '+mode+' '+width+'px (home, matches, layout, external link)');
   await page.close();
  }

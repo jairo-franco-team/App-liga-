@@ -72,7 +72,7 @@ function render(){
  let section=$('[data-ljr-advertisements]',screen);
  if(!ads.length){section?.remove();return}
  const sig=JSON.stringify(ads);
- if(!section){section=element('section','ljr-advertisements');section.dataset.ljrAdvertisements='';section.setAttribute('aria-label','Publicidad de patrocinadores');screen.append(section)}
+ if(!section){section=element('section','ljr-advertisements');section.id='ljr-public-advertisements';section.dataset.ljrAdvertisements='';section.setAttribute('aria-label','Publicidad de patrocinadores');screen.append(section)}
  if(section.dataset.signature!==sig){section.dataset.signature=sig;section.replaceChildren(...ads.map(card))}
 }
 function catalogUrl(){

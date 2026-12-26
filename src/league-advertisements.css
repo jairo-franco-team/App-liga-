@@ -11,3 +11,15 @@
 .ljr-ad-admin-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid #6483bd}.ljr-ad-admin-row strong,.ljr-ad-admin-row small{grid-column:1/-1;overflow-wrap:anywhere}
 [data-ad-preview-box] .ljr-ad-card{display:flex;gap:12px;padding:12px;background:#102c66;color:#fff;border-radius:10px;overflow-wrap:anywhere}
 @media(max-width:480px){#screen .ljr-advertisements{padding:0 12px}#screen .ljr-ad-card{gap:10px;padding:10px}#screen .ljr-ad-image{width:32%;max-height:112px}#screen .ljr-ad-title{font-size:15px}}
+
+/* PC usa un Inicio nativo y oculta los hijos de #screen que no pertenecen a
+   su plantilla. El anuncio publicado es un módulo propio, no un duplicado.
+   Esta excepción solo afecta a la sección existente cuando hay publicidad. */
+html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements.ljr-advertisements[data-ljr-advertisements]{
+ display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important;
+ pointer-events:auto!important;position:relative!important;inset:auto!important;transform:none!important;
+ order:99!important;grid-column:1/-1!important;grid-row:auto!important;align-self:center!important;
+ flex:0 0 auto!important;width:min(1080px,calc(100% - 24px))!important;max-width:100%!important;
+ min-width:0!important;height:auto!important;max-height:none!important;min-height:0!important;
+ margin:16px auto!important;padding:0 12px!important;overflow:visible!important;
+}

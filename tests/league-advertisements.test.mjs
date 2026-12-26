@@ -66,3 +66,12 @@ test('free editor has no remote-write code or tokens, uses canonical github edit
  assert.doesNotMatch(js,/method\s*:\s*['"](?:PUT|POST|DELETE|PATCH)['"]/);
  assert.match(source,/data-ad-free-editor/);
 });
+
+test('PC native child suppression does not hide the public ad module',()=>{
+ const css=read('src/league-advertisements.css');
+ assert.match(source,/section\.id='ljr-public-advertisements'/);
+ assert.match(css,/#screen#screen > #ljr-public-advertisements\.ljr-advertisements\[data-ljr-advertisements\]/);
+ assert.match(css,/display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important/);
+ assert.match(css,/pointer-events:auto!important;position:relative!important/);
+ assert.match(css,/max-height:none!important;min-height:0!important/);
+});
