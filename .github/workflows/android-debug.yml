@@ -10,6 +10,15 @@ on:
         description: 'Publicar solo con una firma de Android compatible ya verificada'
         type: boolean
         default: false
+      sign_candidate:
+        description: 'Firmar candidato de transición sin publicar ni sustituir la APK oficial'
+        type: boolean
+        default: false
+      candidate_sha256:
+        description: 'SHA-256 público del certificado esperado para el candidato'
+        type: string
+        required: false
+        default: ''
   push:
     branches:
       - main
@@ -33,6 +42,25 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
+      - name: Validate manual release mode
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PUBLISH_STABLE: ${{ inputs.publish_stable }}
+          SIGN_CANDIDATE: ${{ inputs.sign_candidate }}
+          EXPECTED_CERT: ${{ inputs.candidate_sha256 }}
+        run: |
+          set -euo pipefail
+          if [ "$PUBLISH_STABLE" = true ] && [ "$SIGN_CANDIDATE" = true ]; then
+            echo "::error::El candidato y la publicación estable son modos excluyentes."
+            exit 1
+          fi
+          if [ "$SIGN_CANDIDATE" = true ]; then
+            if [ "$GITHUB_REF" != refs/heads/main ] || ! [[ "$EXPECTED_CERT" =~ ^[[:xdigit:]]{64}$ ]]; then
+              echo "::error::El candidato requiere main y la huella pública SHA-256 esperada."
+              exit 1
+            fi
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -126,10 +154,12 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Sign and verify stable Android upgrade (manual release only)
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_stable == true
+      - name: Sign and verify Android APK (manual stable or migration candidate)
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.publish_stable == true || inputs.sign_candidate == true)
         env:
           GH_TOKEN: ${{ github.token }}
+          SIGN_CANDIDATE: ${{ inputs.sign_candidate }}
+          EXPECTED_CERT: ${{ inputs.candidate_sha256 }}
           LJR_ANDROID_KEYSTORE_B64: ${{ secrets.LJR_ANDROID_KEYSTORE_B64 }}
           LJR_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.LJR_ANDROID_KEYSTORE_PASSWORD }}
           LJR_ANDROID_KEY_ALIAS: ${{ secrets.LJR_ANDROID_KEY_ALIAS }}
@@ -177,26 +207,46 @@ jobs:
           new_signers=$(signer "$temp/signed.apk")
           new_meta=$(metadata "$temp/signed.apk")
           read -r new_package new_version <<< "$new_meta"
-          if [ -z "$new_signers" ] || [ "$new_signers" != "$previous_signers" ] ||
-             [ "$new_package" != "$previous_package" ] ||
+          if [ -z "$new_signers" ] || [ "$new_package" != "$previous_package" ] ||
              [ -z "$new_version" ] || [ "$new_version" -le "$previous_version" ]; then
-            echo "::error::Firma, identificador o versionCode incompatible con la APK anterior. Publicación bloqueada."
+            echo "::error::Identificador o versionCode incompatible con la APK anterior."
             exit 1
           fi
+          if [ "$SIGN_CANDIDATE" = true ]; then
+            expected=$(printf '%s' "$EXPECTED_CERT" | tr '[:upper:]' '[:lower:]')
+            if [ "$new_signers" != "$expected" ] || [ "$new_signers" = "$previous_signers" ]; then
+              echo "::error::La firma candidata no corresponde al certificado nuevo esperado."
+              exit 1
+            fi
+          elif [ "$new_signers" != "$previous_signers" ]; then
+            echo "::error::Firma incompatible con la APK anterior. Publicación bloqueada."
+            exit 1
+          fi
+          python - "$temp/signed.apk" <<'PY'
+          import json, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as apk:
+              assert apk.testzip() is None, "Integridad APK incorrecta"
+              config = json.loads(apk.read("assets/public/data/notifications-client.json"))
+              assert config["apiBaseUrl"] == "https://liga-avisos-api-production.up.railway.app", "API original incorrecta"
+          PY
           mv "$temp/signed.apk" "$apk"
-          echo "APK verificada: misma firma y paquete, versionCode superior."
+          if [ "$SIGN_CANDIDATE" = true ]; then
+            echo "APK candidata verificada: firma nueva esperada, mismo paquete, versionCode superior y API original. No se publicará."
+          else
+            echo "APK verificada: misma firma y paquete, versionCode superior."
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Liga-Juventino-Android-APK
+          name: ${{ github.event_name == 'workflow_dispatch' && inputs.sign_candidate && 'Liga-Juventino-Android-Candidato-Firmado' || 'Liga-Juventino-Android-APK' }}
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish stable APK download
         # Web pushes and validation builds must not replace the stable APK.
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_stable == true
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_stable == true && inputs.sign_candidate != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
