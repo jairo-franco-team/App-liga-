@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint} from '../scripts/sync-adminfut-public-players.mjs';
+import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder} from '../scripts/sync-adminfut-public-players.mjs';
 const html='<select name="equipo"><option value="">Todos</option><option value="25">FRANCO FC</option><option value="21">JUVENTUS</option></select>'+
 '<table class="table"><thead><tr><th>Jugador</th><th>Documento (CURP)</th></tr></thead><tbody>'+
 '<tr><td><img src="https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/foto-01" alt="Jugador"></td><td><strong>José García</strong></td><td><code>SENSITIVE_DOCUMENT_SHOULD_NOT_BE_STORED</code></td><td>9</td><td>Delantero</td><td>34 años</td></tr>'+
@@ -141,4 +141,23 @@ test('read gate stops on access refusal or a redirect to another page',async()=>
   await assert.rejects(gate.read('https://example.invalid'),new RegExp('HTTP '+status));assert.equal(gate.canRead(),false);
   await assert.rejects(gate.read('https://example.invalid'));assert.equal(calls,1);
  }
+});
+
+test('same-day retries share the budget and preserve refusals across runs',()=>{
+ const now=new Date('2026-12-26T17:00:00Z');
+ assert.deepEqual(dailyReadState({}, {requestBudget:{requests:24},registrationCoverage:{'1':{verified:5}},cumulativeRegistrationCoverage:{'1':{listCheckedOn:'2026-12-26'}}},now),{date:'2026-12-26',count:24,blocked:null});
+ const cached={version:1,source:'https://www.juventinorosasliga.com',dailyReads:{date:'2026-12-26',count:30,blocked:'HTTP 429: límite'}};
+ assert.deepEqual(dailyReadState(normalizeRegistrationCheckpoint(cached,now),{},now),cached.dailyReads);
+ assert.equal(dailyReadState(normalizeRegistrationCheckpoint(cached,new Date('2026-12-27T12:00Z')),{},new Date('2026-12-27T12:00Z')).count,0);
+});
+test('pending lists take priority and accepted registrations preserve observation validity',()=>{
+ const now=new Date('2026-12-26T17:00:00Z'),c={rosters:{A:['Original']},player_profiles:{}},d={categories:{'1':c}};
+ const cache=normalizeRegistrationCheckpoint(null,now),options=[{id:'1',team:'A'},{id:'2',team:'B'},{id:'3',team:'C'}];
+ updateRegistrationList(cache,'1','2',options,now);
+ rememberRegistrationTeam(cache,'1',options[0],c,[{name:'Nuevo'}],now);
+ applyRegistrationCheckpoint(d,cache,{added:0,profiles:0,photo:0,position:0,dorsal:0,names:0},{},now);
+ assert.ok(recentTeamObservation(normalizeRegistrationCheckpoint(cache,now),'1',options[0],c,now));
+ assert.equal(prioritizeRegistrationOrder(registrationOrder(now),cache,d,now).at(-1)[0],'1');
+ c.rosters.A.push('Edición independiente');
+ assert.equal(recentTeamObservation(cache,'1',options[0],c,now),null);
 });
