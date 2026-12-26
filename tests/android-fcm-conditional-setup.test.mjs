@@ -86,6 +86,33 @@ test('Firebase válido configura SDK y receptor pero deshabilita auto-registro',
  }finally{f.clean()}
 });
 
+
+test('Plantilla Capacitor con Google Services preincluido normaliza una sola versión',()=>{
+ const f=fixture();try{
+  const rootGradle='android/build.gradle';
+  const appGradle='android/app/build.gradle';
+  fs.writeFileSync(path.join(f.root,rootGradle), f.read(rootGradle).replace('dependencies {','dependencies { classpath "com.google.gms:google-services:4.4.2"\n'));
+  fs.appendFileSync(path.join(f.root,appGradle),"\ntry { if (file('google-services.json').text) { apply plugin: 'com.google.gms.google-services' } } catch(Exception e) {}\n");
+  assert.deepEqual(configureOptionalFirebase({root:f.root,encoded:encode(fake())}),{configured:true,autoRegistration:false});
+  assert.match(f.read(rootGradle),/classpath 'com\.google\.gms:google-services:4\.4\.4'/);
+  assert.equal(f.read(rootGradle).match(/com\.google\.gms:google-services:/g).length,1);
+  assert.equal(f.read(appGradle).match(/apply plugin: 'com\.google\.gms\.google-services'/g).length,1);
+  configureOptionalFirebase({root:f.root,encoded:encode(fake())});
+  assert.equal(f.read(rootGradle).match(/com\.google\.gms:google-services:/g).length,1);
+ }finally{f.clean()}
+});
+
+test('Declaraciones Google Services ambiguas no modifican el proyecto',()=>{
+ const f=fixture();try{
+  const rootGradle='android/build.gradle';
+  fs.writeFileSync(path.join(f.root,rootGradle), f.read(rootGradle).replace('dependencies {',"dependencies { classpath 'com.google.gms:google-services:4.4.2'\nclasspath 'com.google.gms:google-services:4.4.3'\n"));
+  const before=f.files.map(f.read);
+  assert.throws(()=>configureOptionalFirebase({root:f.root,encoded:encode(fake())}),/ambigua/);
+  assert.deepEqual(f.files.map(f.read),before);
+  assert.equal(fs.existsSync(path.join(f.root,'android/app/google-services.json')),false);
+ }finally{f.clean()}
+});
+
 test('Receptor de origen solo recibe avisos oficiales data-only con consentimiento vigente',()=>{
  const source=fs.readFileSync(new URL('../native/android/LigaFirebaseMessagingService.java',import.meta.url),'utf8');
  assert.match(source,/FirebaseMessagingService/);
