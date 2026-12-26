@@ -11,3 +11,5 @@ Se observaron las cinco categorías del dashboard público de https://www.juvent
 - Corrección independiente del bloque `v65-home-table`: sus imágenes intrínsecas de 811–1920 px de ancho y hasta 2396 px de alto ocasionaban una sección de ~8688 px. Las filas tienen una rejilla compacta y escudos de 32 px (28 px en pantallas estrechas). No se cambian las imágenes originales.
 - Móvil y APK reutilizan el módulo común. PC lo sitúa antes de campeones/publicidad/pie, en flujo normal.
 - La fecha del catálogo se muestra y no se afirma que sea una lectura en tiempo real. Actualizar el catálogo al revisar los cinco dashboards; el reporte por jornada utiliza el catálogo oficial existente. No se crea infraestructura nueva ni campañas de terceros.
+
+- En vista móvil forzada ancha se comprobó también la reserva de 1302 px de altura de los botones de categoría por escudos originales de 1254 px y el menú Más oculto mediante una regla de escritorio. Los escudos se limitan a 42 px y Más se muestra solo en modo móvil/APK, sin alterar el menú de PC.

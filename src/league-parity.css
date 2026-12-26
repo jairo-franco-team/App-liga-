@@ -39,3 +39,14 @@
 #ljr-league-summary .ljr-summary-report-list{max-height:330px;overflow:auto;overscroll-behavior:contain}
 html.ljpc-unified-pc body.lj-desktop > #ljr-league-summary{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;order:9996!important;flex:0 0 auto!important;align-self:center!important;height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;inset:auto!important;z-index:auto!important;margin:16px auto!important}
 @media(max-width:520px){#ljr-league-summary{padding:12px;margin:12px auto}#ljr-league-summary .ljr-summary-counts{grid-template-columns:repeat(2,minmax(0,1fr))}#ljr-league-summary .ljr-summary-stat strong{font-size:21px}}
+/* Keep competition category images in their own compact buttons. This also covers
+   the explicit mobile preview on a wide browser, where legacy mobile media rules did not apply. */
+html:not(.ljpc-unified-pc) #screen .v12-category-grid{min-width:0;max-width:100%;gap:6px!important}
+html:not(.ljpc-unified-pc) #screen .v12-category-grid>button{min-width:0!important;width:100%!important;height:auto!important;min-height:68px!important;padding:7px 3px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:normal}
+html:not(.ljpc-unified-pc) #screen .v12-category-grid .v12-category-logo{width:42px!important;height:42px!important;max-width:100%!important;max-height:42px!important;object-fit:contain!important;display:block!important;margin:0 auto!important;flex:0 0 auto}
+html:not(.ljpc-unified-pc) #screen .v12-category-grid .v12-category-name{max-width:100%;min-width:0;overflow-wrap:anywhere;font-size:11px;line-height:1.18;text-align:center}
+@media(min-width:1024px){html:is(.preview-mobile,.preview-apk):not(.ljpc-unified-pc) #screen .v12-category-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* The desktop stylesheet hides the mobile "Más" section at 1024px, even
+   when the user explicitly requested mobile/APK preview. Scope the correction
+   to those modes; do not reveal the mobile menu on actual PC pages. */
+html:is(.preview-mobile,.preview-apk):not(.ljpc-unified-pc) #screen>.v19-more-page{display:block!important;visibility:visible!important;opacity:1!important;min-height:0!important;height:auto!important;max-width:100%!important;overflow:visible!important}

@@ -193,6 +193,12 @@ try{
 
   await page.goto(base+'?mode='+mode+'#/'+(mode==='desktop'?'pc-fixtures':'competition'),{waitUntil:'domcontentloaded'});
   await page.locator('#ljr-public-advertisements .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
+  if(mode==='mobile'){
+   const categoryGrid=page.locator('#screen .v12-category-grid');
+   await categoryGrid.waitFor({state:'visible',timeout:20000});
+   const fit=await categoryGrid.evaluate(e=>({height:e.getBoundingClientRect().height,logos:[...e.querySelectorAll('.v12-category-logo')].map(x=>[x.getBoundingClientRect().width,x.getBoundingClientRect().height]),width:e.getBoundingClientRect().width,scroll:e.scrollWidth}));
+   assert.ok(fit.height<240&&fit.scroll<=fit.width+4&&fit.logos.length>0&&fit.logos.every(([w,h])=>w<=43&&h<=43),'Compact competition categories '+JSON.stringify(fit));
+  }
   if(width===360||width===1440){
    await page.goto(base+'?mode='+mode+'#/news',{waitUntil:'domcontentloaded'});
    await page.locator('#ljr-public-advertisements .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
@@ -211,5 +217,11 @@ try{
   console.log('PASS compiled app '+mode+' '+width+'px (home, matches, image, GIF, video, layout, external link)');
   await page.close();
  }
+ const forced=await browser.newPage({viewport:{width:1366,height:850}});
+ await forced.goto(base+'?mode=mobile#/more',{waitUntil:'domcontentloaded'});
+ await forced.locator('#screen > .v19-more-page').waitFor({state:'visible',timeout:40000});
+ assert.ok((await forced.locator('#screen > .v19-more-page').boundingBox()).height>150,'Mobile More menu must remain visible on a wide browser');
+ await forced.close();
+ console.log('PASS mobile More menu at wide desktop viewport');
 }finally{await browser?.close();server.kill('SIGTERM')}
 
