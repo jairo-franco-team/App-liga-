@@ -1,4 +1,4 @@
-name: Android - preparar migración sin publicar
+name: Android - validar preparación de migración
 on:
   push:
     branches: [android-migracion-respaldo-20261226]
@@ -6,23 +6,10 @@ on:
       - '.github/workflows/android-migration-preview.yml'
       - 'native/android/verify-migration-candidate.mjs'
       - 'tests/android-migration-candidate.test.mjs'
+      - 'docs/android-migracion-firma.md'
   workflow_dispatch:
-    inputs:
-      run_id:
-        description: 'ID de una compilación Android exitosa de main'
-        required: true
-        type: string
-      expected_sha256:
-        description: 'Huella SHA-256 de la nueva firma (no es clave privada)'
-        required: true
-        type: string
-      confirmation:
-        description: 'Escribir PREPARAR SIN PUBLICAR'
-        required: true
-        type: string
 permissions:
   contents: read
-  actions: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -35,74 +22,3 @@ jobs:
       - name: Validar guardas y respaldos locales con datos ficticios
         run: |
           node --test tests/android-migration-candidate.test.mjs tests/local-registry-core.test.mjs tests/indexeddb-backup.test.mjs tests/meeting-hub-v1130.test.mjs tests/meeting-suite-v1140.test.mjs
-  stage:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: test
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Verificar autorización y origen del artefacto
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
-          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
-          CONFIRMATION: ${{ inputs.confirmation }}
-        run: |
-          set -euo pipefail
-          test "$CONFIRMATION" = 'PREPARAR SIN PUBLICAR'
-          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
-          node --input-type=module -e 'import {fingerprint} from "./native/android/verify-migration-candidate.mjs"; fingerprint(process.env.EXPECTED_SHA256)'
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
-            jq -e '.head_branch == "main" and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/android-debug.yml"' >/dev/null
-          mkdir -p "$RUNNER_TEMP/migration-input" "$RUNNER_TEMP/migration-old"
-          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name Liga-Juventino-Android-APK --dir "$RUNNER_TEMP/migration-input"
-          gh release download android-latest --repo "$GITHUB_REPOSITORY" --pattern Liga-Juventino.apk --dir "$RUNNER_TEMP/migration-old"
-          test -s "$RUNNER_TEMP/migration-input/app-debug.apk"
-          test -s "$RUNNER_TEMP/migration-old/Liga-Juventino.apk"
-      - name: Firmar APK candidata con clave nueva y verificar huella
-        env:
-          LJR_MIGRATION_KEYSTORE_B64: ${{ secrets.LJR_MIGRATION_KEYSTORE_B64 }}
-          LJR_MIGRATION_KEYSTORE_PASSWORD: ${{ secrets.LJR_MIGRATION_KEYSTORE_PASSWORD }}
-          LJR_MIGRATION_KEY_ALIAS: ${{ secrets.LJR_MIGRATION_KEY_ALIAS }}
-          LJR_MIGRATION_KEY_PASSWORD: ${{ secrets.LJR_MIGRATION_KEY_PASSWORD }}
-          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
-        run: |
-          set -euo pipefail
-          for name in LJR_MIGRATION_KEYSTORE_B64 LJR_MIGRATION_KEYSTORE_PASSWORD LJR_MIGRATION_KEY_ALIAS LJR_MIGRATION_KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Falta un secreto de migración; no se genera ningún APK." >&2
-              exit 1
-            fi
-          done
-          export LC_ALL=C
-          export ANDROID_BUILD_TOOLS
-          ANDROID_BUILD_TOOLS=$(find "${ANDROID_HOME:?}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
-          test -x "$ANDROID_BUILD_TOOLS/apksigner"
-          test -x "$ANDROID_BUILD_TOOLS/aapt"
-          temp=$(mktemp -d "$RUNNER_TEMP/migration-key.XXXXXX")
-          trap 'rm -rf "$temp"' EXIT
-          umask 077
-          printf '%s' "$LJR_MIGRATION_KEYSTORE_B64" | base64 -d > "$temp/keystore"
-          "$ANDROID_BUILD_TOOLS/apksigner" sign --ks "$temp/keystore" \
-            --ks-key-alias "$LJR_MIGRATION_KEY_ALIAS" \
-            --ks-pass env:LJR_MIGRATION_KEYSTORE_PASSWORD \
-            --key-pass env:LJR_MIGRATION_KEY_PASSWORD \
-            --out "$temp/Liga-Juventino-Migracion.apk" "$RUNNER_TEMP/migration-input/app-debug.apk"
-          node native/android/verify-migration-candidate.mjs "$RUNNER_TEMP/migration-old/Liga-Juventino.apk" "$temp/Liga-Juventino-Migracion.apk" "$EXPECTED_SHA256" > "$temp/verification.json"
-          mkdir -p "$RUNNER_TEMP/migration-verified"
-          mv "$temp/Liga-Juventino-Migracion.apk" "$temp/verification.json" "$RUNNER_TEMP/migration-verified/"
-      - name: Guardar candidata de migración (no publicación oficial)
-        uses: actions/upload-artifact@v4
-        with:
-          name: Liga-Juventino-Migracion-NO-ACTUALIZACION-DIRECTA
-          path: ${{ runner.temp }}/migration-verified/
-          if-no-files-found: error
-          retention-days: 7
