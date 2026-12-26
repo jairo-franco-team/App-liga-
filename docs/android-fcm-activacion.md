@@ -1,6 +1,6 @@
 # Activación de Push remoto para APK Android — Liga Juventino Rosas
 
-**Estado:** proyecto Firebase Spark creado; integración Android y despliegue del servidor pendientes. La compilación exitosa de la APK **no significa** que reciba Push con la app cerrada.
+**Estado:** proyecto Firebase Spark creado; código de integración Android y servidor en rama separada, todavía sin despliegue ni compilación real. La compilación exitosa de la APK **no significa** que reciba Push con la app cerrada.
 
 ## 1. Proyecto Firebase registrado
 
@@ -22,7 +22,7 @@ python -c "import base64,pathlib; print(base64.b64encode(pathlib.Path('google-se
 
 Copiar el resultado **solo** a GitHub → repositorio `App-liga-` → Settings → Secrets and variables → Actions → New repository secret. No añadir el archivo al repositorio, a los mensajes de GitHub ni a este chat.
 
-Ejecutar manualmente **[Verificar preparación Firebase Android (FCM)](../.github/workflows/android-fcm-readiness.yml)** desde Actions. El script `scripts/android-fcm-preflight.mjs` valida que el JSON corresponda exactamente a `mx.ligajuventino.app`; no imprime valores del JSON.
+Ejecutar manualmente **[Verificar preparación Firebase Android (FCM)](../.github/workflows/android-fcm-readiness.yml)** desde Actions. El script `scripts/android-fcm-preflight.mjs` valida que el JSON corresponda al proyecto Spark registrado y a la app exacta `mx.ligajuventino.app`; no imprime valores del JSON.
 
 ## Avance en servidor: alta y baja por instalación, envío condicionado
 
@@ -31,8 +31,8 @@ La rama de integración incorpora `fcm-subscriptions.mjs`, una migración privad
 - `POST /api/fcm/subscribe`: requiere una credencial aleatoria por instalación (32 bytes, base64url canónico sin relleno, en `Authorization: Bearer ...`), un token FCM y `consent: true`. Se guarda únicamente el hash de la credencial y el token en PostgreSQL privado; no se permite reasignar un token de otra instalación.
 - `POST /api/fcm/unsubscribe`: requiere la misma credencial, permite retirar el registro incluso si el envío está deshabilitado.
 - El despachador comprueba la revisión vigente, la aprobación y su registro de auditoría, y la suscripción consentida antes de enviar. Los errores no incluyen tokens. FCM aceptado no significa entregado.
-- Está apagado por defecto. Solo se prepara el transporte si `ENABLE_FCM=true` y `FIREBASE_SERVICE_ACCOUNT_JSON` privada corresponde a `liga-juventino-rosas-avisos`. Mantener apagado hasta implementar y probar alta/baja nativa, y verificar que Railway dispone de crédito. No generar ni editar credenciales en archivos públicos.
-- Las pruebas unitarias simulan PostgreSQL y FCM; todavía falta probar la migración real, la API con una APK instalada, rotación de token, protección del secreto en almacenamiento nativo y la revocación completa. No enviar avisos reales todavía.
+- Está apagado por defecto. Solo se prepara el transporte si `ENABLE_FCM=true` y `FIREBASE_SERVICE_ACCOUNT_JSON` privada corresponde a `liga-juventino-rosas-avisos`. Mantener apagado hasta compilar y probar alta/baja nativa, y verificar que Railway dispone de crédito. No generar ni editar credenciales en archivos públicos.
+- Las pruebas unitarias simulan PostgreSQL y FCM; todavía falta probar la migración real, la API con una APK instalada, rotación de token, almacenamiento Android Keystore y la revocación completa. No enviar avisos reales todavía.
 
 ## Avance del receptor Android condicionado a Firebase
 
@@ -40,12 +40,16 @@ El código `native/android/LigaFirebaseMessagingService.java` ya define un recep
 
 Sin dicho secreto, la compilación Android conserva la APK actual **sin agregar dependencias Firebase**. Con él, prepara el plugin Google Services, Firebase Messaging, el manifest y la configuración en el runner de GitHub, sin publicar ningún archivo en el repositorio.
 
-**Protección de privacidad:** el receptor queda con `firebase_messaging_auto_init_enabled=false` y Analytics desactivado; no registra, imprime, sube ni solicita tokens automáticamente. Falta conectar desde la APK la opción explícita de suscripción con las nuevas rutas de alta y baja autenticadas del servidor, asociar solo avisos autorizados por Presidencia y probar la entrega real en un Android instalado. Por ahora **no existe Push FCM funcional ni recepción confirmada**.
+**Protección de privacidad:** la inicialización automática de Firebase Messaging sigue deshabilitada y Analytics desactivado. Solo una acción explícita con permiso Android y confirmación nativa permite solicitar un token y registrar la instalación.
+
+El nuevo código de la rama reutiliza el panel de notificaciones de la Liga; no cambia los flujos Web Push de PC/móvil. `LigaFcmPlugin` solo se registra en la compilación con la configuración Firebase correcta. El código nativo genera una credencial por instalación, usa Android Keystore y archivo cifrado excluido de copias de seguridad; no entrega credenciales al WebView. Solo se comunica con la URL HTTPS fija de avisos de la Liga; no sigue redirecciones. La baja bloquea inmediatamente los avisos locales y deja un estado de baja pendiente si no se confirma el borrado en PostgreSQL. Los mensajes se envían como datos, sin presentación automática de Firebase, para que la app compruebe consentimiento antes de mostrar.
+
+Las pruebas locales verifican rutas de código, formato de compilación condicional y comportamiento de interfaz con componentes simulados. Aún no demuestran compilación Java, entrega FCM real ni funcionamiento del Keystore en un teléfono. No activar el servidor antes de probar.
 
 ## 3. Integración técnica que aún falta
 
 - Obtener y guardar la configuración Android en GitHub Actions mediante el secreto indicado.
-- Completar el flujo de alta/baja nativa (consentimiento, permiso, token FCM, secreto de instalación privado, rotación y revocación); probar los endpoints sobre PostgreSQL real.
+- Validar el nuevo flujo de alta/baja nativa en compilación Android real y probar los endpoints sobre PostgreSQL real.
 - Configurar una cuenta de servicio con permisos mínimos de FCM, solo en Railway, y mantener desactivado el transporte hasta finalizar las pruebas. No activar servicios de pago.
 - Compilar APK con FCM, hacer prueba privada individual con la APK cerrada normalmente, abrir el aviso y comprobar la baja. No enviar avisos masivos ni simular una recepción exitosa.
 
