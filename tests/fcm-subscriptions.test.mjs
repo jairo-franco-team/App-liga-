@@ -34,6 +34,7 @@ test('Alta: requiere consentimiento, token válido y no guarda el secreto de ins
  assert.equal((await enrollment.subscribe(auth,{token})).status,400);
  assert.equal((await enrollment.subscribe('Bearer invalid',{token,consent:true})).status,401);
  assert.equal((await enrollment.subscribe(auth,{token:'bad',consent:true})).status,400);
+ assert.equal((await enrollment.subscribe(auth,{token,consent:true,preferences:[]})).status,400);
  assert.equal(calls.length,0);
  assert.equal((await enrollment.subscribe(auth,{token,consent:true})).status,201);
  assert.equal(calls[0][1][0],installationKey(auth));
