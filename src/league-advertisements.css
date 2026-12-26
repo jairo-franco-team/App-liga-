@@ -34,3 +34,7 @@ html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements
 .ljr-ad-file-tools a{color:inherit;text-decoration:underline;font-weight:600}
 .ljr-ad-media-error{font-size:.85rem;color:inherit}
 @media(max-width:480px){#screen .ljr-ad-has-media .ljr-ad-image,#screen .ljr-ad-video{max-height:220px}}
+
+/* Contactos públicos de comercios; no se recopila la ubicación del visitante. */
+#screen .ljr-ad-locality,[data-ad-preview-box] .ljr-ad-locality{margin:4px 0 8px;color:#c2dcff;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#screen .ljr-ad-link,.ljr-ad-link{margin:4px 6px 2px 0;max-width:100%;overflow-wrap:anywhere}

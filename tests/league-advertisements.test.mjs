@@ -99,3 +99,24 @@ test('prepared own file accepts only permitted types and a bounded size',()=>{
  assert.match(source,/Primero sube el archivo preparado a GitHub/);
  assert.match(source,/mediaFieldsMarkup\(\)\+/);
 });
+
+test('local commercial contact is optional, validated, and not tracking-based',()=>{
+ const a=normalize({...base,locality:'Juventino Rosas, Gto.',whatsapp:'+52 (461) 123-4567'});
+ assert.equal(a.locality,'Juventino Rosas, Gto.');assert.equal(a.whatsapp,'524611234567');
+ assert.equal(normalize({...base,whatsapp:'4611234567'}).whatsapp,'524611234567');
+ assert.equal(normalize(base).whatsapp,'');
+ for(const whatsapp of ['javascript:alert(1)','https://wa.me/123','1234','+1 212 555 1234'])assert.equal(normalize({...base,whatsapp}),null);
+ assert.match(source,/a\.href='https:\/\/wa\.me\/'\+ad\.whatsapp/);
+ assert.doesNotMatch(source,/\.map\(card\)/);
+ assert.match(source,/ads\.map\(ad=>card\(ad\)\)/);
+});
+
+test('all three ad media nodes receive their own HTTPS source, not array indices',()=>{
+ document.createElement=tag=>({tag,append(){},setAttribute(){},addEventListener(){},classList:{add(){}}});
+ const media=['png','gif','webm'].map((ext,i)=>normalize({...base,id:String(i),mediaType:i===2?'video':i===1?'gif':'image',mediaUrl:'https://example.com/ad.'+ext}));
+ // Regression: map passes the numerical index as argument two. The function
+ // now accepts preview URLs only as strings, and render calls card explicitly.
+ const nodes=media.map(window.LJR_ADVERTISEMENTS.createMediaNode);
+ assert.deepEqual(Array.from(nodes,n=>n.src),media.map(a=>a.mediaUrl));
+ assert.equal(nodes[2].tag,'video');assert.equal(nodes[2].controls,true);
+});

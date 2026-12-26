@@ -43,3 +43,7 @@ Las pantallas válidas son `home`, `news`, `competition` y `all` (las 3 anterior
 - Los archivos alojados en el repositorio y los enlaces del catálogo son públicos: no subas datos privados ni material que no tengas permiso de publicar.
 
 Todos los formatos usan la misma configuración en PC, móvil y el APK que incorpore el módulo actualizado. Los APK anteriores siguen pudiendo mostrar la imagen/GIF mediante el campo legado; para video necesitan actualizarse.
+
+## Comercios y patrocinadores locales
+
+Agrega opcionalmente una localidad o dirección comercial pública y un número de WhatsApp comercial mexicano (10 dígitos o +52). El anuncio ofrece un botón de contacto directo sin recopilar datos del visitante, sin rastrear ubicaciones y sin usar redes publicitarias. Publica exclusivamente datos comerciales autorizados. No se activa ningún anuncio de ejemplo.
