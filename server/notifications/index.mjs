@@ -124,8 +124,8 @@ function throttle(req,res,next){const key=hash(req.ip||'unknown'),now=Date.now()
  const recent=value.filter(t=>now-t<60000);if(recent.length>=12)return res.status(429).json({error:'Demasiadas solicitudes; espera un minuto'});
  recent.push(now);lastRequest.set(key,recent);if(lastRequest.size>8000)lastRequest.clear();next();}
 function normalizeFcmPreferences(pref){
- const cat=category(pref.category);
- return {category:cat,team:text(pref.team,90),field:text(pref.field,100),
+ const cat=category(typeof pref.category==='string'?pref.category:'Todas');
+ return {category:cat,team:text(typeof pref.team==='string'?pref.team:'',90),field:text(typeof pref.field==='string'?pref.field:'',100),
   types:Array.isArray(pref.types)?pref.types.filter(t=>noticeTypes.includes(t)).slice(0,12):[]};
 }
 registerFcmEnrollmentRoutes({app,throttle,enrollment:createFcmEnrollment({
