@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder} from '../scripts/sync-adminfut-public-players.mjs';
+import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling} from '../scripts/sync-adminfut-public-players.mjs';
 const html='<select name="equipo"><option value="">Todos</option><option value="25">FRANCO FC</option><option value="21">JUVENTUS</option></select>'+
 '<table class="table"><thead><tr><th>Jugador</th><th>Documento (CURP)</th></tr></thead><tbody>'+
 '<tr><td><img src="https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/foto-01" alt="Jugador"></td><td><strong>José García</strong></td><td><code>SENSITIVE_DOCUMENT_SHOULD_NOT_BE_STORED</code></td><td>9</td><td>Delantero</td><td>34 años</td></tr>'+
@@ -160,4 +160,15 @@ test('pending lists take priority and accepted registrations preserve observatio
  assert.equal(prioritizeRegistrationOrder(registrationOrder(now),cache,d,now).at(-1)[0],'1');
  c.rosters.A.push('Edición independiente');
  assert.equal(recentTeamObservation(cache,'1',options[0],c,now),null);
+});
+
+
+test('scheduled review checks the eight pending teams plus five category lists before the 25 report reads',()=>{
+ const limit=40,registrationLimit=registrationReadCeiling('scheduled',limit);
+ assert.ok(registrationLimit>=8+5);
+ assert.equal(limit-registrationLimit,25);
+ assert.equal(registrationReadCeiling('scheduled',0),0);
+ assert.equal(registrationReadCeiling('scheduled',10),10);
+ assert.equal(registrationReadCeiling('players',24),24);
+ assert.equal(registrationReadCeiling('reports',40),36);
 });
