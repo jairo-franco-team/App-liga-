@@ -1,6 +1,6 @@
 # Activación de Push remoto para APK Android — Liga Juventino Rosas
 
-**Estado:** proyecto Firebase Spark creado; código de integración Android y servidor en rama separada, todavía sin despliegue ni compilación real. La compilación exitosa de la APK **no significa** que reciba Push con la app cerrada.
+**Estado:** proyecto Firebase Spark creado; código de integración Android y servidor en rama separada; compilación Java nativa aislada con datos ficticios aprobada (30 pruebas), todavía sin despliegue, APK con configuración real ni prueba en dispositivo. La compilación exitosa de la APK **no significa** que reciba Push con la app cerrada.
 
 ## 1. Proyecto Firebase registrado
 
@@ -12,15 +12,14 @@
 
 ## 2. Validar la configuración sin publicarla
 
-El proyecto usa la variable protegida de **GitHub Actions** `FIREBASE_ANDROID_CONFIG_B64`, que contiene la representación Base64 completa de `google-services.json`.
+**Método recomendado (también funciona desde el móvil):**
 
-En un equipo autorizado, convertir `google-services.json` a Base64 (ejemplo Python):
+1. Descargar `google-services.json` desde [Firebase](https://console.firebase.google.com/project/liga-juventino-rosas-avisos/settings/general/android:mx.ligajuventino.app).
+2. Abrir el archivo como texto y copiar todo su contenido JSON.
+3. En [GitHub Actions Secrets](https://github.com/jairo-franco-team/App-liga-/settings/secrets/actions), seleccionar **New repository secret**, escribir `FIREBASE_ANDROID_CONFIG_JSON` como nombre y pegar el JSON completo en **Secret**. Guardar. No pegar una clave de cuenta de servicio.
+4. Si el secreto anterior `FIREBASE_ANDROID_CONFIG_B64` ya existe, mantener solo uno de los dos formatos. La compilación rechaza la presencia simultánea de ambos para evitar ambigüedad.
 
-```bash
-python -c "import base64,pathlib; print(base64.b64encode(pathlib.Path('google-services.json').read_bytes()).decode())"
-```
-
-Copiar el resultado **solo** a GitHub → repositorio `App-liga-` → Settings → Secrets and variables → Actions → New repository secret. No añadir el archivo al repositorio, a los mensajes de GitHub ni a este chat.
+El formato anterior Base64 continúa soportado. La configuración no debe añadirse al repositorio, mensajes, registros ni chats. El código verifica proyecto y paquete, y no imprime el JSON.
 
 Ejecutar manualmente **[Verificar preparación Firebase Android (FCM)](../.github/workflows/android-fcm-readiness.yml)** desde Actions. El script `scripts/android-fcm-preflight.mjs` valida que el JSON corresponda al proyecto Spark registrado y a la app exacta `mx.ligajuventino.app`; no imprime valores del JSON.
 
@@ -36,7 +35,7 @@ La rama de integración incorpora `fcm-subscriptions.mjs`, una migración privad
 
 ## Avance del receptor Android condicionado a Firebase
 
-El código `native/android/LigaFirebaseMessagingService.java` ya define un receptor para avisos oficiales y maneja la apertura de **Notificaciones** desde Android. El archivo solo se incorpora al APK cuando el paso `native/android/configure-fcm.mjs` recibe un `google-services.json` válido para el paquete `mx.ligajuventino.app` mediante el secreto de GitHub `FIREBASE_ANDROID_CONFIG_B64`.
+El código `native/android/LigaFirebaseMessagingService.java` ya define un receptor para avisos oficiales y maneja la apertura de **Notificaciones** desde Android. El archivo solo se incorpora al APK cuando el paso `native/android/configure-fcm.mjs` recibe un `google-services.json` válido para el paquete `mx.ligajuventino.app` mediante uno de los secretos de GitHub `FIREBASE_ANDROID_CONFIG_JSON` (recomendado) o `FIREBASE_ANDROID_CONFIG_B64` (compatible).
 
 Sin dicho secreto, la compilación Android conserva la APK actual **sin agregar dependencias Firebase**. Con él, prepara el plugin Google Services, Firebase Messaging, el manifest y la configuración en el runner de GitHub, sin publicar ningún archivo en el repositorio.
 
@@ -44,7 +43,7 @@ Sin dicho secreto, la compilación Android conserva la APK actual **sin agregar 
 
 El nuevo código de la rama reutiliza el panel de notificaciones de la Liga; no cambia los flujos Web Push de PC/móvil. `LigaFcmPlugin` solo se registra en la compilación con la configuración Firebase correcta. El código nativo genera una credencial por instalación, usa Android Keystore y archivo cifrado excluido de copias de seguridad; no entrega credenciales al WebView. Solo se comunica con la URL HTTPS fija de avisos de la Liga; no sigue redirecciones. La baja bloquea inmediatamente los avisos locales y deja un estado de baja pendiente si no se confirma el borrado en PostgreSQL. Los mensajes se envían como datos, sin presentación automática de Firebase, para que la app compruebe consentimiento antes de mostrar.
 
-Las pruebas locales verifican rutas de código, formato de compilación condicional y comportamiento de interfaz con componentes simulados. Aún no demuestran compilación Java, entrega FCM real ni funcionamiento del Keystore en un teléfono. No activar el servidor antes de probar.
+Las pruebas locales verifican rutas de código, formato de compilación condicional y comportamiento de interfaz con componentes simulados. La ejecución 51980435109 sí comprobó la compilación Java nativa con configuración ficticia; aún no demuestra entrega FCM real ni funcionamiento del Keystore en un teléfono. No activar el servidor antes de probar.
 
 ## 3. Integración técnica que aún falta
 

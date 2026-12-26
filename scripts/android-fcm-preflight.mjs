@@ -26,6 +26,20 @@ export function validateLeagueFirebaseConfig(config){
     throw Error('La configuración no corresponde al proyecto Firebase Spark registrado de la Liga.');
   return result;
 }
+// Both protected secret formats work; never show values in logs or errors.
+export function parseAndroidFirebaseSecret({encoded='',json=''}={}){
+  const base64=String(encoded||'').trim(),raw=String(json||'').trim();
+  if(base64&&raw)throw Error('Configura exactamente un secreto Firebase Android (JSON o Base64).');
+  if(!base64&&!raw)return null;
+  if(base64&&(base64.length>655360||!/^[A-Za-z0-9+/=\s]+$/.test(base64)))
+    throw Error('El secreto Firebase Android no tiene formato Base64 válido.');
+  if(Buffer.byteLength(raw,'utf8')>49152)throw Error('El secreto JSON de Firebase Android supera 48 KiB.');
+  let parsed;
+  try{parsed=JSON.parse(raw||Buffer.from(base64,'base64').toString('utf8'))}
+  catch{throw Error('El secreto Firebase Android no es JSON válido.');}
+  validateLeagueFirebaseConfig(parsed);
+  return parsed;
+}
 export function reportReadiness({configured=false,receiver=false,sender=false,enrollment=false}={}){
   return configured&&receiver&&sender&&enrollment
     ? 'Configuración y código de integración FCM detectados; falta confirmar recepción física con APK cerrada y despliegue'
@@ -33,16 +47,15 @@ export function reportReadiness({configured=false,receiver=false,sender=false,en
     : 'Push remoto APK con app cerrada pendiente de Firebase/FCM; avisos locales siguen disponibles';
 }
 function main(){
-  const encoded=String(process.env.FIREBASE_ANDROID_CONFIG_B64||'').trim();
-  let configured=false;
-  if(encoded){
-    if(!/^[A-Za-z0-9+/=\s]+$/.test(encoded)||encoded.length>655360)throw Error('El secreto Firebase Android no tiene formato base64 válido.');
-    let parsed;try{parsed=JSON.parse(Buffer.from(encoded,'base64').toString('utf8'))}catch{throw Error('El secreto Firebase Android no es JSON válido.');}
-    const result=validateLeagueFirebaseConfig(parsed);
-    configured=true;
-    console.log('Firebase Android: configuración validada para '+result.appId+'; no se muestran claves ni identificadores del proyecto.');
+  const parsed=parseAndroidFirebaseSecret({
+    encoded:process.env.FIREBASE_ANDROID_CONFIG_B64,
+    json:process.env.FIREBASE_ANDROID_CONFIG_JSON
+  });
+  const configured=Boolean(parsed);
+  if(configured){
+    console.log('Firebase Android: configuración validada para '+ANDROID_APP_ID+'; no se muestran claves ni identificadores del proyecto.');
   }else{
-    console.log('Firebase Android: aún no se configuró FIREBASE_ANDROID_CONFIG_B64 en GitHub Actions.');
+    console.log('Firebase Android: aún no se configuró FIREBASE_ANDROID_CONFIG_JSON ni FIREBASE_ANDROID_CONFIG_B64 en GitHub Actions.');
   }
   const receiver=fs.existsSync('native/android/LigaFirebaseMessagingService.java');
   // Detectar preparación de código, no credenciales privadas ni despliegue.

@@ -42,6 +42,7 @@ jobs:
       - name: Confirmar disponibilidad de configuración FCM (no enviar Push)
         env:
           FIREBASE_ANDROID_CONFIG_B64: ${{ secrets.FIREBASE_ANDROID_CONFIG_B64 }}
+          FIREBASE_ANDROID_CONFIG_JSON: ${{ secrets.FIREBASE_ANDROID_CONFIG_JSON }}
         run: node scripts/android-fcm-preflight.mjs
 
   compile-native-synthetic:
@@ -71,7 +72,7 @@ jobs:
           node native/android/configure.mjs
       - name: Configurar datos ficticios solo para compilar
         run: |
-          export FIREBASE_ANDROID_CONFIG_B64="$(node --input-type=module -e "import {LEAGUE_FIREBASE_PROJECT as p,LEAGUE_FIREBASE_NUMBER as n,LEAGUE_FIREBASE_APP as a,ANDROID_APP_ID as id} from './scripts/android-fcm-preflight.mjs'; process.stdout.write(Buffer.from(JSON.stringify({project_info:{project_number:n,project_id:p},client:[{client_info:{mobilesdk_app_id:a,android_client_info:{package_name:id}},api_key:[{current_key:'synthetic-value-only-not-a-credential'}]}]})).toString('base64'))")"
+          export FIREBASE_ANDROID_CONFIG_JSON="$(node --input-type=module -e "import {LEAGUE_FIREBASE_PROJECT as p,LEAGUE_FIREBASE_NUMBER as n,LEAGUE_FIREBASE_APP as a,ANDROID_APP_ID as id} from './scripts/android-fcm-preflight.mjs'; process.stdout.write(JSON.stringify({project_info:{project_number:n,project_id:p},client:[{client_info:{mobilesdk_app_id:a,android_client_info:{package_name:id}},api_key:[{current_key:'synthetic-value-only-not-a-credential'}]}]}))")"
           node native/android/configure-fcm.mjs
       - name: Compilar Java nativo sin producir APK ni llamar a Firebase
         run: |

@@ -243,9 +243,25 @@ function sanitizeRegistrationPlayers(items){
  }
  return out;
 }
+function dailyReadState(checkpoint,previous,now){
+ const date=dayStamp(now);
+ const saved=checkpoint.dailyReads;
+ if(saved?.date===date)return {...saved};
+ const sameDay=previous.auditDateUtc===date||Object.entries(previous.registrationCoverage||{}).some(([id,state])=>state.verified>0&&previous.cumulativeRegistrationCoverage?.[id]?.listCheckedOn===date);
+ const source=sameDay?(previous.dailyRequestBudget||previous.requestBudget):null;
+ const count=Math.min(40,Math.max(0,Math.trunc(Number(source?.count??source?.requests)||0)));
+ const blocked=/^HTTP (?:3\d\d|401|403|429):/.test(source?.blocked||source?.stoppedReason||'')?(source.blocked||source.stoppedReason):null;
+ return {date,count,blocked};
+}
+function prioritizeRegistrationOrder(order,checkpoint,d,now){
+ const pending=([id])=>{const cat=checkpoint.categories[id];return !cat?Infinity:cat.options.filter(item=>!recentTeamObservation(checkpoint,id,item,d.categories?.[id]||{},now)).length};
+ return [...order].sort((a,b)=>{const x=pending(a),y=pending(b);return x===y?0:x===Infinity?-1:y===Infinity?1:y-x});
+}
 function normalizeRegistrationCheckpoint(raw,now){
  const out={version:1,source:SITE,categories:{}};
  if(raw?.version!==1||raw.source!==SITE)return out;
+ const daily=raw.dailyReads;
+ if(daily?.date===dayStamp(now)&&Number.isInteger(daily.count)&&daily.count>=0&&daily.count<=40)out.dailyReads={date:daily.date,count:daily.count,blocked:/^HTTP (?:3\d\d|401|403|429):/.test(daily.blocked||'')?daily.blocked:null};
  for(const [id,season] of CATS){
   const old=raw.categories?.[id];if(old?.season!==season||!recentDate(old.listCheckedOn,now))continue;
   const options=registrationOptions(old.options);if(!options.length)continue;
@@ -253,7 +269,7 @@ function normalizeRegistrationCheckpoint(raw,now){
   for(const item of options){
    const record=old.observations?.[item.id];
    if(record?.team!==item.team||!recentDate(record.checkedOn,now)||!/^[a-f0-9]{64}$/.test(record.baseline||''))continue;
-   const players=sanitizeRegistrationPlayers(record.players);if(players.length)next.observations[item.id]={team:item.team,checkedOn:record.checkedOn,baseline:record.baseline,players};
+   const players=sanitizeRegistrationPlayers(record.players);if(players.length)next.observations[item.id]={team:item.team,checkedOn:record.checkedOn,baseline:record.baseline,...(/^[a-f0-9]{64}$/.test(record.appliedBaseline||'')?{appliedBaseline:record.appliedBaseline}:{}),players};
   }
  }
  return out;
@@ -269,7 +285,7 @@ function updateRegistrationList(checkpoint,category,season,options,now){
 }
 function recentTeamObservation(checkpoint,category,item,c,now){
  const cat=checkpoint.categories[category],record=cat?.observations?.[item.id];
- if(!recentDate(cat?.listCheckedOn,now)||record?.team!==item.team||!recentDate(record.checkedOn,now)||record.baseline!==teamBaseline(c,item.team))return null;
+ if(!recentDate(cat?.listCheckedOn,now)||record?.team!==item.team||!recentDate(record.checkedOn,now)||![record.baseline,record.appliedBaseline].includes(teamBaseline(c,item.team)))return null;
  return record;
 }
 function rememberRegistrationTeam(checkpoint,category,item,c,players,now){
@@ -289,6 +305,7 @@ function applyRegistrationCheckpoint(d,checkpoint,counters,replacements,now){
    const record=recentTeamObservation(checkpoint,category,item,c,now);
    if(!record)continue;
    mergeTeam(c,item.team,record.players,counters,replacements);
+   record.appliedBaseline=teamBaseline(c,item.team);
    state.verified++;state.players+=record.players.length;
    if(!state.oldestObservation||record.checkedOn<state.oldestObservation)state.oldestObservation=record.checkedOn;
   }
@@ -302,7 +319,7 @@ async function main(){
  if(sa!==sb)throw Error('La fuente canónica difiere de la pública: se detiene para no sobrescribir cambios.');
  const d=JSON.parse(sa),counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0,tables:0,scores:0,cedulas:0},cats={};
  const playersFirst=process.env.ADMINFUT_PRIORITY==='players';
- const gate=createPublicReadGate({limit:playersFirst?24:40}),now=new Date(),order=registrationOrder(now);
+ const now=new Date();
  const portraitManifest=JSON.parse(await readFile(resolve(ROOT,'public/data/pc-player-photos.json'),'utf8'));
  const auditPath=resolve(ROOT,'data/adminfut-public-audit.json');let previous={};
  try{previous=JSON.parse(await readFile(auditPath,'utf8'))}catch{}
@@ -310,6 +327,9 @@ async function main(){
  let cached={};
  if(cachePath)try{cached=JSON.parse(await readFile(cachePath,'utf8'));}catch{}
  const checkpoint=normalizeRegistrationCheckpoint(cached,now);
+ const daily=dailyReadState(checkpoint,previous,now);
+ const gate=createPublicReadGate({limit:daily.blocked?0:Math.min(playersFirst?24:40,40-daily.count)});
+ const order=prioritizeRegistrationOrder(registrationOrder(now),checkpoint,d,now);
  // The explicitly requested registration-only review must not change scores,
  // cards, tables or other public reports. Keep the previous report history.
  let officialReport=playersFirst?(previous.directReports||{}):await syncDirectReports(d,counters,gate,previous.directReports||{});
@@ -323,8 +343,9 @@ async function main(){
   const state=coverage[category],c=d.categories[category];if(!c)continue;
   const base=SITE+'/reportes/registro/?categoria='+category+'&temporada='+season;
   try{
-   const options=teamOptions(await gate.read(base));
-   if(!updateRegistrationList(checkpoint,category,season,options,now)){state.status='unverified-list';continue;}
+   const stored=checkpoint.categories[category];
+   const options=stored?.listCheckedOn===dayStamp(now)?stored.options:teamOptions(await gate.read(base));
+   if(stored?.listCheckedOn!==dayStamp(now)&&!updateRegistrationList(checkpoint,category,season,options,now)){state.status='unverified-list';continue;}
    state.listed=options.length;listedTeams+=options.length;state.status='partial';
    // Rotate the team start as well, so a larger category can be covered across days.
    const teamOffset=Math.floor(now.getTime()/86400000)%options.length;
@@ -345,7 +366,7 @@ async function main(){
  }
  const cumulativeRegistrationCoverage=applyRegistrationCheckpoint(d,checkpoint,counters,portraitManifest.replacements,now);
  
- if(cachePath)await writeFile(cachePath,JSON.stringify(checkpoint)+'\n',{mode:0o600});
+
  // Cédulas use only spare budget, never 158 consecutive requests. Previous
  // completed checks remain historical and are not reported as fresh coverage.
  const cedulas=Object.entries(d.categories).flatMap(([category,c])=>(c.cedulas||[]).map(x=>({...x,category})));
@@ -363,7 +384,11 @@ async function main(){
    if(found[0][3]!==score[0]||found[0][5]!==score[1])foundMismatches.push({category:c.category,id:c.id,home:c.local,away:c.away,score,previous:[found[0][3],found[0][5]]});
   }catch(e){console.warn('Cédula no verificada: '+e.message);}
  }
- const report={source:SITE,directReports:officialReport,categories:cats,registrationCoverage:coverage,cumulativeRegistrationCoverage,registrationPriority:order.map(([id])=>id),requestBudget:gate.stats(),
+ const stats=gate.stats();
+ const block=/^HTTP (?:3\d\d|401|403|429):/.test(stats.stoppedReason||'')?stats.stoppedReason:null;
+ checkpoint.dailyReads={date:daily.date,count:daily.count+stats.requests,blocked:daily.blocked||block};
+ if(cachePath)await writeFile(cachePath,JSON.stringify(checkpoint)+'\n',{mode:0o600});
+ const report={source:SITE,auditDateUtc:daily.date,dailyRequestBudget:{...checkpoint.dailyReads,limit:40},directReports:officialReport,categories:cats,registrationCoverage:coverage,cumulativeRegistrationCoverage,registrationPriority:order.map(([id])=>id),requestBudget:gate.stats(),
   cedulasChecked:Number(previous.cedulasChecked)||0,cedulaScoreDifferences:previous.cedulaScoreDifferences||[],
   cedulasAudit:{total:cedulas.length,attempted,verified,status:verified===cedulas.length&&cedulas.length>0?'complete':attempted?'partial':'deferred',newDifferences:foundMismatches}};
  applyOwnedPortraits(d,portraitManifest.replacements,counters);
@@ -371,8 +396,8 @@ async function main(){
  const changed=Object.values(counters).some(x=>x>0),reportChanged=JSON.stringify(report)!==JSON.stringify(previous);
  if(changed){const text=JSON.stringify(d,null,2)+'\n';await writeFile(a,text);await writeFile(b,text);}
  if(reportChanged)await writeFile(auditPath,JSON.stringify(report,null,2)+'\n');
- console.log(JSON.stringify({listedTeams,registrationCoverage:coverage,cumulativeRegistrationCoverage,requestBudget:gate.stats(),cedulasAudit:report.cedulasAudit,updates:counters,changed:changed||reportChanged}));
+ console.log(JSON.stringify({listedTeams,registrationCoverage:coverage,cumulativeRegistrationCoverage,requestBudget:gate.stats(),dailyRequestBudget:report.dailyRequestBudget,cedulasAudit:report.cedulasAudit,updates:counters,changed:changed||reportChanged}));
 }
-export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,teamBaseline,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint};
+export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,teamBaseline,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder};
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1});
 

@@ -5,21 +5,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {validateLeagueFirebaseConfig} from '../../scripts/android-fcm-preflight.mjs';
+import {parseAndroidFirebaseSecret} from '../../scripts/android-fcm-preflight.mjs';
 
 const plugin="classpath 'com.google.gms:google-services:4.4.4'";
 const bom="implementation platform('com.google.firebase:firebase-bom:34.11.0')";
 const messaging="implementation 'com.google.firebase:firebase-messaging'";
 
-export function configureOptionalFirebase({encoded='',root='.'}={}){
- const source=String(encoded||'').trim();
- if(!source)return {configured:false,autoRegistration:false};
- if(source.length>655360||!/^[A-Za-z0-9+/=\s]+$/.test(source))
-  throw Error('Configuración Firebase Base64 inválida');
- let config;
- try{config=JSON.parse(Buffer.from(source,'base64').toString('utf8'))}
- catch{throw Error('Configuración Firebase JSON inválida')}
- validateLeagueFirebaseConfig(config);
+export function configureOptionalFirebase({encoded='',json='',root='.'}={}){
+ const config=parseAndroidFirebaseSecret({encoded,json});
+ if(!config)return {configured:false,autoRegistration:false};
 
  const android=path.join(root,'android');
  const app=path.join(android,'app');
@@ -92,6 +86,7 @@ export function configureOptionalFirebase({encoded='',root='.'}={}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const result=configureOptionalFirebase({
   encoded:process.env.FIREBASE_ANDROID_CONFIG_B64||'',
+  json:process.env.FIREBASE_ANDROID_CONFIG_JSON||'',
   root:process.cwd()
  });
  console.log(result.configured

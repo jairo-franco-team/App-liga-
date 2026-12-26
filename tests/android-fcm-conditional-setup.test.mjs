@@ -125,3 +125,16 @@ test('Receptor de origen solo recibe avisos oficiales data-only con consentimien
  assert.match(source,/LigaFcmEnrollment.refresh/);
  assert.doesNotMatch(source,/Log\.|getToken\(|https?:\/\/|\.send\(|FirebaseMessaging\.getInstance/);
 });
+
+test('La configuración JSON directa instala receptor sin auto-alta y rechaza dos secretos',()=>{
+ const f=fixture();try{
+  const json=JSON.stringify(fake(),null,2);
+  const before=f.files.map(f.read);
+  assert.throws(()=>configureOptionalFirebase({root:f.root,json,encoded:encode(fake())}),/exactamente un secreto/);
+  assert.deepEqual(f.files.map(f.read),before);
+  assert.equal(fs.existsSync(path.join(f.root,'android/app/google-services.json')),false);
+  assert.deepEqual(configureOptionalFirebase({root:f.root,json}),{configured:true,autoRegistration:false});
+  assert.deepEqual(JSON.parse(f.read('android/app/google-services.json')),fake());
+  assert.match(f.read('android/app/src/main/AndroidManifest.xml'),/firebase_messaging_auto_init_enabled" android:value="false"/);
+ }finally{f.clean()}
+});
