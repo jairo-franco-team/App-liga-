@@ -35,7 +35,10 @@ export function validateEnrollment(authorization,body,normalizePreferences){
  if(!key)return fail(401,'Credencial de instalación necesaria');
  if(body?.consent!==true)return fail(400,'Se requiere consentimiento explícito para avisos Android');
  if(typeof body.token!=='string'||!DEVICE_TOKEN.test(body.token))return fail(400,'Token Android no válido');
- return {key,token:body.token,preferences:normalizePreferences(body.preferences||{})};
+ const pref=body.preferences??{};
+ if(typeof pref!=='object'||Array.isArray(pref))return fail(400,'Preferencias Android no válidas');
+ try{return {key,token:body.token,preferences:normalizePreferences(pref)}}
+ catch{return fail(400,'Preferencias Android no válidas')}
 }
 
 export function createFcmEnrollment({pool,enabled,normalizePreferences}){
