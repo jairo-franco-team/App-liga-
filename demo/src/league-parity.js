@@ -10,14 +10,30 @@ function validSnapshot(x){
 }
 function fixtureRows(raw,id){
  const tables=raw?.categories?.[id]?.fixtures;const rows=Array.isArray(tables)?tables.flatMap(t=>Array.isArray(t?.rows)?t.rows:[]):[];
- return rows.filter(r=>Array.isArray(r)&&r.length>=9).map(r=>({round:String(r[1]??''),home:String(r[2]??''),away:String(r[6]??''),homeScore:String(r[3]??''),awayScore:String(r[5]??''),field:String(r[7]??''),date:String(r[8]??'')}));
+ return rows.filter(r=>Array.isArray(r)&&r.length>=9).map(r=>({categoryId:String(id),category:labels[id]||'',round:String(r[1]??''),home:String(r[2]??''),away:String(r[6]??''),homeScore:String(r[3]??''),awayScore:String(r[5]??''),field:String(r[7]??''),date:String(r[8]??'')}));
 }
 function fixtureScore(r){return /^\d+$/.test(r.homeScore)&&/^\d+$/.test(r.awayScore)?r.homeScore+' – '+r.awayScore:([r.homeScore,r.awayScore].some(v=>/^\d+$/.test(v))?r.homeScore+' – '+r.awayScore+' · sin confirmar':'Sin marcador confirmado')}
+function fixtureIso(value){
+ const m=String(value??'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?=\s|$)/);
+ if(!m)return '';
+ const day=+m[1],month=+m[2],year=+m[3],d=new Date(Date.UTC(year,month-1,day));
+ return d.getUTCFullYear()===year&&d.getUTCMonth()===month-1&&d.getUTCDate()===day?m[3]+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0'):'';
+}
+function weekRange(date=new Date()){
+ const start=new Date(date.getFullYear(),date.getMonth(),date.getDate()-((date.getDay()+6)%7),12);
+ const end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6,12);
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ return [iso(start),iso(end)];
+}
+function filterDateRange(rows,from,to){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from>to)return [];
+ return rows.filter(r=>{const d=fixtureIso(r.date);return d&&d>=from&&d<=to}).sort((a,b)=>fixtureIso(a.date).localeCompare(fixtureIso(b.date))||a.category.localeCompare(b.category));
+}
 function reportCSV(rows){
  const escape=v=>'"'+String(v??'').replace(/^[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';
- return '\uFEFF'+[['Jornada','Local','Visitante','Marcador publicado','Cancha','Fecha y hora'],...rows.map(r=>[r.round,r.home,r.away,fixtureScore(r),r.field,r.date])].map(r=>r.map(escape).join(',')).join('\r\n');
+ return '\uFEFF'+[['Categoría','Jornada','Local','Visitante','Marcador publicado','Cancha','Fecha y hora'],...rows.map(r=>[r.category,r.round,r.home,r.away,fixtureScore(r),r.field,r.date])].map(r=>r.map(escape).join(',')).join('\r\n');
 }
-const model={labels,seasons,validSnapshot,fixtureRows,fixtureScore,reportCSV};
+const model={labels,seasons,validSnapshot,fixtureRows,fixtureScore,fixtureIso,weekRange,filterDateRange,reportCSV};
 if(typeof module==='object'&&module.exports)module.exports=model;
 if(!root?.document)return;
 if(root.LJR_LEAGUE_SUMMARY)return;
@@ -35,6 +51,8 @@ const p=txt=>el('p','ljr-summary-note',txt);
 const line=(name,sub,value)=>{const row=el('div','ljr-summary-row'),label=el('div','ljr-summary-name',name);if(sub)label.append(el('small','',sub));row.append(label,el('strong','ljr-summary-score',value));return row};
 const select=(label,options,value,change)=>{const s=el('select');s.setAttribute('aria-label',label);for(const [v,t] of options){const o=el('option','',t);o.value=v;s.append(o)}s.value=value;s.addEventListener('change',()=>change(s.value));return s};
 const group=()=>el('div','ljr-summary-links');
+let [reportFrom,reportTo]=weekRange();
+let reportMode='round',allWeekly=false,liveAttemptFinished=false;
 let snapshot=null,live=null,failed=false,tab='goals',phase='regular',round='all',team='',sig='',queued=false,lastId='',lastRoute='',region,revision=0;
 function update(){
  const r=route(),screen=doc.getElementById('screen');
@@ -43,7 +61,7 @@ function update(){
  const id=current(r);
  if(lastId!==id||lastRoute!==r){round='all';team='';lastId=id;lastRoute=r;}
  if(!region){region=el('section');region.id='ljr-league-summary';region.setAttribute('aria-label','Resumen oficial de la liga')}
- const now=JSON.stringify([r,id,tab,phase,round,team,revision,failed]);
+ const now=JSON.stringify([r,id,tab,phase,round,team,revision,failed,reportMode,reportFrom,reportTo,allWeekly]);
  if(now!==sig||!region.firstElementChild){sig=now;render(id,r)}
  if(pc()){
   const anchor=doc.getElementById('ljr-current-champions')||doc.getElementById('ljr-pc-public-extras')||doc.getElementById('ljpc-unified-pc-footer');
@@ -89,13 +107,34 @@ function render(id,r){
   const links=group();links.append(link(official+'/tabla-tarjetas/?categoria='+id,'Tabla de tarjetas'),link(official+'/tabla-castigados/?categoria='+id,'Castigados oficiales'));panel.append(links);
   if(data.suspensionsPublished)panel.append(p('La fuente muestra sanciones en esta categoría; consulta la lista oficial.'));
  }else{
-  const rows=fixtureRows(live,id),rounds=[...new Set(rows.map(x=>x.round).filter(Boolean))];
-  const form=el('div','ljr-summary-form'),label=el('label','','Jornada');label.append(select('Jornada del reporte',[['all','Todas'],...rounds.map(x=>[x,x])],round,v=>{round=v;update()}));form.append(label);
-  const shown=round==='all'?rows:rows.filter(x=>x.round===round);
-  if(shown.length)form.append(button('Descargar CSV',()=>{const url=URL.createObjectURL(new Blob([reportCSV(shown)],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='Liga-Juventino-juegos-'+id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));
-  panel.append(el('h3','','Juegos por jornada'),form,p(rows.length?shown.length+' juegos del registro deportivo disponible.':'Cargando registro de partidos…'));
+  const weekly=reportMode==='week',rows=weekly&&allWeekly?order.flatMap(k=>fixtureRows(live,k)):fixtureRows(live,id);
+  const modes=el('div','ljr-summary-tabs');
+  modes.append(button('Por jornada',()=>{reportMode='round';update()},!weekly),button('Por semana',()=>{reportMode='week';update()},weekly));panel.append(modes);
+  const form=el('div','ljr-summary-form');
+  if(weekly){
+   const dateField=(name,value,change)=>{const label=el('label','',name),field=el('input');field.type='date';field.value=value;field.setAttribute('aria-label',name);field.addEventListener('change',()=>change(field.value));label.append(field);return label};
+   form.append(dateField('Fecha inicio',reportFrom,v=>{reportFrom=v;update()}),dateField('Fecha fin',reportTo,v=>{reportTo=v;update()}));
+   const allLabel=el('label','','Todas las categorías'),check=el('input');check.type='checkbox';check.checked=allWeekly;check.setAttribute('aria-label','Todas las categorías');check.addEventListener('change',()=>{allWeekly=check.checked;update()});allLabel.prepend(check);form.append(allLabel,button('Semana actual',()=>{[reportFrom,reportTo]=weekRange();update()}));
+  }else{
+   const rounds=[...new Set(rows.map(x=>x.round).filter(Boolean))],label=el('label','','Jornada');label.append(select('Jornada del reporte',[['all','Todas'],...rounds.map(x=>[x,x])],round,v=>{round=v;update()}));form.append(label);
+  }
+  const invalid=weekly&&(!reportFrom||!reportTo||reportFrom>reportTo);
+  const shown=weekly?filterDateRange(rows,reportFrom,reportTo):round==='all'?rows:rows.filter(x=>x.round===round);
+  if(shown.length){
+   form.append(button('Descargar CSV',()=>{const url=URL.createObjectURL(new Blob([reportCSV(shown)],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='Liga-Juventino-juegos-'+(weekly&&allWeekly?'todas':id)+(weekly?'-'+reportFrom+'-'+reportTo:'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));
+   if(!root.Capacitor?.isNativePlatform?.()&&typeof root.print==='function')form.append(button('Imprimir reporte',()=>{
+    const report=el('section');report.id='ljr-week-print-only';report.append(el('h1','','Liga Juventino Rosas · '+(weekly?'Juegos de la semana':'Juegos por jornada')),el('p','',weekly?reportFrom+' / '+reportTo:labels[id]+' · '+(round==='all'?'Todas las jornadas':round)));
+    for(const f of shown)report.append(el('p','',[f.category,f.round,f.date,f.field,f.home+' · '+fixtureScore(f)+' · '+f.away].filter(Boolean).join(' | ')));
+    doc.getElementById(report.id)?.remove();doc.body.append(report);doc.body.classList.add('ljr-report-printing');
+    const cleanup=()=>{doc.body.classList.remove('ljr-report-printing');report.remove();root.removeEventListener('afterprint',cleanup)};
+    root.addEventListener('afterprint',cleanup,{once:true});try{root.print()}catch{cleanup()}
+   }));
+  }
+  const loaded=weekly&&allWeekly?order.some(k=>Array.isArray(live?.categories?.[k]?.fixtures)):Array.isArray(live?.categories?.[id]?.fixtures);
+  const message=invalid?'Selecciona un intervalo válido: la fecha de inicio debe ser anterior o igual a la fecha final.':!loaded?(liveAttemptFinished?'No se pudo consultar el registro de partidos disponible.':'Cargando registro de partidos…'):shown.length?shown.length+' juegos del registro deportivo disponible.':weekly?'No hay partidos con fecha publicada en el intervalo seleccionado, según los datos disponibles.':'No hay partidos publicados para esta jornada en el registro disponible.';
+  panel.append(el('h3','',weekly?'Juegos de la semana':'Juegos por jornada'),form,p(message));
   const list=el('div','ljr-summary-report-list');
-  for(const f of shown)list.append(line(f.home+' · '+f.away,[f.round,f.date,f.field].filter(Boolean).join(' · '),fixtureScore(f)));panel.append(list);
+  for(const f of shown)list.append(line(f.home+' · '+f.away,[weekly?f.category:'',f.round,f.date,f.field].filter(Boolean).join(' · '),fixtureScore(f)));panel.append(list);
   const roster=live?.categories?.[id]?.rosters||{};const teams=Object.keys(roster).filter(k=>Array.isArray(roster[k])).sort((a,b)=>a.localeCompare(b,'es'));
   if(teams.length){
    if(team&&!teams.includes(team))team='';
@@ -119,7 +158,7 @@ function start(){
  const modeObs=new MutationObserver(queue);modeObs.observe(doc.documentElement,{attributes:true,attributeFilter:['class']});modeObs.observe(doc.body,{attributes:true,attributeFilter:['class','data-app-route']});
  ['hashchange','storage','focus','liga:category'].forEach(e=>root.addEventListener(e,queue));doc.addEventListener('change',queue);doc.addEventListener('click',queue);
  fetchData('dashboard-verified.json').then(x=>{if(validSnapshot(x))snapshot=x;else failed=true;revision++;queue()});
- fetchData('official-live.json').then(x=>{if(x?.categories)live=x;revision++;queue()});
+ fetchData('official-live.json').then(x=>{if(x?.categories)live=x;liveAttemptFinished=true;revision++;queue()});
  queue();
 }
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
