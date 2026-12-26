@@ -31,10 +31,12 @@ test('FCM nunca envía avisos sin aprobación privada ni a token inválido',()=>
  assert.throws(()=>buildFcmApprovedMessage({notice:{...original,approved_at:null},token:deviceToken,approvalVerified:true}),/aprobación registrada/);
  assert.throws(()=>buildFcmApprovedMessage({notice:{...original,status:'draft'},token:deviceToken,approvalVerified:true}),/aprobación registrada/);
  const payload=buildFcmApprovedMessage({notice:original,token:deviceToken,approvalVerified:true});
- assert.deepEqual(payload.message.notification,{title:original.title,body:original.body});
+ assert.equal(payload.message.notification,undefined);
+ assert.equal(payload.message.data.title,original.title);
+ assert.equal(payload.message.data.body,original.body);
  assert.equal(payload.message.data.route,'notifications');
- assert.equal(payload.message.android.notification.channel_id,'liga_partidos');
- assert.equal(payload.message.android.notification.click_action,undefined);
+ assert.equal(payload.message.android.notification,undefined);
+ assert.equal(payload.message.android.priority,'HIGH');
 });
 
 test('FCM OAuth v1 usa JWT firmado y reutiliza token, sin tráfico antes de autorización',async()=>{
