@@ -100,6 +100,15 @@ export function createFcmTransport({serviceAccount,fetchImpl=fetch,now=()=>Date.
     // La respuesta de Firebase puede mencionar el token: no incluir body o URLs.
     const error=new Error('FCM rechazó el envío privado (HTTP '+response.status+')');
     error.status=response.status;
+    // Only Google FCM's explicit UNREGISTERED error proves token expiry.
+    // A generic 404 could indicate a missing project or an API configuration issue.
+    if(response.status===404){
+     try{
+      const payload=await response.json();
+      error.unregistered=Array.isArray(payload?.error?.details)&&payload.error.details.some(
+       d=>d?.['@type']==='type.googleapis.com/google.firebase.fcm.v1.FcmError'&&d.errorCode==='UNREGISTERED');
+     }catch{}
+    }
     throw error;
    }
    return {accepted:true}; // Firebase aceptó, NO es prueba de recepción Android.
