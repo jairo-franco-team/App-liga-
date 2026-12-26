@@ -33,9 +33,21 @@ function leagueDay(now=new Date()){
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));
  return p.year+'-'+p.month+'-'+p.day;
 }
+function businessWhatsApp(value){
+ const raw=clean(value,30);if(!raw)return '';
+ if(!/^[+\d ()-]+$/.test(raw))return '';
+ let number=raw.replace(/\D/g,'');if(number.length===10)number='52'+number;
+ return /^52[1-9]\d{9}$/.test(number)?number:'';
+}
+function contactFieldsMarkup(){
+ return '<label>Localidad o dirección pública del negocio (opcional)<input name="locality" maxlength="120" placeholder="Ej. Juventino Rosas, Gto."></label>'+
+ '<label>WhatsApp comercial de México (opcional)<input name="whatsapp" type="tel" maxlength="30" inputmode="tel" placeholder="10 dígitos o +52"></label>';
+}
 function normalize(raw){
  if(!raw||typeof raw!=='object')return null;
  const id=clean(raw.id,100),title=clean(raw.title,100),body=clean(raw.body,240),url=safeUrl(raw.url);
+ const locality=clean(raw.locality,120),whatsapp=businessWhatsApp(raw.whatsapp);
+ if(raw.whatsapp&&!whatsapp)return null;
  const supplied=raw.mediaUrl||raw.image||raw.video||'',mediaUrl=safeUrl(supplied);
  const inferred=raw.video?'video':/\.gif(?:[?#]|$)/i.test(String(supplied))?'gif':/\.(?:mp4|webm)(?:[?#]|$)/i.test(String(supplied))?'video':'image';
  const mediaType=raw.mediaType||inferred;
@@ -46,7 +58,7 @@ function normalize(raw){
  const priority=Math.max(0,Math.min(99,Math.trunc(Number(raw.priority)||0)));
  // image conserva compatibilidad con APK anteriores para imagen/GIF.
  const image=mediaType==='video'?'':mediaUrl;
- return {id,title,body,image,mediaType,mediaUrl,url,placement,from,to,priority,enabled:true};
+ return {id,title,body,image,mediaType,mediaUrl,url,locality,whatsapp,placement,from,to,priority,enabled:true};
 }
 function describeFile(file,nonce){
  if(!file||!Number.isFinite(file.size)||file.size<=0||file.size>FILE_LIMIT)throw Error('Selecciona un archivo de hasta 20 MB.');
@@ -110,14 +122,15 @@ function bindMediaFields(form,onChange=()=>{}){
  }};
 }
 function createMediaNode(ad,localPreview=''){
- const src=localPreview||ad.mediaUrl||ad.image;if(!src)return null;
+ const preview=typeof localPreview==='string'&&localPreview;
+ const src=preview||ad.mediaUrl||ad.image;if(!src)return null;
  if(ad.mediaType==='video'){
-  const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=localPreview?'metadata':'none';v.muted=true;
+  const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=preview?'metadata':'none';v.muted=true;
   v.src=src;v.setAttribute('aria-label','Video publicitario: '+ad.title);
   v.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Video no disponible.');v.replaceWith(msg)},{once:true});
   return v;
  }
- const im=element('img','ljr-ad-image');im.alt=ad.title;im.loading=localPreview?'eager':'lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.src=src;
+ const im=element('img','ljr-ad-image');im.alt=ad.title;im.loading=preview?'eager':'lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.src=src;
  im.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Imagen no disponible.');im.replaceWith(msg)},{once:true});
  return im;
 }
@@ -143,9 +156,11 @@ function card(ad,localPreview=''){
  const visual=createMediaNode(ad,localPreview);
  if(visual){art.classList.add('ljr-ad-has-media');art.append(visual)}
  const copy=element('div','ljr-ad-copy');
- copy.append(element('small','ljr-ad-label','Publicidad'),element('h3','ljr-ad-title',ad.title));
+ copy.append(element('small','ljr-ad-label','Publicidad local'),element('h3','ljr-ad-title',ad.title));
  if(ad.body)copy.append(element('p','ljr-ad-body',ad.body));
+ if(ad.locality)copy.append(element('p','ljr-ad-locality',ad.locality));
  if(ad.url){const a=element('a','ljr-ad-link','Más información');a.href=ad.url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
+ if(ad.whatsapp){const a=element('a','ljr-ad-link ljr-ad-whatsapp','Contactar por WhatsApp');a.href='https://wa.me/'+ad.whatsapp;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
  art.append(copy);return art;
 }
 function render(){
@@ -155,7 +170,7 @@ function render(){
  if(!ads.length){section?.remove();return}
  const sig=JSON.stringify(ads);
  if(!section){section=element('section','ljr-advertisements');section.id='ljr-public-advertisements';section.dataset.ljrAdvertisements='';section.setAttribute('aria-label','Publicidad de patrocinadores');screen.append(section)}
- if(section.dataset.signature!==sig){section.dataset.signature=sig;section.replaceChildren(...ads.map(card))}
+ if(section.dataset.signature!==sig){section.dataset.signature=sig;section.replaceChildren(...ads.map(ad=>card(ad)))}
 }
 function catalogUrl(){
  const native=window.Capacitor?.isNativePlatform?.()||['capacitor:','file:'].includes(location.protocol);
@@ -176,9 +191,9 @@ function queue(){
  requestAnimationFrame(()=>{scheduled=false;render();mountAdmin()});
 }
 function formPayload(form,validateFile){
- const f=new FormData(form);const p={title:clean(f.get('title'),100),body:clean(f.get('body'),240),mediaType:f.get('mediaType'),mediaUrl:clean(f.get('mediaUrl'),1000),url:clean(f.get('url'),1000),placement:f.get('placement'),from:clean(f.get('from'),10),to:clean(f.get('to'),10),priority:Number(f.get('priority'))||0,enabled:f.get('enabled')==='on'};
+ const f=new FormData(form);const p={title:clean(f.get('title'),100),body:clean(f.get('body'),240),mediaType:f.get('mediaType'),mediaUrl:clean(f.get('mediaUrl'),1000),url:clean(f.get('url'),1000),locality:clean(f.get('locality'),120),whatsapp:clean(f.get('whatsapp'),30),placement:f.get('placement'),from:clean(f.get('from'),10),to:clean(f.get('to'),10),priority:Number(f.get('priority'))||0,enabled:f.get('enabled')==='on'};
  const n=normalize({...p,id:'preview',enabled:true});
- if(!n)throw Error('Completa título y texto o archivo HTTPS; revisa el formato, las fechas y los enlaces.');
+ if(!n)throw Error('Completa título y texto o archivo HTTPS; revisa el formato, las fechas, los enlaces y el WhatsApp comercial.');
  if(validateFile)validateFile();
  const {id,...payload}=n;
  return {...payload,enabled:p.enabled};
@@ -188,7 +203,7 @@ function editor(record,onSaved){
  const m=media().modal(record?'Editar anuncio':'Nuevo anuncio',
  '<form class="cms-form ljr-ad-form"><label>Título o negocio<input name="title" required maxlength="100"></label>'+
  '<label>Texto del anuncio<textarea name="body" maxlength="240" rows="3"></textarea></label>'+
- mediaFieldsMarkup()+
+ mediaFieldsMarkup()+contactFieldsMarkup()+
  '<label>Enlace HTTPS del negocio (opcional)<input name="url" type="url" maxlength="1000"></label>'+
  '<label>Pantalla<select name="placement"><option value="home">Inicio</option><option value="news">Noticias</option><option value="competition">Partidos</option><option value="all">Todas las anteriores</option></select></label>'+
  '<label>Desde (opcional)<input name="from" type="date"></label><label>Hasta (opcional)<input name="to" type="date"></label>'+
@@ -197,7 +212,7 @@ function editor(record,onSaved){
  '<button type="submit">Guardar anuncio</button><button type="button" data-ad-preview>Vista previa</button></form><div data-ad-preview-box></div>');
  const form=$('form',m),status=$('[data-status]',m),p=record?.payload||{};
  const existing=normalize({...p,id:record?.id||'preview',enabled:true})||p;
- for(const k of ['title','body','mediaType','mediaUrl','url','placement','from','to','priority'])if(existing[k]!=null)form.elements[k].value=existing[k];
+ for(const k of ['title','body','mediaType','mediaUrl','url','locality','whatsapp','placement','from','to','priority'])if(existing[k]!=null)form.elements[k].value=existing[k];
  if(!form.elements.mediaUrl.value&&p.image)form.elements.mediaUrl.value=p.image;
  form.elements.enabled.checked=Boolean(record?.published&&p.enabled);
  const preview=()=>{try{const ad=normalize({...formPayload(form),id:'preview',enabled:true});$('[data-ad-preview-box]',m).replaceChildren(card(ad,files.localUrl(ad.mediaUrl)));status.textContent='Vista previa; todavía no se ha publicado.'}catch(e){status.textContent=e.message}};
@@ -266,6 +281,6 @@ function start(){
  setInterval(()=>{if(!document.hidden){refreshCatalog();queue()}},5*60*1000);
  refreshCatalog();queue();
 }
-window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,MEDIA_NAMES};
+window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,card,contactFieldsMarkup,businessWhatsApp,MEDIA_NAMES};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
