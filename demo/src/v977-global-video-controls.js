@@ -39,7 +39,7 @@
   function shouldEnhance(video) {
     if (!(video instanceof HTMLVideoElement) || !video.isConnected || video.dataset.v977Controls || video.dataset.v777Controls) return false;
     if (video.closest('.v977-player,.ljr-video-player,.v560-player-controls,.v919-stream-frame,.v196-frame,.v144-stream-frame,.v806-camera,.v156-camera-frame,[data-v156-live-panel],[data-v806-video],.v155-camera,.v60-camera,.v73-gallery,.v73-home-motion,.v105-motion,.v15-decor,.liga-stories,[data-v73-motion-banner],[data-ljr-decorative]')) return false;
-    if (video.matches('[aria-hidden="true"],[data-v105-motion],[data-v806-video],[data-v156-video],[data-ljr-decorative]')) return false;
+    if (video.matches('.ljr-ad-video,[aria-hidden="true"],[data-v105-motion],[data-v806-video],[data-v156-video],[data-ljr-decorative]')) return false;
     if (video.srcObject || (video.autoplay && video.muted && video.loop && !video.hasAttribute('controls'))) return false;
     var explicit = video.hasAttribute('controls') || video.closest('.v105-final,.v105-video-card,.v26-reference-video,[data-video-player],.video-player');
     return !!explicit;
