@@ -69,7 +69,7 @@ html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #screen > #v105-bott
   height:auto!important;
   overflow:visible!important;
 }
-html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #screen > :not(#ljpc-exact-html-home):not(.v114-upcoming-slot):not(#safeHomeExtra):not(#v105-bottom){
+html.ljpc-unified-pc body.lj-desktop[data-app-route="home"] #screen > :not(#ljpc-exact-html-home):not(.v114-upcoming-slot):not(#safeHomeExtra):not(#v105-bottom):not(#ljr-public-advertisements){
   order:3!important;
   align-self:center!important;
   width:min(1120px,calc(100% - 26px))!important;

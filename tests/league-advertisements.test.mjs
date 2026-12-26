@@ -127,7 +127,8 @@ test('home always reserves one space while other routes require a real advertise
  assert.equal(showSlot('home',[]),true);assert.equal(showSlot('news',[]),false);assert.equal(showSlot('competition',[]),false);assert.equal(showSlot('profile',[]),false);assert.equal(showSlot('competition',[base]),true);
  assert.match(source,/ads\.length\?ads\.map\(ad=>card\(ad\)\):\[emptySlot\(\)\]/);
  assert.match(source,/document\.documentElement\.classList\.contains\('ljr-preboot'\)/);
- assert.match(source,/hero\.after\(section\)/);assert.match(source,/frame\.before\(section\)/);
+ assert.match(source,/anchor\.after\(section\)/);assert.match(source,/frame\.before\(section\)/);
  assert.match(read('src/league-advertisements.css'),/\.ljr-ad-empty/);
+ assert.match(read('src/pc-home-no-overlap-20261011.css'),/:not\(#v105-bottom\):not\(#ljr-public-advertisements\)/);
  assert.match(read('src/v977-global-video-controls.js'),/video\.matches\('\.ljr-ad-video,/);
 });

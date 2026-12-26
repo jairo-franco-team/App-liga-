@@ -93,11 +93,11 @@ try{
   assert.equal(await reserved.getByRole('heading',{name:'Tu negocio aquí'}).count(),1);
   assert.equal(await page.locator('#screen #ljr-public-advertisements').count(),1);
   assert.equal(await reserved.locator('a,button,video,img').count(),0,'No fake campaign or inactive control');
-  const slot=await reserved.evaluate(n=>{const r=n.getBoundingClientRect(),parent=n.parentElement;return {left:r.left,right:r.right,width:innerWidth,height:r.height,position:getComputedStyle(parent).position,header:!!n.closest('header,nav'),load:document.documentElement.classList.contains('ljr-preboot'),placement:parent.dataset.adPlacement,anchor:parent.nextElementSibling?.id||'',previousHero:!!parent.previousElementSibling?.matches('.hero')}});
+  const slot=await reserved.evaluate(n=>{const r=n.getBoundingClientRect(),parent=n.parentElement;return {left:r.left,right:r.right,width:innerWidth,height:r.height,position:getComputedStyle(parent).position,header:!!n.closest('header,nav'),load:document.documentElement.classList.contains('ljr-preboot'),placement:parent.dataset.adPlacement,anchor:parent.nextElementSibling?.id||'',bottom:r.bottom,frameTop:document.getElementById('ljpc-exact-html-home')?.getBoundingClientRect().top??null,heroBottom:document.querySelector('#screen > .hero')?.getBoundingClientRect().bottom??null,top:r.top}});
   assert.ok(slot.left>=-2&&slot.right<=slot.width+2&&slot.height>60,'Reserved space overflow '+width+': '+JSON.stringify(slot));
   assert.ok(!slot.header&&!slot.load&&!['fixed','sticky'].includes(slot.position));
-  if(slot.placement==='home-lead')assert.equal(slot.anchor,'ljpc-exact-html-home');
-  if(slot.placement==='home-after-hero')assert.ok(slot.previousHero);
+  if(slot.placement==='home-lead'){assert.equal(slot.anchor,'ljpc-exact-html-home');assert.ok(slot.frameTop!==null&&slot.bottom<=slot.frameTop+2,'PC ad must precede main content visually '+JSON.stringify(slot))}
+  if(slot.placement.startsWith('home-after-')&&slot.heroBottom!==null)assert.ok(slot.top>=slot.heroBottom-2,'Mobile ad appears after hero');
   await reserved.screenshot({path:'pc-audit/advertisement-empty-'+width+'.png'});
   console.log('PASS reserved local advertisement '+width+'px',JSON.stringify(slot));
   // Populate the same slot with real catalog records in the test browser only.

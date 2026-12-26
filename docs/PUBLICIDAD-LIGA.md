@@ -48,4 +48,4 @@ Todos los formatos usan la misma configuración en PC, móvil y el APK que incor
 
 Agrega opcionalmente una localidad o dirección comercial pública y un número de WhatsApp comercial mexicano (10 dígitos o +52). El anuncio ofrece un botón de contacto directo sin recopilar datos del visitante, sin rastrear ubicaciones y sin usar redes publicitarias. Publica exclusivamente datos comerciales autorizados. No se activa ningún anuncio de ejemplo.
 
-El apartado reservado de Inicio no contiene una campaña ficticia ni un enlace de contacto inventado. En móvil queda después de la portada; en PC es una tarjeta del contenido antes del Inicio embebido. No se agrega una barra ni se modifica la navegación.
+El apartado reservado de Inicio no contiene una campaña ficticia ni un enlace de contacto inventado. En móvil queda después de la portada o de los próximos partidos; en PC es una tarjeta del contenido antes del Inicio embebido. No se agrega una barra ni se modifica la navegación.
