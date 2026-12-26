@@ -88,7 +88,10 @@ try{
   await page.route('**/data/advertisements.json*',r=>r.fulfill({json:{version:1,items:activeCatalog}}));
   await page.goto(base+'?mode='+mode+'#/home',{waitUntil:'domcontentloaded'});
   const reserved=page.locator('#screen #ljr-public-advertisements .ljr-ad-empty');
+  const secondary=page.locator('#screen #ljr-public-advertisements-secondary .ljr-ad-empty');
   await reserved.waitFor({state:'visible',timeout:40000});
+  await secondary.waitFor({state:'visible',timeout:40000});
+  assert.equal(await page.locator('#screen [data-ljr-advertisements]').count(),2);
   await reserved.scrollIntoViewIfNeeded();
   assert.equal(await reserved.getByRole('heading',{name:'Tu negocio aquí'}).count(),1);
   assert.equal(await page.locator('#screen #ljr-public-advertisements').count(),1);
@@ -100,8 +103,12 @@ try{
   if(slot.placement.startsWith('home-after-')&&slot.heroBottom!==null)assert.ok(slot.top>=slot.heroBottom-2,'Mobile ad appears after hero');
   await reserved.screenshot({path:'pc-audit/advertisement-empty-'+width+'.png'});
   console.log('PASS reserved local advertisement '+width+'px',JSON.stringify(slot));
-  // Populate the same slot with real catalog records in the test browser only.
-  activeCatalog=mediaCatalog;
+  // Test the attributed format with synthetic media: no requests to the reference host.
+  const example={...mediaCatalog[0],id:'reference-test',title:'Ejemplo de referencia privado',placement:'home',example:true,priority:99};
+  activeCatalog=[example];await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
+  await page.locator('#ljr-public-advertisements .ljr-ad-example').waitFor({state:'visible',timeout:15000});
+  assert.equal(await page.locator('#ljr-public-advertisements .ljr-ad-example').getByRole('link',{name:'Ver referencia original'}).count(),1);
+  activeCatalog=[...mediaCatalog,example,{...mediaCatalog[0],id:'secondary-test',placement:'home-end',title:'Anuncio inferior privado'}];
   await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
   await page.waitForFunction(()=>document.querySelectorAll('#ljr-public-advertisements .ljr-ad-card').length===3,{},{timeout:15000});
   assert.equal(await reserved.count(),0,'A real ad replaces the reserved placeholder');
@@ -112,7 +119,9 @@ try{
   assert.ok(geometry.left>=-2&&geometry.right<=geometry.width+2,'Advertisement overflow '+width+': '+JSON.stringify(geometry));
   assert.ok(!['fixed','sticky'].includes(geometry.position));
   assert.equal(geometry.slotDisplay,'grid');assert.equal(geometry.slotVisibility,'visible');assert.ok(geometry.slotHeight>0);
-  assert.equal(await page.locator('#screen [data-ljr-advertisements]').count(),1);
+  assert.equal(await page.locator('#screen [data-ljr-advertisements]').count(),2);
+  assert.equal(await page.locator('#ljr-public-advertisements .ljr-ad-example').count(),0);
+  await page.locator('#ljr-public-advertisements-secondary .ljr-ad-card').waitFor({state:'visible'});
   assert.equal(await card.getByRole('link',{name:'Más información'}).getAttribute('href'),'https://example.com/');
   assert.equal(await card.getByRole('link',{name:'Contactar por WhatsApp'}).getAttribute('href'),'https://wa.me/524611234567');
   assert.equal(await card.locator('.ljr-ad-locality').textContent(),'Localidad de prueba privada');
@@ -136,7 +145,15 @@ try{
   }
   activeCatalog=[];
   await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
-  await page.waitForFunction(()=>!document.querySelector('#ljr-public-advertisements'),{},{timeout:15000});
+  await page.locator('#ljr-public-advertisements .ljr-ad-empty').waitFor({state:'visible',timeout:15000});
+  assert.equal(await page.locator('#ljr-public-advertisements-secondary').count(),0);
+  if(width===360||width===1440){
+   for(const target of [mode==='desktop'?'pc-standings':'standings',mode==='desktop'?'pc-scorers':'scorers','video']){
+    await page.goto(base+'?mode='+mode+'#/'+target,{waitUntil:'domcontentloaded'});
+    const more=page.locator('#ljr-public-advertisements .ljr-ad-empty');await more.waitFor({state:'visible',timeout:40000});await more.scrollIntoViewIfNeeded();const box=await more.boundingBox();assert.ok(box&&box.x>=-2&&box.x+box.width<=width+2,'Additional reserved position overflow '+target+' '+width);
+    assert.equal(await page.locator('#screen [data-ljr-advertisements]').count(),1);
+   }
+  }
   console.log('PASS compiled app '+mode+' '+width+'px (home, matches, image, GIF, video, layout, external link)');
   await page.close();
  }

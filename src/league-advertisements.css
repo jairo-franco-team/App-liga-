@@ -15,7 +15,7 @@
 /* PC usa un Inicio nativo y oculta los hijos de #screen que no pertenecen a
    su plantilla. El anuncio publicado es un módulo propio, no un duplicado.
    Esta excepción solo afecta a la sección de anuncios y a su espacio reservado. */
-html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements.ljr-advertisements[data-ljr-advertisements]{
+html.ljpc-unified-pc body.lj-desktop #screen#screen > :is(#ljr-public-advertisements,#ljr-public-advertisements-secondary).ljr-advertisements[data-ljr-advertisements]{
  display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important;
  pointer-events:auto!important;position:relative!important;inset:auto!important;transform:none!important;
  order:99!important;grid-column:1/-1!important;grid-row:auto!important;align-self:center!important;
@@ -49,3 +49,8 @@ html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements
 #screen .ljr-ad-empty-text{font-size:14px;line-height:1.4;color:#e0edff;margin:0!important}
 html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements.ljr-advertisements[data-ad-placement="home-lead"]{order:-1!important;margin:16px auto!important}
 @media(max-width:480px){#screen .ljr-ad-empty{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px;min-height:100px}#screen .ljr-ad-empty-icon{width:44px;height:44px;border-radius:10px}#screen .ljr-ad-empty-icon::before{width:23px;height:20px}#screen .ljr-ad-empty-icon::after{left:13px;bottom:7px;height:10px}#screen .ljr-ad-empty-text{font-size:13px}}
+
+#screen .ljr-ad-card.ljr-ad-example{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:18px;padding:14px;align-items:center;border-color:#648ed0}
+#screen .ljr-ad-example .ljr-ad-image{width:100%;max-height:180px;object-fit:contain}
+#screen .ljr-ad-example .ljr-ad-label{color:#cbe4ff}
+@media(max-width:480px){#screen .ljr-ad-card.ljr-ad-example{grid-template-columns:minmax(0,1fr);gap:10px}#screen .ljr-ad-example .ljr-ad-image{max-height:190px}}

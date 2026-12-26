@@ -11,10 +11,10 @@ vm.runInNewContext(source,{window,document,location,URL,Date,Intl});
 const {normalize,eligible,sharedRecords,leagueDay,catalogUrl}=window.LJR_ADVERTISEMENTS;
 const base={id:'a',title:'Negocio local',body:'Apoya al fútbol',enabled:true,placement:'all',from:'2026-12-25',to:'2026-12-31',priority:1};
 const ids=items=>Array.from(items,x=>x.id);
-test('ad catalog is empty by default, with one reserved space on home',()=>{
+test('catalog contains one attributed public reference, not a contracted sponsor',()=>{
  assert.equal((index.match(/src\/league-advertisements\.js\?/g)||[]).length,1);
  assert.equal((index.match(/src\/league-advertisements\.css\?/g)||[]).length,1);
- assert.deepEqual(JSON.parse(read('public/data/advertisements.json')),{version:1,items:[]});
+ const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,1);const ref=normalize(data.items[0]);assert.equal(ref.example,true);assert.equal(ref.placement,'home');assert.equal(ref.url,'https://www.juventinorosasliga.com/publicidad/80/');assert.match(ref.body,/No implica un patrocinio/);assert.ok(ref.mediaUrl.startsWith('https://res.cloudinary.com/rdk7ndhb/image/upload/'));
  assert.match(source,/screen\.append\(section\)/);
  assert.doesNotMatch(read('src/league-advertisements.css'),/position\s*:\s*(?:fixed|sticky)/);
 });
@@ -69,8 +69,8 @@ test('free editor has no remote-write code or tokens, uses canonical github edit
 
 test('PC native child suppression does not hide the public ad module',()=>{
  const css=read('src/league-advertisements.css');
- assert.match(source,/section\.id='ljr-public-advertisements'/);
- assert.match(css,/#screen#screen > #ljr-public-advertisements\.ljr-advertisements\[data-ljr-advertisements\]/);
+ assert.match(source,/section\.id=id/);assert.match(source,/'ljr-public-advertisements-secondary'/);
+ assert.match(css,/#screen#screen > :is\(#ljr-public-advertisements,#ljr-public-advertisements-secondary\)\.ljr-advertisements\[data-ljr-advertisements\]/);
  assert.match(css,/display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important/);
  assert.match(css,/pointer-events:auto!important;position:relative!important/);
  assert.match(css,/max-height:none!important;min-height:0!important/);
@@ -122,13 +122,27 @@ test('all three ad media nodes receive their own HTTPS source, not array indices
 });
 
 
-test('home always reserves one space while other routes require a real advertisement',()=>{
+test('home has two reserved positions and five other public routes have one each',()=>{
  const {showSlot}=window.LJR_ADVERTISEMENTS;
- assert.equal(showSlot('home',[]),true);assert.equal(showSlot('news',[]),false);assert.equal(showSlot('competition',[]),false);assert.equal(showSlot('profile',[]),false);assert.equal(showSlot('competition',[base]),true);
- assert.match(source,/ads\.length\?ads\.map\(ad=>card\(ad\)\):\[emptySlot\(\)\]/);
+ assert.equal(showSlot('home',[]),true);assert.equal(showSlot('news',[]),true);assert.equal(showSlot('competition',[]),true);assert.equal(showSlot('pc-standings',[]),true);assert.equal(showSlot('pc-scorers',[]),true);assert.equal(showSlot('video',[]),true);assert.equal(showSlot('profile',[]),false);assert.equal(showSlot('competition',[base]),true);
+ assert.match(source,/ads\.length\?ads\.map\(ad=>card\(ad\)\):\[emptySlot\(name\)\]/);
  assert.match(source,/document\.documentElement\.classList\.contains\('ljr-preboot'\)/);
  assert.match(source,/anchor\.after\(section\)/);assert.match(source,/frame\.before\(section\)/);
  assert.match(read('src/league-advertisements.css'),/\.ljr-ad-empty/);
  assert.match(read('src/pc-home-no-overlap-20261011.css'),/:not\(#v105-bottom\):not\(#ljr-public-advertisements\)/);
  assert.match(read('src/v977-global-video-controls.js'),/video\.matches\('\.ljr-ad-video,/);
+});
+
+
+test('route aliases, secondary position, and example suppression',()=>{
+ const real={...base,placement:'home'},example={...base,id:'example',placement:'home',example:true,priority:99},secondary={...base,id:'secondary',placement:'home-end'};
+ assert.deepEqual(ids(eligible([example],'home','2026-12-25')),['example']);
+ assert.deepEqual(ids(eligible([example,real,secondary],'home','2026-12-25')),['a']);
+ assert.deepEqual(ids(eligible([example,real,secondary],'home','2026-12-25','secondary')),['secondary']);
+ assert.equal(eligible([base],'home','2026-12-25','secondary').length,0);
+ for(const [placement,aliases] of [['standings',['standings','pc-standings','positions']],['scorers',['scorers','pc-scorers','rankings']],['video',['video']]])for(const alias of aliases)assert.deepEqual(ids(eligible([{...base,placement}],alias,'2026-12-25')),['a']);
+ assert.equal(eligible([base],'profile','2026-12-25').length,0);assert.equal(eligible([base],'pc-simulator','2026-12-25').length,0);
+ assert.match(source,/Ejemplo de publicidad · Referencia/);assert.match(source,/Ver referencia original/);
+ const js=read('public/anuncios-editor.js');assert.match(js,/key==='enabled'\|\|key==='example'/);assert.match(js,/example:f\.get\('example'\)==='on'/);
+ assert.match(read('src/v777-media.js'),/video\.matches\('\.ljr-ad-video,/);
 });
