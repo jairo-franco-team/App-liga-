@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {cleanVerifiedAliases} from '../src/official-registration-sync.js';
 
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const season=JSON.parse(read('public/data/temporada-actual-2026.json'));
@@ -51,7 +52,7 @@ test('espejo verde renumerado conserva decisión del azul por partido y resultad
    '4':{fixtures:[{rows:[['999','6','SAN JULIAN','-','vs','-','SAN JUAN FC','San Julian','27/09/2026 08:00']]}]}
  }};
  const scope={
-   localRegistrationSnapshot:local,
+   cleanVerifiedAliases,localRegistrationSnapshot:local,
    CAT_ORDER:['3','4'],
    norm:v=>String(v??'').trim().toLowerCase(),
    same:(a,b)=>String(a??'').trim().toLowerCase()===String(b??'').trim().toLowerCase()
@@ -78,7 +79,7 @@ test('resultado numérico posterior prevalece sobre cualquier default o cédula 
   '4':{fixtures:[{rows:[['999','6','SAN JULIAN','2','vs','0','SAN JUAN FC','San Julian','27/09/2026 08:00']]}]}
  }};
  const fn=vm.runInNewContext(snippet+';preserveBlueRegistrations',{
-  localRegistrationSnapshot:local,CAT_ORDER:['3','4'],
+  cleanVerifiedAliases,localRegistrationSnapshot:local,CAT_ORDER:['3','4'],
   norm:v=>String(v??'').trim().toLowerCase(),
   same:(a,b)=>String(a??'').trim().toLowerCase()===String(b??'').trim().toLowerCase()
  });
@@ -114,3 +115,4 @@ test('atajo de inicio PC omite defaults y elige el próximo encuentro cronológi
  stub.categories['4'].fixture_decisions['38']={winner:'SAN JOSE JRS',type:'administrative',default:true};
  assert.equal(fn().round,'8','skip awarded J7 fixtures and advance to next fixture date');
 });
+

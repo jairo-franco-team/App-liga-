@@ -130,3 +130,15 @@ test('registration checkpoint invalidates edited canonical roster, changed team 
  assert.equal(cache.categories['1'].observations['1'],undefined);
  assert.deepEqual(normalizeRegistrationCheckpoint(cache,new Date('2027-01-10T12:00:00Z')).categories,{});
 });
+
+test('names exclude status badges within the same player cell',()=>{
+ const rows=parsePlayers('<table><tbody><tr><td></td><td><strong>Nombre Deportivo</strong><span class="badge">S</span></td><td>DOCUMENT_NOT_TO_STORE</td><td>12</td><td>Defensa</td></tr></tbody></table>');
+ assert.equal(rows[0].name,'Nombre Deportivo');assert.doesNotMatch(JSON.stringify(rows),/DOCUMENT_NOT_TO_STORE/);
+});
+test('read gate stops on access refusal or a redirect to another page',async()=>{
+ for(const status of [301,302,401,403]){
+  let calls=0;const gate=createPublicReadGate({fetchImpl:async()=>{calls++;return {ok:false,status}}});
+  await assert.rejects(gate.read('https://example.invalid'),new RegExp('HTTP '+status));assert.equal(gate.canRead(),false);
+  await assert.rejects(gate.read('https://example.invalid'));assert.equal(calls,1);
+ }
+});
