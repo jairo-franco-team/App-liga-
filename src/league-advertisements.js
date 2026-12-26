@@ -1,4 +1,4 @@
-/* Publicidad propia de Liga Juventino. Sin SDK, cobros, seguimiento ni anuncios de terceros.
+/* Publicidad propia de Liga Juventino. Sin SDK publicitario, cobros ni seguimiento propio; las referencias están identificadas.
  * El CMS existente autoriza la escritura; GitHub Pages ofrece un catálogo público gratuito.
  * Esta capa no toca el encabezado, navegación ni la pantalla de carga. */
 (()=>{
@@ -14,8 +14,11 @@ const MEDIA_TYPES=['image','gif','video'];
 const MEDIA_NAMES={image:'Imagen',gif:'GIF animado',video:'Video'};
 const FILE_LIMIT=20*1024*1024;
 const FILE_FORMATS={jpg:['image','image/jpeg'],jpeg:['image','image/jpeg'],png:['image','image/png'],webp:['image','image/webp'],gif:['gif','image/gif'],mp4:['video','video/mp4'],webm:['video','video/webm']};
-const ROUTES=['home','news','competition'];
-const ROUTE_NAMES={home:'Inicio',news:'Noticias',competition:'Partidos',all:'Inicio, noticias y partidos'};
+const ROUTES=['home','news','competition','standings','scorers','video'];
+const ROUTE_NAMES={home:'Inicio · principal','home-end':'Inicio · parte inferior',competition:'Partidos',standings:'Clasificación',scorers:'Goleadores y rankings',news:'Noticias',video:'Liga TV',all:'Todas las pantallas compatibles (principal)'};
+const ROUTE_ALIASES={'pc-fixtures':'competition','pc-standings':'standings',positions:'standings','pc-scorers':'scorers',rankings:'scorers'};
+function canonicalRoute(value){return Object.hasOwn(ROUTE_ALIASES,value)?ROUTE_ALIASES[value]:value}
+function placementFieldsMarkup(){return '<label>Ubicación del anuncio<select name="placement">'+Object.entries(ROUTE_NAMES).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label><label class="liga-remember"><input type="checkbox" name="example"> Mostrar como ejemplo de referencia (no como patrocinador contratado)</label>'}
 const LIMIT=3;
 const $=(s,r=document)=>r.querySelector(s);
 const media=()=>window.LJR_MEDIA;
@@ -33,9 +36,21 @@ function leagueDay(now=new Date()){
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));
  return p.year+'-'+p.month+'-'+p.day;
 }
+function businessWhatsApp(value){
+ const raw=clean(value,30);if(!raw)return '';
+ if(!/^[+\d ()-]+$/.test(raw))return '';
+ let number=raw.replace(/\D/g,'');if(number.length===10)number='52'+number;
+ return /^52[1-9]\d{9}$/.test(number)?number:'';
+}
+function contactFieldsMarkup(){
+ return '<label>Localidad o dirección pública del negocio (opcional)<input name="locality" maxlength="120" placeholder="Ej. Juventino Rosas, Gto."></label>'+
+ '<label>WhatsApp comercial de México (opcional)<input name="whatsapp" type="tel" maxlength="30" inputmode="tel" placeholder="10 dígitos o +52"></label>';
+}
 function normalize(raw){
  if(!raw||typeof raw!=='object')return null;
  const id=clean(raw.id,100),title=clean(raw.title,100),body=clean(raw.body,240),url=safeUrl(raw.url);
+ const locality=clean(raw.locality,120),whatsapp=businessWhatsApp(raw.whatsapp);
+ if(raw.whatsapp&&!whatsapp)return null;
  const supplied=raw.mediaUrl||raw.image||raw.video||'',mediaUrl=safeUrl(supplied);
  const inferred=raw.video?'video':/\.gif(?:[?#]|$)/i.test(String(supplied))?'gif':/\.(?:mp4|webm)(?:[?#]|$)/i.test(String(supplied))?'video':'image';
  const mediaType=raw.mediaType||inferred;
@@ -46,7 +61,7 @@ function normalize(raw){
  const priority=Math.max(0,Math.min(99,Math.trunc(Number(raw.priority)||0)));
  // image conserva compatibilidad con APK anteriores para imagen/GIF.
  const image=mediaType==='video'?'':mediaUrl;
- return {id,title,body,image,mediaType,mediaUrl,url,placement,from,to,priority,enabled:true};
+ return {id,title,body,image,mediaType,mediaUrl,url,locality,whatsapp,placement,from,to,priority,example:raw.example===true,enabled:true};
 }
 function describeFile(file,nonce){
  if(!file||!Number.isFinite(file.size)||file.size<=0||file.size>FILE_LIMIT)throw Error('Selecciona un archivo de hasta 20 MB.');
@@ -110,52 +125,102 @@ function bindMediaFields(form,onChange=()=>{}){
  }};
 }
 function createMediaNode(ad,localPreview=''){
- const src=localPreview||ad.mediaUrl||ad.image;if(!src)return null;
+ const preview=typeof localPreview==='string'&&localPreview;
+ const src=preview||ad.mediaUrl||ad.image;if(!src)return null;
  if(ad.mediaType==='video'){
-  const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=localPreview?'metadata':'none';v.muted=true;
+  const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=preview?'metadata':'none';v.muted=true;
   v.src=src;v.setAttribute('aria-label','Video publicitario: '+ad.title);
   v.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Video no disponible.');v.replaceWith(msg)},{once:true});
   return v;
  }
- const im=element('img','ljr-ad-image');im.alt=ad.title;im.loading=localPreview?'eager':'lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.src=src;
+ const im=element('img','ljr-ad-image');im.alt=ad.title;im.loading=preview?'eager':'lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.src=src;
  im.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Imagen no disponible.');im.replaceWith(msg)},{once:true});
  return im;
 }
-function eligible(items,route,day=leagueDay()){
- // La pestaña Partidos de PC utiliza una ruta nativa distinta de móvil.
- if(route==='pc-fixtures')route='competition';
- if(!ROUTES.includes(route))return [];
- const seen=new Set();
- return items.map(normalize).filter(x=>x&&(x.placement==='all'||x.placement===route)&&(!x.from||x.from<=day)&&(!x.to||x.to>=day))
- .sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id)).filter(x=>{if(seen.has(x.id))return false;seen.add(x.id);return true}).slice(0,LIMIT);
+function eligible(items,route,day=leagueDay(),slot='main'){
+ route=canonicalRoute(route);
+ if(!ROUTES.includes(route)||slot==='secondary'&&route!=='home')return [];
+ const seen=new Set(),target=slot==='secondary'?'home-end':route;
+ const candidates=items.map(normalize).filter(x=>x&&(x.placement===target||(slot==='main'&&x.placement==='all'))&&(!x.from||x.from<=day)&&(!x.to||x.to>=day))
+ .sort((a,b)=>Number(a.example)-Number(b.example)||b.priority-a.priority||a.id.localeCompare(b.id)).filter(x=>{if(seen.has(x.id))return false;seen.add(x.id);return true});
+ const real=candidates.filter(x=>!x.example);return (real.length?real:candidates).slice(0,LIMIT);
 }
 const isAdRecord=x=>typeof x?.id==='string'&&x.id.startsWith(PREFIX)&&x.kind==='news';
 function sharedRecords(items){
  return (Array.isArray(items)?items:[]).filter(x=>isAdRecord(x)&&x.published===true).map(x=>({...x.payload,id:x.id,enabled:x.payload?.enabled===true}));
 }
 let catalog=[],scheduled=false,fetching=false;
-const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
+const route=()=>{const [name,query='']=String(location.hash||'').replace(/^#\/?/,'').split('?');return name==='pc-standings'&&new URLSearchParams(query).get('simulator')==='1'?'pc-simulator':canonicalRoute(name||'home')};
 function element(tag,cls,text){
  const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;
 }
 function card(ad,localPreview=''){
- const art=element('article','ljr-ad-card');
+ const art=element('article','ljr-ad-card');if(ad.example)art.classList.add('ljr-ad-example');
  const visual=createMediaNode(ad,localPreview);
  if(visual){art.classList.add('ljr-ad-has-media');art.append(visual)}
  const copy=element('div','ljr-ad-copy');
- copy.append(element('small','ljr-ad-label','Publicidad'),element('h3','ljr-ad-title',ad.title));
+ copy.append(element('small','ljr-ad-label',ad.example?'Ejemplo de publicidad · Referencia':'Publicidad local'),element('h3','ljr-ad-title',ad.title));
  if(ad.body)copy.append(element('p','ljr-ad-body',ad.body));
- if(ad.url){const a=element('a','ljr-ad-link','Más información');a.href=ad.url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
+ if(ad.locality)copy.append(element('p','ljr-ad-locality',ad.locality));
+ if(ad.url){const a=element('a','ljr-ad-link',ad.example?'Ver referencia original':'Más información');a.href=ad.url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
+ if(ad.whatsapp){const a=element('a','ljr-ad-link ljr-ad-whatsapp','Contactar por WhatsApp');a.href='https://wa.me/'+ad.whatsapp;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
  art.append(copy);return art;
+}
+function showSlot(currentRoute,ads){return ROUTES.includes(canonicalRoute(currentRoute))||ads.length>0}
+function emptySlot(slot='main'){
+ const art=element('article','ljr-ad-empty');
+ const icon=element('span','ljr-ad-empty-icon','');icon.setAttribute('aria-hidden','true');
+ const copy=element('div','ljr-ad-empty-copy');
+ copy.append(element('small','ljr-ad-label','Publicidad local'),element('h2','ljr-ad-empty-title',slot==='secondary'?'Otro espacio para tu negocio':'Tu negocio aquí'),element('p','ljr-ad-empty-text','Espacio disponible para comercios y patrocinadores de Juventino Rosas.'));
+ art.append(icon,copy);return art;
+}
+function desktopPublicArea(){
+ return document.documentElement.classList.contains('ljpc-unified-pc')&&document.body.classList.contains('lj-desktop');
+}
+function ensurePcZone(){
+ let zone=document.getElementById('ljr-pc-public-extras');
+ if(!zone){
+  zone=element('section','ljr-pc-public-extras');zone.id='ljr-pc-public-extras';
+  zone.setAttribute('aria-label','Publicidad de comercios y patrocinadores locales');
+  zone.append(element('h2','ljr-ad-zone-heading','Publicidad local'));
+  const footer=document.getElementById('ljpc-unified-pc-footer');
+  if(footer?.parentElement===document.body)footer.before(zone);else document.body.append(zone);
+ }
+ return zone;
+}
+function positionSlot(screen,section,currentRoute,slot='main'){
+ if(desktopPublicArea()){
+  const zone=ensurePcZone();
+  section.dataset.adPlacement=slot==='secondary'?'pc-home-secondary':'pc-public-content';
+  if(section.parentElement!==zone)zone.append(section);
+  return;
+ }
+ if(slot==='secondary'){section.dataset.adPlacement='home-end';if(section.parentElement!==screen)screen.append(section);return}
+ const hero=currentRoute==='home'&&screen.querySelector(':scope > .section.hero, :scope > .hero');
+ const matches=currentRoute==='home'&&screen.querySelector(':scope > .v114-upcoming-slot');
+ if(matches||hero){
+  const anchor=matches||hero;section.dataset.adPlacement=matches?'home-after-matches':'home-after-hero';
+  if(section.parentElement!==screen||!(anchor.compareDocumentPosition(section)&Node.DOCUMENT_POSITION_FOLLOWING))anchor.after(section);
+ }else{
+  const previous=section.dataset.adPlacement;section.dataset.adPlacement='end';
+  if(section.parentElement!==screen||previous!=='end')screen.append(section);
+ }
 }
 function render(){
  const screen=$('#screen');if(!screen)return;
- const ads=eligible([...sharedRecords(cms()?.advertisements),...catalog],route());
- let section=$('[data-ljr-advertisements]',screen);
- if(!ads.length){section?.remove();return}
- const sig=JSON.stringify(ads);
- if(!section){section=element('section','ljr-advertisements');section.id='ljr-public-advertisements';section.dataset.ljrAdvertisements='';section.setAttribute('aria-label','Publicidad de patrocinadores');screen.append(section)}
- if(section.dataset.signature!==sig){section.dataset.signature=sig;section.replaceChildren(...ads.map(card))}
+ const boot=document.documentElement.classList.contains('ljr-preboot')||!screen.firstElementChild;
+ const currentRoute=route(),items=[...sharedRecords(cms()?.advertisements),...catalog];
+ const slots=boot?[]:currentRoute==='home'?['main','secondary']:showSlot(currentRoute,[])?['main']:[];
+ for(const name of ['main','secondary']){
+  const id=name==='secondary'?'ljr-public-advertisements-secondary':'ljr-public-advertisements';
+  let section=document.getElementById(id);
+  if(!slots.includes(name)){section?.remove();continue}
+  const ads=eligible(items,currentRoute,leagueDay(),name),sig=JSON.stringify(ads);
+  if(!section){section=element('section','ljr-advertisements');section.id=id;section.dataset.ljrAdvertisements='';section.setAttribute('aria-label',name==='secondary'?'Publicidad local adicional':'Publicidad local de patrocinadores')}
+  if(section.dataset.signature!==sig){section.dataset.signature=sig;section.classList.toggle('ljr-ad-reserved',!ads.length);section.replaceChildren(...(ads.length?ads.map(ad=>card(ad)):[emptySlot(name)]))}
+  positionSlot(screen,section,currentRoute,name);
+ }
+ if(!slots.length||!desktopPublicArea())document.getElementById('ljr-pc-public-extras')?.remove();
 }
 function catalogUrl(){
  const native=window.Capacitor?.isNativePlatform?.()||['capacitor:','file:'].includes(location.protocol);
@@ -176,9 +241,9 @@ function queue(){
  requestAnimationFrame(()=>{scheduled=false;render();mountAdmin()});
 }
 function formPayload(form,validateFile){
- const f=new FormData(form);const p={title:clean(f.get('title'),100),body:clean(f.get('body'),240),mediaType:f.get('mediaType'),mediaUrl:clean(f.get('mediaUrl'),1000),url:clean(f.get('url'),1000),placement:f.get('placement'),from:clean(f.get('from'),10),to:clean(f.get('to'),10),priority:Number(f.get('priority'))||0,enabled:f.get('enabled')==='on'};
+ const f=new FormData(form);const p={title:clean(f.get('title'),100),body:clean(f.get('body'),240),mediaType:f.get('mediaType'),mediaUrl:clean(f.get('mediaUrl'),1000),url:clean(f.get('url'),1000),locality:clean(f.get('locality'),120),whatsapp:clean(f.get('whatsapp'),30),placement:f.get('placement'),example:f.get('example')==='on',from:clean(f.get('from'),10),to:clean(f.get('to'),10),priority:Number(f.get('priority'))||0,enabled:f.get('enabled')==='on'};
  const n=normalize({...p,id:'preview',enabled:true});
- if(!n)throw Error('Completa título y texto o archivo HTTPS; revisa el formato, las fechas y los enlaces.');
+ if(!n)throw Error('Completa título y texto o archivo HTTPS; revisa el formato, las fechas, los enlaces y el WhatsApp comercial.');
  if(validateFile)validateFile();
  const {id,...payload}=n;
  return {...payload,enabled:p.enabled};
@@ -188,18 +253,18 @@ function editor(record,onSaved){
  const m=media().modal(record?'Editar anuncio':'Nuevo anuncio',
  '<form class="cms-form ljr-ad-form"><label>Título o negocio<input name="title" required maxlength="100"></label>'+
  '<label>Texto del anuncio<textarea name="body" maxlength="240" rows="3"></textarea></label>'+
- mediaFieldsMarkup()+
+ mediaFieldsMarkup()+contactFieldsMarkup()+
  '<label>Enlace HTTPS del negocio (opcional)<input name="url" type="url" maxlength="1000"></label>'+
- '<label>Pantalla<select name="placement"><option value="home">Inicio</option><option value="news">Noticias</option><option value="competition">Partidos</option><option value="all">Todas las anteriores</option></select></label>'+
+ placementFieldsMarkup()+
  '<label>Desde (opcional)<input name="from" type="date"></label><label>Hasta (opcional)<input name="to" type="date"></label>'+
  '<label>Prioridad (0–99)<input name="priority" type="number" min="0" max="99" value="0"></label>'+
  '<label class="liga-remember"><input name="enabled" type="checkbox"> Publicar anuncio</label>'+
  '<button type="submit">Guardar anuncio</button><button type="button" data-ad-preview>Vista previa</button></form><div data-ad-preview-box></div>');
  const form=$('form',m),status=$('[data-status]',m),p=record?.payload||{};
  const existing=normalize({...p,id:record?.id||'preview',enabled:true})||p;
- for(const k of ['title','body','mediaType','mediaUrl','url','placement','from','to','priority'])if(existing[k]!=null)form.elements[k].value=existing[k];
+ for(const k of ['title','body','mediaType','mediaUrl','url','locality','whatsapp','placement','from','to','priority'])if(existing[k]!=null)form.elements[k].value=existing[k];
  if(!form.elements.mediaUrl.value&&p.image)form.elements.mediaUrl.value=p.image;
- form.elements.enabled.checked=Boolean(record?.published&&p.enabled);
+ form.elements.enabled.checked=Boolean(record?.published&&p.enabled);form.elements.example.checked=p.example===true;
  const preview=()=>{try{const ad=normalize({...formPayload(form),id:'preview',enabled:true});$('[data-ad-preview-box]',m).replaceChildren(card(ad,files.localUrl(ad.mediaUrl)));status.textContent='Vista previa; todavía no se ha publicado.'}catch(e){status.textContent=e.message}};
  const files=bindMediaFields(form,preview);
  $('[data-ad-preview]',m).onclick=preview;
@@ -260,12 +325,16 @@ function mountAdmin(){
 function start(){
  if(!$('#screen'))return; // En el editor independiente solo se usan validadores.
  const obs=new MutationObserver(queue);obs.observe(document.body,{subtree:true,childList:true});
+ const modeObs=new MutationObserver(queue);modeObs.observe(document.body,{attributes:true,attributeFilter:['class','data-app-route']});
+ modeObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ const bootObs=new MutationObserver(()=>{if(!document.documentElement.classList.contains('ljr-preboot')){bootObs.disconnect();queue()}});
+ if(document.documentElement.classList.contains('ljr-preboot'))bootObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  for(const event of ['hashchange','liga:content','liga:admin'])window.addEventListener(event,queue);
  window.addEventListener('online',()=>{refreshCatalog();cms()?.refresh?.()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshCatalog();cms()?.refresh?.();queue()}});
  setInterval(()=>{if(!document.hidden){refreshCatalog();queue()}},5*60*1000);
  refreshCatalog();queue();
 }
-window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,MEDIA_NAMES};
+window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,card,showSlot,emptySlot,positionSlot,contactFieldsMarkup,placementFieldsMarkup,canonicalRoute,businessWhatsApp,ROUTE_NAMES,MEDIA_NAMES};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

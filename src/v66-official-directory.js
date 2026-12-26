@@ -56,6 +56,7 @@ const CAT_LOGOS_V630={
   '1':'./assets/categories/veteranos-50.webp'
 };
 let storeRailScroll=0;
+let lastPlayersSignature='';
 let db=null, loading=null, teamQuery='', storeCat=(()=>{try{const id=localStorage.getItem('v989-store-category')||'all';return CAT_ORDER.includes(id)?id:'all'}catch(_){return 'all'}})(), playerQuery='', playerCat=localStorage.getItem('v66-player-cat')||'all', playerTeam=localStorage.getItem('v66-player-team')||'all', cedulaCat=localStorage.getItem('v66-cedula-cat-filter')||'all', cedulaTeam=localStorage.getItem('v66-cedula-team-filter')||'all';
 
 function route(){return location.hash.replace(/^#\/?/,'')||'home'}
@@ -403,6 +404,7 @@ async function render(force=false,focusSearch=false,revealFilters=false){
   const kind=r==='club-store'?'store':'players';
   if(!force&&screen.querySelector('[data-v66-directory="'+kind+'"]'))return;
   screen.innerHTML=r==='players'?playerMarkup():teamMarkup(true);
+  if(r==='players')lastPlayersSignature=playersSignature(db);
   bind();
   if(r==='club-store'){
     const rail=screen.querySelector('.v989-store-categories');
@@ -678,10 +680,12 @@ if(extraScreen)new MutationObserver(()=>{if(['scorers','teamDetail','cedulas'].i
 extraSchedule();
 
 // El directorio acompaña la fuente global; no mantiene una copia vieja tras refrescar resultados.
+function playersSignature(value){return JSON.stringify(CAT_ORDER.map(id=>[value?.categories?.[id]?.rosters||{},value?.categories?.[id]?.player_profiles||{}]))}
 window.addEventListener('ljr:official-data',()=>{
   const current=sharedData();
   if(current&&current!==db){
     db=current;
+    if(route()==='players'&&ownsPlayers()&&playersSignature(current)!==lastPlayersSignature){const focused=document.activeElement?.matches('[data-v66-player-search]');requestAnimationFrame(()=>render(true,!!focused))}
     if(['scorers','teamDetail','cedulas'].includes(route()))extraSchedule();
   }
 });
@@ -1595,3 +1599,4 @@ window.LJR_V431_STORE_API={open:function(team,cat){
 window.addEventListener("hashchange",schedule);window.addEventListener("pageshow",schedule);
 var screen=document.querySelector("#screen");if(screen)new MutationObserver(schedule).observe(screen,{childList:true,subtree:false});schedule();
 })();
+

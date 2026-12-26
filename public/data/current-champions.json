@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "verifiedOn": "2026-12-26",
+  "items": [
+    {"categoryId":"3","team":"LINCES","tournament":"TORNEO DE COPA 2026 PRIMERA","poster":"https://www.juventinorosasliga.com/s/campeon/3/imagen.png","logo":"assets/season-2026/linces.webp","source":"https://www.juventinorosasliga.com/s/campeon/3/","description":"Linces, campeón del Torneo de Copa 2026 de Primera Fuerza."},
+    {"categoryId":"4","team":"TAVERA FC","tournament":"TORNEO DE COPA 2026 SEGUNDA","poster":"https://www.juventinorosasliga.com/s/campeon/5/imagen.png","logo":"assets/season-2026/tavera.webp","source":"https://www.juventinorosasliga.com/s/campeon/5/","description":"Tavera FC, campeón del Torneo de Copa 2026 de Segunda Fuerza."}
+  ]
+}

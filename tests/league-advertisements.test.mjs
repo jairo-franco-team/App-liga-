@@ -11,10 +11,10 @@ vm.runInNewContext(source,{window,document,location,URL,Date,Intl});
 const {normalize,eligible,sharedRecords,leagueDay,catalogUrl}=window.LJR_ADVERTISEMENTS;
 const base={id:'a',title:'Negocio local',body:'Apoya al fútbol',enabled:true,placement:'all',from:'2026-12-25',to:'2026-12-31',priority:1};
 const ids=items=>Array.from(items,x=>x.id);
-test('ads are integrated once and empty by default across bundled builds',()=>{
+test('catalog contains one attributed public reference, not a contracted sponsor',()=>{
  assert.equal((index.match(/src\/league-advertisements\.js\?/g)||[]).length,1);
  assert.equal((index.match(/src\/league-advertisements\.css\?/g)||[]).length,1);
- assert.deepEqual(JSON.parse(read('public/data/advertisements.json')),{version:1,items:[]});
+ const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,1);const ref=normalize(data.items[0]);assert.equal(ref.example,true);assert.equal(ref.placement,'home');assert.equal(ref.url,'https://www.juventinorosasliga.com/publicidad/80/');assert.match(ref.body,/No implica un patrocinio/);assert.ok(ref.mediaUrl.startsWith('https://res.cloudinary.com/rdk7ndhb/image/upload/'));
  assert.match(source,/screen\.append\(section\)/);
  assert.doesNotMatch(read('src/league-advertisements.css'),/position\s*:\s*(?:fixed|sticky)/);
 });
@@ -67,12 +67,12 @@ test('free editor has no remote-write code or tokens, uses canonical github edit
  assert.match(source,/data-ad-free-editor/);
 });
 
-test('PC native child suppression does not hide the public ad module',()=>{
+test('PC advertisements are a dedicated body section outside route clipping',()=>{
  const css=read('src/league-advertisements.css');
- assert.match(source,/section\.id='ljr-public-advertisements'/);
- assert.match(css,/#screen#screen > #ljr-public-advertisements\.ljr-advertisements\[data-ljr-advertisements\]/);
+ assert.match(source,/section\.id=id/);assert.match(source,/'ljr-public-advertisements-secondary'/);
+ assert.match(css,/body\.lj-desktop > #ljr-pc-public-extras/);assert.match(source,/footer\.before\(zone\)/);assert.match(source,/zone\.append\(section\)/);
  assert.match(css,/display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important/);
- assert.match(css,/pointer-events:auto!important;position:relative!important/);
+ assert.match(css,/position:relative!important;inset:auto!important;transform:none!important/);assert.match(css,/order:9998!important/);
  assert.match(css,/max-height:none!important;min-height:0!important/);
 });
 
@@ -98,4 +98,51 @@ test('prepared own file accepts only permitted types and a bounded size',()=>{
  assert.match(source,/method:'HEAD'/);
  assert.match(source,/Primero sube el archivo preparado a GitHub/);
  assert.match(source,/mediaFieldsMarkup\(\)\+/);
+});
+
+test('local commercial contact is optional, validated, and not tracking-based',()=>{
+ const a=normalize({...base,locality:'Juventino Rosas, Gto.',whatsapp:'+52 (461) 123-4567'});
+ assert.equal(a.locality,'Juventino Rosas, Gto.');assert.equal(a.whatsapp,'524611234567');
+ assert.equal(normalize({...base,whatsapp:'4611234567'}).whatsapp,'524611234567');
+ assert.equal(normalize(base).whatsapp,'');
+ for(const whatsapp of ['javascript:alert(1)','https://wa.me/123','1234','+1 212 555 1234'])assert.equal(normalize({...base,whatsapp}),null);
+ assert.match(source,/a\.href='https:\/\/wa\.me\/'\+ad\.whatsapp/);
+ assert.doesNotMatch(source,/\.map\(card\)/);
+ assert.match(source,/ads\.map\(ad=>card\(ad\)\)/);
+});
+
+test('all three ad media nodes receive their own HTTPS source, not array indices',()=>{
+ document.createElement=tag=>({tag,append(){},setAttribute(){},addEventListener(){},classList:{add(){}}});
+ const media=['png','gif','webm'].map((ext,i)=>normalize({...base,id:String(i),mediaType:i===2?'video':i===1?'gif':'image',mediaUrl:'https://example.com/ad.'+ext}));
+ // Regression: map passes the numerical index as argument two. The function
+ // now accepts preview URLs only as strings, and render calls card explicitly.
+ const nodes=media.map(window.LJR_ADVERTISEMENTS.createMediaNode);
+ assert.deepEqual(Array.from(nodes,n=>n.src),media.map(a=>a.mediaUrl));
+ assert.equal(nodes[2].tag,'video');assert.equal(nodes[2].controls,true);
+});
+
+
+test('home has two reserved positions and five other public routes have one each',()=>{
+ const {showSlot}=window.LJR_ADVERTISEMENTS;
+ assert.equal(showSlot('home',[]),true);assert.equal(showSlot('news',[]),true);assert.equal(showSlot('competition',[]),true);assert.equal(showSlot('pc-standings',[]),true);assert.equal(showSlot('pc-scorers',[]),true);assert.equal(showSlot('video',[]),true);assert.equal(showSlot('profile',[]),false);assert.equal(showSlot('competition',[base]),true);
+ assert.match(source,/ads\.length\?ads\.map\(ad=>card\(ad\)\):\[emptySlot\(name\)\]/);
+ assert.match(source,/document\.documentElement\.classList\.contains\('ljr-preboot'\)/);
+ assert.match(source,/anchor\.after\(section\)/);assert.match(source,/zone\.append\(section\)/);
+ assert.match(read('src/league-advertisements.css'),/\.ljr-ad-empty/);
+ assert.match(read('src/pc-home-no-overlap-20261011.css'),/:not\(#v105-bottom\):not\(#ljr-public-advertisements\)/);
+ assert.match(read('src/v977-global-video-controls.js'),/video\.matches\('\.ljr-ad-video,/);
+});
+
+
+test('route aliases, secondary position, and example suppression',()=>{
+ const real={...base,placement:'home'},example={...base,id:'example',placement:'home',example:true,priority:99},secondary={...base,id:'secondary',placement:'home-end'};
+ assert.deepEqual(ids(eligible([example],'home','2026-12-25')),['example']);
+ assert.deepEqual(ids(eligible([example,real,secondary],'home','2026-12-25')),['a']);
+ assert.deepEqual(ids(eligible([example,real,secondary],'home','2026-12-25','secondary')),['secondary']);
+ assert.equal(eligible([base],'home','2026-12-25','secondary').length,0);
+ for(const [placement,aliases] of [['standings',['standings','pc-standings','positions']],['scorers',['scorers','pc-scorers','rankings']],['video',['video']]])for(const alias of aliases)assert.deepEqual(ids(eligible([{...base,placement}],alias,'2026-12-25')),['a']);
+ assert.equal(eligible([base],'profile','2026-12-25').length,0);assert.equal(eligible([base],'pc-simulator','2026-12-25').length,0);
+ assert.match(source,/Ejemplo de publicidad · Referencia/);assert.match(source,/Ver referencia original/);
+ const js=read('public/anuncios-editor.js');assert.match(js,/key==='enabled'\|\|key==='example'/);assert.match(js,/example:f\.get\('example'\)==='on'/);
+ assert.match(read('src/v777-media.js'),/video\.matches\('\.ljr-ad-video,/);
 });

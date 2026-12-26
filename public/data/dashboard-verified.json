@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "verifiedOn": "2026-12-26",
+  "source": "https://www.juventinorosasliga.com/",
+  "categories": {
+    "3": {
+      "counts": [11,58,0,292],
+      "goals": [["LINCES",33],["JUVENTUS",30],["HERMANOS",27],["SAN JOSE FC",23],["HERRERAS FC",19]],
+      "regular": [["ISRAEL SOLORZANO LINARES","LINCES",8],["Aldo Alberto Martinez Diaz","SAN JOSE FC",4],["ERNESTO BALTAZAR SOSA ARREDONDO","LINCES",4],["Gerardo Zuñiga Vega","NAPOLI",3],["JESUS GERARDO RODRIGUEZ ALEJOS","HERMANOS",3]],
+      "finals": [["ADRIAN VALADEZ RANGEL","LINCES",3],["ANGEL DE JESUS PIZANO TORRES","LINCES",3],["ERNESTO BALTAZAR SOSA ARREDONDO","LINCES",2],["Emiliano Gamez Ramirez","FRANCO FC",1],["Angel Santiago Garcia","SAN JOSE FC",1]],
+      "recent": [["SAN JOSE FC","LINCES","3 - 6","Final",621]],
+      "yellow":[],"red":[],"suspensionsPublished":true
+    },
+    "4": {
+      "counts": [12,69,0,330],
+      "goals": [["TAVERA FC",46],["SAN ANTONIO FC",36],["CELTICOS",30],["DEP. NOPALERO",30],["SAN JOSE JRS",28]],
+      "regular": [["Luis Fernando Lopez Vasquez","SAN ANTONIO FC",6],["Honorio Ochoa Aguilar","TAVERA FC",6],["FRANCISCO GUERRERO GUERRERO","DEP. NOPALERO",5],["TELESFORO FREYRE VALADEZ","DEP. NOPALERO",5],["Alan Manuel Noria Tovar","DEP. NOPALERO",5]],
+      "finals": [["SALVADOR Yañez Miranda","SAN JOSE JRS",1],["Jose Alfredo Yañez Miranda","SAN JOSE JRS",1],["Luis Abraham Ortega Rodriguez","SAN JULIAN",1],["Honorio Ochoa Aguilar","TAVERA FC",1],["Israel Andre Moreno Yañez","SAN JOSE JRS",1]],
+      "recent": [["SAN JOSE JRS","TAVERA FC","2 - 4","Final",622]],
+      "yellow":[],"red":[["Juan Yunuen Arellano Juarez","TAVERA FC",1]],"suspensionsPublished":true
+    },
+    "5": {
+      "counts": [13,80,1,340],
+      "goals": [["LA CANCHITA DEPORTES",66],["CAPIBARAS",45],["LA CUADRILLA",35],["MAZACOTES FC",31],["ATL. GALEANA",30]],
+      "regular": [["Antonio Calero Luna","LA CANCHITA DEPORTES",9],["Brandon Antwan Guerrero Lopez","LA CANCHITA DEPORTES",7],["Cesar Santiago Montoya Herrera","CAPIBARAS",6],["Jose de Jesus Arellano Garcia","LA CANCHITA DEPORTES",6],["Fernando Mata Morales","LA CANCHITA DEPORTES",5]],
+      "finals": [["Juan Pablo Almanza Rico","LA CANCHITA DEPORTES",1],["Alen Cuauhtemoc Almanza Garcia","LA CANCHITA DEPORTES",1],["Enrique Lopez Aguilar","LA CANCHITA DEPORTES",1],["Giovanni Adrian Lopez Romero","ALDAMA FC",1],["Jose Alfredo Lopez Perez","ALDAMA FC",1]],
+      "recent": [["CAPIBARAS","ALDAMA FC","0 - 4","Semifinales",624],["LA CANCHITA DEPORTES","LA CUADRILLA","3 - 0","Semifinales",623]],
+      "yellow":[["Francisco Vera Martinez","ALDAMA FC",1],["ANGEL GABRIEL CERVANTES OJEDA","ALDAMA FC",1]],"red":[],"suspensionsPublished":true
+    },
+    "2": {
+      "counts": [10,34,10,176],
+      "goals": [["POZOS FC",29],["JUVENTUS",27],["PSV",19],["HURACAN",18],["AGUILARES",17]],
+      "regular": [["Mario Razo Miranda","JUVENTUS",8],["Edgar Manuel Landin Ibarra","PSV",6],["Jorge Ramirez Huerta","POZOS FC",5],["RAMIRO CALDERON LOPEZ","POZOS FC",4],["ISMAEL LERMA MENDOZA","AGUILARES",4]],
+      "finals": [],
+      "recent": [["BOAVISTA","HURACAN","4 - 2","Jornada 7",605],["PSV","AMERICA","1 - 0","Jornada 7",603],["AGUILARES","LEYENDAS FC","3 - 0","Jornada 7",602],["JUVENTUS","CUENDA","3 - 1","Jornada 7",604],["POZOS FC","FRANCO-TAVERA-JR","9 - 1","Jornada 7",606]],
+      "yellow":[["Martin Hortelano Luna","HURACAN",1],["JULIO CESAR SILLERO RODRIGUEZ","HURACAN",1]],"red":[],"suspensionsPublished":false
+    },
+    "1": {
+      "counts": [6,45,1,125],
+      "goals": [["DYNAMO",27],["LA ESPERANZA",27],["MANCHESTER",24],["TOROS DE CUENDA",16],["BOAVISTA",13]],
+      "regular": [["Hugo Armenta Buenavista","DYNAMO",9],["Julio Cesar Ruvalcaba Almanza","DYNAMO",6],["J. MARCOS ARCE SANCHEZ","LA ESPERANZA",4],["J. Carmen Subias Miranda","MANCHESTER",4],["Gabriel Estrada Vilchis","LA ESPERANZA",4]],
+      "finals": [],
+      "recent": [["MANCHESTER","DYNAMO","0 - 3","Jornada 15",74],["TOROS DE CUENDA","BOAVISTA","2 - 0","Jornada 15",73],["BOCA JRS","LA ESPERANZA","0 - 1","Gana LA ESPERANZA por DEFAULT",75]],
+      "yellow":[],"red":[],"suspensionsPublished":false
+    }
+  }
+}

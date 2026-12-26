@@ -45,11 +45,11 @@ function find(name,team='',cat=''){
  rebuild();
  let hits=byName.get(n)||[];if(!hits.length)return null;
  if(team){const exact=hits.filter(p=>same(p.team,team));if(!exact.length)return null;hits=exact}
- if(cat){const sameCat=hits.filter(p=>String(p.cat)===String(cat));if(sameCat.length)hits=sameCat}
+ if(['1','2','3','4','5'].includes(String(cat))){hits=hits.filter(p=>String(p.cat)===String(cat));if(!hits.length)return null}
  if(hits.length===1)return hits[0];
  // El mismo nombre puede existir en distintos equipos: no asignar una cara ajena.
  const photos=[...new Set(hits.map(p=>p.photo).filter(Boolean))];
- return photos.length===1?hits.find(p=>p.photo===photos[0]):null;
+ return photos.length===1&&hits.every(p=>p.photo===photos[0])?hits[0]:null;
 }
 function catStored(){
  try{return new URLSearchParams((location.hash.split('?')[1]||'')).get('cat')||localStorage.getItem('v62-category')||''}catch(_){return ''}
@@ -223,3 +223,4 @@ function start(){
 window.LJR_V971_PLAYER_INTEGRATION={find,refresh:schedule,all:()=>[...rebuild()]};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+

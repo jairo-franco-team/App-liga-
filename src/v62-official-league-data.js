@@ -1,4 +1,5 @@
 import {defaultDefeatedTeam} from './competition-data.js';
+import {validRegistry,registrySignature,publishedRegistryIsNewer,cleanVerifiedAliases,mergePublishedPlayerRegistry} from './official-registration-sync.js';
 /* V62 — Datos oficiales públicos de Liga Juventino Rosas.
    Integra el snapshot de Liga_Futbol sin sustituir el diseño azul existente.
    Fuente deportiva pública: juventinorosasliga.com sincronizada en Liga_Futbol/data/official-live.json. */
@@ -7,6 +8,7 @@ import {defaultDefeatedTeam} from './competition-data.js';
 
 const BUILD='20261010-v1114-official-weekly-safe';
 const LOCAL_DATA='./data/official-live.json?v='+BUILD;
+const BLUE_PUBLISHED_DATA='https://jairo-franco-team.github.io/App-liga-/data/official-live.json';
 const REMOTE_DATA='https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/data/official-live.json?v='+BUILD;
 const SRC='https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futbol/main/';
 const RULEBOOK='https://github.com/jairofrancog7-star/Liga_Futbol/blob/main/docs/Reglamento_Liga_Juventino_Rosas_2026_2027.pdf';
@@ -297,6 +299,7 @@ function patchHomeCalendarResults(force=false){
   });
 }
 async function refreshOfficialData(){
+  void refreshPublishedRegistrations();
   const fresh=await fetchJson(REMOTE_DATA+'&ts='+Date.now());
   if(!fresh)return;
   const selected=chooseNewer(db,fresh);
@@ -448,7 +451,7 @@ function dataFingerprint(x){
     const c=x.categories?.[id]||{};
     const count=k=>(c[k]||[]).reduce((n,b)=>n+(Array.isArray(b?.rows)?b.rows.length:0),0);
     const players=Object.values(c.rosters||{}).reduce((n,v)=>n+(Array.isArray(v)?v.length:(v?.players?.length||v?.rows?.length||0)),0);
-    parts.push([id,count('standings'),count('fixtures'),count('scorers'),count('cards'),count('suspensions'),Object.keys(c.rosters||{}).length,players,checksum(c.fixtures),checksum(c.standings),checksum(c.scorers),checksum(c.cards),checksum(c.suspensions)].join(':'));
+    parts.push([id,count('standings'),count('fixtures'),count('scorers'),count('cards'),count('suspensions'),Object.keys(c.rosters||{}).length,players,checksum(c.fixtures),checksum(c.standings),checksum(c.scorers),checksum(c.cards),checksum(c.suspensions),checksum(c.rosters),checksum(c.player_profiles)].join(':'));
   }
   return parts.join('|');
 }
@@ -570,12 +573,31 @@ function preserveBlueRegistrations(base){
     merged.scorers=(merged.scorers||[]).map(b=>({...b,rows:(b.rows||[]).filter(r=>!(/goles en temporada/i.test(String(r[2]||'')))).map((r,i)=>[String(i+1),...r.slice(1)])}));
     categories[id]=merged;
   }
-  return {...base,categories};
+  return cleanVerifiedAliases({...base,categories,player_registry_revision:local.player_registry_revision||base.player_registry_revision,verified_registration_aliases:local.verified_registration_aliases||base.verified_registration_aliases},local.verified_registration_aliases);
 }
 async function fetchJson(url){
   try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(String(r.status));return await r.json()}catch{return null}
 }
-let contentBase=null;
+let contentBase=null,publishedRegistryRequest=null,lastPublishedRegistryCheck=0;
+const nativeRegistry=()=>window.Capacitor?.isNativePlatform?.()||['capacitor:','file:'].includes(location.protocol);
+async function refreshPublishedRegistrations(force=false){
+  if(publishedRegistryRequest)return publishedRegistryRequest;
+  if(!force&&Date.now()-lastPublishedRegistryCheck<10*60*1000)return;
+  lastPublishedRegistryCheck=Date.now();
+  publishedRegistryRequest=(async()=>{
+    const next=await fetchJson(nativeRegistry()?BLUE_PUBLISHED_DATA:LOCAL_DATA);
+    if(!validRegistry(next)||!publishedRegistryIsNewer(localRegistrationSnapshot,next))return;
+    const before=registrySignature(localRegistrationSnapshot);
+    localRegistrationSnapshot=cleanVerifiedAliases(next);
+    if(before===registrySignature(localRegistrationSnapshot))return;
+    // Only registrations/portraits are reconciled on this refresh. No imported
+    // result may discard the blue league's manually verified fixture decisions.
+    const base=contentBase||db||localRegistrationSnapshot;
+    const selected=mergePublishedPlayerRegistry(base,localRegistrationSnapshot);
+    publishData(selected);
+  })().finally(()=>{publishedRegistryRequest=null});
+  return publishedRegistryRequest;
+}
 function publishData(next){
   if(!next||next===db)return;
   contentBase=next;db=window.LJR_CMS?.applyOfficialData?.(next)||next;
@@ -588,9 +610,10 @@ function publishData(next){
 async function load(){
   // Use the bundled snapshot immediately, then reconcile with the live mirror.
   const local=await fetchJson(LOCAL_DATA);
-  localRegistrationSnapshot=local;
-  publishData(local);
+  localRegistrationSnapshot=validRegistry(local)?cleanVerifiedAliases(local):local;
+  publishData(localRegistrationSnapshot);
   startOfficialRefreshTimer();
+  if(nativeRegistry())void refreshPublishedRegistrations(true);else lastPublishedRegistryCheck=Date.now();
   const remote=await fetchJson(REMOTE_DATA+'&ts='+Date.now());
   publishData(preserveBlueRegistrations(chooseNewer(db,remote)));
 }
@@ -1141,3 +1164,4 @@ if(screen)new MutationObserver(schedule).observe(screen,{childList:true,subtree:
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
 
 })();
+

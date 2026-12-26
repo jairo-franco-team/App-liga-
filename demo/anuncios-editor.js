@@ -4,9 +4,11 @@
 'use strict';
 const ads=window.LJR_ADVERTISEMENTS;
 const $=id=>document.getElementById(id),form=$('form'),list=$('list'),status=$('status');
-const names={home:'Inicio',news:'Noticias',competition:'Partidos',all:'Todas las pantallas'};
+const names=ads.ROUTE_NAMES;
 let entries=[],loaded=false,dirty=false,editing=null;
  $('media-fields').innerHTML=ads.mediaFieldsMarkup();
+ $('contact-fields').innerHTML=ads.contactFieldsMarkup();
+ $('placement-fields').innerHTML=ads.placementFieldsMarkup();
  const files=ads.bindMediaFields(form,()=>preview());
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node};
 function checkCatalog(value){
@@ -28,10 +30,10 @@ function render(){
  if(!entries.length)list.append(el('p','No hay anuncios en este catálogo.'));
  for(const x of entries){
   const row=el('article','','ad-row');
-  row.append(el('strong',x.title),el('small',names[x.placement]+' · '+(x.mediaUrl?ads.MEDIA_NAMES[x.mediaType]+' · ':'')+(x.enabled?'Activo':'Pausado')+(x.from?' · Desde '+x.from:'')+(x.to?' · Hasta '+x.to:'')));
+  row.append(el('strong',x.title),el('small',names[x.placement]+' · '+(x.mediaUrl?ads.MEDIA_NAMES[x.mediaType]+' · ':'')+(x.example?'Ejemplo · ':'')+(x.enabled?'Activo':'Pausado')+(x.from?' · Desde '+x.from:'')+(x.to?' · Hasta '+x.to:'')));
   const controls=el('div','','buttons'),edit=el('button','Editar'),pause=el('button',x.enabled?'Pausar':'Activar'),remove=el('button','Retirar');
   for(const b of [edit,pause,remove])b.type='button';
-  edit.onclick=()=>{files.reset();editing=x.id;for(const [key,value] of Object.entries(x)){if(key!=='id'&&form.elements[key]){if(key==='enabled')form.elements[key].checked=value;else form.elements[key].value=value}}$('form-heading').textContent='Editar anuncio';$('save').textContent='Guardar cambio en borrador';preview();form.scrollIntoView({behavior:'smooth'})};
+  edit.onclick=()=>{files.reset();editing=x.id;for(const [key,value] of Object.entries(x)){if(key!=='id'&&form.elements[key]){if(key==='enabled'||key==='example')form.elements[key].checked=value;else form.elements[key].value=value}}$('form-heading').textContent='Editar anuncio';$('save').textContent='Guardar cambio en borrador';preview();form.scrollIntoView({behavior:'smooth'})};
   pause.onclick=()=>{entries=entries.map(a=>a.id===x.id?{...a,enabled:!a.enabled}:a);if(editing===x.id)form.elements.enabled.checked=!x.enabled;changed()};
   remove.onclick=()=>{if(!confirm('¿Retirar este anuncio del borrador?'))return;entries=entries.filter(a=>a.id!==x.id);if(editing===x.id)reset();changed()};
   controls.append(edit,pause,remove);row.append(controls);list.append(row);
@@ -41,13 +43,13 @@ function changed(){dirty=true;status.textContent='Cambios en borrador; todavía 
 function reset(){editing=null;form.reset();form.elements.enabled.checked=true;$('form-heading').textContent='Nuevo anuncio';$('save').textContent='Agregar al catálogo';preview()}
 function fields(){
  const f=new FormData(form);
- return {id:editing||'ad-'+crypto.randomUUID(),title:f.get('title'),body:f.get('body'),mediaType:f.get('mediaType'),mediaUrl:f.get('mediaUrl'),url:f.get('url'),placement:f.get('placement'),from:f.get('from'),to:f.get('to'),priority:Number(f.get('priority')),enabled:f.get('enabled')==='on'};
+ return {id:editing||'ad-'+crypto.randomUUID(),title:f.get('title'),body:f.get('body'),mediaType:f.get('mediaType'),mediaUrl:f.get('mediaUrl'),url:f.get('url'),locality:f.get('locality'),whatsapp:f.get('whatsapp'),placement:f.get('placement'),example:f.get('example')==='on',from:f.get('from'),to:f.get('to'),priority:Number(f.get('priority')),enabled:f.get('enabled')==='on'};
 }
 function preview(){
  const box=$('preview'),raw=fields(),a=ads.normalize({...raw,enabled:true});box.replaceChildren();box.hidden=!a;if(!a)return;
- box.append(el('small','Publicidad · Vista previa'));
+ box.append(el('small',a.example?'Ejemplo de referencia · Vista previa':'Publicidad local · Vista previa'));
  const visual=ads.createMediaNode(a,files.localUrl(a.mediaUrl));if(visual)box.append(visual);
- box.append(el('h3',a.title));if(a.body)box.append(el('p',a.body));if(a.url)box.append(el('small','Enlace: '+a.url));
+ box.append(el('h3',a.title));if(a.body)box.append(el('p',a.body));if(a.locality)box.append(el('p',a.locality));if(a.url)box.append(el('p','Enlace: '+a.url));if(a.whatsapp)box.append(el('p','WhatsApp comercial: +'+a.whatsapp));
 }
 async function load(){
  if(dirty&&!confirm('Descartar los cambios sin publicar y cargar el catálogo remoto?'))return;
@@ -62,7 +64,7 @@ async function load(){
 form.addEventListener('input',preview);
 form.onsubmit=e=>{
  e.preventDefault();if(!loaded)return;
- try{files.ensureReady();const raw=fields(),x=ads.normalize({...raw,enabled:true});if(!x)throw Error('Revisa título, texto o archivo, formato, enlaces HTTPS y vigencia.');
+ try{files.ensureReady();const raw=fields(),x=ads.normalize({...raw,enabled:true});if(!x)throw Error('Revisa título, texto o archivo, formato, enlaces HTTPS, vigencia y WhatsApp comercial.');
   if(!editing&&entries.length>=100)throw Error('Se alcanzó el límite de 100 anuncios.');
   const a={...x,enabled:raw.enabled};entries=editing?entries.map(old=>old.id===editing?a:old):[...entries,a];reset();changed();
  }catch(e){status.textContent=e.message}

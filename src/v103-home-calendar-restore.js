@@ -10,6 +10,7 @@ const ASSET_BASE='https://raw.githubusercontent.com/jairofrancog7-star/Liga_Futb
 const HOME_IMAGE='https://d2ol7oe51mr4n9.cloudfront.net/user_3JNvttsAwr0QjxhuX5O1uaa9bvv/23f05376-ed2b-4ddb-a074-24f77221b520.png';
 let db=window.LJR_OFFICIAL_DATA||null;
 let loading=null;
+let officialAttemptFinished=false;
 let viewDate=new Date();
 let selectedIso='';
 let selectedCalendarCategory='all';
@@ -41,6 +42,13 @@ function chooseOfficial(a,b){
   if(tb!==ta)return tb>ta?b:a;
   return fixtureCount(b)>fixtureCount(a)?b:a;
 }
+function hasOfficialSchedule(value){
+  return Object.values(value?.categories||{}).some(cat=>Array.isArray(cat?.fixtures)&&cat.fixtures.some(group=>Array.isArray(group?.rows)));
+}
+function emptyUpcomingMessage(){
+  if(hasOfficialSchedule(db))return 'No hay próximos partidos con fecha confirmada en los datos oficiales disponibles.';
+  return officialAttemptFinished?'No fue posible consultar el rol oficial. Abre el calendario para reintentar.':'Cargando próximos partidos oficiales…';
+}
 async function loadOfficial(){
   if(loading)return loading;
   loading=(async()=>{
@@ -57,7 +65,7 @@ async function loadOfficial(){
       window.LJR_OFFICIAL_DATA=best;
     }
     return db;
-  })().finally(()=>{loading=null});
+  })().finally(()=>{loading=null;officialAttemptFinished=true});
   return loading;
 }
 
@@ -105,7 +113,7 @@ function homeCategoryShort(name){
   return String(name||'');
 }
 function homeUpcomingMarkup(){
-  const all=calendarGames();
+  const all=calendarGames('all');
   const today=new Date();
   const todayIso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
   const upcoming=all.filter(g=>g.iso>=todayIso&&!g.played);
@@ -122,7 +130,7 @@ function homeUpcomingMarkup(){
   const round=rounds.length===1?rounds[0]:(rounds[0]||'—');
   const topLabel=groups.length>1
     ?homeDateShort(groups[0].iso)+' – '+homeDateShort(groups[groups.length-1].iso)
-    :(groups[0]?homeDateShort(groups[0].iso):'Por confirmar');
+    :(groups[0]?homeDateShort(groups[0].iso):(hasOfficialSchedule(db)?'Sin fecha publicada':'Por confirmar'));
   const body=groups.length?groups.map(group=>
     '<div class="v103-upcoming-day" data-day="'+esc(homeDayName(group.iso))+'">'+
       '<div class="v103-upcoming-day-head"><span>'+esc(homeDayName(group.iso))+' · '+esc(homeGroupKind(group.all))+'</span><b>'+esc(homeDateShort(group.iso))+'</b></div>'+
@@ -135,7 +143,7 @@ function homeUpcomingMarkup(){
         '</button>'
       ).join('')+
     '</div>'
-  ).join(''):'<div class="v103-cal-empty">Cargando próximos partidos oficiales…</div>';
+   ).join(''):'<div class="v103-cal-empty" role="status">'+esc(emptyUpcomingMessage())+'</div>';
   return '<div class="v103-upcoming-wrap" data-v103-upcoming>'+
     '<div class="v103-upcoming-head"><h2>Próximos partidos</h2><button type="button" data-safe-route="v4-calendar">Calendario</button></div>'+
     '<div class="v103-upcoming-card">'+
@@ -328,7 +336,7 @@ function monthName(month){
 
 function matchList(iso){
   const games=calendarGames().filter(g=>g.iso===iso);
-  if(!games.length)return '<div class="v103-cal-empty">No hay partidos oficiales publicados para esta fecha en '+esc(calendarCategoryLabel())+'.</div>';
+  if(!games.length)return '<div class="v103-cal-empty" role="status">'+esc(hasOfficialSchedule(db)?'No hay partidos oficiales publicados para esta fecha en '+calendarCategoryLabel()+'.':emptyUpcomingMessage())+'</div>';
   return '<div class="v103-cal-match-list">'+games.map(g=>
     '<article class="v103-cal-match" data-category="'+esc(g.categoryId)+'">'+
       '<div class="v103-cal-round"><span>'+esc(g.category)+'</span><b>Jornada '+esc(g.round||'—')+' · '+esc(g.venue)+'</b></div>'+

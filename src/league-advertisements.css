@@ -1,36 +1,67 @@
 /* Publicidad propia: únicamente en flujo de contenido, sin posición fija. */
-#screen .ljr-advertisements{box-sizing:border-box;display:grid;gap:12px;width:100%;max-width:1080px;margin:16px auto;padding:0 16px;min-width:0;position:relative}
-#screen .ljr-ad-card{box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #4275b8;border-radius:12px;background:#102c66;color:#fff;min-width:0;overflow:hidden;text-align:left}
-#screen .ljr-ad-image,.ljr-ad-form~[data-ad-preview-box] .ljr-ad-image{display:block;width:min(38%,220px);max-height:150px;object-fit:contain;border-radius:6px;flex:none}
-#screen .ljr-ad-copy{min-width:0;flex:1;overflow-wrap:anywhere}
-#screen .ljr-ad-label,.ljr-ad-label{font-size:11px;letter-spacing:.06em;color:#c2dcff}
-#screen .ljr-ad-title{margin:5px 0;font-size:17px;line-height:1.2;color:#fff}
-#screen .ljr-ad-body{margin:4px 0 8px;font-size:14px;line-height:1.4;color:#e1ecff}
-#screen .ljr-ad-link,.ljr-ad-link{display:inline-block;padding:8px 12px;border-radius:6px;background:#2158a5;color:#fff;text-decoration:none;font-weight:600;font-size:13px}
+:is(#screen,#ljr-pc-public-extras) .ljr-advertisements{box-sizing:border-box;display:grid;gap:12px;width:100%;max-width:1080px;margin:16px auto;padding:0 16px;min-width:0;position:relative}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-card{box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #4275b8;border-radius:12px;background:#102c66;color:#fff;min-width:0;overflow:hidden;text-align:left}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-image,.ljr-ad-form~[data-ad-preview-box] .ljr-ad-image{display:block;width:min(38%,220px);max-height:150px;object-fit:contain;border-radius:6px;flex:none}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-copy{min-width:0;flex:1;overflow-wrap:anywhere}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-label,.ljr-ad-label{font-size:11px;letter-spacing:.06em;color:#c2dcff}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-title{margin:5px 0;font-size:17px;line-height:1.2;color:#fff}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-body{margin:4px 0 8px;font-size:14px;line-height:1.4;color:#e1ecff}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-link,.ljr-ad-link{display:inline-block;padding:8px 12px;border-radius:6px;background:#2158a5;color:#fff;text-decoration:none;font-weight:600;font-size:13px}
 .ljr-ad-admin{display:grid;gap:12px}.ljr-ad-admin a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 .ljr-ad-admin-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid #6483bd}.ljr-ad-admin-row strong,.ljr-ad-admin-row small{grid-column:1/-1;overflow-wrap:anywhere}
 [data-ad-preview-box] .ljr-ad-card{display:flex;gap:12px;padding:12px;background:#102c66;color:#fff;border-radius:10px;overflow-wrap:anywhere}
-@media(max-width:480px){#screen .ljr-advertisements{padding:0 12px}#screen .ljr-ad-card{gap:10px;padding:10px}#screen .ljr-ad-image{width:32%;max-height:112px}#screen .ljr-ad-title{font-size:15px}}
-
-/* PC usa un Inicio nativo y oculta los hijos de #screen que no pertenecen a
-   su plantilla. El anuncio publicado es un módulo propio, no un duplicado.
-   Esta excepción solo afecta a la sección existente cuando hay publicidad. */
-html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements.ljr-advertisements[data-ljr-advertisements]{
- display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important;
- pointer-events:auto!important;position:relative!important;inset:auto!important;transform:none!important;
- order:99!important;grid-column:1/-1!important;grid-row:auto!important;align-self:center!important;
- flex:0 0 auto!important;width:min(1080px,calc(100% - 24px))!important;max-width:100%!important;
- min-width:0!important;height:auto!important;max-height:none!important;min-height:0!important;
- margin:16px auto!important;padding:0 12px!important;overflow:visible!important;
-}
+@media(max-width:480px){:is(#screen,#ljr-pc-public-extras) .ljr-advertisements{padding:0 12px}:is(#screen,#ljr-pc-public-extras) .ljr-ad-card{gap:10px;padding:10px}:is(#screen,#ljr-pc-public-extras) .ljr-ad-image{width:32%;max-height:112px}:is(#screen,#ljr-pc-public-extras) .ljr-ad-title{font-size:15px}}
 
 /* Material propio: imágenes, GIF y video aparecen dentro de la tarjeta, nunca
    en la barra superior. Controles nativos de video, sin reproducción automática. */
-#screen .ljr-ad-card.ljr-ad-has-media,[data-ad-preview-box] .ljr-ad-card.ljr-ad-has-media{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-#screen .ljr-ad-has-media .ljr-ad-image,#screen .ljr-ad-video,[data-ad-preview-box] .ljr-ad-has-media .ljr-ad-image,[data-ad-preview-box] .ljr-ad-video{display:block;max-width:100%;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:8px;background:#091b42}
-#screen .ljr-ad-video,[data-ad-preview-box] .ljr-ad-video{aspect-ratio:16/9;max-height:340px}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-card.ljr-ad-has-media,[data-ad-preview-box] .ljr-ad-card.ljr-ad-has-media{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-has-media .ljr-ad-image,:is(#screen,#ljr-pc-public-extras) .ljr-ad-video,[data-ad-preview-box] .ljr-ad-has-media .ljr-ad-image,[data-ad-preview-box] .ljr-ad-video{display:block;max-width:100%;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:8px;background:#091b42}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-video,[data-ad-preview-box] .ljr-ad-video{aspect-ratio:16/9;max-height:340px}
 .ljr-ad-file-tools{display:grid;gap:8px;padding:10px;border:1px solid #6483bd;border-radius:8px;overflow-wrap:anywhere}
 .ljr-ad-file-tools[hidden]{display:none!important}
 .ljr-ad-file-tools a{color:inherit;text-decoration:underline;font-weight:600}
 .ljr-ad-media-error{font-size:.85rem;color:inherit}
-@media(max-width:480px){#screen .ljr-ad-has-media .ljr-ad-image,#screen .ljr-ad-video{max-height:220px}}
+@media(max-width:480px){:is(#screen,#ljr-pc-public-extras) .ljr-ad-has-media .ljr-ad-image,:is(#screen,#ljr-pc-public-extras) .ljr-ad-video{max-height:220px}}
+
+/* Contactos públicos de comercios; no se recopila la ubicación del visitante. */
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-locality,[data-ad-preview-box] .ljr-ad-locality{margin:4px 0 8px;color:#c2dcff;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-link,.ljr-ad-link{margin:4px 6px 2px 0;max-width:100%;overflow-wrap:anywhere}
+
+/* Un único espacio comercial real dentro de Inicio; no es una barra ni un botón. */
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty{box-sizing:border-box;display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:18px;min-height:112px;padding:20px 26px;border:1px solid #3963a3;border-radius:12px;background:linear-gradient(115deg,#183e86,#10275d 78%);color:white;overflow:hidden;text-align:left}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-icon{display:grid;place-items:center;box-sizing:border-box;width:56px;height:56px;border:1px solid #749fe3;border-radius:14px;background:#1c4a99;flex:none;position:relative}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-icon::before{content:"";display:block;width:28px;height:24px;background:#d7eaff;clip-path:polygon(0 30%,35% 30%,87% 0,87% 100%,35% 70%,0 70%)}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-icon::after{content:"";position:absolute;width:7px;height:13px;background:#d7eaff;transform:rotate(-22deg);left:18px;bottom:10px;border-radius:2px}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-copy{min-width:0;overflow-wrap:anywhere}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-title{color:#fff;font-size:clamp(19px,2.4vw,26px);line-height:1.18;font-weight:750;margin:5px 0!important}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-text{font-size:14px;line-height:1.4;color:#e0edff;margin:0!important}
+@media(max-width:480px){:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px;min-height:100px}:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-icon{width:44px;height:44px;border-radius:10px}:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-icon::before{width:23px;height:20px}:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-icon::after{left:13px;bottom:7px;height:10px}:is(#screen,#ljr-pc-public-extras) .ljr-ad-empty-text{font-size:13px}}
+
+/* Dedicated PC content: sibling of the app and before the shared footer.
+   It neither inherits the route-specific #screen clipping nor touches the nav. */
+html.ljpc-unified-pc body.lj-desktop > #ljr-pc-public-extras{
+ box-sizing:border-box!important;display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important;
+ position:relative!important;inset:auto!important;transform:none!important;z-index:auto!important;
+ order:9998!important;flex:0 0 auto!important;align-self:center!important;
+ width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;
+ margin:0!important;padding:20px 12px 26px!important;gap:14px!important;overflow:visible!important;clear:both!important;
+ background:#0d1857;color:#fff;
+}
+#ljr-pc-public-extras .ljr-ad-zone-heading{box-sizing:border-box;width:min(1080px,100%);margin:0 auto;font-size:clamp(20px,2.4vw,27px);line-height:1.25;font-weight:800;color:#fff}
+#ljr-pc-public-extras > .ljr-advertisements{box-sizing:border-box;display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;transform:none!important;max-width:1080px!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;margin:0 auto!important;padding:0!important;overflow:visible!important;gap:12px!important}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-card.ljr-ad-has-media{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-card.ljr-ad-example{border-color:#648ed0}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-has-media .ljr-ad-image{
+ display:block!important;width:100%!important;max-width:900px!important;height:auto!important;max-height:none!important;min-height:0!important;object-fit:contain!important;object-position:center!important;margin:0 auto!important;aspect-ratio:auto!important
+}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-video{width:100%!important;max-width:900px!important;height:auto!important;aspect-ratio:auto!important;max-height:480px!important;object-fit:contain!important;margin:0 auto!important}
+:is(#screen,#ljr-pc-public-extras) .ljr-ad-copy{width:100%;min-width:0}
+/* Keep the section and footer in document flow at narrow forced-PC widths as
+   well; the legacy home height/overflow rules cannot overlay this sibling. */
+html.ljpc-unified-pc body.lj-desktop:has(> #ljr-pc-public-extras){
+ display:flex!important;flex-direction:column!important;
+}
+html.ljpc-unified-pc body.lj-desktop:has(> #ljr-pc-public-extras) > #ljpc-unified-pc-footer{
+ position:relative!important;inset:auto!important;transform:none!important;order:9999!important;
+ flex:0 0 auto!important;clear:both!important;margin-block-start:0!important;
+}
