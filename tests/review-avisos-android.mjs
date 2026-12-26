@@ -20,7 +20,7 @@ try{
   const caught=[];
   page.on('pageerror',e=>caught.push(e.message));
   let writes=0;
-  await context.route('https://liga-avisos-api-production-dc421c8a.up.railway.app/**',route=>{
+  await context.route('https://liga-avisos-api-production.up.railway.app/**',route=>{
    if(route.request().method()!=='GET'){writes++;return route.fulfill({status:403,json:{error:'Test: sin escrituras'}})}
    if(route.request().url().endsWith('/health/ready'))return route.fulfill({
     status:200,headers:{'Access-Control-Allow-Origin':'*'},

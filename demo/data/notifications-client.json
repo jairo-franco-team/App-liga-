@@ -1,4 +1,4 @@
 {
-  "apiBaseUrl": "https://liga-avisos-api-production-dc421c8a.up.railway.app",
-  "note": "API de avisos y juntas en Railway; requiere sesión autorizada para administración. Push web configurado; envíos automáticos, WhatsApp y SMS desactivados durante la prueba."
+  "apiBaseUrl": "https://liga-avisos-api-production.up.railway.app",
+  "note": "API de avisos y juntas en Railway; requiere sesión autorizada para administración. Push web y programador disponibles; los avisos requieren aprobación. WhatsApp y SMS desactivados."
 }
