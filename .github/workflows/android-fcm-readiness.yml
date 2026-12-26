@@ -13,6 +13,13 @@ on:
       - 'native/android/configure-fcm.mjs'
       - 'native/android/LigaFirebaseMessagingService.java'
       - 'native/android/MainActivity.java'
+      - 'native/android/LigaFcmEnrollment.java'
+      - 'native/android/LigaFcmPlugin.java'
+      - 'tests/android-fcm-native-consent.test.mjs'
+      - 'tests/fcm-delivery-server.test.mjs'
+      - 'tests/fcm-subscriptions.test.mjs'
+      - 'src/v1082-push-notifications.js'
+      - 'server/notifications/fcm-*.mjs'
 
 permissions:
   contents: read
@@ -31,8 +38,43 @@ jobs:
         with:
           node-version: '22'
       - name: Probar validación y evitar falsos positivos
-        run: node --test tests/android-fcm-preflight.test.mjs tests/android-fcm-conditional-setup.test.mjs
+        run: node --test tests/android-fcm-preflight.test.mjs tests/android-fcm-conditional-setup.test.mjs tests/android-fcm-native-consent.test.mjs tests/fcm-delivery-server.test.mjs tests/fcm-subscriptions.test.mjs
       - name: Confirmar disponibilidad de configuración FCM (no enviar Push)
         env:
           FIREBASE_ANDROID_CONFIG_B64: ${{ secrets.FIREBASE_ANDROID_CONFIG_B64 }}
         run: node scripts/android-fcm-preflight.mjs
+
+  compile-native-synthetic:
+    # Aislado: no despliega, no envía avisos, no genera ni publica una APK.
+    # Solo se ejecuta manualmente en una rama, en el runner estándar público.
+    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Preparar proyecto Android aislado
+        run: |
+          npm install --prefer-offline --no-audit --no-fund
+          mkdir -p dist
+          printf '%s\n' '<!doctype html><html><head><meta charset="utf-8"><title>Prueba FCM aislada</title></head><body>Prueba de compilación</body></html>' > dist/index.html
+          npx cap add android
+          npx cap sync android
+          node native/android/configure.mjs
+      - name: Configurar datos ficticios solo para compilar
+        run: |
+          export FIREBASE_ANDROID_CONFIG_B64="$(node --input-type=module -e "import {LEAGUE_FIREBASE_PROJECT as p,LEAGUE_FIREBASE_NUMBER as n,LEAGUE_FIREBASE_APP as a,ANDROID_APP_ID as id} from './scripts/android-fcm-preflight.mjs'; process.stdout.write(Buffer.from(JSON.stringify({project_info:{project_number:n,project_id:p},client:[{client_info:{mobilesdk_app_id:a,android_client_info:{package_name:id}},api_key:[{current_key:'synthetic-value-only-not-a-credential'}]}]})).toString('base64'))")"
+          node native/android/configure-fcm.mjs
+      - name: Compilar Java nativo sin producir APK ni llamar a Firebase
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew :app:compileDebugJavaWithJavac --no-daemon
