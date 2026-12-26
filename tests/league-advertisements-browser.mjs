@@ -138,6 +138,13 @@ try{
   await summary.getByRole('button',{name:'Descargar CSV'}).waitFor({state:'visible',timeout:20000});
   await summary.locator('select[aria-label="Jornada del reporte"]').selectOption({label:'Final'});
   assert.ok(await summary.locator('.ljr-summary-report-list .ljr-summary-row').count()>0);
+  await summary.getByRole('button',{name:'Por semana',exact:true}).click();
+  await summary.getByLabel('Fecha inicio',{exact:true}).fill('2026-12-06');
+  await summary.getByLabel('Fecha fin',{exact:true}).fill('2026-12-06');
+  assert.match(await summary.locator('.ljr-summary-report-list .ljr-summary-row').filter({hasText:'TAVERA FC'}).innerText(),/2 – 4/);
+  await summary.getByLabel('Todas las categorías',{exact:true}).check();
+  assert.match(await summary.locator('.ljr-summary-report-list .ljr-summary-row').filter({hasText:'SAN JOSE FC · LINCES'}).innerText(),/3 – 6/);
+  await summary.getByRole('button',{name:'Por jornada',exact:true}).click();
   await summary.getByRole('button',{name:'Goleo',exact:true}).click();
   await summary.locator('select[aria-label="Categoría del resumen oficial"]').selectOption('3');
   await champions.getByRole('heading',{name:'LINCES',exact:true}).waitFor({state:'visible'});

@@ -17,3 +17,12 @@ test('home classification crests constrained independently of intrinsic dimensio
 test('no external write calls, only static sports data and read-only public links',()=>{assert.doesNotMatch(script,/method:\s*['"](?:POST|PUT|DELETE)/i);assert.match(script,/dashboard-verified.json/);assert.match(script,/official-live.json/);assert.match(script,/\/?reportes\/jornadas\/completo/);assert.match(script,/No incluye CURP ni documentos personales/)});
 
 test('mobile category logos and wide mobile menu are explicitly bounded',()=>{const css=readFileSync(locate('src/league-parity.css'),'utf8');assert.match(css,/\.v12-category-grid \.v12-category-logo\{[^}]*max-height:42px!important/);assert.match(css,/html:is\(\.preview-mobile,\.preview-apk\):not\(\.ljpc-unified-pc\) #screen>\.v19-more-page\{display:block!important/)});
+test('weekly report uses inclusive local Monday to Sunday and validates actual dates',()=>{
+ assert.deepEqual(Array.from(api.weekRange(new Date(2026,11,26,12))),['2026-12-21','2026-12-27']);
+ assert.deepEqual(Array.from(api.weekRange(new Date(2027,0,1,12))),['2026-12-28','2027-01-03']);
+ assert.equal(api.fixtureIso('06/12/2026 10:00'),'2026-12-06');assert.equal(api.fixtureIso('31/02/2026'),'');assert.equal(api.fixtureIso('29/02/2024'),'2024-02-29');
+ const raw={categories:{'3':{fixtures:[{rows:[['a','Final','SAN JOSE FC','3','vs','6','LINCES','Campo 1','06/12/2026 10:00'],['b','12','A','-','vs','-','B','Campo 2','07/12/2026 10:00']]}]},'4':{fixtures:[{rows:[['c','Final','SAN JOSE JRS','2','vs','4','TAVERA FC','Campo 1','06/12/2026 12:00']]}]}}};
+ const all=['3','4'].flatMap(id=>api.fixtureRows(raw,id)),shown=api.filterDateRange(all,'2026-12-06','2026-12-06');
+ assert.equal(shown.length,2);assert.equal(shown[0].category,'Primera Fuerza');assert.equal(shown[1].category,'Segunda Fuerza');assert.match(api.reportCSV(shown),/Segunda Fuerza/);
+ assert.equal(api.filterDateRange(all,'2026-12-08','2026-12-06').length,0);assert.equal(api.filterDateRange(all,'2026-12-21','2026-12-27').length,0);
+});

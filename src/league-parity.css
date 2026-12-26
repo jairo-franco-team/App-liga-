@@ -50,3 +50,9 @@ html:not(.ljpc-unified-pc) #screen .v12-category-grid .v12-category-name{max-wid
    when the user explicitly requested mobile/APK preview. Scope the correction
    to those modes; do not reveal the mobile menu on actual PC pages. */
 html:is(.preview-mobile,.preview-apk):not(.ljpc-unified-pc) #screen>.v19-more-page{display:block!important;visibility:visible!important;opacity:1!important;min-height:0!important;height:auto!important;max-width:100%!important;overflow:visible!important}
+
+/* Date range and print use the existing blue report panel, with no new navigation. */
+#ljr-league-summary input[type="date"]{font:inherit;min-width:0;max-width:100%;min-height:38px;padding:6px 8px;background:#183b76;color:#fff;border:1px solid #6487bb;border-radius:7px;color-scheme:dark}
+#ljr-league-summary input[type="checkbox"]{accent-color:#1b73b6;width:18px;height:18px}
+#ljr-week-print-only{display:none}
+@media print{body.ljr-report-printing>:not(#ljr-week-print-only){display:none!important}body.ljr-report-printing{background:white!important;color:black!important;height:auto!important;overflow:visible!important}body.ljr-report-printing>#ljr-week-print-only{display:block!important;padding:12px;color:black;background:white;font:12pt/1.4 Arial,sans-serif}#ljr-week-print-only p{break-inside:avoid}}
