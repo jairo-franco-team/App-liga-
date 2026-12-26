@@ -325,8 +325,8 @@ function mountAdmin(){
 function start(){
  if(!$('#screen'))return; // En el editor independiente solo se usan validadores.
  const obs=new MutationObserver(queue);obs.observe(document.body,{subtree:true,childList:true});
- obs.observe(document.body,{attributes:true,attributeFilter:['class','data-app-route']});
- obs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ const modeObs=new MutationObserver(queue);modeObs.observe(document.body,{attributes:true,attributeFilter:['class','data-app-route']});
+ modeObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  const bootObs=new MutationObserver(()=>{if(!document.documentElement.classList.contains('ljr-preboot')){bootObs.disconnect();queue()}});
  if(document.documentElement.classList.contains('ljr-preboot'))bootObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  for(const event of ['hashchange','liga:content','liga:admin'])window.addEventListener(event,queue);

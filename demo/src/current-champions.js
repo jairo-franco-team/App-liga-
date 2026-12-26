@@ -98,8 +98,8 @@ async function refresh(){
 }
 function start(){
  observer=new MutationObserver(queue);observer.observe(document.body,{childList:true,subtree:true});
- observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
- observer.observe(document.body,{attributes:true,attributeFilter:['class','data-app-route']});
+ const modeObserver=new MutationObserver(queue);modeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ modeObserver.observe(document.body,{attributes:true,attributeFilter:['class','data-app-route']});
  for(const name of ['hashchange','storage','liga:content','liga:category','focus'])window.addEventListener(name,queue);
  document.addEventListener('change',queue);document.addEventListener('click',queue);
  refresh();queue();
