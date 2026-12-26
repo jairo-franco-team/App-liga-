@@ -1,13 +1,14 @@
 # Activación de Push remoto para APK Android — Liga Juventino Rosas
 
-**Estado:** pendiente de asociar Firebase y completar envío FCM. La compilación exitosa de la APK **no significa** que reciba Push con la app cerrada.
+**Estado:** proyecto Firebase Spark creado; integración Android y despliegue del servidor pendientes. La compilación exitosa de la APK **no significa** que reciba Push con la app cerrada.
 
-## 1. Registrar el proyecto Android en Firebase
+## 1. Proyecto Firebase registrado
 
-1. Abrir la [consola de Firebase](https://console.firebase.google.com/).
-2. Crear un proyecto o usar uno de la Liga con permisos de administrador.
-3. Registrar **Android** con el identificador exacto `mx.ligajuventino.app` (de `capacitor.config.json`). No confundir con el nombre visible de la app.
-4. Descargar **`google-services.json`** de esta app Android. No usar el archivo de otra aplicación ni una cuenta de servicio como si fuera este archivo.
+- Proyecto: **Liga Juventino Rosas Avisos** — ID `liga-juventino-rosas-avisos`.
+- Aplicación Android: `mx.ligajuventino.app`, registrada en el proyecto.
+- Plan Spark sin costo; API Cloud Messaging HTTP v1 habilitada. No contratar Blaze.
+- Descargar `google-services.json` desde [configuración del proyecto](https://console.firebase.google.com/project/liga-juventino-rosas-avisos/settings/general/android:mx.ligajuventino.app).
+- No usar un archivo de una aplicación distinta ni una clave de cuenta de servicio como configuración Android.
 
 ## 2. Validar la configuración sin publicarla
 
@@ -23,15 +24,15 @@ Copiar el resultado **solo** a GitHub → repositorio `App-liga-` → Settings �
 
 Ejecutar manualmente **[Verificar preparación Firebase Android (FCM)](../.github/workflows/android-fcm-readiness.yml)** desde Actions. El script `scripts/android-fcm-preflight.mjs` valida que el JSON corresponda exactamente a `mx.ligajuventino.app`; no imprime valores del JSON.
 
-## Avance: adaptador privado de envío HTTP v1 (sin activar)
+## Avance en servidor: alta y baja por instalación, envío condicionado
 
-El módulo `server/notifications/fcm-delivery.mjs` prepara solicitudes FCM con OAuth 2.0 JWT firmado a partir de una cuenta de servicio privada; sus pruebas **simulan** las respuestas y no contactan Firebase. El transporte exige que el despachador del servidor haya comprobado en PostgreSQL una aprobación oficial **y** una suscripción vigente con consentimiento explícito. Redacta respuestas de error para no registrar tokens.
+La rama de integración incorpora `fcm-subscriptions.mjs`, una migración privada PostgreSQL y el enlace con el despachador existente. No está publicada en producción.
 
-**Importante:** este archivo **todavía no está conectado** a `server/notifications/index.mjs`, no se han creado rutas públicas, no existe alta de tokens Android nativos ni se ha configurado la cuenta de servicio de Railway. Por tanto, **no envía Push FCM real**. El diagnóstico no considerará completa la integración simplemente por detectar el archivo.
-
-**Condiciones necesarias antes de conectar el transporte:** el despachador debe leer de PostgreSQL el aviso que fue aprobado por Presidencia, confirmar su revisión y estado vigentes, seleccionar únicamente tokens FCM asociados a suscripciones consentidas, permitir retirar el consentimiento y eliminar los tokens revocados. Si falta cualquiera de esas condiciones, se debe impedir el envío. La respuesta `accepted:true` solo indica aceptación del proveedor, **no entrega al dispositivo**.
-
-La futura cuenta de servicio Firebase debe configurarse **solo en variables privadas de Railway** (no en GitHub Pages, APK ni repositorio). `FIREBASE_ANDROID_CONFIG_B64` identifica la app Android en Actions, **no autoriza** al servidor a enviar mensajes.
+- `POST /api/fcm/subscribe`: requiere una credencial aleatoria por instalación (32 bytes, base64url canónico sin relleno, en `Authorization: Bearer ...`), un token FCM y `consent: true`. Se guarda únicamente el hash de la credencial y el token en PostgreSQL privado; no se permite reasignar un token de otra instalación.
+- `POST /api/fcm/unsubscribe`: requiere la misma credencial, permite retirar el registro incluso si el envío está deshabilitado.
+- El despachador comprueba la revisión vigente, la aprobación y su registro de auditoría, y la suscripción consentida antes de enviar. Los errores no incluyen tokens. FCM aceptado no significa entregado.
+- Está apagado por defecto. Solo se prepara el transporte si `ENABLE_FCM=true` y `FIREBASE_SERVICE_ACCOUNT_JSON` privada corresponde a `liga-juventino-rosas-avisos`. Mantener apagado hasta implementar y probar alta/baja nativa, y verificar que Railway dispone de crédito. No generar ni editar credenciales en archivos públicos.
+- Las pruebas unitarias simulan PostgreSQL y FCM; todavía falta probar la migración real, la API con una APK instalada, rotación de token, protección del secreto en almacenamiento nativo y la revocación completa. No enviar avisos reales todavía.
 
 ## Avance del receptor Android condicionado a Firebase
 
@@ -39,16 +40,14 @@ El código `native/android/LigaFirebaseMessagingService.java` ya define un recep
 
 Sin dicho secreto, la compilación Android conserva la APK actual **sin agregar dependencias Firebase**. Con él, prepara el plugin Google Services, Firebase Messaging, el manifest y la configuración en el runner de GitHub, sin publicar ningún archivo en el repositorio.
 
-**Protección de privacidad:** el receptor queda con `firebase_messaging_auto_init_enabled=false` y Analytics desactivado; no registra, imprime, sube ni solicita tokens automáticamente. Falta conectar una opción explícita de suscripción con alta y baja autenticadas en el servidor, asociar solo avisos autorizados por Presidencia y probar la entrega real en un Android instalado. Por ahora **no existe Push FCM funcional ni recepción confirmada**.
+**Protección de privacidad:** el receptor queda con `firebase_messaging_auto_init_enabled=false` y Analytics desactivado; no registra, imprime, sube ni solicita tokens automáticamente. Falta conectar desde la APK la opción explícita de suscripción con las nuevas rutas de alta y baja autenticadas del servidor, asociar solo avisos autorizados por Presidencia y probar la entrega real en un Android instalado. Por ahora **no existe Push FCM funcional ni recepción confirmada**.
 
 ## 3. Integración técnica que aún falta
 
-La comprobación de configuración no equivale a activar FCM. El seguimiento se mantiene en [incidencia #82](https://github.com/jairofrancog7-star/App-liga-/issues/82):
-
-- El SDK y el servicio receptor ya están preparados de forma **condicional**; falta configurar Firebase real, habilitar una alta/baja de tokens **solo con consentimiento** e integrar el flujo desde la APK.
-- Conectar las suscripciones con el servidor de Railway usando identidad/autorización; no publicar tokens de dispositivo ni claves de cuenta de servicio.
-- Crear envío FCM HTTP v1 desde el servidor con credenciales de cuenta de servicio **solo en Railway** y envío de avisos oficiales aprobados. El `google-services.json` Android **no sirve para autorizar** el envío desde servidor.
-- Validar un envío privado en un único Android real, con la APK cerrada normalmente, apertura de notificación y desactivación.
+- Obtener y guardar la configuración Android en GitHub Actions mediante el secreto indicado.
+- Completar el flujo de alta/baja nativa (consentimiento, permiso, token FCM, secreto de instalación privado, rotación y revocación); probar los endpoints sobre PostgreSQL real.
+- Configurar una cuenta de servicio con permisos mínimos de FCM, solo en Railway, y mantener desactivado el transporte hasta finalizar las pruebas. No activar servicios de pago.
+- Compilar APK con FCM, hacer prueba privada individual con la APK cerrada normalmente, abrir el aviso y comprobar la baja. No enviar avisos masivos ni simular una recepción exitosa.
 
 ## 4. Diferenciar pruebas
 
