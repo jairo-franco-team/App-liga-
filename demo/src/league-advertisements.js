@@ -176,12 +176,15 @@ function positionSlot(screen,section,currentRoute){
  // iframe completo: la tarjeta va en el contenido antes del iframe, no en la barra.
  const frame=currentRoute==='home'&&$('#ljpc-exact-html-home',screen);
  const hero=currentRoute==='home'&&screen.querySelector(':scope > .section.hero, :scope > .hero');
+ const matches=currentRoute==='home'&&screen.querySelector(':scope > .v114-upcoming-slot');
  if(frame&&frame.parentElement===screen){
   section.dataset.adPlacement='home-lead';
   if(section.nextElementSibling!==frame||section.parentElement!==screen)frame.before(section);
- }else if(hero){
-  section.dataset.adPlacement='home-after-hero';
-  if(section.previousElementSibling!==hero||section.parentElement!==screen)hero.after(section);
+ }else if(matches||hero){
+  const anchor=matches||hero;section.dataset.adPlacement=matches?'home-after-matches':'home-after-hero';
+  // Otros módulos pueden intercalar elementos propios entre estos bloques.
+  // Si la tarjeta continúa después del ancla no la movemos otra vez.
+  if(section.parentElement!==screen||!(anchor.compareDocumentPosition(section)&Node.DOCUMENT_POSITION_FOLLOWING))anchor.after(section);
  }else{
   const previous=section.dataset.adPlacement;section.dataset.adPlacement='end';
   if(section.parentElement!==screen||previous!=='end')screen.append(section);
