@@ -28,6 +28,7 @@ test('Firebase preflight: rechaza duplicados y archivo incompleto',()=>{
 test('El informe nunca confunde APK compilada con Push remoto recibido',()=>{
   assert.match(reportReadiness(),/pendiente/);
   assert.match(reportReadiness({configured:true}),/requiere integración FCM/);
-  assert.match(reportReadiness({configured:true,receiver:true,sender:true}),/falta confirmar recepción física/);
+  assert.match(reportReadiness({configured:true,receiver:true,sender:true}),/requiere integración FCM/);
+  assert.match(reportReadiness({configured:true,receiver:true,sender:true,enrollment:true}),/falta confirmar recepción física/);
   assert.doesNotMatch(reportReadiness(),/Push remoto confirmado/i);
 });
