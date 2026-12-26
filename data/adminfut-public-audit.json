@@ -4098,58 +4098,116 @@
   },
   "categories": {
     "1": {
-      "teams": 6,
+      "teams": 5,
       "players": 128
     },
     "2": {
-      "teams": 10,
-      "players": 288
-    },
-    "3": {
-      "teams": 11,
-      "players": 292
+      "teams": 3,
+      "players": 81
     },
     "4": {
-      "teams": 3,
-      "players": 88
+      "teams": 12,
+      "players": 330
     }
   },
-  "cedulasChecked": 158,
-  "cedulaScoreDifferences": [],
   "registrationCoverage": {
     "1": {
-      "status": "checked",
-      "verified": 6,
-      "failed": 0
+      "status": "partial",
+      "listed": 6,
+      "verified": 5,
+      "reused": 0,
+      "failed": 1
     },
     "2": {
-      "status": "checked",
-      "verified": 10,
+      "status": "partial",
+      "listed": 10,
+      "verified": 3,
+      "reused": 0,
       "failed": 0
     },
     "3": {
-      "status": "checked",
-      "verified": 11,
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "reused": 0,
       "failed": 0
     },
     "4": {
-      "status": "partial",
-      "verified": 3,
-      "failed": 1
+      "status": "complete",
+      "listed": 12,
+      "verified": 12,
+      "reused": 0,
+      "failed": 0
     },
     "5": {
       "status": "deferred",
+      "listed": 0,
       "verified": 0,
+      "reused": 0,
       "failed": 0
     }
   },
+  "cumulativeRegistrationCoverage": {
+    "1": {
+      "status": "partial-recent-window",
+      "listed": 6,
+      "verified": 5,
+      "players": 128,
+      "listCheckedOn": "2026-12-26",
+      "oldestObservation": "2026-12-26"
+    },
+    "2": {
+      "status": "partial-recent-window",
+      "listed": 10,
+      "verified": 3,
+      "players": 81,
+      "listCheckedOn": "2026-12-26",
+      "oldestObservation": "2026-12-26"
+    },
+    "3": {
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "players": 0,
+      "listCheckedOn": null,
+      "oldestObservation": null
+    },
+    "4": {
+      "status": "complete-recent-window",
+      "listed": 12,
+      "verified": 12,
+      "players": 330,
+      "listCheckedOn": "2026-12-26",
+      "oldestObservation": "2026-12-26"
+    },
+    "5": {
+      "status": "partial-recent-window",
+      "listed": 13,
+      "verified": 10,
+      "players": 261,
+      "listCheckedOn": "2026-12-25",
+      "oldestObservation": "2026-12-25"
+    }
+  },
+  "registrationPriority": [
+    "4",
+    "1",
+    "2",
+    "3",
+    "5"
+  ],
+  "requestBudget": {
+    "requests": 24,
+    "limit": 24,
+    "stoppedReason": "Presupuesto de consultas alcanzado"
+  },
+  "cedulasChecked": 158,
+  "cedulaScoreDifferences": [],
   "cedulasAudit": {
     "total": 158,
     "attempted": 0,
     "verified": 0,
     "status": "deferred",
     "newDifferences": []
-  },
-  "auditDateUtc": "2026-12-24",
-  "listedTeams": 52
+  }
 }
