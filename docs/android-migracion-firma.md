@@ -13,11 +13,12 @@ La firma original no está disponible. Android no acepta una actualización dire
 7. Sólo después de que la persona responsable compruebe los respaldos y acepte una instalación limpia se podrá considerar sustituir la APK oficial. No eliminar la instalación anterior hasta entonces.
 
 ## Preparación de candidata, sin sustituir la APK oficial
-- Generar una clave Android **permanente**, conservar una copia privada cifrada fuera de GitHub y registrar su huella SHA-256 pública. No enviar la clave privada, contraseñas, copias del padrón ni documentos al repositorio ni al chat.
-- Registrar los cuatro valores de la firma nueva exclusivamente en almacenamiento seguro de GitHub Actions: `LJR_MIGRATION_KEYSTORE_B64`, `LJR_MIGRATION_KEYSTORE_PASSWORD`, `LJR_MIGRATION_KEY_ALIAS` y `LJR_MIGRATION_KEY_PASSWORD`. No reemplazar los secretos de la firma anterior.
-- Después de aprobar e incorporar el flujo de preparación en main, ejecutar manualmente «Android - preparar migración sin publicar», con ID de una compilación correcta de main, huella esperada y confirmación `PREPARAR SIN PUBLICAR`.
-- El flujo es de solo lectura para el repositorio; descarga el APK ordinario verificado de main y el APK oficial vigente, firma únicamente una candidata, comprueba paquete, versión superior y huella nueva distinta de la publicada y guarda un artefacto temporal. No tiene permiso para editar releases. No constituye una actualización compatible.
-- Probar la instalación limpia y los respaldos reales en Android antes de cualquier publicación. FCM es independiente: sigue deshabilitado si falta la configuración Firebase/servidor. No solicitar plan de pago.
+- La rama principal ya dispone del modo de transición en `.github/workflows/android-debug.yml` (commit `1dec479b921bba32d44b3997c275dc53597c5860`). Utilizar ese único flujo; no generar claves adicionales ni duplicar secretos.
+- Conservar la firma permanente y su copia privada cifrada fuera del repositorio. Los secretos de firma existentes del flujo principal son `LJR_ANDROID_KEYSTORE_B64`, `LJR_ANDROID_KEYSTORE_PASSWORD`, `LJR_ANDROID_KEY_ALIAS`, `LJR_ANDROID_KEY_PASSWORD`. No imprimir ni compartir su contenido, ni sobrescribir una firma válida sin autorización.
+- Ejecutar manualmente «Build Android Debug APK» sobre main con `sign_candidate=true`, `publish_stable=false` y la huella pública SHA-256 de 64 caracteres del nuevo certificado en `candidate_sha256`. El flujo impide seleccionar simultáneamente publicación y candidato.
+- Verificar que la ejecución termine correctamente, que la etapa de publicación estable figure omitida y que exista el artefacto «Liga-Juventino-Android-Candidato-Firmado». Comprobar también paquete, versión superior, huella nueva esperada y API original de la Liga. El artefacto es de depuración y **no debe distribuirse como APK oficial**. La descarga estable debe permanecer intacta.
+- Este borrador sólo añade pruebas de las guardas de migración y los respaldos existentes. No tiene un segundo flujo de firma ni necesita secretos propios.
+- Probar en dispositivo de prueba, no en la instalación que conserva los datos originales, hasta verificar los respaldos. FCM es independiente: permanece deshabilitado si falta configuración Firebase/servidor. No solicitar plan de pago.
 
 ## Pruebas
 `node --test tests/android-migration-candidate.test.mjs tests/local-registry-core.test.mjs tests/indexeddb-backup.test.mjs tests/meeting-hub-v1130.test.mjs tests/meeting-suite-v1140.test.mjs`
