@@ -67,12 +67,12 @@ test('free editor has no remote-write code or tokens, uses canonical github edit
  assert.match(source,/data-ad-free-editor/);
 });
 
-test('PC native child suppression does not hide the public ad module',()=>{
+test('PC advertisements are a dedicated body section outside route clipping',()=>{
  const css=read('src/league-advertisements.css');
  assert.match(source,/section\.id=id/);assert.match(source,/'ljr-public-advertisements-secondary'/);
- assert.match(css,/#screen#screen > :is\(#ljr-public-advertisements,#ljr-public-advertisements-secondary\)\.ljr-advertisements\[data-ljr-advertisements\]/);
+ assert.match(css,/body\.lj-desktop > #ljr-pc-public-extras/);assert.match(source,/footer\.before\(zone\)/);assert.match(source,/zone\.append\(section\)/);
  assert.match(css,/display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important/);
- assert.match(css,/pointer-events:auto!important;position:relative!important/);
+ assert.match(css,/position:relative!important;inset:auto!important;transform:none!important/);assert.match(css,/order:9998!important/);
  assert.match(css,/max-height:none!important;min-height:0!important/);
 });
 
@@ -127,7 +127,7 @@ test('home has two reserved positions and five other public routes have one each
  assert.equal(showSlot('home',[]),true);assert.equal(showSlot('news',[]),true);assert.equal(showSlot('competition',[]),true);assert.equal(showSlot('pc-standings',[]),true);assert.equal(showSlot('pc-scorers',[]),true);assert.equal(showSlot('video',[]),true);assert.equal(showSlot('profile',[]),false);assert.equal(showSlot('competition',[base]),true);
  assert.match(source,/ads\.length\?ads\.map\(ad=>card\(ad\)\):\[emptySlot\(name\)\]/);
  assert.match(source,/document\.documentElement\.classList\.contains\('ljr-preboot'\)/);
- assert.match(source,/anchor\.after\(section\)/);assert.match(source,/frame\.before\(section\)/);
+ assert.match(source,/anchor\.after\(section\)/);assert.match(source,/zone\.append\(section\)/);
  assert.match(read('src/league-advertisements.css'),/\.ljr-ad-empty/);
  assert.match(read('src/pc-home-no-overlap-20261011.css'),/:not\(#v105-bottom\):not\(#ljr-public-advertisements\)/);
  assert.match(read('src/v977-global-video-controls.js'),/video\.matches\('\.ljr-ad-video,/);

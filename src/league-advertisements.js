@@ -174,20 +174,32 @@ function emptySlot(slot='main'){
  copy.append(element('small','ljr-ad-label','Publicidad local'),element('h2','ljr-ad-empty-title',slot==='secondary'?'Otro espacio para tu negocio':'Tu negocio aquí'),element('p','ljr-ad-empty-text','Espacio disponible para comercios y patrocinadores de Juventino Rosas.'));
  art.append(icon,copy);return art;
 }
+function desktopPublicArea(){
+ return document.documentElement.classList.contains('ljpc-unified-pc')&&document.body.classList.contains('lj-desktop');
+}
+function ensurePcZone(){
+ let zone=document.getElementById('ljr-pc-public-extras');
+ if(!zone){
+  zone=element('section','ljr-pc-public-extras');zone.id='ljr-pc-public-extras';
+  zone.setAttribute('aria-label','Publicidad de comercios y patrocinadores locales');
+  zone.append(element('h2','ljr-ad-zone-heading','Publicidad local'));
+  const footer=document.getElementById('ljpc-unified-pc-footer');
+  if(footer?.parentElement===document.body)footer.before(zone);else document.body.append(zone);
+ }
+ return zone;
+}
 function positionSlot(screen,section,currentRoute,slot='main'){
+ if(desktopPublicArea()){
+  const zone=ensurePcZone();
+  section.dataset.adPlacement=slot==='secondary'?'pc-home-secondary':'pc-public-content';
+  if(section.parentElement!==zone)zone.append(section);
+  return;
+ }
  if(slot==='secondary'){section.dataset.adPlacement='home-end';if(section.parentElement!==screen)screen.append(section);return}
- // La portada móvil permanece primero. En PC, el Inicio nativo ocupa un
- // iframe completo: la tarjeta va en el contenido antes del iframe, no en la barra.
- const frame=currentRoute==='home'&&$('#ljpc-exact-html-home',screen);
  const hero=currentRoute==='home'&&screen.querySelector(':scope > .section.hero, :scope > .hero');
  const matches=currentRoute==='home'&&screen.querySelector(':scope > .v114-upcoming-slot');
- if(frame&&frame.parentElement===screen){
-  section.dataset.adPlacement='home-lead';
-  if(section.nextElementSibling!==frame||section.parentElement!==screen)frame.before(section);
- }else if(matches||hero){
+ if(matches||hero){
   const anchor=matches||hero;section.dataset.adPlacement=matches?'home-after-matches':'home-after-hero';
-  // Otros módulos pueden intercalar elementos propios entre estos bloques.
-  // Si la tarjeta continúa después del ancla no la movemos otra vez.
   if(section.parentElement!==screen||!(anchor.compareDocumentPosition(section)&Node.DOCUMENT_POSITION_FOLLOWING))anchor.after(section);
  }else{
   const previous=section.dataset.adPlacement;section.dataset.adPlacement='end';
@@ -196,18 +208,19 @@ function positionSlot(screen,section,currentRoute,slot='main'){
 }
 function render(){
  const screen=$('#screen');if(!screen)return;
- if(document.documentElement.classList.contains('ljr-preboot')||!screen.firstElementChild)return;
+ const boot=document.documentElement.classList.contains('ljr-preboot')||!screen.firstElementChild;
  const currentRoute=route(),items=[...sharedRecords(cms()?.advertisements),...catalog];
- const slots=currentRoute==='home'?['main','secondary']:showSlot(currentRoute,[])?['main']:[];
+ const slots=boot?[]:currentRoute==='home'?['main','secondary']:showSlot(currentRoute,[])?['main']:[];
  for(const name of ['main','secondary']){
   const id=name==='secondary'?'ljr-public-advertisements-secondary':'ljr-public-advertisements';
-  let section=screen.querySelector('#'+id);
+  let section=document.getElementById(id);
   if(!slots.includes(name)){section?.remove();continue}
   const ads=eligible(items,currentRoute,leagueDay(),name),sig=JSON.stringify(ads);
   if(!section){section=element('section','ljr-advertisements');section.id=id;section.dataset.ljrAdvertisements='';section.setAttribute('aria-label',name==='secondary'?'Publicidad local adicional':'Publicidad local de patrocinadores')}
   if(section.dataset.signature!==sig){section.dataset.signature=sig;section.classList.toggle('ljr-ad-reserved',!ads.length);section.replaceChildren(...(ads.length?ads.map(ad=>card(ad)):[emptySlot(name)]))}
   positionSlot(screen,section,currentRoute,name);
  }
+ if(!slots.length||!desktopPublicArea())document.getElementById('ljr-pc-public-extras')?.remove();
 }
 function catalogUrl(){
  const native=window.Capacitor?.isNativePlatform?.()||['capacitor:','file:'].includes(location.protocol);
@@ -312,6 +325,8 @@ function mountAdmin(){
 function start(){
  if(!$('#screen'))return; // En el editor independiente solo se usan validadores.
  const obs=new MutationObserver(queue);obs.observe(document.body,{subtree:true,childList:true});
+ obs.observe(document.body,{attributes:true,attributeFilter:['class','data-app-route']});
+ obs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  const bootObs=new MutationObserver(()=>{if(!document.documentElement.classList.contains('ljr-preboot')){bootObs.disconnect();queue()}});
  if(document.documentElement.classList.contains('ljr-preboot'))bootObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  for(const event of ['hashchange','liga:content','liga:admin'])window.addEventListener(event,queue);

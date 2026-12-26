@@ -80,28 +80,48 @@ try{
   await page.close();
  }
  // Render actual compiled app. Only the test browser sees the test advertisement.
- for(const width of [360,412,691,980,1440]){
+ for(const [width,mode] of [[360,'mobile'],[412,'mobile'],[412,'desktop'],[691,'desktop'],[980,'desktop'],[1440,'desktop']]){
   const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
-  const mode=width<500?'mobile':'desktop';
   await page.route('https://media.invalid/**',fulfillMedia);
+  await page.route('https://www.juventinorosasliga.com/s/campeon/**/imagen.png',r=>r.fulfill({contentType:'image/png',body:pngBytes}));
   let activeCatalog=[];
   await page.route('**/data/advertisements.json*',r=>r.fulfill({json:{version:1,items:activeCatalog}}));
   await page.goto(base+'?mode='+mode+'#/home',{waitUntil:'domcontentloaded'});
-  const reserved=page.locator('#screen #ljr-public-advertisements .ljr-ad-empty');
-  const secondary=page.locator('#screen #ljr-public-advertisements-secondary .ljr-ad-empty');
+  const reserved=page.locator('#ljr-public-advertisements .ljr-ad-empty');
+  const secondary=page.locator('#ljr-public-advertisements-secondary .ljr-ad-empty');
   await reserved.waitFor({state:'visible',timeout:40000});
   await secondary.waitFor({state:'visible',timeout:40000});
-  assert.equal(await page.locator('#screen [data-ljr-advertisements]').count(),2);
+  assert.equal(await page.locator('[data-ljr-advertisements]').count(),2);
   await reserved.scrollIntoViewIfNeeded();
   assert.equal(await reserved.getByRole('heading',{name:'Tu negocio aquí'}).count(),1);
-  assert.equal(await page.locator('#screen #ljr-public-advertisements').count(),1);
+  assert.equal(await page.locator('#ljr-public-advertisements').count(),1);
   assert.equal(await reserved.locator('a,button,video,img').count(),0,'No fake campaign or inactive control');
   const slot=await reserved.evaluate(n=>{const r=n.getBoundingClientRect(),parent=n.parentElement;return {left:r.left,right:r.right,width:innerWidth,height:r.height,position:getComputedStyle(parent).position,header:!!n.closest('header,nav'),load:document.documentElement.classList.contains('ljr-preboot'),placement:parent.dataset.adPlacement,anchor:parent.nextElementSibling?.id||'',bottom:r.bottom,frameTop:document.getElementById('ljpc-exact-html-home')?.getBoundingClientRect().top??null,heroBottom:document.querySelector('#screen > .hero')?.getBoundingClientRect().bottom??null,top:r.top}});
   assert.ok(slot.left>=-2&&slot.right<=slot.width+2&&slot.height>60,'Reserved space overflow '+width+': '+JSON.stringify(slot));
   assert.ok(!slot.header&&!slot.load&&!['fixed','sticky'].includes(slot.position));
-  if(slot.placement==='home-lead'){assert.equal(slot.anchor,'ljpc-exact-html-home');assert.ok(slot.frameTop!==null&&slot.bottom<=slot.frameTop+2,'PC ad must precede main content visually '+JSON.stringify(slot))}
+  if(mode==='desktop'){
+   await page.locator('#ljr-pc-public-extras > #ljr-public-advertisements').waitFor({state:'visible'});
+   const footerGeometry=await page.evaluate(()=>{const zone=document.getElementById('ljr-pc-public-extras'),footer=document.getElementById('ljpc-unified-pc-footer'),app=document.getElementById('app'),champ=document.getElementById('ljr-current-champions');const z=zone.getBoundingClientRect();return {zoneTop:z.top,zoneBottom:z.bottom,footerTop:footer?.getBoundingClientRect().top,appBottom:app.getBoundingClientRect().bottom,champBottom:champ?.getBoundingClientRect().bottom,zoneParent:zone.parentElement===document.body}});
+   assert.ok(footerGeometry.zoneParent&&footerGeometry.zoneTop>=footerGeometry.appBottom-2&&footerGeometry.footerTop>=footerGeometry.zoneBottom-2,'Dedicated PC ads must not overlap the app or footer '+JSON.stringify(footerGeometry));
+  }
   if(slot.placement.startsWith('home-after-')&&slot.heroBottom!==null)assert.ok(slot.top>=slot.heroBottom-2,'Mobile ad appears after hero');
-  await reserved.screenshot({path:'pc-audit/advertisement-empty-'+width+'.png'});
+  const champions=page.locator('#ljr-current-champions');
+  await champions.getByRole('heading',{name:'LINCES',exact:true}).waitFor({state:'visible',timeout:20000});
+  const championPoster=champions.locator('.ljr-champion-poster');
+  await championPoster.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('.ljr-champion-poster')?.naturalWidth>0,{},{timeout:15000});
+  const fullPoster=await championPoster.evaluate(img=>({ratio:img.naturalWidth/img.naturalHeight,display:img.width/img.height,fit:getComputedStyle(img).objectFit}));
+  assert.ok(Math.abs(fullPoster.ratio-fullPoster.display)<.05&&fullPoster.fit==='contain','Champion poster must not crop '+JSON.stringify(fullPoster));
+  assert.equal(await champions.locator('.ljr-champion-logo').count(),1);
+  await champions.getByLabel('Categoría del campeón').selectOption('4');
+  await champions.getByRole('heading',{name:'TAVERA FC',exact:true}).waitFor({state:'visible'});
+  for(const id of ['5','2','1']){
+   await champions.getByLabel('Categoría del campeón').selectOption(id);
+   await champions.getByRole('heading',{name:'Campeón pendiente de publicación'}).waitFor({state:'visible'});
+   assert.equal(await champions.locator('.ljr-champion-poster').count(),0);
+  }
+  await champions.getByLabel('Categoría del campeón').selectOption('3');
+  await reserved.screenshot({path:'pc-audit/advertisement-empty-'+mode+'-'+width+'.png'});
   console.log('PASS reserved local advertisement '+width+'px',JSON.stringify(slot));
   // Test the attributed format with synthetic media: no requests to the reference host.
   const example={...mediaCatalog[0],id:'reference-test',title:'Ejemplo de referencia privado',placement:'home',example:true,priority:99};
@@ -112,14 +132,14 @@ try{
   await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
   await page.waitForFunction(()=>document.querySelectorAll('#ljr-public-advertisements .ljr-ad-card').length===3,{},{timeout:15000});
   assert.equal(await reserved.count(),0,'A real ad replaces the reserved placeholder');
-  const card=page.locator('#screen .ljr-ad-card').first();
+  const card=page.locator('#ljr-public-advertisements .ljr-ad-card').first();
   await card.waitFor({state:'visible',timeout:40000});
   await card.scrollIntoViewIfNeeded();
   const geometry=await card.evaluate(node=>{const r=node.getBoundingClientRect(),parent=node.parentElement,style=getComputedStyle(parent);return {left:r.left,right:r.right,width:innerWidth,position:getComputedStyle(node).position,slotDisplay:style.display,slotVisibility:style.visibility,slotHeight:parent.getBoundingClientRect().height}});
   assert.ok(geometry.left>=-2&&geometry.right<=geometry.width+2,'Advertisement overflow '+width+': '+JSON.stringify(geometry));
   assert.ok(!['fixed','sticky'].includes(geometry.position));
   assert.equal(geometry.slotDisplay,'grid');assert.equal(geometry.slotVisibility,'visible');assert.ok(geometry.slotHeight>0);
-  assert.equal(await page.locator('#screen [data-ljr-advertisements]').count(),2);
+  assert.equal(await page.locator('[data-ljr-advertisements]').count(),2);
   assert.equal(await page.locator('#ljr-public-advertisements .ljr-ad-example').count(),0);
   await page.locator('#ljr-public-advertisements-secondary .ljr-ad-card').waitFor({state:'visible'});
   assert.equal(await card.getByRole('link',{name:'Más información'}).getAttribute('href'),'https://example.com/');
@@ -128,6 +148,12 @@ try{
   const image=page.locator('#ljr-public-advertisements img[src$="own.png"]'),gif=page.locator('#ljr-public-advertisements img[src$="own.gif"]'),video=page.locator('#ljr-public-advertisements video');
   for(const node of [image,gif,video]){await node.waitFor({state:'visible'});await node.scrollIntoViewIfNeeded();const r=await node.boundingBox();assert.ok(r&&r.width>0&&r.x>=-2&&r.x+r.width<=width+2,'Own media overflow at '+width)}
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('#ljr-public-advertisements img')).every(x=>x.complete&&x.naturalWidth>0),{},{timeout:10000});
+  const adFit=await image.evaluate(x=>({natural:x.naturalWidth/x.naturalHeight,actual:x.width/x.height,fit:getComputedStyle(x).objectFit}));
+  assert.ok(Math.abs(adFit.natural-adFit.actual)<.05&&adFit.fit==='contain','Advertisement image is uncropped '+JSON.stringify(adFit));
+  if(mode==='desktop'){
+   const rects=await page.evaluate(()=>{const z=document.querySelector('#ljr-pc-public-extras').getBoundingClientRect(),f=document.querySelector('#ljpc-unified-pc-footer').getBoundingClientRect();return {bottom:z.bottom,footer:f.top}});
+   assert.ok(rects.bottom<=rects.footer+2,'Published media must not overlap footer '+JSON.stringify(rects));
+  }
   const playback=await video.evaluate(x=>({controls:x.controls,playsInline:x.playsInline,muted:x.muted,autoplay:x.autoplay}));
   assert.deepEqual(playback,{controls:true,playsInline:true,muted:true,autoplay:false});
   if(width===360||width===1440){
@@ -135,13 +161,13 @@ try{
    await page.waitForFunction(()=>document.querySelector('#ljr-public-advertisements video').currentTime>0,{},{timeout:10000});
    await video.evaluate(x=>x.pause());
   }
-  await page.locator('#ljr-public-advertisements').screenshot({path:'pc-audit/advertisement-'+width+'.png'});
+  await page.locator('#ljr-public-advertisements').screenshot({path:'pc-audit/advertisement-'+mode+'-'+width+'.png'});
 
   await page.goto(base+'?mode='+mode+'#/'+(mode==='desktop'?'pc-fixtures':'competition'),{waitUntil:'domcontentloaded'});
-  await page.locator('#screen .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
+  await page.locator('#ljr-public-advertisements .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
   if(width===360||width===1440){
    await page.goto(base+'?mode='+mode+'#/news',{waitUntil:'domcontentloaded'});
-   await page.locator('#screen .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
+   await page.locator('#ljr-public-advertisements .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
   }
   activeCatalog=[];
   await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
@@ -151,7 +177,7 @@ try{
    for(const target of [mode==='desktop'?'pc-standings':'standings',mode==='desktop'?'pc-scorers':'scorers','video']){
     await page.goto(base+'?mode='+mode+'#/'+target,{waitUntil:'domcontentloaded'});
     const more=page.locator('#ljr-public-advertisements .ljr-ad-empty');await more.waitFor({state:'visible',timeout:40000});await more.scrollIntoViewIfNeeded();const box=await more.boundingBox();assert.ok(box&&box.x>=-2&&box.x+box.width<=width+2,'Additional reserved position overflow '+target+' '+width);
-    assert.equal(await page.locator('#screen [data-ljr-advertisements]').count(),1);
+    assert.equal(await page.locator('[data-ljr-advertisements]').count(),1);
    }
   }
   console.log('PASS compiled app '+mode+' '+width+'px (home, matches, image, GIF, video, layout, external link)');
