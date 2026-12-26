@@ -6,19 +6,19 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#111f53">
 <title>Editar publicidad · Liga Juventino</title>
-<link rel="stylesheet" href="./anuncios-editor.css?v=2">
-<script defer src="./src/league-advertisements.js?v=20261225-ads-v3"></script>
-<script defer src="./anuncios-editor.js?v=2"></script>
+<link rel="stylesheet" href="./anuncios-editor.css?v=3">
+<script defer src="./src/league-advertisements.js?v=20261225-ads-v4"></script>
+<script defer src="./anuncios-editor.js?v=3"></script>
 </head>
 <body>
 <main class="ads-editor">
- <header><a href="./?mode=mobile#/home">← Volver a la Liga</a><h1>Editor de publicidad</h1><p>Prepara anuncios propios y publícalos con tu cuenta autorizada de GitHub. Este editor no cobra, no solicita contraseñas y no publica por sí solo.</p></header>
+ <header><a href="./?mode=mobile#/home">← Volver a la Liga</a><h1>Editor de publicidad</h1><p>Prepara imágenes, GIF animados y videos propios y publícalos con tu cuenta autorizada de GitHub. Este editor no cobra, no solicita contraseñas y no publica por sí solo.</p></header>
  <section class="panel"><h2>Catálogo publicado</h2><p id="status" role="status" aria-live="polite">Consultando catálogo…</p><div class="buttons"><button id="reload" type="button">Actualizar catálogo</button><label class="upload">Importar respaldo JSON<input type="file" id="import" accept=".json,application/json"></label></div><div id="list" aria-label="Anuncios del catálogo"></div></section>
  <section class="panel"><h2 id="form-heading">Nuevo anuncio</h2>
  <form id="form">
   <label>Negocio o título<input name="title" maxlength="100" required></label>
   <label>Texto promocional<textarea name="body" maxlength="240" rows="3"></textarea></label>
-  <label>URL HTTPS de imagen (opcional)<input name="image" type="url" maxlength="1000"></label>
+  <div id="media-fields"></div>
   <label>URL HTTPS del negocio (opcional)<input name="url" type="url" maxlength="1000"></label>
   <label>Pantalla<select name="placement"><option value="home">Inicio</option><option value="news">Noticias</option><option value="competition">Partidos</option><option value="all">Inicio, noticias y partidos</option></select></label>
   <div class="row"><label>Desde (opcional)<input type="date" name="from"></label><label>Hasta (opcional)<input type="date" name="to"></label></div>
@@ -28,7 +28,7 @@
  </form>
  <div id="preview" class="preview" hidden></div>
  </section>
- <section class="panel"><h2>Publicar en GitHub</h2><p>Los cambios todavía son un borrador local. Copia el catálogo completo, abre GitHub, sustituye el contenido del archivo y confirma el cambio. Revisa que nadie haya hecho otra edición desde que cargaste el catálogo.</p>
+ <section class="panel"><h2>Publicar en GitHub</h2><p>Los cambios todavía son un borrador local. Si elegiste un archivo, primero súbelo a GitHub y comprueba que esté publicado. Después copia el catálogo completo, abre GitHub, sustituye su contenido y confirma el cambio. Revisa que nadie haya hecho otra edición desde que cargaste el catálogo.</p>
  <div class="buttons"><button id="copy" type="button" disabled>Copiar catálogo</button><button id="download" type="button" disabled>Descargar respaldo</button><a class="primary" id="github" href="https://github.com/jairo-franco-team/App-liga-/edit/main/public/data/advertisements.json" target="_blank" rel="noopener noreferrer">Abrir GitHub</a></div>
  <label>Catálogo listo para copiar<textarea id="output" rows="8" readonly spellcheck="false" aria-label="Catálogo JSON listo para copiar"></textarea></label>
  <p id="publish-status" role="status" aria-live="polite"></p></section>
