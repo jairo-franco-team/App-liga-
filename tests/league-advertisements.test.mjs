@@ -11,7 +11,7 @@ vm.runInNewContext(source,{window,document,location,URL,Date,Intl});
 const {normalize,eligible,sharedRecords,leagueDay,catalogUrl}=window.LJR_ADVERTISEMENTS;
 const base={id:'a',title:'Negocio local',body:'Apoya al fútbol',enabled:true,placement:'all',from:'2026-12-25',to:'2026-12-31',priority:1};
 const ids=items=>Array.from(items,x=>x.id);
-test('ads are integrated once and empty by default across bundled builds',()=>{
+test('ad catalog is empty by default, with one reserved space on home',()=>{
  assert.equal((index.match(/src\/league-advertisements\.js\?/g)||[]).length,1);
  assert.equal((index.match(/src\/league-advertisements\.css\?/g)||[]).length,1);
  assert.deepEqual(JSON.parse(read('public/data/advertisements.json')),{version:1,items:[]});
@@ -119,4 +119,15 @@ test('all three ad media nodes receive their own HTTPS source, not array indices
  const nodes=media.map(window.LJR_ADVERTISEMENTS.createMediaNode);
  assert.deepEqual(Array.from(nodes,n=>n.src),media.map(a=>a.mediaUrl));
  assert.equal(nodes[2].tag,'video');assert.equal(nodes[2].controls,true);
+});
+
+
+test('home always reserves one space while other routes require a real advertisement',()=>{
+ const {showSlot}=window.LJR_ADVERTISEMENTS;
+ assert.equal(showSlot('home',[]),true);assert.equal(showSlot('news',[]),false);assert.equal(showSlot('competition',[]),false);assert.equal(showSlot('profile',[]),false);assert.equal(showSlot('competition',[base]),true);
+ assert.match(source,/ads\.length\?ads\.map\(ad=>card\(ad\)\):\[emptySlot\(\)\]/);
+ assert.match(source,/document\.documentElement\.classList\.contains\('ljr-preboot'\)/);
+ assert.match(source,/hero\.after\(section\)/);assert.match(source,/frame\.before\(section\)/);
+ assert.match(read('src/league-advertisements.css'),/\.ljr-ad-empty/);
+ assert.match(read('src/v977-global-video-controls.js'),/video\.matches\('\.ljr-ad-video,/);
 });

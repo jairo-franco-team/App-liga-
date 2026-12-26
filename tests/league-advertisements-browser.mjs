@@ -84,8 +84,27 @@ try{
   const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
   const mode=width<500?'mobile':'desktop';
   await page.route('https://media.invalid/**',fulfillMedia);
-  await page.route('**/data/advertisements.json*',r=>r.fulfill({json:{version:1,items:mediaCatalog}}));
+  let activeCatalog=[];
+  await page.route('**/data/advertisements.json*',r=>r.fulfill({json:{version:1,items:activeCatalog}}));
   await page.goto(base+'?mode='+mode+'#/home',{waitUntil:'domcontentloaded'});
+  const reserved=page.locator('#screen #ljr-public-advertisements .ljr-ad-empty');
+  await reserved.waitFor({state:'visible',timeout:40000});
+  await reserved.scrollIntoViewIfNeeded();
+  assert.equal(await reserved.getByRole('heading',{name:'Tu negocio aquí'}).count(),1);
+  assert.equal(await page.locator('#screen #ljr-public-advertisements').count(),1);
+  assert.equal(await reserved.locator('a,button,video,img').count(),0,'No fake campaign or inactive control');
+  const slot=await reserved.evaluate(n=>{const r=n.getBoundingClientRect(),parent=n.parentElement;return {left:r.left,right:r.right,width:innerWidth,height:r.height,position:getComputedStyle(parent).position,header:!!n.closest('header,nav'),load:document.documentElement.classList.contains('ljr-preboot'),placement:parent.dataset.adPlacement,anchor:parent.nextElementSibling?.id||'',previousHero:!!parent.previousElementSibling?.matches('.hero')}});
+  assert.ok(slot.left>=-2&&slot.right<=slot.width+2&&slot.height>60,'Reserved space overflow '+width+': '+JSON.stringify(slot));
+  assert.ok(!slot.header&&!slot.load&&!['fixed','sticky'].includes(slot.position));
+  if(slot.placement==='home-lead')assert.equal(slot.anchor,'ljpc-exact-html-home');
+  if(slot.placement==='home-after-hero')assert.ok(slot.previousHero);
+  await reserved.screenshot({path:'pc-audit/advertisement-empty-'+width+'.png'});
+  console.log('PASS reserved local advertisement '+width+'px',JSON.stringify(slot));
+  // Populate the same slot with real catalog records in the test browser only.
+  activeCatalog=mediaCatalog;
+  await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
+  await page.waitForFunction(()=>document.querySelectorAll('#ljr-public-advertisements .ljr-ad-card').length===3,{},{timeout:15000});
+  assert.equal(await reserved.count(),0,'A real ad replaces the reserved placeholder');
   const card=page.locator('#screen .ljr-ad-card').first();
   await card.waitFor({state:'visible',timeout:40000});
   await card.scrollIntoViewIfNeeded();
@@ -100,7 +119,8 @@ try{
   const image=page.locator('#ljr-public-advertisements img[src$="own.png"]'),gif=page.locator('#ljr-public-advertisements img[src$="own.gif"]'),video=page.locator('#ljr-public-advertisements video');
   for(const node of [image,gif,video]){await node.waitFor({state:'visible'});await node.scrollIntoViewIfNeeded();const r=await node.boundingBox();assert.ok(r&&r.width>0&&r.x>=-2&&r.x+r.width<=width+2,'Own media overflow at '+width)}
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('#ljr-public-advertisements img')).every(x=>x.complete&&x.naturalWidth>0),{},{timeout:10000});
-  assert.equal(await video.evaluate(x=>x.controls&&x.playsInline&&x.muted&&!x.autoplay),true);
+  const playback=await video.evaluate(x=>({controls:x.controls,playsInline:x.playsInline,muted:x.muted,autoplay:x.autoplay}));
+  assert.deepEqual(playback,{controls:true,playsInline:true,muted:true,autoplay:false});
   if(width===360||width===1440){
    await video.evaluate(async x=>{await x.play();return true});
    await page.waitForFunction(()=>document.querySelector('#ljr-public-advertisements video').currentTime>0,{},{timeout:10000});
@@ -114,6 +134,9 @@ try{
    await page.goto(base+'?mode='+mode+'#/news',{waitUntil:'domcontentloaded'});
    await page.locator('#screen .ljr-ad-card').first().waitFor({state:'visible',timeout:40000});
   }
+  activeCatalog=[];
+  await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
+  await page.waitForFunction(()=>!document.querySelector('#ljr-public-advertisements'),{},{timeout:15000});
   console.log('PASS compiled app '+mode+' '+width+'px (home, matches, image, GIF, video, layout, external link)');
   await page.close();
  }

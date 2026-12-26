@@ -14,7 +14,7 @@
 
 /* PC usa un Inicio nativo y oculta los hijos de #screen que no pertenecen a
    su plantilla. El anuncio publicado es un módulo propio, no un duplicado.
-   Esta excepción solo afecta a la sección existente cuando hay publicidad. */
+   Esta excepción solo afecta a la sección de anuncios y a su espacio reservado. */
 html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements.ljr-advertisements[data-ljr-advertisements]{
  display:grid!important;visibility:visible!important;opacity:1!important;contain:none!important;
  pointer-events:auto!important;position:relative!important;inset:auto!important;transform:none!important;
@@ -38,3 +38,14 @@ html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements
 /* Contactos públicos de comercios; no se recopila la ubicación del visitante. */
 #screen .ljr-ad-locality,[data-ad-preview-box] .ljr-ad-locality{margin:4px 0 8px;color:#c2dcff;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
 #screen .ljr-ad-link,.ljr-ad-link{margin:4px 6px 2px 0;max-width:100%;overflow-wrap:anywhere}
+
+/* Un único espacio comercial real dentro de Inicio; no es una barra ni un botón. */
+#screen .ljr-ad-empty{box-sizing:border-box;display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:18px;min-height:112px;padding:20px 26px;border:1px solid #3963a3;border-radius:12px;background:linear-gradient(115deg,#183e86,#10275d 78%);color:white;overflow:hidden;text-align:left}
+#screen .ljr-ad-empty-icon{display:grid;place-items:center;box-sizing:border-box;width:56px;height:56px;border:1px solid #749fe3;border-radius:14px;background:#1c4a99;flex:none;position:relative}
+#screen .ljr-ad-empty-icon::before{content:"";display:block;width:28px;height:24px;background:#d7eaff;clip-path:polygon(0 30%,35% 30%,87% 0,87% 100%,35% 70%,0 70%)}
+#screen .ljr-ad-empty-icon::after{content:"";position:absolute;width:7px;height:13px;background:#d7eaff;transform:rotate(-22deg);left:18px;bottom:10px;border-radius:2px}
+#screen .ljr-ad-empty-copy{min-width:0;overflow-wrap:anywhere}
+#screen .ljr-ad-empty-title{color:#fff;font-size:clamp(19px,2.4vw,26px);line-height:1.18;font-weight:750;margin:5px 0!important}
+#screen .ljr-ad-empty-text{font-size:14px;line-height:1.4;color:#e0edff;margin:0!important}
+html.ljpc-unified-pc body.lj-desktop #screen#screen > #ljr-public-advertisements.ljr-advertisements[data-ad-placement="home-lead"]{order:-1!important;margin:16px auto!important}
+@media(max-width:480px){#screen .ljr-ad-empty{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px;min-height:100px}#screen .ljr-ad-empty-icon{width:44px;height:44px;border-radius:10px}#screen .ljr-ad-empty-icon::before{width:23px;height:20px}#screen .ljr-ad-empty-icon::after{left:13px;bottom:7px;height:10px}#screen .ljr-ad-empty-text{font-size:13px}}

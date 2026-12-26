@@ -163,14 +163,42 @@ function card(ad,localPreview=''){
  if(ad.whatsapp){const a=element('a','ljr-ad-link ljr-ad-whatsapp','Contactar por WhatsApp');a.href='https://wa.me/'+ad.whatsapp;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
  art.append(copy);return art;
 }
+function showSlot(currentRoute,ads){return currentRoute==='home'||ads.length>0}
+function emptySlot(){
+ const art=element('article','ljr-ad-empty');
+ const icon=element('span','ljr-ad-empty-icon','');icon.setAttribute('aria-hidden','true');
+ const copy=element('div','ljr-ad-empty-copy');
+ copy.append(element('small','ljr-ad-label','Publicidad local'),element('h2','ljr-ad-empty-title','Tu negocio aquí'),element('p','ljr-ad-empty-text','Espacio disponible para comercios y patrocinadores de Juventino Rosas.'));
+ art.append(icon,copy);return art;
+}
+function positionSlot(screen,section,currentRoute){
+ // La portada móvil permanece primero. En PC, el Inicio nativo ocupa un
+ // iframe completo: la tarjeta va en el contenido antes del iframe, no en la barra.
+ const frame=currentRoute==='home'&&$('#ljpc-exact-html-home',screen);
+ const hero=currentRoute==='home'&&screen.querySelector(':scope > .section.hero, :scope > .hero');
+ if(frame&&frame.parentElement===screen){
+  section.dataset.adPlacement='home-lead';
+  if(section.nextElementSibling!==frame||section.parentElement!==screen)frame.before(section);
+ }else if(hero){
+  section.dataset.adPlacement='home-after-hero';
+  if(section.previousElementSibling!==hero||section.parentElement!==screen)hero.after(section);
+ }else{
+  const previous=section.dataset.adPlacement;section.dataset.adPlacement='end';
+  if(section.parentElement!==screen||previous!=='end')screen.append(section);
+ }
+}
 function render(){
  const screen=$('#screen');if(!screen)return;
- const ads=eligible([...sharedRecords(cms()?.advertisements),...catalog],route());
+ // No convertir una pantalla de arranque vacía en contenido real. El guard
+ // de arranque se libera con el contenido de la Liga, no por publicidad.
+ if(document.documentElement.classList.contains('ljr-preboot')||!screen.firstElementChild)return;
+ const currentRoute=route(),ads=eligible([...sharedRecords(cms()?.advertisements),...catalog],currentRoute);
  let section=$('[data-ljr-advertisements]',screen);
- if(!ads.length){section?.remove();return}
+ if(!showSlot(currentRoute,ads)){section?.remove();return}
  const sig=JSON.stringify(ads);
- if(!section){section=element('section','ljr-advertisements');section.id='ljr-public-advertisements';section.dataset.ljrAdvertisements='';section.setAttribute('aria-label','Publicidad de patrocinadores');screen.append(section)}
- if(section.dataset.signature!==sig){section.dataset.signature=sig;section.replaceChildren(...ads.map(ad=>card(ad)))}
+ if(!section){section=element('section','ljr-advertisements');section.id='ljr-public-advertisements';section.dataset.ljrAdvertisements='';section.setAttribute('aria-label','Publicidad local de patrocinadores')}
+ if(section.dataset.signature!==sig){section.dataset.signature=sig;section.classList.toggle('ljr-ad-reserved',!ads.length);section.replaceChildren(...(ads.length?ads.map(ad=>card(ad)):[emptySlot()]))}
+ positionSlot(screen,section,currentRoute);
 }
 function catalogUrl(){
  const native=window.Capacitor?.isNativePlatform?.()||['capacitor:','file:'].includes(location.protocol);
@@ -275,12 +303,14 @@ function mountAdmin(){
 function start(){
  if(!$('#screen'))return; // En el editor independiente solo se usan validadores.
  const obs=new MutationObserver(queue);obs.observe(document.body,{subtree:true,childList:true});
+ const bootObs=new MutationObserver(()=>{if(!document.documentElement.classList.contains('ljr-preboot')){bootObs.disconnect();queue()}});
+ if(document.documentElement.classList.contains('ljr-preboot'))bootObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  for(const event of ['hashchange','liga:content','liga:admin'])window.addEventListener(event,queue);
  window.addEventListener('online',()=>{refreshCatalog();cms()?.refresh?.()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshCatalog();cms()?.refresh?.();queue()}});
  setInterval(()=>{if(!document.hidden){refreshCatalog();queue()}},5*60*1000);
  refreshCatalog();queue();
 }
-window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,card,contactFieldsMarkup,businessWhatsApp,MEDIA_NAMES};
+window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,card,showSlot,emptySlot,positionSlot,contactFieldsMarkup,businessWhatsApp,MEDIA_NAMES};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
