@@ -16,8 +16,8 @@ export function validateAndroidFirebaseConfig(config, appId=ANDROID_APP_ID){
   if(!Array.isArray(client.api_key)||!client.api_key.some(x=>String(x?.current_key||'').length>=20))throw Error('Firebase Android api_key ausente.');
   return {valid:true,appId,projectId:String(config.project_info.project_id)};
 }
-export function reportReadiness({configured=false,receiver=false,sender=false}={}){
-  return configured&&receiver&&sender
+export function reportReadiness({configured=false,receiver=false,sender=false,enrollment=false}={}){
+  return configured&&receiver&&sender&&enrollment
     ? 'Configuración e integración FCM detectadas; falta confirmar recepción física con APK cerrada'
     : configured?'Configuración Android Firebase válida; Push remoto APK aún requiere integración FCM y prueba física'
     : 'Push remoto APK con app cerrada pendiente de Firebase/FCM; avisos locales siguen disponibles';
@@ -35,11 +35,12 @@ function main(){
     console.log('Firebase Android: aún no se configuró FIREBASE_ANDROID_CONFIG_B64 en GitHub Actions.');
   }
   const receiver=fs.existsSync('native/android/LigaFirebaseMessagingService.java');
-  // Un archivo de transporte sin conexión al despachador de PostgreSQL
-  // NO significa que el servidor pueda entregar avisos reales.
-  const sender=fs.existsSync('server/notifications/fcm-delivery.mjs')&&
-    fs.readFileSync('server/notifications/index.mjs','utf8').includes("from './fcm-delivery.mjs'");
-  const status=reportReadiness({configured,receiver,sender});
+  // Detectar preparación de código, no credenciales privadas ni despliegue.
+  const sender=fs.existsSync('server/notifications/fcm-subscriptions.mjs')&&
+    fs.readFileSync('server/notifications/index.mjs','utf8').includes('dispatchFcmNotice({pool,transport:fcmTransport');
+  // No declarar integración completa hasta que exista alta/baja nativa real.
+  const enrollment=false;
+  const status=reportReadiness({configured,receiver,sender,enrollment});
   console.log('Estado real APK: '+status);
   // Only simple public status is propagated to release notes; never any Firebase values.
   if(process.env.GITHUB_ENV)fs.appendFileSync(process.env.GITHUB_ENV,'LJR_APK_FCM_STATUS='+status+'\n');
