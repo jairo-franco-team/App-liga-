@@ -1,4 +1,22 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "referencia-tupedidopr-80",
+      "title": "TuPedidoJR · Ejemplo",
+      "body": "Ejemplo de publicidad de la web verde. No implica un patrocinio contratado en la app azul.",
+      "image": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_900,c_limit,f_auto,q_auto/v1/anuncios/image_a3fceed_pjzwfb",
+      "mediaType": "image",
+      "mediaUrl": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_900,c_limit,f_auto,q_auto/v1/anuncios/image_a3fceed_pjzwfb",
+      "url": "https://www.juventinorosasliga.com/publicidad/80/",
+      "locality": "Juventino Rosas, Guanajuato",
+      "whatsapp": "",
+      "placement": "home",
+      "from": "",
+      "to": "",
+      "priority": 0,
+      "enabled": true,
+      "example": true
+    }
+  ]
 }
