@@ -10,13 +10,13 @@ export function fingerprint(value) {
 }
 export function metadata(badging, certificate) {
   const matches = [...badging.matchAll(/^package: name='([^']+)' versionCode='([0-9]+)'/gm)];
-  const signers = [...certificate.matchAll(/^Signer #\d+ certificate SHA-256 digest: ([a-fA-F0-9:]+)\s*$/gm)];
-  if (matches.length !== 1 || signers.length !== 1)
+  const signers = new Set([...certificate.matchAll(/^(?:Signer #\d+|V\d+(?:\.\d+)? Signer(?: #\d+)?:?) certificate SHA-256 digest: ([a-fA-F0-9:]+)[\t ]*\r?$/gm)].map(match=>fingerprint(match[1])));
+  if (matches.length !== 1 || signers.size !== 1)
     throw Error('APK sin paquete o con firma ambigua.');
   const version = Number(matches[0][2]);
   if (!Number.isSafeInteger(version) || version < 1 || version > 2147483647)
     throw Error('versionCode inválido.');
-  return {packageName:matches[0][1], version, cert:fingerprint(signers[0][1])};
+  return {packageName:matches[0][1], version, cert:[...signers][0]};
 }
 export function verifyMigration(oldApk, newApk, expected) {
   const pin = fingerprint(expected);
