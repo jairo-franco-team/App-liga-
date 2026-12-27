@@ -1,9 +1,9 @@
 {
   "source": "https://www.juventinorosasliga.com",
-  "auditDateUtc": "2026-12-26",
+  "auditDateUtc": "2026-12-27",
   "dailyRequestBudget": {
-    "date": "2026-12-26",
-    "count": 40,
+    "date": "2026-12-27",
+    "count": 13,
     "blocked": null,
     "limit": 40
   },
@@ -4105,48 +4105,48 @@
   },
   "categories": {
     "2": {
-      "teams": 4,
-      "players": 116
+      "teams": 3,
+      "players": 91
     },
-    "3": {
-      "teams": 10,
-      "players": 292
+    "5": {
+      "teams": 3,
+      "players": 79
     }
   },
   "registrationCoverage": {
     "1": {
-      "status": "deferred",
-      "listed": 0,
+      "status": "partial",
+      "listed": 6,
       "verified": 0,
-      "reused": 0,
-      "failed": 0
+      "reused": 5,
+      "failed": 1
     },
     "2": {
-      "status": "partial",
+      "status": "complete-recent-window",
       "listed": 10,
-      "verified": 4,
-      "reused": 3,
+      "verified": 3,
+      "reused": 7,
       "failed": 0
     },
     "3": {
       "status": "partial",
       "listed": 11,
-      "verified": 10,
-      "reused": 0,
+      "verified": 0,
+      "reused": 10,
       "failed": 1
     },
     "4": {
-      "status": "deferred",
-      "listed": 0,
+      "status": "complete-recent-window",
+      "listed": 12,
       "verified": 0,
-      "reused": 0,
+      "reused": 12,
       "failed": 0
     },
     "5": {
-      "status": "deferred",
-      "listed": 0,
-      "verified": 0,
-      "reused": 0,
+      "status": "complete-recent-window",
+      "listed": 13,
+      "verified": 3,
+      "reused": 10,
       "failed": 0
     }
   },
@@ -4156,15 +4156,15 @@
       "listed": 6,
       "verified": 5,
       "players": 128,
-      "listCheckedOn": "2026-12-26",
+      "listCheckedOn": "2026-12-27",
       "oldestObservation": "2026-12-26"
     },
     "2": {
-      "status": "partial-recent-window",
+      "status": "complete-recent-window",
       "listed": 10,
-      "verified": 7,
-      "players": 197,
-      "listCheckedOn": "2026-12-26",
+      "verified": 10,
+      "players": 288,
+      "listCheckedOn": "2026-12-27",
       "oldestObservation": "2026-12-26"
     },
     "3": {
@@ -4172,7 +4172,7 @@
       "listed": 11,
       "verified": 10,
       "players": 292,
-      "listCheckedOn": "2026-12-26",
+      "listCheckedOn": "2026-12-27",
       "oldestObservation": "2026-12-26"
     },
     "4": {
@@ -4180,29 +4180,30 @@
       "listed": 12,
       "verified": 12,
       "players": 330,
-      "listCheckedOn": "2026-12-26",
+      "listCheckedOn": "2026-12-27",
       "oldestObservation": "2026-12-26"
     },
     "5": {
-      "status": "partial-recent-window",
+      "status": "complete-recent-window",
       "listed": 13,
-      "verified": 10,
-      "players": 261,
-      "listCheckedOn": "2026-12-25",
+      "verified": 13,
+      "players": 340,
+      "listCheckedOn": "2026-12-27",
       "oldestObservation": "2026-12-25"
     }
   },
   "registrationPriority": [
-    "3",
     "2",
     "5",
-    "4",
-    "1"
+    "1",
+    "3",
+    "4"
   ],
+  "auditPriority": "players",
   "requestBudget": {
-    "requests": 16,
-    "limit": 16,
-    "stoppedReason": "Presupuesto de consultas alcanzado"
+    "requests": 13,
+    "limit": 24,
+    "stoppedReason": null
   },
   "cedulasChecked": 158,
   "cedulaScoreDifferences": [],
@@ -4213,17 +4214,27 @@
     "status": "deferred",
     "newDifferences": []
   },
-  "reconciledPublishedObservations": {
-    "4": [
-      {
-        "team": "SAN JOSE JRS",
-        "players": 29
-      },
-      {
-        "team": "SAN ANTONIO FC",
-        "players": 27
-      }
-    ],
-    "method": "verified-checkpoint-merge-matches-published-canonical"
+  "pendingRegistrationTeams": [
+    {
+      "category": "1",
+      "team": "BOCA JRS",
+      "status": "listed-no-public-registrations-verified",
+      "checkedOn": "2026-12-27"
+    },
+    {
+      "category": "3",
+      "team": "GALACTICOS",
+      "status": "listed-no-public-registrations-verified",
+      "checkedOn": "2026-12-27"
+    }
+  ],
+  "registrationReconciliation": {
+    "checkedOn": "2026-12-27",
+    "reviewRunId": 52075175053,
+    "verifiedTeams": 50,
+    "listedTeams": 52,
+    "addedPlayers": 0,
+    "addedPortraits": 0,
+    "note": "Las seis nuevas plantillas verificadas ya estaban en el catálogo azul; se conservan siete fichas históricas de AMERICA. Los dos equipos restantes figuran en listas de competición pero sus páginas de registro no devolvieron fichas verificables. No se afirma que tengan cero inscripciones."
   }
 }
