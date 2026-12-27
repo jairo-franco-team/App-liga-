@@ -7,6 +7,7 @@ window.__LJR_NAV_V924__=true;
 const STORE='ljr-navigation-v924';
 const screen=()=>document.getElementById('screen');
 const route=()=>location.hash||'#/home';
+const routeName=url=>String(url||'#/home').replace(/^#\/?/,'').split('?')[0]||'home';
 const keys=['v62-category','v62-data-tab','v35-history-tab','v194-scorers-category','v40-category','v42-team-tab','v379-player-profile-tab','v412-search-mode','v412-search-player-cat','v66-player-cat','v66-player-team','v27-category','v27-search','v32-category','v33-category'];
 const read=()=>{try{return JSON.parse(sessionStorage.getItem(STORE)||'null')}catch{return null}};
 const esc=s=>window.CSS&&CSS.escape?CSS.escape(s):String(s).replace(/[^a-zA-Z0-9_-]/g,'\\$&');
@@ -151,8 +152,12 @@ function leaving(page,push=true){
 }
 function changed(url){
  if(url===active.url){if(restoring)apply(restoring.entry);return}
- // Direct hash changes still see the outgoing app state before its renderer.
- Object.assign(active,viewState());
+ // A direct hash change may be dispatched before the queued scroll event.
+ // Sample the outgoing DOM only while it is still mounted; never record the
+ // new route's offset as the previous route's position.
+ if(!restoring&&document.body?.dataset.appRoute===routeName(active.url)){
+  const outgoingUrl=active.url;active={...capture(),url:outgoingUrl};
+ }else Object.assign(active,viewState());
  if(restoring)cancelRestore();
  if(pending===url){active=blank(url);return}
  if(entries.length&&entries[entries.length-1].url===url){
@@ -232,7 +237,7 @@ const observer=new MutationObserver(()=>{
 const watch=()=>{if(screen())observer.observe(screen(),{childList:true,subtree:true})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
 window.addEventListener('beforeunload',()=>{remember();save()});
-window.LJR_NAVIGATION={leaving,rendered,back,remember,direction:()=>direction};
+window.LJR_NAVIGATION={leaving,rendered,back,remember,direction:()=>direction,isRestoring:()=>Boolean(restoring)};
 // Web fallback for either inward edge swipe. Horizontal rails, games' card
 // gestures and form controls retain their own gestures away from the edges.
 let edgeStart=null;

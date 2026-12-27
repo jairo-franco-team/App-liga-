@@ -102,7 +102,7 @@ jobs:
         run: npx cap sync android
 
       - name: Validate native APK features
-        run: node --test tests/calendar-event.test.mjs tests/android-video-capture.test.mjs tests/android-fcm-preflight.test.mjs tests/android-fcm-conditional-setup.test.mjs tests/android-asset-dedup.test.mjs tests/android-png-compaction.test.mjs
+        run: node --test tests/calendar-event.test.mjs tests/android-video-capture.test.mjs tests/android-fcm-preflight.test.mjs tests/android-fcm-conditional-setup.test.mjs tests/android-asset-dedup.test.mjs tests/android-png-compaction.test.mjs tests/navigation-scroll-capture.test.mjs
 
       - name: Check Firebase Android readiness without exposing credentials
         env:
