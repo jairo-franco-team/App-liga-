@@ -1,4 +1,5 @@
 /* V924: Restore the exact previous section, tab and scroll position on every back action. */
+/* Keep the saved offset through late asynchronous layout changes, until settled or user input. */
 (()=>{
 'use strict';
 if(window.__LJR_NAV_V924__)return;
@@ -55,6 +56,7 @@ function capture(){
 }
 const blank=url=>({url,y:0,x:0,windowY:0,windowX:0,surfaces:[]});
 const old=read();
+const RESTORE_MIN_MS=5000,RESTORE_MAX_MS=8000,RESTORE_QUIET_MS=400;
 let entries=Array.isArray(old?.entries)&&old.url===route()?old.entries:[],
     future=Array.isArray(old?.future)&&old.url===route()?old.future:[],
     active=blank(route()),restoring=null,pending=null,restoreToken=0,direction='forward';
@@ -80,19 +82,40 @@ function track(event){
   active.surfaces=(active.surfaces||[]).filter(p=>p.selector!==selector);active.surfaces.push(item);
  }
 }
+function holdAnchor(el){
+ if(!restoring||!el?.style||restoring.anchors.has(el))return;
+ const style=el.style;
+ restoring.anchors.set(el,{value:style.getPropertyValue('overflow-anchor'),priority:style.getPropertyPriority('overflow-anchor')});
+ // During restoration a late render must not shift the saved offset via browser scroll anchoring.
+ style.setProperty('overflow-anchor','none');
+}
+function endRestore(){
+ if(!restoring)return;
+ const current=restoring;restoring=null;++restoreToken;
+ if(current.timer)clearTimeout(current.timer);
+ for(const [el,{value,priority}] of current.anchors){
+  if(el.style.getPropertyValue('overflow-anchor')!=='none')continue;
+  if(value)el.style.setProperty('overflow-anchor',value,priority);
+  else el.style.removeProperty('overflow-anchor');
+ }
+}
 function apply(entry){
  if(!entry||route()!==entry.url)return;
- const el=screen();if(el){el.scrollTop=entry.y||0;el.scrollLeft=entry.x||0}
+ const el=screen();holdAnchor(el);holdAnchor(document.scrollingElement);
+ if(el){if(el.scrollTop!==(entry.y||0))el.scrollTop=entry.y||0;if(el.scrollLeft!==(entry.x||0))el.scrollLeft=entry.x||0}
  for(const item of entry.surfaces||[]){
   let target;try{target=document.querySelector(item.selector)}catch(_){continue}
-  if(target){target.scrollTop=item.y||0;target.scrollLeft=item.x||0}
+  if(target&&target!==el){holdAnchor(target);if(target.scrollTop!==(item.y||0))target.scrollTop=item.y||0;if(target.scrollLeft!==(item.x||0))target.scrollLeft=item.x||0}
  }
- window.scrollTo({top:Math.max(0,entry.windowY??entry.y??0),left:entry.windowX||0,behavior:'instant'});
+ const y=Math.max(0,entry.windowY??entry.y??0),x=entry.windowX||0;
+ if(Math.abs(window.scrollY-y)>0.5||Math.abs(window.scrollX-x)>0.5)window.scrollTo({top:y,left:x,behavior:'instant'});
 }
-function cancelRestore(){if(restoring){restoring=null;++restoreToken;remember()}}
+function cancelRestore(){if(restoring){endRestore();remember()}}
 function restore(entry){
- restoring={entry,until:Date.now()+3000};pending=null;
- ++restoreToken;const token=restoreToken;
+ if(restoring)endRestore();
+ const now=Date.now();
+ restoring={entry,started:now,changed:now,layout:'',anchors:new Map(),timer:0};pending=null;
+ const token=++restoreToken;
  for(const [key,value] of Object.entries(entry.settings||{})){
   if(value===null||value===undefined)localStorage.removeItem(key);
   else localStorage.setItem(key,value);
@@ -101,11 +124,21 @@ function restore(entry){
  if(entry.main&&window.LJR_MAIN_ROUTE?.state)Object.assign(window.LJR_MAIN_ROUTE.state,entry.main);
  const attempt=()=>{
   if(!restoring||token!==restoreToken||route()!==entry.url)return;
+  const current=restoring,el=screen(),doc=document.scrollingElement,time=Date.now();
+  const layout=[el?.scrollHeight,el?.clientHeight,el?.scrollWidth,el?.clientWidth,doc?.scrollHeight,doc?.clientHeight].join(':');
+  if(layout!==current.layout){current.layout=layout;current.changed=time}
   apply(entry);
-  if(Date.now()>=restoring.until){restoring=null;active=capture();save()}
+  const exact=(!el||Math.abs(el.scrollTop-(entry.y||0))<2)&&Math.abs(window.scrollY-Math.max(0,entry.windowY??entry.y??0))<2;
+  const elapsed=time-current.started;
+  // Keep retrying past a temporarily exact match: deferred renderers or loading
+  // media can clamp or shift the offset after the first successful restoration.
+  // A genuinely shorter route is left at its reachable offset; never add blank space.
+  if(elapsed>=RESTORE_MAX_MS||(elapsed>=RESTORE_MIN_MS&&exact&&time-current.changed>=RESTORE_QUIET_MS)){
+   endRestore();active=capture();save();return;
+  }
+  current.timer=setTimeout(attempt,elapsed<700?80:180);
  };
  requestAnimationFrame(attempt);
- [80,180,350,600,950,1450,2050,2650,3100].forEach(ms=>setTimeout(attempt,ms));
 }
 function leaving(page,push=true){
  const destination='#/'+String(page).replace(/^#?\//,'');
@@ -189,9 +222,12 @@ for(const kind of ['wheel','touchstart','pointerdown','keydown']){
 }
 let observerFrame=0;
 const observer=new MutationObserver(()=>{
- if(restoring&&!observerFrame)observerFrame=requestAnimationFrame(()=>{
-  observerFrame=0;if(restoring)apply(restoring.entry);
- });
+ if(restoring){
+  restoring.changed=Date.now();
+  if(!observerFrame)observerFrame=requestAnimationFrame(()=>{
+   observerFrame=0;if(restoring)apply(restoring.entry);
+  });
+ }
 });
 const watch=()=>{if(screen())observer.observe(screen(),{childList:true,subtree:true})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
@@ -215,3 +251,4 @@ document.addEventListener('touchend',event=>{
 },{passive:true});
 document.addEventListener('touchcancel',()=>{edgeStart=null},{passive:true});
 })();
+

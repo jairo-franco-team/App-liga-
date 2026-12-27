@@ -314,11 +314,17 @@ function applyRegistrationCheckpoint(d,checkpoint,counters,replacements,now){
  return out;
 }
 
+// The daily scheduled audit gives registrations the first 15 reads, leaving
+// enough of a fresh 40-read budget to inspect all 25 official table reports.
+function registrationReadCeiling(priority,limit){
+ return priority==='scheduled'?Math.min(15,limit):priority==='players'?limit:Math.max(0,limit-4);
+}
 async function main(){
  const a=resolve(ROOT,'data/official-live.json'),b=resolve(ROOT,'public/data/official-live.json'),sa=await readFile(a,'utf8'),sb=await readFile(b,'utf8');
  if(sa!==sb)throw Error('La fuente canónica difiere de la pública: se detiene para no sobrescribir cambios.');
  const d=JSON.parse(sa),counters={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0,tables:0,scores:0,cedulas:0},cats={};
- const playersFirst=process.env.ADMINFUT_PRIORITY==='players';
+ const priority=process.env.ADMINFUT_PRIORITY||'reports';
+ const playersFirst=priority==='players',scheduled=priority==='scheduled';
  const now=new Date();
  const portraitManifest=JSON.parse(await readFile(resolve(ROOT,'public/data/pc-player-photos.json'),'utf8'));
  const auditPath=resolve(ROOT,'data/adminfut-public-audit.json');let previous={};
@@ -332,10 +338,10 @@ async function main(){
  const order=prioritizeRegistrationOrder(registrationOrder(now),checkpoint,d,now);
  // The explicitly requested registration-only review must not change scores,
  // cards, tables or other public reports. Keep the previous report history.
- let officialReport=playersFirst?(previous.directReports||{}):await syncDirectReports(d,counters,gate,previous.directReports||{});
+ let officialReport=playersFirst||scheduled?(previous.directReports||{}):await syncDirectReports(d,counters,gate,previous.directReports||{});
  const coverage=Object.fromEntries(CATS.map(([id])=>[id,{status:'deferred',listed:0,verified:0,reused:0,failed:0}]));
  let listedTeams=0;
- const canReadRegistration=()=>gate.canRead()&&gate.stats().requests<gate.stats().limit-(playersFirst?0:4);
+ const canReadRegistration=()=>gate.canRead()&&gate.stats().requests<registrationReadCeiling(priority,gate.stats().limit);
  // The same daily budget is shared by all public reports, team lists and player pages.
  // Rotating categories within that budget gives previously deferred categories a turn.
  for(const [category,season] of order){
@@ -365,6 +371,9 @@ async function main(){
   }catch(e){state.status='unavailable';console.warn('Listado categoría '+category+': '+e.message);}
  }
  const cumulativeRegistrationCoverage=applyRegistrationCheckpoint(d,checkpoint,counters,portraitManifest.replacements,now);
+ // Keep the usual table audits; scheduled runs simply reverse the order so
+ // the remaining teams get checked before spending the budget on reports.
+ if(scheduled&&gate.canRead())officialReport=await syncDirectReports(d,counters,gate,previous.directReports||{});
  
 
  // Cédulas use only spare budget, never 158 consecutive requests. Previous
@@ -388,7 +397,7 @@ async function main(){
  const block=/^HTTP (?:3\d\d|401|403|429):/.test(stats.stoppedReason||'')?stats.stoppedReason:null;
  checkpoint.dailyReads={date:daily.date,count:daily.count+stats.requests,blocked:daily.blocked||block};
  if(cachePath)await writeFile(cachePath,JSON.stringify(checkpoint)+'\n',{mode:0o600});
- const report={source:SITE,auditDateUtc:daily.date,dailyRequestBudget:{...checkpoint.dailyReads,limit:40},directReports:officialReport,categories:cats,registrationCoverage:coverage,cumulativeRegistrationCoverage,registrationPriority:order.map(([id])=>id),requestBudget:gate.stats(),
+ const report={source:SITE,auditDateUtc:daily.date,dailyRequestBudget:{...checkpoint.dailyReads,limit:40},directReports:officialReport,categories:cats,registrationCoverage:coverage,cumulativeRegistrationCoverage,registrationPriority:order.map(([id])=>id),auditPriority:priority,requestBudget:gate.stats(),
   cedulasChecked:Number(previous.cedulasChecked)||0,cedulaScoreDifferences:previous.cedulaScoreDifferences||[],
   cedulasAudit:{total:cedulas.length,attempted,verified,status:verified===cedulas.length&&cedulas.length>0?'complete':attempted?'partial':'deferred',newDifferences:foundMismatches}};
  applyOwnedPortraits(d,portraitManifest.replacements,counters);
@@ -398,6 +407,6 @@ async function main(){
  if(reportChanged)await writeFile(auditPath,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({listedTeams,registrationCoverage:coverage,cumulativeRegistrationCoverage,requestBudget:gate.stats(),dailyRequestBudget:report.dailyRequestBudget,cedulasAudit:report.cedulasAudit,updates:counters,changed:changed||reportChanged}));
 }
-export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,teamBaseline,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder};
+export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,teamBaseline,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling};
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1});
 

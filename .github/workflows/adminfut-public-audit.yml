@@ -69,7 +69,7 @@ jobs:
       - name: Revisar todos los equipos, fotos y cedulas oficiales
         env:
           ADMINFUT_REGISTRATION_CHECKPOINT: ${{ runner.temp }}/adminfut-registration-checkpoint.json
-          ADMINFUT_PRIORITY: ${{ github.event_name == 'push' && 'players' || inputs.priority || 'reports' }}
+          ADMINFUT_PRIORITY: ${{ github.event_name == 'push' && 'players' || github.event_name == 'schedule' && 'scheduled' || inputs.priority || 'reports' }}
         run: node scripts/sync-adminfut-public-players.mjs
       - name: Validar que ambas copias de datos sean identicas
         run: |
