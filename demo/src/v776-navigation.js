@@ -155,7 +155,7 @@ function changed(url){
  // A direct hash change may be dispatched before the queued scroll event.
  // Sample the outgoing DOM only while it is still mounted; never record the
  // new route's offset as the previous route's position.
- if(!restoring&&document.body?.dataset.appRoute===routeName(active.url)){
+ if(!restoring&&document.body?.dataset?.appRoute===routeName(active.url)){
   const outgoingUrl=active.url;active={...capture(),url:outgoingUrl};
  }else Object.assign(active,viewState());
  if(restoring)cancelRestore();
