@@ -25,6 +25,20 @@ async function assertHomePalette(page){
   assert.equal(await element.evaluate((e,p)=>getComputedStyle(e)[p],property),expected,selector+' '+property);
  }
 }
+async function assertChampionCardFits(page){
+ const card=page.locator('#ljr-current-champions .ljr-champion-card');
+ await page.locator('#ljr-current-champions .ljr-champion-select').selectOption('4');
+ await page.locator('#ljr-current-champions .ljr-champion-name',{hasText:'TAVERA FC'}).waitFor({state:'visible'});
+ const fit=await card.evaluate(e=>{
+  const poster=e.querySelector('.ljr-champion-poster'),award=poster.querySelector('.ljr-champion-poster-award'),name=e.querySelector('.ljr-champion-name'),pr=poster.getBoundingClientRect();
+  const textLines=n=>{const range=document.createRange();range.selectNodeContents(n);return [...new Set([...range.getClientRects()].filter(r=>r.width>0).map(r=>Math.round(r.top)))].length};
+  return {columns:getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length,posterOverflow:poster.scrollHeight-poster.clientHeight,allInside:[...poster.children].every(n=>{const r=n.getBoundingClientRect();return r.top>=pr.top-1&&r.bottom<=pr.bottom+1&&r.left>=pr.left-1&&r.right<=pr.right+1}),awardLines:textLines(award),nameLines:textLines(name)};
+ });
+ assert.equal(fit.columns,1,'mobile champion layout has one column: '+JSON.stringify(fit));
+ assert.ok(fit.posterOverflow<=1&&fit.allInside,'poster grows to fit the crest and all text: '+JSON.stringify(fit));
+ assert.equal(fit.awardLines,1,'CAMPEÓN is not split across lines');
+ assert.equal(fit.nameLines,1,'TAVERA FC stays on one line');
+}
 try{
  const page=await browser.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -61,6 +75,8 @@ try{
  assert.equal(await page.locator('#ljr-public-advertisements a[href*="juventinorosasliga.com"]').count(),0);
  console.log('PASS: Home champions, reports and advertising operate independently of the reference website');
  await assertHomePalette(page);
+ await assertChampionCardFits(page);
+ console.log('PASS: narrow mobile champion card fits all text without clipping');
  console.log('PASS: mobile Home champions, summary and advertising use the blue and white palette');
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(950)};
  await go('history');
@@ -147,6 +163,8 @@ try{
   assert.ok(Math.abs((await measure()).y-before.y)<1,'profile restores its exact initial position');
   console.log('PASS: forced mobile preview profile stays fixed at the original location');
   await assertHomePalette(wide);
+  await assertChampionCardFits(wide);
+  console.log('PASS: wide forced mobile champion card stacks and fits all text without clipping');
   console.log('PASS: forced wide mobile Home uses the same blue and white palette');
  }finally{await wide.close()}
 }finally{await browser.close()}

@@ -28,3 +28,12 @@ html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-select{b
 html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster{background:radial-gradient(ellipse at 50% 36%,#1746c8 0%,#172583 42%,#06075f 88%);border-color:#7091ea;color:#fff}
 html:not(.ljpc-unified-pc) #screen #ljr-current-champions :is(.ljr-champion-poster-award,.ljr-champion-label,.ljr-champion-name,.ljr-champion-heading){color:#fff}
 html:not(.ljpc-unified-pc) #screen #ljr-current-champions :is(.ljr-champion-select-label,.ljr-champion-poster-tournament,.ljr-champion-poster-league,.ljr-champion-tournament,.ljr-champion-desc,.ljr-champion-status){color:#e4edff}
+
+/* Mobile is defined by the app surface, not the outer browser width. A wide
+   forced preview still has the same narrow card and must use the mobile stack.
+   Allow the poster to grow with its real content instead of clipping text. */
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster{aspect-ratio:auto;min-height:220px;height:auto}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster>*{flex-shrink:0;max-width:100%;min-width:0}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster-award{font-size:clamp(22px,5vw,30px);line-height:1.15;letter-spacing:.06em;overflow-wrap:normal;word-break:normal}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-logo{width:56px!important;height:56px!important;flex-basis:56px}
