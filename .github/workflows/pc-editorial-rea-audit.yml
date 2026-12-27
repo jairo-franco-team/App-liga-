@@ -48,6 +48,8 @@ on:
       - 'src/pc-native-reference-sections-20261011.css'
       - 'src/pc-fantasy-uefa-builder-20261012.js'
       - 'src/v562-adminfut-access.js'
+      - 'src/v562-registry-public-profiles.js'
+      - 'tests/player-directory-browser.cjs'
 permissions:
   contents: read
 jobs:
@@ -70,6 +72,7 @@ jobs:
           node tests/pc-history-data-v25.mjs || status=1
           node tests/pc-more-menu-browser-20261214.mjs || status=1
           node tests/league-advertisements-browser.mjs || status=1
+          node tests/player-directory-browser.cjs || status=1
           node tests/pc-editorial-browser-20261213.mjs || status=1
           node tests/pc-simulator-browser-20261213.mjs || status=1
           node tests/pc-fantasy-browser-v20.mjs || status=1
