@@ -22,6 +22,7 @@ function placementFieldsMarkup(){return '<label>Ubicación del anuncio<select na
 const LIMIT=3;
 const $=(s,r=document)=>r.querySelector(s);
 const media=()=>window.LJR_MEDIA;
+const isGreenUrl=value=>{try{const h=new URL(value).hostname.toLowerCase().replace(/\.$/,'');return h==='juventinorosasliga.com'||h.endsWith('.juventinorosasliga.com')}catch{return false}};
 const cms=()=>window.LJR_CMS;
 const clean=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 function safeUrl(value){
@@ -126,7 +127,7 @@ function bindMediaFields(form,onChange=()=>{}){
 }
 function createMediaNode(ad,localPreview=''){
  const preview=typeof localPreview==='string'&&localPreview;
- const src=preview||ad.mediaUrl||ad.image;if(!src)return null;
+ const src=preview||ad.mediaUrl||ad.image;if(!src||(!preview&&isGreenUrl(src)))return null;
  if(ad.mediaType==='video'){
   const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=preview?'metadata':'none';v.muted=true;
   v.src=src;v.setAttribute('aria-label','Video publicitario: '+ad.title);
@@ -159,10 +160,10 @@ function card(ad,localPreview=''){
  const visual=createMediaNode(ad,localPreview);
  if(visual){art.classList.add('ljr-ad-has-media');art.append(visual)}
  const copy=element('div','ljr-ad-copy');
- copy.append(element('small','ljr-ad-label',ad.example?'Ejemplo de publicidad · Referencia':'Publicidad local'),element('h3','ljr-ad-title',ad.title));
+ copy.append(element('small','ljr-ad-label',ad.example?'Ejemplo de publicidad':'Publicidad local'),element('h3','ljr-ad-title',ad.title));
  if(ad.body)copy.append(element('p','ljr-ad-body',ad.body));
  if(ad.locality)copy.append(element('p','ljr-ad-locality',ad.locality));
- if(ad.url){const a=element('a','ljr-ad-link',ad.example?'Ver referencia original':'Más información');a.href=ad.url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
+ if(ad.url&&!ad.example&&!isGreenUrl(ad.url)){const a=element('a','ljr-ad-link','Más información');a.href=ad.url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
  if(ad.whatsapp){const a=element('a','ljr-ad-link ljr-ad-whatsapp','Contactar por WhatsApp');a.href='https://wa.me/'+ad.whatsapp;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
  art.append(copy);return art;
 }
