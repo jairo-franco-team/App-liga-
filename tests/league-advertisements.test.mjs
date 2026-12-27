@@ -11,10 +11,10 @@ vm.runInNewContext(source,{window,document,location,URL,Date,Intl});
 const {normalize,eligible,sharedRecords,leagueDay,catalogUrl}=window.LJR_ADVERTISEMENTS;
 const base={id:'a',title:'Negocio local',body:'Apoya al fútbol',enabled:true,placement:'all',from:'2026-12-25',to:'2026-12-31',priority:1};
 const ids=items=>Array.from(items,x=>x.id);
-test('catalog contains one attributed public reference, not a contracted sponsor',()=>{
+test('imported example stays disabled; no source links or third-party artwork',()=>{
  assert.equal((index.match(/src\/league-advertisements\.js\?/g)||[]).length,1);
  assert.equal((index.match(/src\/league-advertisements\.css\?/g)||[]).length,1);
- const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,1);const ref=normalize(data.items[0]);assert.equal(ref.example,true);assert.equal(ref.placement,'home');assert.equal(ref.url,'https://www.juventinorosasliga.com/publicidad/80/');assert.match(ref.body,/No implica un patrocinio/);assert.ok(ref.mediaUrl.startsWith('https://res.cloudinary.com/rdk7ndhb/image/upload/'));
+ const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,1);const ref=data.items[0];assert.equal(ref.example,true);assert.equal(ref.enabled,false);assert.equal(ref.placement,'home');assert.equal(ref.url,'');assert.equal(ref.mediaUrl,'');assert.equal(ref.image,'');assert.match(ref.body,/No implica un patrocinio/);assert.equal(normalize(ref),null);assert.equal(eligible(data.items,'home').length,0);
  assert.match(source,/screen\.append\(section\)/);
  assert.doesNotMatch(read('src/league-advertisements.css'),/position\s*:\s*(?:fixed|sticky)/);
 });
@@ -142,7 +142,7 @@ test('route aliases, secondary position, and example suppression',()=>{
  assert.equal(eligible([base],'home','2026-12-25','secondary').length,0);
  for(const [placement,aliases] of [['standings',['standings','pc-standings','positions']],['scorers',['scorers','pc-scorers','rankings']],['video',['video']]])for(const alias of aliases)assert.deepEqual(ids(eligible([{...base,placement}],alias,'2026-12-25')),['a']);
  assert.equal(eligible([base],'profile','2026-12-25').length,0);assert.equal(eligible([base],'pc-simulator','2026-12-25').length,0);
- assert.match(source,/Ejemplo de publicidad · Referencia/);assert.match(source,/Ver referencia original/);
+ assert.match(source,/Ejemplo de publicidad/);assert.doesNotMatch(source,/Ver referencia original/);assert.match(source,/ad\.url&&!ad\.example&&!isGreenUrl\(ad\.url\)/);
  const js=read('public/anuncios-editor.js');assert.match(js,/key==='enabled'\|\|key==='example'/);assert.match(js,/example:f\.get\('example'\)==='on'/);
  assert.match(read('src/v777-media.js'),/video\.matches\('\.ljr-ad-video,/);
 });

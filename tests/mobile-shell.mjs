@@ -24,6 +24,23 @@ try{
  await page.goto('https://mobile.test/?mode=apk#/home',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot'));
  assert.equal(await page.locator('#app>.topbar').evaluate(e=>getComputedStyle(e,'::before').display),'block','Home retains its league crest over the restored artwork');
+ // Home must remain usable with all non-app requests blocked, including the former reference site.
+ await page.locator('#ljr-current-champions .ljr-champion-select').waitFor({state:'visible'});
+ await page.locator('#ljr-current-champions .ljr-champion-select').selectOption('4');
+ await page.locator('#ljr-current-champions .ljr-champion-name',{hasText:'TAVERA FC'}).waitFor({state:'visible'});
+ const champion=page.locator('#ljr-current-champions');
+ assert.equal(await champion.locator('a[href]').count(),0);
+ await champion.locator('.ljr-champion-poster-crest').scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('#ljr-current-champions .ljr-champion-poster-crest')?.naturalWidth>0);
+ assert.equal(await champion.locator('.ljr-champion-poster-crest').evaluate(e=>new URL(e.src).origin===location.origin),true,'poster crest is local');
+ await page.locator('#ljr-league-summary .ljr-summary-stat').first().waitFor({state:'visible'});
+ for(const tab of ['Goleo','Resultados','Disciplina','Reportes']){
+  await page.locator('#ljr-league-summary').getByRole('button',{name:tab,exact:true}).click();
+  assert.equal(await page.locator('#ljr-league-summary a[href*="juventinorosasliga.com"]').count(),0,'no green redirect in '+tab);
+ }
+ await page.locator('#ljr-public-advertisements .ljr-ad-empty').waitFor({state:'visible'});
+ assert.equal(await page.locator('#ljr-public-advertisements a[href*="juventinorosasliga.com"]').count(),0);
+ console.log('PASS: Home champions, reports and advertising operate independently of the reference website');
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(950)};
  await go('history');
  await page.evaluate(()=>{window.__chromeCalls=0;const sync=window.LJR_CHROME.sync;window.LJR_CHROME.sync=function(...args){window.__chromeCalls++;return sync.apply(this,args)}});

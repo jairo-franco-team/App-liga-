@@ -4,7 +4,6 @@
 const labels={'3':'Primera Fuerza','4':'Segunda Fuerza','5':'Intermedia','2':'Veteranos 35+','1':'Veteranos 50+'};
 const seasons={'3':'3','4':'5','5':'4','2':'6','1':'2'};
 const order=['3','5','4','2','1'], valid=id=>order.includes(String(id));
-const official='https://www.juventinorosasliga.com';
 function validSnapshot(x){
  return x?.version===1&&typeof x.verifiedOn==='string'&&order.every(id=>{const r=x.categories?.[id];return r&&r.counts?.length===4&&r.counts.every(n=>Number.isInteger(n)&&n>=0)&&['goals','regular','finals','recent','yellow','red'].every(k=>Array.isArray(r[k]))&&r.goals.every(a=>a.length===2&&typeof a[0]==='string'&&Number.isInteger(a[1]))&&['regular','finals','yellow','red'].every(k=>r[k].every(a=>a.length===3&&a.slice(0,2).every(v=>typeof v==='string')&&Number.isInteger(a[2])))&&r.recent.every(a=>a.length===5&&a.slice(0,4).every(v=>typeof v==='string')&&Number.isInteger(a[4])&&a[4]>0)});
 }
@@ -46,7 +45,9 @@ const put=(storage,key,value)=>{try{root[storage].setItem(key,value)}catch{}};
 const current=r=>{const value=r==='home'?get('localStorage','ljr-champion-category'):pc()?get('sessionStorage','ljpc-selected-category'):get('localStorage','v12-fixture-cat')||get('localStorage','v62-category');return valid(value)?value:'3'};
 const el=(tag,klass,txt)=>{const n=doc.createElement(tag);if(klass)n.className=klass;if(txt!==undefined)n.textContent=txt;return n};
 const button=(value,handler,active)=>{const b=el('button','',value);b.type='button';if(active!==undefined)b.setAttribute('aria-pressed',String(active));b.addEventListener('click',handler);return b};
-const link=(href,label,local=false)=>{const a=el('a','ljr-summary-button',label);a.href=href;if(!local){a.target='_blank';a.rel='noopener noreferrer'}return a};
+const link=(href,label)=>{const a=el('a','ljr-summary-button',label);a.href=href;return a};
+const gamesRoute=()=>pc()?'#/pc-fixtures':'#/competition';
+const scorersRoute=()=>pc()?'#/pc-scorers':'#/scorers';
 const p=txt=>el('p','ljr-summary-note',txt);
 const line=(name,sub,value)=>{const row=el('div','ljr-summary-row'),label=el('div','ljr-summary-name',name);if(sub)label.append(el('small','',sub));row.append(label,el('strong','ljr-summary-score',value));return row};
 const select=(label,options,value,change)=>{const s=el('select');s.setAttribute('aria-label',label);for(const [v,t] of options){const o=el('option','',t);o.value=v;s.append(o)}s.value=value;s.addEventListener('change',()=>change(s.value));return s};
@@ -79,7 +80,7 @@ function render(id,r){
   head.append(select('Categoría del resumen oficial',order.map(k=>[k,labels[k]]),id,v=>{put('localStorage','ljr-champion-category',v);update();root.dispatchEvent(new Event('storage'));region.querySelector('select')?.focus()}));
  }else head.append(el('strong','',labels[id]));
  region.replaceChildren(head);
- if(!data){region.append(p(failed?'No se pudo cargar el resumen verificado. Consulta la fuente oficial.':'Consultando resumen oficial…'),link(official+'/?categoria='+id,'Abrir fuente oficial'));return}
+ if(!data){region.append(p(failed?'No se pudo cargar el resumen verificado. Intenta de nuevo más tarde.':'Cargando resumen oficial…'));return}
  const counts=el('div','ljr-summary-counts');
  ['Equipos','Partidos jugados','Partidos pendientes','Jugadores'].forEach((label,i)=>{const tile=el('div','ljr-summary-stat');tile.append(el('strong','',String(data.counts[i])),el('span','',label));counts.append(tile)});
  region.append(counts);
@@ -95,17 +96,16 @@ function render(id,r){
   const rows=phase==='teams'?data.goals:data[phase];
   if(!rows.length)panel.append(p('No hay goleo de finales publicado para esta categoría.'));
   rows.forEach((a,i)=>panel.append(phase==='teams'?line((i+1)+'. '+a[0],'',a[1]+' goles'):line((i+1)+'. '+a[0],a[1],a[2]+' goles')));
-  panel.append(link(official+'/tabla-goleo/?categoria='+id,'Ver tabla de goleo oficial'));
+  panel.append(link(scorersRoute(),'Ver goleadores en la Liga'));
  }else if(tab==='recent'){
   panel.append(el('h3','','Resultados recientes'));
-  for(const a of data.recent){const row=line(a[0]+' · '+a[1],a[3],a[2]);const l=link(official+'/cedula-arbitral/'+a[4]+'/','Ver cédula');const sub=el('small');sub.append(l);row.firstElementChild.append(sub);panel.append(row)}
+  for(const a of data.recent){panel.append(line(a[0]+' · '+a[1],a[3],a[2]))}
   if(!data.recent.length)panel.append(p('No hay resultados recientes publicados.'));
-  panel.append(link(official+'/reportes/jornadas/completo/?temporada='+seasons[id],'Todos los juegos oficiales'));
+  panel.append(link(gamesRoute(),'Ver partidos en la Liga'));
  }else if(tab==='discipline'){
-  panel.append(p('Tarjetas de la fase o jornada más reciente mostrada por la fuente; no son los totales acumulados.'));
+  panel.append(p('Tarjetas de la fase o jornada más reciente disponible; no son los totales acumulados.'));
   for(const [k,label] of [['yellow','Amarillas'],['red','Rojas']]){panel.append(el('h3','',label));if(!data[k].length)panel.append(p('Sin tarjetas '+label.toLowerCase()+' en el resumen publicado.'));else data[k].forEach(a=>panel.append(line(a[0],a[1],String(a[2]))))}
-  const links=group();links.append(link(official+'/tabla-tarjetas/?categoria='+id,'Tabla de tarjetas'),link(official+'/tabla-castigados/?categoria='+id,'Castigados oficiales'));panel.append(links);
-  if(data.suspensionsPublished)panel.append(p('La fuente muestra sanciones en esta categoría; consulta la lista oficial.'));
+  if(data.suspensionsPublished)panel.append(p('Hay sanciones registradas en esta categoría. Los detalles completos no están incluidos en este resumen.'));
  }else{
   const weekly=reportMode==='week',rows=weekly&&allWeekly?order.flatMap(k=>fixtureRows(live,k)):fixtureRows(live,id);
   const modes=el('div','ljr-summary-tabs');
@@ -142,9 +142,9 @@ function render(id,r){
    const label=el('label','','Equipo ');label.append(select('Equipo del registro deportivo',[['','Selecciona equipo'],...teams.map(t=>[t,t])],team,v=>{team=v;update()}));panel.append(label);
    if(team){panel.append(p(roster[team].length+' nombres deportivos disponibles en el registro local. No incluye CURP ni documentos personales.'));const names=el('div','ljr-summary-report-list');for(const name of roster[team])if(typeof name==='string')names.append(line(name,'',''));panel.append(names)}
   }
-  const links=group();links.append(link(official+'/reportes/jornadas/?temporada='+seasons[id],'Juegos por jornada'),link(official+'/reportes/jornadas/completo/?temporada='+seasons[id],'Todos los juegos'),link(official+'/reporte-semanal/','Juegos de la semana'),link(official+'/reportes/altas/','Altas oficiales'),link('#/players','Jugadores de la app azul',true));panel.append(links);
+  const links=group();links.append(link(gamesRoute(),'Ver partidos'),link('#/players','Jugadores de la Liga'));panel.append(links);
  }
- region.append(panel,p('Fuente verificada el '+snapshot.verifiedOn+' · datos deportivos públicos.'),link(official+'/?categoria='+id,'Consultar categoría original'));
+ region.append(panel,p('Datos verificados el '+snapshot.verifiedOn+'.'));
 }
 function queue(){if(queued)return;queued=true;root.requestAnimationFrame(()=>{queued=false;update()})}
 async function fetchData(path){
