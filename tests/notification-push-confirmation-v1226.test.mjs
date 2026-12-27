@@ -74,14 +74,15 @@ test('Push: action errors survive a subsequent visual status refresh',async()=>{
  const finish=file.indexOf('\nfunction mount(){',begin);
  assert.ok(begin>=0&&finish>begin);
  const handler=file.slice(begin,finish);
- new Function('document','$','status','saveFilters','subscription','disable','enable','syncState',
+ new Function('document','$','status','saveFilters','subscription','disable','enable','syncState','isNativeApk',
    'let working=false;\n'+handler)(
    {addEventListener(_event,cb){listener=cb;}},
    (query)=>panel.querySelector(query),
    (_root,value)=>{message.textContent=value;},
    async()=>{throw Error('Conexión del servidor rechazada');},
    async()=>null,async()=>{},async()=>{},
-   async()=>{message.textContent='Servidor Push disponible';}
+   async()=>{message.textContent='Servidor Push disponible';},
+   ()=>false
  );
  await listener(event);
  assert.match(message.textContent,/Conexión del servidor rechazada/);

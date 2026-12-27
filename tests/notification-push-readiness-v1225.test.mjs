@@ -8,14 +8,20 @@ const begin=source.indexOf('async function syncState(root){');
 const end=source.indexOf('async function enable(root){',begin);
 assert.ok(begin!==-1&&end>begin,'Debe existir el diagnóstico Web Push');
 const extracted=source.slice(begin,end);
+// Include the real Android state function and its plugin detector; no stub can
+// accidentally bypass the native/Web Push boundary.
+const nativeBegin=source.indexOf('function nativeFcm(){');
+const nativeEnd=source.indexOf('function supported(){',nativeBegin);
+assert.ok(nativeBegin>=0&&nativeEnd>nativeBegin);
+const nativeHelpers=source.slice(nativeBegin,nativeEnd);
 
 function setup({supported=true,sub=null,serverError=false,permission='granted',native=false,serverStatus=0}={}){
- const label={textContent:''},toggle={disabled:false,textContent:'',dataset:{}},testButton={disabled:false};
+ const label={textContent:''},toggle={disabled:false,textContent:'',dataset:{}},testButton={disabled:false},saveButton={disabled:false};
  const messages=[];
  let queriedServer=0,queriedSubscription=0;
  const fn=new Function('$','supported','apiBase','server','subscription','keyMatches','status','Notification','window','isNativeApk',
-    extracted+'\nreturn syncState;')(
-    s=>s==='[data-v1082-state]'?label:s==='[data-v1082-self-test]'?testButton:toggle,
+    nativeHelpers+'\n'+extracted+'\nreturn syncState;')(
+    s=>s==='[data-v1082-state]'?label:s==='[data-v1082-self-test]'?testButton:s==='[data-v1082-save]'?saveButton:toggle,
     ()=>supported,
     async()=> 'https://push.example.test',
     async(path)=>{queriedServer++;assert.equal(path,'public-key');if(serverError){const e=Error('unavailable');e.status=serverStatus;throw e;}return {publicKey:'vapid-public-key'};},
@@ -26,7 +32,7 @@ function setup({supported=true,sub=null,serverError=false,permission='granted',n
     {Capacitor:{isNativePlatform:()=>native}},
     ()=>native
  );
- return {check:()=>fn({}),label,toggle,testButton,messages,get requests(){return {server:queriedServer,subscription:queriedSubscription}}};
+ return {check:()=>fn({}),label,toggle,testButton,saveButton,messages,get requests(){return {server:queriedServer,subscription:queriedSubscription}}};
 }
 
 test('Push: comprueba el servidor incluso si no existe una suscripción previa',async()=>{
@@ -72,6 +78,10 @@ test('APK Android: no confundir avisos locales y Push remoto FCM',async()=>{
  assert.match(x.messages.join(' '),/Una prueba local no demuestra entrega/);
  assert.equal(x.toggle.disabled,true);
  assert.equal(x.requests.server,0);
+ assert.equal(x.requests.subscription,0);
+ assert.equal(x.testButton.hidden,true);
+ assert.equal(x.testButton.disabled,true);
+ assert.equal(x.saveButton.disabled,false);
 });
 
 test('APK WebView: Web Push no se activa aunque exponga APIs de navegador',()=>{
@@ -110,14 +120,14 @@ test('Push: retry button only checks server state; it never subscribes, disables
  let listener,checks=0;const toggle={dataset:{retry:'true'},disabled:false,hasAttribute(q){return q==='data-v1082-toggle'},closest(){return panel}};
  const label={textContent:''},panel={querySelectorAll(){return [toggle]},querySelector(){return label}};
  const noAction=()=>assert.fail('A retry must not perform a subscription or delivery action');
- new Function('document','$','status','saveFilters','subscription','disable','enable','syncState','selfTest',
+ new Function('document','$','status','saveFilters','subscription','disable','enable','syncState','selfTest','isNativeApk',
   'let working=false,basePromise=true;\n'+handler)(
    {addEventListener(_e,cb){listener=cb;}},
    ()=>label,
    (_root,message)=>{label.textContent=message;},
    noAction,noAction,noAction,noAction,
    async()=>{checks++;label.textContent='Servidor no disponible';},
-   noAction
+   noAction,()=>false
  );
  await listener({target:{closest(){return toggle}},preventDefault(){}});
  assert.equal(checks,1);

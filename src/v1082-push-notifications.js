@@ -90,7 +90,7 @@ async function syncNativeState(root,label,toggle,testButton){
  if(!plugin){
   label.textContent='APK Android · Push remoto no configurado';
   toggle.disabled=true;
-  status(root,'Esta compilación conserva los avisos locales. Falta la configuración Firebase de Android; no se confirma recepción al cerrar la APK.');
+  status(root,'Esta compilación conserva los avisos locales. Falta configurar Firebase Cloud Messaging (FCM) de Android. Para probar el aviso LOCAL usa «Probar aviso» en Actividad reciente. Una prueba local no demuestra entrega con la APK cerrada.');
   return;
  }
  try{
@@ -188,14 +188,9 @@ async function syncState(root){
  if(testButton)testButton.disabled=true;
  if(isNativeApk()){await syncNativeState(root,label,toggle,testButton);return;}
  if(!supported()){
-  const native=isNativeApk();
-  label.textContent=native?'APK Android · falta Push remoto nativo':'Web Push no compatible con este navegador';
+  label.textContent='Web Push no compatible con este navegador';
   toggle.disabled=true;
-  if(native){
-   status(root,'La APK permite avisos locales mediante Android, pero aún no recibe Push remoto al cerrarse: falta integrar Firebase Cloud Messaging (FCM). Para probar el aviso LOCAL usa «Probar aviso» en Actividad reciente. Para probar Push REMOTO abre esta misma sección en Chrome Android. Una prueba local no demuestra entrega con la APK cerrada.');
-  }else{
-   status(root,'Puedes consultar los avisos en la página. Para notificaciones con la app cerrada se requiere un navegador compatible y permiso del dispositivo.');
-  }
+  status(root,'Puedes consultar los avisos en la página. Para notificaciones con la app cerrada se requiere un navegador compatible y permiso del dispositivo.');
   return;
  }
  const base=await apiBase();
