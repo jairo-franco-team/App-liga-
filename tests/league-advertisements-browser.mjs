@@ -109,9 +109,10 @@ try{
   await champions.getByRole('heading',{name:'LINCES',exact:true}).waitFor({state:'visible',timeout:20000});
   const championPoster=champions.locator('.ljr-champion-poster');
   await championPoster.scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>document.querySelector('.ljr-champion-poster')?.naturalWidth>0,{},{timeout:15000});
-  const fullPoster=await championPoster.evaluate(img=>({ratio:img.naturalWidth/img.naturalHeight,display:img.width/img.height,fit:getComputedStyle(img).objectFit}));
-  assert.ok(Math.abs(fullPoster.ratio-fullPoster.display)<.05&&fullPoster.fit==='contain','Champion poster must not crop '+JSON.stringify(fullPoster));
+  await page.waitForFunction(()=>document.querySelector('.ljr-champion-poster-crest')?.naturalWidth>0,{},{timeout:15000});
+  const fullPoster=await championPoster.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,local:new URL(e.querySelector('img').src).origin===location.origin,fit:getComputedStyle(e.querySelector('img')).objectFit}));
+  assert.ok(fullPoster.w>0&&fullPoster.scroll<=fullPoster.w+2&&fullPoster.local&&fullPoster.fit==='contain','Champion artwork uses local crest and fits '+JSON.stringify(fullPoster));
+  assert.equal(await champions.locator('a[href]').count(),0,'Champion has no outgoing publication links');
   assert.equal(await champions.locator('.ljr-champion-logo').count(),1);
   await champions.getByLabel('Categoría del campeón').selectOption('4');
   await champions.getByRole('heading',{name:'TAVERA FC',exact:true}).waitFor({state:'visible'});
@@ -149,7 +150,8 @@ try{
   await champions.getByRole('heading',{name:'TAVERA FC',exact:true}).waitFor({state:'visible'});
   await summary.getByRole('button',{name:'Resultados',exact:true}).click();
   assert.equal(await summary.getByRole('button',{name:'Resultados',exact:true}).evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(23, 70, 200)');
-  assert.equal(await summary.getByRole('link',{name:'Ver cédula'}).getAttribute('href'),'https://www.juventinorosasliga.com/cedula-arbitral/622/');
+  assert.ok(await summary.locator('.ljr-summary-row').filter({hasText:'TAVERA FC'}).count()>0,'Results remain visible locally');
+  assert.equal(await summary.locator('a[href*="juventinorosasliga.com"]').count(),0,'Results have no green-site redirect');
   await summary.getByRole('button',{name:'Reportes',exact:true}).click();
   await summary.getByRole('button',{name:'Descargar CSV'}).waitFor({state:'visible',timeout:20000});
   await summary.locator('select[aria-label="Jornada del reporte"]').selectOption({label:'Final'});
@@ -178,7 +180,7 @@ try{
   const example={...mediaCatalog[0],id:'reference-test',title:'Ejemplo de referencia privado',placement:'home',example:true,priority:99};
   activeCatalog=[example];await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
   await page.locator('#ljr-public-advertisements .ljr-ad-example').waitFor({state:'visible',timeout:15000});
-  assert.equal(await page.locator('#ljr-public-advertisements .ljr-ad-example').getByRole('link',{name:'Ver referencia original'}).count(),1);
+  assert.equal(await page.locator('#ljr-public-advertisements .ljr-ad-example a[href]').count(),0,'Example never redirects to a reference publication');
   activeCatalog=[...mediaCatalog,example,{...mediaCatalog[0],id:'secondary-test',placement:'home-end',title:'Anuncio inferior privado'}];
   await page.evaluate(()=>window.LJR_ADVERTISEMENTS.refresh());
   await page.waitForFunction(()=>document.querySelectorAll('#ljr-public-advertisements .ljr-ad-card').length===3,{},{timeout:15000});

@@ -56,3 +56,10 @@ html:is(.preview-mobile,.preview-apk):not(.ljpc-unified-pc) #screen>.v19-more-pa
 #ljr-league-summary input[type="checkbox"]{accent-color:#1746c8;width:18px;height:18px}
 #ljr-week-print-only{display:none}
 @media print{body.ljr-report-printing>:not(#ljr-week-print-only){display:none!important}body.ljr-report-printing{background:white!important;color:black!important;height:auto!important;overflow:visible!important}body.ljr-report-printing>#ljr-week-print-only{display:block!important;padding:12px;color:black;background:white;font:12pt/1.4 Arial,sans-serif}#ljr-week-print-only p{break-inside:avoid}}
+
+/* Shared mobile Home palette; only colour properties, not dimensions or navigation. */
+html:not(.ljpc-unified-pc) #screen #ljr-league-summary{background:#0d1267;border-color:#637be0;color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-league-summary .ljr-summary-stat{background:#172583;color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-league-summary :is(select,button,a.ljr-summary-button){background:#193ca9;border-color:#7091ea;color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-league-summary button[aria-pressed="true"]{background:#1746c8;border-color:#b9d0ff;color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-league-summary :is(small,.ljr-summary-note){color:#e4edff}

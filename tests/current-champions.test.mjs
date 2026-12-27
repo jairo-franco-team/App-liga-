@@ -26,9 +26,10 @@ test('Competition uses active category in desktop and mobile, homepage independe
  values.set('ljpc-selected-category','4');values.set('v12-fixture-cat','5');values.set('ljr-champion-category','2');
  assert.equal(api.categoryFor('pc-fixtures',true),'4');assert.equal(api.categoryFor('competition',false),'5');assert.equal(api.categoryFor('home',true),'2');
 });
-test('Champion card uses original complete poster and separate logo; no fixed header or footer changes',()=>{
- assert.match(js,/poster\.src=item\.poster/);assert.match(js,/logo\.src=localUrl\(item\.logo\)/);
- assert.match(css,/object-fit:contain!important/);assert.match(css,/height:auto!important;max-height:none!important/);
+test('Champion card uses its own local artwork and logo; no redirects, fixed header or footer changes',()=>{
+ assert.match(js,/crest\.src=localUrl\(item\.logo\)/);assert.match(js,/logo\.src=localUrl\(item\.logo\)/);
+ assert.doesNotMatch(js,/\.href=item\.(poster|source)|\.src=item\.poster|Ver publicación original|Consultar categoría en la liga/);
+ assert.match(css,/object-fit:contain!important/);assert.match(css,/aspect-ratio:4\/3/);
  assert.match(css,/body\.lj-desktop > #ljr-current-champions/);assert.match(css,/order:9997!important/);
  assert.doesNotMatch(css,/position\s*:\s*(fixed|sticky)/);
  assert.equal((index.match(/src\/current-champions\.js\?/g)||[]).length,1);

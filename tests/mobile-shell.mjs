@@ -6,6 +6,25 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(import.meta.dirname,'..');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
+async function assertHomePalette(page){
+ const expectations=[
+  ['#ljr-current-champions .ljr-champion-card','backgroundColor','rgb(13, 18, 103)'],
+  ['#ljr-current-champions .ljr-champion-select','backgroundColor','rgb(25, 60, 169)'],
+  ['#ljr-current-champions .ljr-champion-select','color','rgb(255, 255, 255)'],
+  ['#ljr-current-champions .ljr-champion-label','color','rgb(255, 255, 255)'],
+  ['#ljr-league-summary','backgroundColor','rgb(13, 18, 103)'],
+  ['#ljr-league-summary .ljr-summary-stat','backgroundColor','rgb(23, 37, 131)'],
+  ['#ljr-league-summary button[aria-pressed="true"]','backgroundColor','rgb(23, 70, 200)'],
+  ['#ljr-league-summary button[aria-pressed="true"]','color','rgb(255, 255, 255)'],
+  ['#ljr-public-advertisements .ljr-ad-empty','backgroundColor','rgb(13, 18, 103)'],
+  ['#ljr-public-advertisements .ljr-ad-empty-icon','backgroundColor','rgb(25, 60, 169)'],
+  ['#ljr-public-advertisements .ljr-ad-empty-title','color','rgb(255, 255, 255)']
+ ];
+ for(const [selector,property,expected] of expectations){
+  const element=page.locator(selector).first();await element.waitFor({state:'visible'});
+  assert.equal(await element.evaluate((e,p)=>getComputedStyle(e)[p],property),expected,selector+' '+property);
+ }
+}
 try{
  const page=await browser.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -24,6 +43,25 @@ try{
  await page.goto('https://mobile.test/?mode=apk#/home',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot'));
  assert.equal(await page.locator('#app>.topbar').evaluate(e=>getComputedStyle(e,'::before').display),'block','Home retains its league crest over the restored artwork');
+ // Home must remain usable with all non-app requests blocked, including the former reference site.
+ await page.locator('#ljr-current-champions .ljr-champion-select').waitFor({state:'visible'});
+ await page.locator('#ljr-current-champions .ljr-champion-select').selectOption('4');
+ await page.locator('#ljr-current-champions .ljr-champion-name',{hasText:'TAVERA FC'}).waitFor({state:'visible'});
+ const champion=page.locator('#ljr-current-champions');
+ assert.equal(await champion.locator('a[href]').count(),0);
+ await champion.locator('.ljr-champion-poster-crest').scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('#ljr-current-champions .ljr-champion-poster-crest')?.naturalWidth>0);
+ assert.equal(await champion.locator('.ljr-champion-poster-crest').evaluate(e=>new URL(e.src).origin===location.origin),true,'poster crest is local');
+ await page.locator('#ljr-league-summary .ljr-summary-stat').first().waitFor({state:'visible'});
+ for(const tab of ['Goleo','Resultados','Disciplina','Reportes']){
+  await page.locator('#ljr-league-summary').getByRole('button',{name:tab,exact:true}).click();
+  assert.equal(await page.locator('#ljr-league-summary a[href*="juventinorosasliga.com"]').count(),0,'no green redirect in '+tab);
+ }
+ await page.locator('#ljr-public-advertisements .ljr-ad-empty').waitFor({state:'visible'});
+ assert.equal(await page.locator('#ljr-public-advertisements a[href*="juventinorosasliga.com"]').count(),0);
+ console.log('PASS: Home champions, reports and advertising operate independently of the reference website');
+ await assertHomePalette(page);
+ console.log('PASS: mobile Home champions, summary and advertising use the blue and white palette');
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(950)};
  await go('history');
  await page.evaluate(()=>{window.__chromeCalls=0;const sync=window.LJR_CHROME.sync;window.LJR_CHROME.sync=function(...args){window.__chromeCalls++;return sync.apply(this,args)}});
@@ -108,5 +146,7 @@ try{
   await wide.waitForFunction(()=>window.scrollY===0);
   assert.ok(Math.abs((await measure()).y-before.y)<1,'profile restores its exact initial position');
   console.log('PASS: forced mobile preview profile stays fixed at the original location');
+  await assertHomePalette(wide);
+  console.log('PASS: forced wide mobile Home uses the same blue and white palette');
  }finally{await wide.close()}
 }finally{await browser.close()}

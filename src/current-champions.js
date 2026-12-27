@@ -33,25 +33,24 @@ function normalise(raw){
 }
 let catalogue=new Map(),loaded=false,failed=false,refreshing=false,queued=false,lastRoute='',lastCategory='',choice='',observer;
 const element=(tag,klass,txt)=>{const e=document.createElement(tag);if(klass)e.className=klass;if(txt!==undefined)e.textContent=txt;return e};
-const link=(url,label,klass='ljr-champion-link')=>{const a=element('a',klass,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
 function buildContent(id){
  const box=element('article','ljr-champion-card');
  const item=catalogue.get(id);
  if(!loaded){box.append(element('p','ljr-champion-status',failed?'No se pudo consultar el catálogo de campeones.':'Cargando campeones publicados…'));return box}
  if(!item){
   box.append(element('h3','ljr-champion-name','Campeón pendiente de publicación'),element('p','ljr-champion-desc','La liga todavía no muestra un campeón oficial para esta categoría.'));
-  box.append(link('https://www.juventinorosasliga.com/?categoria='+id,'Consultar categoría en la liga'));
   return box;
  }
- const visual=element('a','ljr-champion-poster-link');visual.href=item.poster;visual.target='_blank';visual.rel='noopener noreferrer';visual.setAttribute('aria-label','Abrir cartel completo de '+item.team);
- const poster=element('img','ljr-champion-poster');poster.src=item.poster;poster.alt='Cartel oficial de campeón: '+item.team+' · '+item.tournament;poster.loading='lazy';poster.decoding='async';
- poster.addEventListener('error',()=>{visual.replaceChildren(element('span','ljr-champion-status','Cartel no disponible. Abre la publicación original.'))},{once:true});
- visual.append(poster);
+ // The original publication URL remains provenance in the catalogue, never a public destination or image request.
+ const visual=element('div','ljr-champion-poster');visual.setAttribute('aria-hidden','true');
+ const crest=element('img','ljr-champion-poster-crest');crest.src=localUrl(item.logo);crest.alt='';crest.loading='lazy';crest.decoding='async';
+ crest.addEventListener('error',()=>crest.remove(),{once:true});
+ visual.append(element('span','ljr-champion-poster-award','CAMPEÓN'),crest,element('strong','ljr-champion-poster-team',item.team),element('span','ljr-champion-poster-tournament',item.tournament),element('span','ljr-champion-poster-league','Liga Municipal de Fútbol · Juventino Rosas'));
  const details=element('div','ljr-champion-info');const lockup=element('div','ljr-champion-lockup');
  const logo=element('img','ljr-champion-logo');logo.src=localUrl(item.logo);logo.alt='Escudo '+item.team;logo.loading='lazy';logo.addEventListener('error',()=>logo.remove(),{once:true});
  const text=element('div','ljr-champion-text');text.append(element('p','ljr-champion-label','CAMPEÓN · '+categories[id]),element('h3','ljr-champion-name',item.team),element('p','ljr-champion-tournament',item.tournament));
  lockup.append(logo,text);
- details.append(lockup,element('p','ljr-champion-desc',item.description),link(item.source,'Ver publicación original'));
+ details.append(lockup,element('p','ljr-champion-desc',item.description));
  box.append(visual,details);return box;
 }
 function updateRegion(region,id){
