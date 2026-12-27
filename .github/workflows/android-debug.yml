@@ -174,8 +174,10 @@ jobs:
           done
           export LC_ALL=C
           build_tools=$(find "${ANDROID_HOME:?ANDROID_HOME no configurado}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
-          test -x "$build_tools/apksigner"
-          test -x "$build_tools/aapt"
+          if [ ! -x "$build_tools/apksigner" ] || [ ! -x "$build_tools/aapt" ]; then
+            echo "::error::Android Build Tools no dispone de apksigner y aapt. No se publicó la APK."
+            exit 1
+          fi
           apk=android/app/build/outputs/apk/debug/app-debug.apk
           temp=$(mktemp -d "$RUNNER_TEMP/liga-signing.XXXXXX")
           trap 'rm -rf "$temp"' EXIT
@@ -185,28 +187,36 @@ jobs:
           previous="$temp/Liga-Juventino.apk"
           signer() {
             "$build_tools/apksigner" verify --print-certs "$1" |
-              sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest: ([[:xdigit:]]+)$/\1/p' |
+              sed -nE 's/^(Signer #[0-9]+|V[0-9]+(\.[0-9]+)? Signer( #[0-9]+)?:?) certificate SHA-256 digest: ([[:xdigit:]]{64})[[:blank:]]*$/\4/p' |
               tr '[:upper:]' '[:lower:]' | sort -u
           }
           metadata() {
             "$build_tools/aapt" dump badging "$1" |
               sed -n "s/^package: name='\([^']*\)' versionCode='\([0-9]*\)'.*/\1 \2/p"
           }
-          previous_signers=$(signer "$previous")
-          test -n "$previous_signers"
-          previous_meta=$(metadata "$previous")
-          read -r previous_package previous_version <<< "$previous_meta"
-          test -n "$previous_package"
-          test -n "$previous_version"
+          if ! previous_signers=$(signer "$previous") || [ -z "$previous_signers" ]; then
+            echo "::error::No se pudo validar e identificar el certificado de la APK estable. No se publicó la APK."
+            exit 1
+          fi
+          if ! previous_meta=$(metadata "$previous") || ! read -r previous_package previous_version <<< "$previous_meta" ||
+             [ -z "$previous_package" ] || [ -z "$previous_version" ]; then
+            echo "::error::No se pudo identificar el paquete y la versión de la APK estable. No se publicó la APK."
+            exit 1
+          fi
           "$build_tools/apksigner" sign \
             --ks "$temp/keystore" \
             --ks-key-alias "$LJR_ANDROID_KEY_ALIAS" \
             --ks-pass env:LJR_ANDROID_KEYSTORE_PASSWORD \
             --key-pass env:LJR_ANDROID_KEY_PASSWORD \
             --out "$temp/signed.apk" "$apk"
-          new_signers=$(signer "$temp/signed.apk")
-          new_meta=$(metadata "$temp/signed.apk")
-          read -r new_package new_version <<< "$new_meta"
+          if ! new_signers=$(signer "$temp/signed.apk") || [ -z "$new_signers" ]; then
+            echo "::error::No se pudo validar e identificar el certificado de la APK candidata. No se publicó la APK."
+            exit 1
+          fi
+          if ! new_meta=$(metadata "$temp/signed.apk") || ! read -r new_package new_version <<< "$new_meta"; then
+            echo "::error::No se pudo leer el paquete y la versión de la APK candidata. No se publicó la APK."
+            exit 1
+          fi
           if [ -z "$new_signers" ] || [ "$new_package" != "$previous_package" ] ||
              [ -z "$new_version" ] || [ "$new_version" -le "$previous_version" ]; then
             echo "::error::Identificador o versionCode incompatible con la APK anterior."
