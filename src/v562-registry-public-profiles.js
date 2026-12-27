@@ -20,7 +20,16 @@ const ownsPlayers=()=>window.__LJR_PLAYER_DIRECTORY_OWNER__==='v562-registry';
 const root=()=>document.querySelector('#screen');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
-const newer=(a,b)=>!a?b:!b?a:String(b.captured_at_utc||'')>String(a.captured_at_utc||'')?b:a;
+// The registry has its own revision. A general match snapshot can retain the
+// same date even when newly verified photos are added. Never let an unversioned
+// mirror replace a newer blue registration snapshot.
+const registryStamp=d=>String(d?.player_registry_revision?.verified_at||'');
+function newer(a,b){
+ if(!a)return b;if(!b)return a;
+ const ar=registryStamp(a),br=registryStamp(b);
+ if(ar!==br)return br>ar?b:a;
+ return String(b.captured_at_utc||'')>=String(a.captured_at_utc||'')?b:a;
+}
 
 async function fetchJson(url){
  try{const r=await fetch(url,{cache:'no-store'});return r.ok?await r.json():null}catch(_){return null}
@@ -28,7 +37,11 @@ async function fetchJson(url){
 async function load(){
  const api=window.LJR_OFFICIAL_API?.getData?.()||window.LJR_OFFICIAL_DATA||null;
  db=newer(db,api);
+ // V62 already merges the published blue registry and the live mirror, and
+ // sends ljr:official-data on refresh. Use that canonical result directly.
+ if(api?.categories)return db;
  const local=await fetchJson(LOCAL);db=newer(db,local);
+ if(db?.categories)return db;
  const remote=await fetchJson(REMOTE+'?ts='+Date.now());db=newer(db,remote);
  return db;
 }
@@ -95,11 +108,29 @@ function spriteHtml(p){
  const i=p.spriteIndex,x=(i%pack.cols)*pack.w,y=Math.floor(i/pack.cols)*pack.h;
  return '<span class="v562-avatar sprite"><i style="background-position:-'+x+'px -'+y+'px"></i></span>';
 }
+function initials(name){return String(name||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();}
 function avatar(p){
- if(p.photo)return '<span class="v562-avatar photo"><img src="'+esc(p.photo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
+ if(p.photo)return '<span class="v562-avatar photo" data-v562-fallback="'+esc(initials(p.name))+'"><img src="'+esc(p.photo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
  const sp=spriteHtml(p);if(sp)return sp;
- const ini=p.name.split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
- return '<span class="v562-avatar">'+esc(ini)+'</span>';
+ return '<span class="v562-avatar">'+esc(initials(p.name))+'</span>';
+}
+function fallbackPortrait(img){
+ const holder=img?.closest?.('.v562-avatar[data-v562-fallback]');
+ if(!holder||!holder.contains(img))return;
+ holder.classList.remove('photo');
+ holder.textContent=holder.dataset.v562Fallback||'';
+}
+function wirePortraitFallback(reg){
+ if(!reg)return;
+ reg.addEventListener('error',e=>fallbackPortrait(e.target),true);
+ reg.querySelectorAll('.v562-avatar[data-v562-fallback] img').forEach(img=>{if(img.complete&&!img.naturalWidth)fallbackPortrait(img)});
+}
+function openRegistryTeam(button){
+ try{
+   const api=window.LJR_OFFICIAL_API;
+   if(button.dataset.v562OpenCat)api?.setCategory?.(button.dataset.v562OpenCat);
+   api?.openTeam?.(button.dataset.v562OpenTeam);
+ }catch(_){}
 }
 function categoryOptions(){
  return '<option value="all" '+(active==='all'?'selected':'')+'>Todas las categorías</option>'+ORDER.map(id=>'<option value="'+id+'" '+(active===id?'selected':'')+'>'+esc(category(id)?.name||NAMES[id])+'</option>').join('');
@@ -120,7 +151,7 @@ function render(){
   '<label class="v562-search"><span>⌕</span><input data-v562-search type="search" value="'+esc(query)+'" placeholder="Buscar jugador o posición"></label></div>'+
   '<div class="v562-list">'+(groups.length?groups.map(g=>{
     const crest=logo(g.team);
-    return '<section class="v562-team"><button type="button" class="v562-team-head" data-v562-open-team="'+esc(g.team)+'">'+
+    return '<section class="v562-team"><button type="button" class="v562-team-head" data-v562-open-team="'+esc(g.team)+'" data-v562-open-cat="'+esc(g.id)+'">'+
       (crest?'<img src="'+esc(crest)+'" alt="" loading="lazy">':'<span class="v562-team-fallback">⚽</span>')+
       '<span><b>'+esc(g.team)+'</b><small>'+esc(g.category)+' · '+g.players.length+' registrados</small></span><i>›</i></button>'+
       '<div class="v562-players">'+g.players.map(p=>'<article class="v562-player">'+avatar(p)+'<span class="v562-player-copy"><b>'+esc(p.name)+'</b><small>'+esc(p.position||'Posición no publicada')+(p.dorsal?' · #'+esc(p.dorsal):'')+'</small></span></article>').join('')+'</div></section>';
@@ -130,23 +161,32 @@ function render(){
  const reg=host.querySelector('[data-v562-registry]');
  const sprite=window.LJR_V562_HERMANOS?.img;
  if(reg&&sprite)reg.style.setProperty('--v562-hermanos-sprite','url("'+sprite+'")');
+ wirePortraitFallback(reg);
  host.querySelector('[data-v562-cat]')?.addEventListener('change',e=>{active=e.target.value||'3';team='all';localStorage.setItem('v562-reg-cat',active);localStorage.setItem('v562-reg-team','all');render()});
  host.querySelector('[data-v562-team]')?.addEventListener('change',e=>{team=e.target.value||'all';localStorage.setItem('v562-reg-team',team);render()});
  host.querySelector('[data-v562-search]')?.addEventListener('input',e=>{query=e.target.value||'';render()});
- host.querySelectorAll('[data-v562-open-team]').forEach(b=>b.addEventListener('click',()=>{try{window.LJR_OFFICIAL_API?.openTeam?.(b.dataset.v562OpenTeam)}catch(_){}}));
+ host.querySelectorAll('[data-v562-open-team]').forEach(b=>b.addEventListener('click',()=>openRegistryTeam(b)));
 }
 function enhanceTeamRoster(){
  if(route()!=='teamDetail'||!db)return;
  const page=document.querySelector('[data-v42-reference="teamDetail"]');if(!page)return;
  const tm=localStorage.getItem('v62-team-name')||page.querySelector('.v42-title h1')?.textContent||'';
- let c=null;
- for(const id of ORDER){const x=category(id);if(teams(x).some(n=>norm(n)===norm(tm))){c=x;break}}
+ const selected=window.LJR_OFFICIAL_API?.getTeam?.(tm)?.id||localStorage.getItem('v62-category');
+ let c=selected?category(selected):null;
+ if(!c||!teams(c).some(n=>norm(n)===norm(tm))){
+   const matches=ORDER.map(id=>category(id)).filter(x=>x&&teams(x).some(n=>norm(n)===norm(tm)));
+   c=matches.length===1?matches[0]:null;
+ }
  if(!c)return;
  const map=new Map(profilesFor(c,tm).map(p=>[norm(p.name),p]));
  page.querySelectorAll('.v42-player-row').forEach(row=>{
    const name=row.querySelector('.v42-player-copy strong')?.textContent||'';const p=map.get(norm(name));if(!p)return;
    const av=row.querySelector('.v42-avatar');
-   if(av&&p.photo&&!av.querySelector('img')){av.innerHTML='<img src="'+esc(p.photo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';av.classList.add('v562-team-photo')}
+   if(av&&p.photo&&!av.querySelector('img')&&av.dataset.v562FailedPhoto!==p.photo){
+     const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+     img.addEventListener('error',()=>{if(img.isConnected&&av.contains(img)){av.dataset.v562FailedPhoto=p.photo;av.classList.remove('v562-team-photo');av.textContent=initials(p.name)}},{once:true});
+     av.replaceChildren(img);av.classList.add('v562-team-photo');img.src=p.photo;
+   }
    else if(av&&!p.photo&&Number.isFinite(p.spriteIndex)&&window.LJR_V562_HERMANOS){
      const pack=window.LJR_V562_HERMANOS,i=p.spriteIndex,x=(i%pack.cols)*pack.w,y=Math.floor(i/pack.cols)*pack.h;
      page.style.setProperty('--v562-hermanos-sprite','url("'+pack.img+'")');
