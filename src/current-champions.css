@@ -21,3 +21,10 @@
 #ljr-current-champions .ljr-champion-desc,#ljr-current-champions .ljr-champion-status{font-size:15px;color:#e7edff;line-height:1.5;margin:12px 0}
 html.ljpc-unified-pc body.lj-desktop > #ljr-current-champions{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;order:9997!important;flex:0 0 auto!important;align-self:center!important;height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;margin:24px auto!important;inset:auto!important;z-index:auto!important}
 @media(max-width:650px){#ljr-current-champions .ljr-champion-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px}#ljr-current-champions .ljr-champion-head{align-items:flex-start}#ljr-current-champions .ljr-champion-select-label{width:100%}#ljr-current-champions .ljr-champion-select{flex:1;min-width:0}#ljr-current-champions .ljr-champion-logo{width:56px!important;height:56px!important;flex-basis:56px}}
+
+/* Match the existing blue mobile shell, including forced mobile/APK preview. PC, geometry and club colours are unchanged. */
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-card{background:#0d1267;border-color:#637be0;color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-select{background:#193ca9;border-color:#7091ea;color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster{background:radial-gradient(ellipse at 50% 36%,#1746c8 0%,#172583 42%,#06075f 88%);border-color:#7091ea;color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions :is(.ljr-champion-poster-award,.ljr-champion-label,.ljr-champion-name,.ljr-champion-heading){color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions :is(.ljr-champion-select-label,.ljr-champion-poster-tournament,.ljr-champion-poster-league,.ljr-champion-tournament,.ljr-champion-desc,.ljr-champion-status){color:#e4edff}

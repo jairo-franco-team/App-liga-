@@ -6,6 +6,25 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(import.meta.dirname,'..');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
+async function assertHomePalette(page){
+ const expectations=[
+  ['#ljr-current-champions .ljr-champion-card','backgroundColor','rgb(13, 18, 103)'],
+  ['#ljr-current-champions .ljr-champion-select','backgroundColor','rgb(25, 60, 169)'],
+  ['#ljr-current-champions .ljr-champion-select','color','rgb(255, 255, 255)'],
+  ['#ljr-current-champions .ljr-champion-label','color','rgb(255, 255, 255)'],
+  ['#ljr-league-summary','backgroundColor','rgb(13, 18, 103)'],
+  ['#ljr-league-summary .ljr-summary-stat','backgroundColor','rgb(23, 37, 131)'],
+  ['#ljr-league-summary button[aria-pressed="true"]','backgroundColor','rgb(23, 70, 200)'],
+  ['#ljr-league-summary button[aria-pressed="true"]','color','rgb(255, 255, 255)'],
+  ['#ljr-public-advertisements .ljr-ad-empty','backgroundColor','rgb(13, 18, 103)'],
+  ['#ljr-public-advertisements .ljr-ad-empty-icon','backgroundColor','rgb(25, 60, 169)'],
+  ['#ljr-public-advertisements .ljr-ad-empty-title','color','rgb(255, 255, 255)']
+ ];
+ for(const [selector,property,expected] of expectations){
+  const element=page.locator(selector).first();await element.waitFor({state:'visible'});
+  assert.equal(await element.evaluate((e,p)=>getComputedStyle(e)[p],property),expected,selector+' '+property);
+ }
+}
 try{
  const page=await browser.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -41,6 +60,8 @@ try{
  await page.locator('#ljr-public-advertisements .ljr-ad-empty').waitFor({state:'visible'});
  assert.equal(await page.locator('#ljr-public-advertisements a[href*="juventinorosasliga.com"]').count(),0);
  console.log('PASS: Home champions, reports and advertising operate independently of the reference website');
+ await assertHomePalette(page);
+ console.log('PASS: mobile Home champions, summary and advertising use the blue and white palette');
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(950)};
  await go('history');
  await page.evaluate(()=>{window.__chromeCalls=0;const sync=window.LJR_CHROME.sync;window.LJR_CHROME.sync=function(...args){window.__chromeCalls++;return sync.apply(this,args)}});
@@ -125,5 +146,7 @@ try{
   await wide.waitForFunction(()=>window.scrollY===0);
   assert.ok(Math.abs((await measure()).y-before.y)<1,'profile restores its exact initial position');
   console.log('PASS: forced mobile preview profile stays fixed at the original location');
+  await assertHomePalette(wide);
+  console.log('PASS: forced wide mobile Home uses the same blue and white palette');
  }finally{await wide.close()}
 }finally{await browser.close()}
