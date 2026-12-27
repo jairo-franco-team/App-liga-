@@ -76,4 +76,37 @@ try{
  assert.deepEqual(errors,[],'no JavaScript errors');
  fs.mkdirSync(path.resolve(root,'artifacts/mobile-shell'),{recursive:true});await page.screenshot({path:path.resolve(root,'artifacts/mobile-shell/quiniela.png')});
  console.log('PASS: lowered/collapsible headers, stable competition tabs, loader, edge back, QR, game ranking and offline access');
+ // The forced mobile preview on a wide browser must retain the *same* existing account control.
+ const wide=await browser.newPage({viewport:{width:1363,height:936}});
+ await wide.route('**/*',async r=>{
+  const u=new URL(r.request().url());if(u.origin!=='https://mobile.test')return r.abort();
+  const name=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(root,'dist',name);
+  try{await r.fulfill({body:fs.readFileSync(file),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg'})[path.extname(file)]||'application/octet-stream'})}catch{await r.fulfill({status:404,body:'missing'})}
+ });
+ try{
+  await wide.goto('https://mobile.test/?mode=mobile#/home',{waitUntil:'domcontentloaded'});
+  await wide.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot')&&!document.documentElement.classList.contains('ljr-route-staging')&&document.body.dataset.appRoute==='home');
+  const profile=wide.getByRole('button',{name:'Mi perfil',exact:true});
+  await profile.waitFor({state:'visible'});
+  const measure=()=>profile.evaluate(e=>{const r=e.getBoundingClientRect(),h=e.closest('header').getBoundingClientRect(),a=document.querySelector('#app').getBoundingClientRect(),g=e.closest('.ljr-chrome-right');return {x:r.x,y:r.y,w:r.width,h:r.height,headerHeight:h.height,headerTop:h.top,appRight:a.right,groupPosition:getComputedStyle(g).position,hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),scroll:window.scrollY}});
+  const before=await measure();
+  assert.equal(await profile.count(),1,'one original profile control');
+  assert.ok(Math.abs(before.y-13)<1&&Math.abs(before.appRight-before.x-before.w-14)<1,'original top/right insets: '+JSON.stringify(before));
+  assert.deepEqual([before.w,before.h],[32,32],'original icon size');
+  for(const target of [1200,2400]){
+   await wide.evaluate(y=>window.scrollTo(0,y),target);
+   await wide.waitForFunction(y=>window.scrollY>=y-50,target);
+   const after=await measure();
+   assert.ok(Math.abs(after.x-before.x)<1&&Math.abs(after.y-before.y)<1,'profile remains at its original position after page scroll: '+JSON.stringify({before,after}));
+   assert.equal(after.groupPosition,'fixed','only the original right-side control is viewport-fixed');
+   assert.deepEqual([after.w,after.h,after.headerHeight],[before.w,before.h,before.headerHeight],'no new bar or change to original control dimensions');
+   assert.ok(after.headerTop<0,'original header continues to scroll; no full-width fixed bar');
+   assert.equal(after.hit,true,'profile remains usable after scroll: '+JSON.stringify(after));
+   assert.equal(await wide.locator('#app>.topbar').count(),1,'no duplicate header');
+  }
+  await wide.evaluate(()=>window.scrollTo(0,0));
+  await wide.waitForFunction(()=>window.scrollY===0);
+  assert.ok(Math.abs((await measure()).y-before.y)<1,'profile restores its exact initial position');
+  console.log('PASS: forced mobile preview profile stays fixed at the original location');
+ }finally{await wide.close()}
 }finally{await browser.close()}
