@@ -125,6 +125,21 @@ try{
   await summary.locator('.ljr-summary-stat').first().waitFor({state:'visible',timeout:20000});
   await summary.locator('select[aria-label="Categoría del resumen oficial"]').selectOption('3');
   assert.deepEqual(await summary.locator('.ljr-summary-stat strong').allTextContents(),['11','58','0','292']);
+  // Keep the summary palette aligned with the blue app, in mobile and desktop.
+  const summaryPalette=await summary.evaluate(node=>{
+   const css=(selector,prop)=>getComputedStyle(node.querySelector(selector))[prop];
+   return {panel:getComputedStyle(node).backgroundColor,
+    stat:css('.ljr-summary-stat','backgroundColor'),label:css('.ljr-summary-stat span','color'),
+    number:css('.ljr-summary-stat strong','color'),selector:css('select','backgroundColor'),
+    active:css('.ljr-summary-tabs button[aria-pressed="true"]','backgroundColor'),
+    inactive:css('.ljr-summary-tabs button[aria-pressed="false"]','backgroundColor'),
+    buttonText:css('.ljr-summary-tabs button','color')};
+  });
+  assert.deepEqual(summaryPalette,{panel:'rgb(13, 18, 103)',stat:'rgb(26, 38, 136)',
+    label:'rgb(255, 255, 255)',number:'rgb(255, 255, 255)',selector:'rgb(25, 44, 145)',
+    active:'rgb(23, 70, 200)',inactive:'rgb(25, 44, 145)',buttonText:'rgb(255, 255, 255)'});
+  await summary.screenshot({path:'pc-audit/summary-blue-white-'+mode+'-'+width+'.png'});
+  console.log('PASS blue and white summary palette '+mode+' '+width+'px');
   await summary.getByRole('button',{name:'Finales / Liguilla',exact:true}).click();
   assert.match(await summary.locator('.ljr-summary-row').filter({hasText:'ERNESTO BALTAZAR SOSA ARREDONDO'}).innerText(),/2 goles/);
   await summary.getByRole('button',{name:'Temporada regular',exact:true}).click();
@@ -133,6 +148,7 @@ try{
   assert.deepEqual(await summary.locator('.ljr-summary-stat strong').allTextContents(),['12','69','0','330']);
   await champions.getByRole('heading',{name:'TAVERA FC',exact:true}).waitFor({state:'visible'});
   await summary.getByRole('button',{name:'Resultados',exact:true}).click();
+  assert.equal(await summary.getByRole('button',{name:'Resultados',exact:true}).evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(23, 70, 200)');
   assert.equal(await summary.getByRole('link',{name:'Ver cédula'}).getAttribute('href'),'https://www.juventinorosasliga.com/cedula-arbitral/622/');
   await summary.getByRole('button',{name:'Reportes',exact:true}).click();
   await summary.getByRole('button',{name:'Descargar CSV'}).waitFor({state:'visible',timeout:20000});
