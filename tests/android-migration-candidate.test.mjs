@@ -29,3 +29,17 @@ test('rechaza varios firmantes, falta de firma o paquete incompleto',()=>{
   assert.throws(()=>metadata(pkg,''));
   assert.throws(()=>metadata('',"Signer #1 certificate SHA-256 digest: "+next));
 });
+
+test('acepta el formato de apksigner 37 sin rechazar certificados repetidos por esquema',()=>{
+  const pkg="package: name='mx.ligajuventino.app' versionCode='10228'";
+  const cert="V2 Signer: certificate SHA-256 digest: "+next+"\nV3 Signer #1 certificate SHA-256 digest: "+next.toUpperCase()+"\n";
+  assert.deepEqual(metadata(pkg,cert),candidate);
+});
+test('rechaza certificados distintos aunque se declaren en diferentes esquemas',()=>{
+  const pkg="package: name='mx.ligajuventino.app' versionCode='10228'";
+  assert.throws(()=>metadata(pkg,"V2 Signer: certificate SHA-256 digest: "+prior+"\nV3.1 Signer: certificate SHA-256 digest: "+next),/ambigua/);
+});
+test('rechaza huella incompleta en formato de apksigner 37',()=>{
+  const pkg="package: name='mx.ligajuventino.app' versionCode='10228'";
+  assert.throws(()=>metadata(pkg,"V3 Signer: certificate SHA-256 digest: "+next.slice(1)),/SHA-256 inválida/);
+});
