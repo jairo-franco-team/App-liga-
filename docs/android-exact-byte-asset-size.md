@@ -55,3 +55,25 @@ Source `188f93bb1c0e93b9aa2511d8ddb6e6533a8c37c6`, build `v1461-mobile-clean-boo
 836 original runtime paths retained identical bytes; 111 redundant image copies removed. The optimized native tree passed all 35 captured mobile routes, seven initial delegated routes and all 111 original alias URLs. A sampler observed 1,283 visible frames without a legacy-design frame. Forward/reverse animation and exact previous scroll restoration also passed before APK publication.
 
 Published APK SHA-256: `b4d3ac4d5acd915216ed46b4573c63de67b54fb51935d21162a40ed2bc2e82d8`.
+
+## Extra Android-only reference preview treatment (27 December 2026)
+
+The separate build-only media optimizer runs before the exact-byte APK
+inventory. It retains every generated path and preserves source and public
+web files. Three known top-level PNGs (`following-empty-ref.png`,
+`following-picker-ref.png`, `following-sheet-ref.png`) were visually
+verified as design-reference captures in the Android artifact from
+[run 52152559479](https://github.com/jairo-franco-team/App-liga-/actions/runs/52152559479).
+The packaged JavaScript, CSS, HTML and textual data contain no filename
+references to these captures. They remain PNGs at their existing URLs.
+A bounded 800-pixel preview is permitted only for the exact inventoried
+original SHA-256 values, with a conservative literal-reference check in
+the build text. A changed file or detected reference uses normal media
+optimization instead. No original image is deleted.
+
+Measured in the existing APK copies, resizing these three captures to an
+800-pixel maximum edge saved 2,534,678 bytes. This is a local measurement
+of file sizes, not yet a new Gradle APK size. The next full Android build
+will record actual bytes and verify every original runtime path. The
+encoder cache now also distinguishes source digest, output format, and
+size limit; skip rules for app icons apply before cache lookup.
