@@ -54,10 +54,21 @@ try {
  await page.goto('http://app.test/?mode=apk#/competition',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.getElementById('screen')?.scrollHeight>0&&!document.documentElement.classList.contains('ljr-preboot')&&!document.documentElement.classList.contains('ljr-route-staging'));
  await page.waitForFunction(()=>{const s=document.getElementById('screen'),d=document.scrollingElement;return document.body.dataset.appRoute==='competition'&&(s.scrollHeight-s.clientHeight>=650||d.scrollHeight-d.clientHeight>=650)});
- await page.evaluate(()=>{window.scrollTo({top:650,behavior:'instant'});document.getElementById('screen').scrollTo({top:650,behavior:'instant'})});
- // Let the browser deliver queued scroll events/layout before navigating.
- await page.waitForFunction(()=>Math.abs(scrollY-650)<5||Math.abs(document.getElementById('screen').scrollTop-650)<5);
- await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ // The fixture list can jump to the current match during initial rendering.
+ // Establish the exact test position after that layout, never during the back check.
+ await page.waitForFunction(()=>window.LJR_NAVIGATION && !window.LJR_NAVIGATION.isRestoring());
+ await page.waitForFunction(async()=>{
+  const screen=document.getElementById('screen');
+  if(!screen || window.LJR_NAVIGATION.isRestoring())return false;
+  const target=screen.scrollHeight-screen.clientHeight>=650 ? screen : window;
+  target.scrollTo({top:650,behavior:'instant'});
+  const atTarget=()=>screen.isConnected && Math.abs((target===window?scrollY:screen.scrollTop)-650)<5;
+  for(let i=0;i<3;i++){
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   if(!atTarget())return false;
+  }
+  return true;
+ },null,{polling:150,timeout:10000});
  previous=await page.evaluate(()=>{const position={windowY:scrollY,screenY:document.getElementById('screen').scrollTop};window.__entryFrames=[];window.__entryMotion=[];location.hash='#/leagueData';return position});
  assert.ok(previous.windowY>0||previous.screenY>0,'competition has a real prior scroll position');
  await page.waitForFunction(()=>window.__entryMotion.some(r=>r.url==='#/leagueData'&&r.from==='100% 0'&&r.samples.some(s=>s.visible&&s.x>1)),{},{timeout:5000});
