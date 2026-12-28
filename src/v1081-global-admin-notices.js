@@ -275,20 +275,21 @@ function makeAdminForm(prefill){
 async function showRoles(){
  if(!active())return;
  const modal=dialog('Permisos de administradores',
- '<div class="v1081"><p class="v1081-note">Solo las cuentas principales verificadas pueden asignar cargos. El servidor valida cada modificación de avisos; los permisos del editor de otras secciones necesitan conectarse al mismo sistema de roles.</p>'+
+ '<div class="v1081"><p class="v1081-note">Elige qué puede hacer cada persona en avisos, juntas y cédulas. Los cargos limitados no permiten administrar cuentas. Para delegar el control de estos módulos, usa Administrador adicional.</p>'+
  '<div data-v1081-roles>Consultando...</div><p data-v1081-status class="v1081-status" role="status"></p></div>');
  const box=$('[data-v1081-roles]',modal);
  try{
-  const perms=await call('/admin/roles');
+  const [perms,principals,session]=await Promise.all([call('/admin/roles'),call('/admin/principals'),call('/admin/me')]);
+  if(!session?.actor?.permissions?.includes('roles:write'))throw Error('Falta permiso para administrar cargos.');
   let admins={admins:[]},cmsDirectoryAvailable=true;
   try{admins=await media().api('admins')}catch(_){cmsDirectoryAvailable=false}
   box.replaceChildren();
   const assigned=new Map((perms.roles||[]).map(p=>[String(p.subject),p.role]));
   const roleTitles={
-   lector:'Solo lectura',
+   lector:'Sin permisos en estos módulos',
    editor:'Editor de avisos',
    secretario:'Secretario (avisos)',
-   disciplina:'Disciplina (lectura)',
+   disciplina:'Moderador · disciplina',
    delegado:'Delegado · lectura de avisos',
    arbitro:'Árbitro · cédulas asignadas'
   };
@@ -296,13 +297,28 @@ async function showRoles(){
   const allowedRoles=new Set(Array.isArray(perms.allowedRoles)?perms.allowedRoles.filter(r=>Object.hasOwn(roleTitles,r)):[]);
   for(const user of (admins.admins||[]).filter(u=>u.active&&!u.owner)){
    const subject=String(user.id||'');if(!/^[a-zA-Z0-9:_-]{1,128}$/.test(subject))continue;
+   if(subject===String(session.actor.id))continue;
    const row=document.createElement('div');row.className='v1081-role';
-   const name=document.createElement('strong');name.textContent=user.name||user.username||subject;
+   const name=document.createElement('strong');name.textContent=(user.name||'Cuenta')+' · '+(user.username||subject);
+   if(subject===String(principals.secondary?.subject)){
+    name.textContent+=' · Administrador adicional. Retira primero ese acceso para aplicar un cargo limitado.';
+    row.append(name);box.append(row);continue;
+   }
    const pick=document.createElement('select');pick.setAttribute('aria-label','Permiso de '+name.textContent);
    Object.entries(roleTitles).filter(([value])=>allowedRoles.has(value))
     .forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;pick.append(option)});
    const assignedRole=assigned.get(subject)||'lector';
    if(allowedRoles.has(assignedRole))pick.value=assignedRole;
+   const detail=document.createElement('small');
+   const describe=()=>{detail.textContent={
+    lector:'Sin acceso a avisos, juntas ni cédulas administrativas.',
+    delegado:'Puede consultar avisos.',
+    disciplina:'Puede leer avisos y revisar cédulas. No puede publicar ni asignar cargos.',
+    editor:'Puede preparar avisos y cédulas, sin aprobar su publicación.',
+    secretario:'Puede preparar avisos, gestionar juntas y revisar cédulas.',
+    arbitro:'Puede consultar, redactar y firmar cédulas.'
+   }[pick.value]||'Cargo sin verificar.'};
+   pick.onchange=describe;describe();
    const save=document.createElement('button');save.textContent='Guardar cargo';
    if(!pick.options.length||!allowedRoles.has(assignedRole)){
     // Evitar reemplazar un cargo existente desconocido por lector accidentalmente.
@@ -310,13 +326,14 @@ async function showRoles(){
     save.title='No se recibió un catálogo compatible de cargos del servidor.';
    }
    save.onclick=async()=>{
-    if(!confirm('¿Asignar este cargo al administrador seleccionado?'))return;
-    save.disabled=true;
-    try{await call('/admin/roles/'+encodeURIComponent(subject),{method:'PUT',body:{role:pick.value}});
-      message(modal,'Cargo actualizado en el servidor.');}
-    catch(err){message(modal,err.message)}finally{save.disabled=false}
+    if(save.disabled||!allowedRoles.has(pick.value)||!confirm('¿Asignar '+pick.selectedOptions[0].textContent+' a '+name.textContent+'?'))return;
+    save.disabled=true;pick.disabled=true;
+    try{const saved=await call('/admin/roles/'+encodeURIComponent(subject),{method:'PUT',body:{role:pick.value}});
+      if(!saved?.ok||String(saved.subject)!==subject||saved.role!==pick.value)throw Error('No se pudo confirmar el cambio. Vuelve a consultar los permisos.');
+      message(modal,'Cargo actualizado para '+name.textContent+'.');}
+    catch(err){message(modal,err.message)}finally{save.disabled=false;pick.disabled=false}
    };
-   row.append(name,pick,save);box.append(row);
+   row.append(name,pick,save);box.append(row,detail);
   }
   if(!box.children.length){
    const note=document.createElement('p');
