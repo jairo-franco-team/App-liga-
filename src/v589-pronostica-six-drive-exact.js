@@ -18,6 +18,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
 
 let games=[],journeys=[],officialGames=[];
+let selectedRound='',railOffset=0;
+try{selectedRound=sessionStorage.getItem('ljr-six-round')||''}catch{}
 const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function officialLogo(name){return window.LJR_SEASON_LOGOS?.get?.(name)||window.LJR_TEAM_LOGOS?.get?.(name)||window.LJR_OFFICIAL_API?.getLogo?.(name)||LEAGUE}
 function refreshGames(){
@@ -41,7 +43,9 @@ function refreshGames(){
   return {round,games:chosen,date};
  }).sort((a,b)=>a.date.localeCompare(b.date));
  const firstLoad=!journeys.length;journeys=next;
- if(firstLoad||!ui.journey){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());const nextIndex=journeys.findIndex(j=>j.date>=today);ui.journey=nextIndex<0?Math.max(1,journeys.length):nextIndex+1}
+ const preferred=next.findIndex(entry=>entry.round===selectedRound);
+ if(preferred>=0)ui.journey=preferred+1;
+ else if(firstLoad||!ui.journey){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());const nextIndex=journeys.findIndex(j=>j.date>=today);ui.journey=nextIndex<0?Math.max(1,journeys.length):nextIndex+1}
  ui.journey=Math.max(1,Math.min(journeys.length||1,ui.journey));games=journeys[ui.journey-1]?.games||[];
 }
 function fixtureDate(g){return new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(g.date+'T12:00:00Z'))}
@@ -241,7 +245,7 @@ function predictions(){
   const date=games[0]?fixtureDate(games[0]):'Partidos por publicar';
   return '<section class="v589-page predictions" data-v589-root>'+top('Pronósticos',true)+
     bottomSwitch('predictions')+sponsor()+
-    '<nav class="v589-journeys">'+journeys.map((j,i)=>{const n=i+1;return '<button type="button" data-v589-journey="'+n+'" class="'+(ui.journey===n?'active':'')+'">Jornada '+esc(j.round)+'</button>'}).join('')+'</nav>'+
+    '<nav class="v589-journeys" aria-label="Selecciona jornada">'+journeys.map((j,i)=>{const n=i+1;return '<button type="button" data-v589-journey="'+n+'" aria-pressed="'+(ui.journey===n)+'" class="'+(ui.journey===n?'active':'')+'">Jornada '+esc(j.round)+'</button>'}).join('')+'</nav>'+
     '<main class="v589-list"><h2>'+date+'</h2>'+games.map(card).join('')+(games.length<6?'<p>Hay '+games.length+' de 6 partidos publicados para esta fecha. Se completarán al publicarse el calendario.</p>':'')+'</main>'+
     (ui.menu?menuHtml():'')+
   '</section>';
@@ -372,7 +376,21 @@ function render(){
   else if(ui.view==='leagues')html=leagues();
   else if(ui.view==='rules')html=rules();
   else html=predictions();
+  const oldRail=screen.querySelector('.v589-journeys');
+  if(oldRail)railOffset=oldRail.scrollLeft;
+  const keyboard=oldRail?.contains(document.activeElement);
   screen.innerHTML=html;
+  const rail=screen.querySelector('.v589-journeys');
+  if(rail){
+    const active=rail.querySelector('[aria-pressed="true"]');
+    rail.scrollLeft=railOffset;
+    if(active){
+      const a=active.getBoundingClientRect(),b=rail.getBoundingClientRect();
+      if(a.left<b.left-1)rail.scrollLeft+=a.left-b.left;
+      else if(a.right>b.right+1)rail.scrollLeft+=a.right-b.right;
+      if(keyboard)active.focus({preventScroll:true});
+    }
+  }
   if(ui.view==='intro'){screen.scrollTop=0;bindIntroSwipe()}
   document.body.dataset.v589Predictor='1';
 }
@@ -521,7 +539,10 @@ function handleClick(e){
   const j=t.getAttribute('data-v589-journey');
   if(j){
     e.preventDefault();e.stopPropagation();
-    ui.journey=Number(j)||2;render();return
+    const entry=journeys[Number(j)-1];if(!entry)return;
+    selectedRound=entry.round;
+    try{sessionStorage.setItem('ljr-six-round',selectedRound)}catch{}
+    ui.journey=Number(j);render();return
   }
   const open=t.getAttribute('data-v589-open')||t.closest('[data-v589-card]')?.getAttribute('data-v589-card');
   if(open&&!t.matches('[data-v589-info]')){

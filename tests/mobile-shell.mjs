@@ -149,6 +149,26 @@ try{
  fs.mkdirSync(path.resolve(root,'artifacts/mobile-shell'),{recursive:true});await page.screenshot({path:path.resolve(root,'artifacts/mobile-shell/quiniela.png')});
  console.log('PASS: lowered/collapsible headers, stable competition tabs, loader, edge back, QR, game ranking and offline access');
  // The forced mobile preview on a wide browser must retain the *same* existing account control.
+ await page.goto('https://mobile.test/?mode=apk#/predictorSix',{waitUntil:'domcontentloaded'});
+ const intro=page.locator('.v589-page.intro');
+ await intro.locator('[data-v1390-ranking] summary').waitFor({state:'visible'});
+ for(const expanded of [false,true]){
+  if(expanded)await intro.locator('summary').first().click();
+  const boxes=await intro.evaluate(root=>['.v589-intro-copy','.v589-intro-actions','[data-v1390-ranking]'].map(sel=>root.querySelector(sel).getBoundingClientRect().toJSON()));
+  assert.ok(boxes[0].bottom<=boxes[1].top+1&&boxes[1].bottom<=boxes[2].top+1,'Ranking and actions fit below instructions '+JSON.stringify(boxes));
+ }
+ await page.locator('[data-v589-guest]').click();
+ const second=page.locator('[data-v589-journey="2"]');
+ await second.waitFor({state:'visible'});
+ await second.click();
+ const selected=await second.textContent();
+ const beforeX=await second.evaluate(b=>b.getBoundingClientRect().x);
+ await page.evaluate(()=>window.dispatchEvent(new Event('ljr:official-data')));
+ assert.equal(await second.getAttribute('aria-pressed'),'true');
+ assert.equal(await second.textContent(),selected);
+ assert.ok(Math.abs(await second.evaluate(b=>b.getBoundingClientRect().x)-beforeX)<2);
+ assert.equal(await page.locator('.v589-switch').evaluate(e=>getComputedStyle(e).position),'relative');
+ console.log('PASS: Pronostica Seis ranking flows below actions and selected round remains stable');
  const wide=await browser.newPage({viewport:{width:1363,height:936}});
  await wide.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.origin!=='https://mobile.test')return r.abort();
