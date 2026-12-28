@@ -242,6 +242,27 @@ try{
   console.log('PASS compiled app '+mode+' '+width+'px (home, matches, image, GIF, video, layout, external link)');
   await page.close();
  }
+ // The actual published catalogue (not intercepted) exposes multiple examples on PC.
+ const pcExamples=await browser.newPage({viewport:{width:1440,height:900},serviceWorkers:'block'});
+ await pcExamples.route('https://www.juventinorosasliga.com/**',r=>r.abort());
+ await pcExamples.goto(base+'?mode=desktop#/home',{waitUntil:'domcontentloaded'});
+ const pcMain=pcExamples.locator('#ljr-pc-public-extras > #ljr-public-advertisements .ljr-ad-example');
+ await pcMain.first().waitFor({state:'visible',timeout:40000});
+ assert.equal(await pcMain.count(),2);
+ const pcSecondary=pcExamples.locator('#ljr-pc-public-extras > #ljr-public-advertisements-secondary .ljr-ad-example');
+ await pcSecondary.waitFor({state:'visible',timeout:40000});
+ for(const node of [...await pcMain.all(),pcSecondary]){
+  const img=node.locator('img');await img.scrollIntoViewIfNeeded();
+  await img.evaluate(im=>im.decode());
+  const info=await img.evaluate(im=>({local:new URL(im.src).origin===location.origin,w:im.naturalWidth,h:im.naturalHeight,fit:getComputedStyle(im).objectFit,link:!!im.closest('a')}));
+  assert.ok(info.local&&info.w>0&&info.h>0&&info.fit==='contain'&&!info.link);
+  assert.equal(await node.locator('a[href]').count(),0);
+ }
+ await pcExamples.goto(base+'?mode=desktop#/pc-fixtures',{waitUntil:'domcontentloaded'});
+ await pcExamples.locator('#ljr-public-advertisements img[src$="/ejemplo-taller-banner.jpg"]').waitFor({state:'visible',timeout:40000});
+ assert.equal(await pcExamples.locator('#ljr-public-advertisements .ljr-ad-example').count(),2);
+ console.log('PASS actual PC catalogue: three Home placements and two Partidos examples, local images without links');
+ await pcExamples.close();
  const forced=await browser.newPage({viewport:{width:1366,height:850}});
  await forced.goto(base+'?mode=mobile#/more',{waitUntil:'domcontentloaded'});
  await forced.locator('#screen > .v19-more-page').waitFor({state:'visible',timeout:40000});

@@ -119,6 +119,40 @@
       "priority": 0,
       "enabled": true,
       "example": true
+    },
+    {
+      "id": "sample-panaderia",
+      "title": "Panadería · Ejemplo",
+      "body": "Pan recién horneado y tradición local. No implica un patrocinio contratado.",
+      "image": "https://jairo-franco-team.github.io/App-liga-/ads-media/ejemplo-panaderia-banner.jpg",
+      "mediaType": "image",
+      "mediaUrl": "https://jairo-franco-team.github.io/App-liga-/ads-media/ejemplo-panaderia-banner.jpg",
+      "url": "",
+      "locality": "Juventino Rosas, Guanajuato",
+      "whatsapp": "",
+      "placement": "home",
+      "from": "",
+      "to": "",
+      "priority": 0,
+      "enabled": true,
+      "example": true
+    },
+    {
+      "id": "ejemplo-taller",
+      "title": "Taller mecánico · Ejemplo",
+      "body": "Servicio y mantenimiento automotriz. No implica un patrocinio contratado.",
+      "image": "https://jairo-franco-team.github.io/App-liga-/ads-media/ejemplo-taller-banner.jpg",
+      "mediaType": "image",
+      "mediaUrl": "https://jairo-franco-team.github.io/App-liga-/ads-media/ejemplo-taller-banner.jpg",
+      "url": "",
+      "locality": "Juventino Rosas, Guanajuato",
+      "whatsapp": "",
+      "placement": "competition",
+      "from": "",
+      "to": "",
+      "priority": 0,
+      "enabled": true,
+      "example": true
     }
   ]
 }

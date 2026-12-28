@@ -10,7 +10,7 @@ const EDIT_CATALOG='https://github.com/jairo-franco-team/App-liga-/edit/main/pub
 const FREE_EDITOR='https://jairo-franco-team.github.io/App-liga-/anuncios.html';
 const ASSET_BASE='https://jairo-franco-team.github.io/App-liga-/ads-media/';
 // Catalogued examples are served from own assets, not external advertisers.
-const BUNDLED_AD_MEDIA=new Map(['tupedidojr-20261227.jpg','ejemplo-tacos-cuadrado.jpg','ejemplo-deportes-banner.jpg','ejemplo-barberia-cuadrado.jpg','ejemplo-bebidas-animado.gif','ejemplo-comercio-banner.jpg','ejemplo-comercio-video.mp4'].map(file=>[ASSET_BASE+file,'ads-media/'+file]));
+const BUNDLED_AD_MEDIA=new Map(['tupedidojr-20261227.jpg','ejemplo-tacos-cuadrado.jpg','ejemplo-deportes-banner.jpg','ejemplo-barberia-cuadrado.jpg','ejemplo-bebidas-animado.gif','ejemplo-comercio-banner.jpg','ejemplo-comercio-video.mp4','ejemplo-panaderia-banner.jpg','ejemplo-taller-banner.jpg'].map(file=>[ASSET_BASE+file,'ads-media/'+file]));
 const BUNDLED_AD_POSTERS=new Map([[ASSET_BASE+'ejemplo-comercio-video.mp4','ads-media/ejemplo-comercio-video.jpg']]);
 const ASSET_UPLOAD='https://github.com/jairo-franco-team/App-liga-/upload/main/public/ads-media';
 const MEDIA_TYPES=['image','gif','video'];

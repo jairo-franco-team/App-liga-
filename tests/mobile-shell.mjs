@@ -34,7 +34,7 @@ async function assertRestoredMedia(page){
  const p=await poster.evaluate(e=>({local:new URL(e.src).origin===location.origin,path:new URL(e.src).pathname,w:e.naturalWidth,h:e.naturalHeight,fit:getComputedStyle(e).objectFit,linked:!!e.closest('a'),columns:getComputedStyle(e.closest('.ljr-champion-card')).gridTemplateColumns.trim().split(/\s+/).length,ratio:e.getBoundingClientRect().width/e.getBoundingClientRect().height}));
  assert.equal(p.local,true);assert.match(p.path,/\/assets\/season-2026\/champions\/tavera-copa-2026\.png$/);assert.deepEqual([p.w,p.h],[600,469]);assert.equal(p.fit,'contain');assert.equal(p.linked,false);assert.equal(p.columns,1);assert.ok(Math.abs(p.ratio-600/469)<.02,'original poster aspect ratio');
  assert.equal(await champion.locator('a[href]').count(),0,'no external links on champion card');
- const ad=page.locator('#ljr-public-advertisements .ljr-ad-example');
+ const ad=page.locator('#ljr-public-advertisements .ljr-ad-example').filter({has:page.getByRole('heading',{name:'TuPedidoJR · Ejemplo',exact:true})});
  await ad.getByRole('heading',{name:'TuPedidoJR · Ejemplo'}).waitFor({state:'visible'});
  const img=ad.locator('img.ljr-ad-image');await img.scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('#ljr-public-advertisements img.ljr-ad-image')?.naturalWidth>0);
@@ -42,6 +42,7 @@ async function assertRestoredMedia(page){
  assert.equal(a.local,true);assert.match(a.path,/\/ads-media\/tupedidojr-20261227\.jpg$/);assert.deepEqual([a.w,a.h],[900,267]);assert.equal(a.fit,'contain');assert.equal(a.linked,false);assert.equal(await ad.locator('a[href]').count(),0,'original ad is not an outgoing link');
 }
 async function assertNewExample(page,selector,file,kind='image'){
+ selector+=(kind==='video'?':has(video[src$="/'+file+'"])':':has(img[src$="/'+file+'"])');
  const card=page.locator(selector);await card.waitFor({state:'visible',timeout:20000});
  const visual=card.locator((kind==='video'?'video':'img.ljr-ad-image')+'[src$="/'+file+'"]');await visual.waitFor({state:'visible',timeout:20000});await visual.scrollIntoViewIfNeeded();
  const details=await visual.evaluate(e=>({src:e.src,origin:new URL(e.src).origin,linked:!!e.closest('a'),width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,fit:getComputedStyle(e).objectFit}));
@@ -82,12 +83,14 @@ try{
   await page.locator('#ljr-league-summary').getByRole('button',{name:tab,exact:true}).click();
   assert.equal(await page.locator('#ljr-league-summary a[href*="juventinorosasliga.com"]').count(),0,'no green redirect in '+tab);
  }
- await page.locator('#ljr-public-advertisements .ljr-ad-example').waitFor({state:'visible'});
+ await page.locator('#ljr-public-advertisements .ljr-ad-example').first().waitFor({state:'visible'});
  assert.equal(await page.locator('#ljr-public-advertisements a[href*="juventinorosasliga.com"]').count(),0);
  console.log('PASS: Home champions, reports and advertising operate independently of the reference website');
  await assertHomePalette(page);
  await assertNewExample(page,'#ljr-public-advertisements-secondary .ljr-ad-example','ejemplo-tacos-cuadrado.jpg');
- console.log('PASS: extra square local advertising on Home');
+ await assertNewExample(page,'#ljr-public-advertisements .ljr-ad-example','ejemplo-panaderia-banner.jpg');
+ assert.equal(await page.locator('#ljr-public-advertisements .ljr-ad-example').count(),2);
+ console.log('PASS: two main ads and an extra square local advertisement on Home');
  console.log('PASS: mobile Home champions, summary and advertising use the blue and white palette');
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(950)};
  await go('history');
@@ -183,6 +186,9 @@ try{
    await wide.waitForFunction(()=>!document.documentElement.classList.contains('ljr-preboot')&&!document.documentElement.classList.contains('ljr-route-staging'));
    await assertNewExample(wide,'#ljr-public-advertisements .ljr-ad-example',file,kind);
   }
-  console.log('PASS: all seven own advertising examples load across Home, competition, standings, scorers, news and video; square images, GIF and playable silent video');
+  await wide.goto('https://mobile.test/?mode=mobile#/competition',{waitUntil:'domcontentloaded'});
+  await assertNewExample(wide,'#ljr-public-advertisements .ljr-ad-example','ejemplo-taller-banner.jpg');
+  assert.equal(await wide.locator('#ljr-public-advertisements .ljr-ad-example').count(),2);
+  console.log('PASS: all nine own advertising examples load across Home, competition, standings, scorers, news and video; square images, GIF and playable silent video');
  }finally{await wide.close()}
 }finally{await browser.close()}
