@@ -324,4 +324,40 @@ try{
    console.log('PASS biometric admin',mode);
   }finally{await page.close()}
  }
+ // Isolated feed: no real network, no media prefetch below the fold.
+ {
+  const page=await browser.newPage({viewport:{width:390,height:740}});
+  try{
+   let calls=0;
+   await page.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.pathname==='/api/media'){
+     calls++;
+     return route.fulfill({json:{items:[{id:'fixture',placement:'home',kind:'video',mime:'video/mp4',category:'all',title:'Local'}]}});
+    }
+    if(url.pathname.startsWith('/api/file/'))return route.fulfill({status:204});
+    return route.fulfill({contentType:'text/html',body:'<main id="screen"><div style="height:3200px"></div></main>'});
+   });
+   await page.goto('https://local.test/');
+   await page.evaluate(()=>{
+    window.hiddenFixture=true;
+    Object.defineProperty(document,'hidden',{get:()=>window.hiddenFixture});
+    window.showFeed=()=>{
+     window.hiddenFixture=false;
+     document.dispatchEvent(new Event('visibilitychange'));
+    };
+   });
+   await page.addScriptTag({path:path.join(root,'public/media-client.js')});
+   assert.equal(calls,0);
+   await page.evaluate(()=>{window.showFeed();window.showFeed()});
+   const preview=page.locator('video[data-preview-src]');
+   await preview.waitFor({state:'attached'});
+   assert.equal(await preview.getAttribute('src'),null);
+   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+   await page.locator('video[src*="/api/file/fixture"]').waitFor({state:'attached'});
+   await page.evaluate(()=>window.showFeed());
+   assert.equal(calls,1);
+   console.log('PASS deferred video preview and single foreground media refresh');
+  }finally{await page.close()}
+ }
 }finally{await browser.close()}
