@@ -61,20 +61,32 @@ async function login(after){
  let localAccount=null;try{localAccount=window.LJR_V569_AUTH?.currentAccount?.()||null}catch{}
  const phone=String(localAccount?.phone||'').replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');
  const preferredUser=phone||'';
- const n=modal('Administración','<p>Entra con tu usuario, correo o teléfono autorizado de la administración.</p><form><label>Usuario, correo o teléfono<input name="username" required autocomplete="username" value="'+e(preferredUser)+'"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><label class="liga-remember"><input type="checkbox" name="remember" checked> Recordar este dispositivo · 30 días</label><button type="submit">Entrar</button></form><button type="button" data-bio '+(bio?'hidden':'')+'>Entrar con huella</button><p><a href="'+e(base)+'/admin-setup" target="_blank" rel="noopener">Configurar acceso del presidente</a></p><small data-login-hint>'+(phone?'Teléfono local sugerido; el servidor verificará la identidad.':'Introduce el usuario, correo o teléfono registrado en el CMS oficial.')+'</small>');
+ const n=modal('Administración','<p>Entra con tu usuario, correo o teléfono autorizado de la administración.</p><form><label>Usuario, correo o teléfono<input name="username" required autocomplete="username" value="'+e(preferredUser)+'"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><label class="liga-remember"><input type="checkbox" name="remember" checked> Recordar este dispositivo · 30 días</label><button type="submit">Entrar</button></form><button type="button" data-bio hidden style="display:none!important">Entrar con huella</button><p><a href="'+e(base)+'/admin-setup" target="_blank" rel="noopener">Configurar acceso del presidente</a></p><small data-login-hint>'+(phone?'Teléfono local sugerido; el servidor verificará la identidad.':'Introduce el usuario, correo o teléfono registrado en el CMS oficial.')+'</small>');
  n.pendingAction=after;const finish=()=>n.pendingAction?n.pendingAction():manage();
  const status=n.querySelector('[data-status]'),user=n.querySelector('input[name="username"]');
  const bioButton=n.querySelector('[data-bio]');
- if(bio)bio.hasSession().then(r=>{bioButton.hidden=!r.saved}).catch(()=>{});
- else if(window.LJR_V620_ADMIN_ACCESS?.remembered?.())bioButton.hidden=false;
- bioButton?.addEventListener('click',async()=>{try{
-   if(bio){
-     const saved=await bio.unlockSession();token=saved.token;const r=await api('me');setAdmin(r.admin);n.querySelector('[data-close]').click();finish();return;
-   }
-   await window.LJR_V620_ADMIN_ACCESS?.unlockBiometric?.();
-   if(window.LJR_MEDIA?.admin){n.querySelector('[data-close]').click();finish()}
- }catch(err){token='';status.textContent=err.message||'Vuelve a entrar con tu contraseña.'}});
- n.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const b=Object.fromEntries(new FormData(ev.target));b.remember=b.remember==='on';
+ status.setAttribute('role','status');
+ if(bio)bio.hasSession().then(r=>{
+   if(r?.saved){bioButton.hidden=false;bioButton.style.removeProperty('display')}
+ }).catch(()=>{});
+ bioButton.addEventListener('click',async()=>{
+   if(bioButton.disabled||bioButton.hidden)return;
+   bioButton.disabled=true;
+   status.textContent='Verificando acceso…';
+   try{
+     let candidate;
+     if(bio)candidate=(await bio.unlockSession())?.token;
+     else if(await window.LJR_V620_ADMIN_ACCESS?.verifyBrowserBio?.())candidate=localStorage.getItem(key);
+     if(!candidate||!n.isConnected)throw new Error();
+     const r=await api('me',{headers:{Authorization:'Bearer '+candidate}});
+     if(!r?.admin||!n.isConnected)throw new Error();
+     token=candidate;authReady=true;setAdmin(r.admin);
+     n.querySelector('[data-close]').click();finish();
+   }catch(err){
+     status.textContent=err?.name==='NotAllowedError'?'Verificación cancelada. Puedes entrar con contraseña.':'No se pudo validar la sesión. Entra con tu contraseña.';
+   }finally{bioButton.disabled=false}
+ });
+ n.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(bioButton.disabled)return;const b=Object.fromEntries(new FormData(ev.target));b.remember=b.remember==='on';
    const raw=String(b.username||'').trim();
    // La identidad local NO concede privilegios ni se convierte en «presidente».
    // El servidor valida cada identificador con su propia contraseña.
@@ -82,10 +94,11 @@ async function login(after){
    Object.assign(b,deviceInfo());try{
  const r=await api('login',{method:'POST',body:b});
  saveSession(r.token,b.remember);
- if(b.remember&&bio){try{await bio.storeSession({token});status.textContent='Dispositivo recordado · huella activa.'}catch(err){message('Dispositivo recordado. No se pudo activar la huella: '+err.message)}}
+ const register=b.remember&&n.querySelector('[data-v620-register-bio]')?.checked;
+ if(register&&bio){try{await bio.storeSession({token});status.textContent='Dispositivo recordado · huella activa.'}catch(err){message('Dispositivo recordado. No se pudo activar la huella: '+err.message)}}
  setAdmin(r.admin);authReady=true;
  try{
-   if(b.remember&&!bio&&window.LJR_V620_ADMIN_ACCESS?.enrollBiometric)await window.LJR_V620_ADMIN_ACCESS.enrollBiometric();
+   if(register&&!bio&&window.LJR_V620_ADMIN_ACCESS?.enrollBiometric)await window.LJR_V620_ADMIN_ACCESS.enrollBiometric();
  }catch(err){message('Sesión iniciada. Huella pendiente: '+(err?.message||'no disponible'))}
  n.querySelector('[data-close]').click();finish();
  }catch(err){
