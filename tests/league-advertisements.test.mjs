@@ -15,7 +15,7 @@ const ids=items=>Array.from(items,x=>x.id);
 test('original advertisement is enabled with bundled banner and no reference links',()=>{
  assert.equal((index.match(/src\/league-advertisements\.js\?/g)||[]).length,1);
  assert.equal((index.match(/src\/league-advertisements\.css\?/g)||[]).length,1);
- const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,1);const ref=data.items[0];assert.equal(ref.example,true);assert.equal(ref.enabled,true);assert.equal(ref.placement,'home');assert.equal(ref.url,'');assert.equal(ref.whatsapp,'');assert.equal(ref.mediaUrl,'https://jairo-franco-team.github.io/App-liga-/ads-media/tupedidojr-20261227.jpg');assert.equal(ref.image,ref.mediaUrl);assert.match(ref.body,/No implica un patrocinio/);const banner=readFileSync(new URL('public/ads-media/tupedidojr-20261227.jpg',root));assert.equal(banner.subarray(0,2).toString('hex'),'ffd8');assert.equal(createHash('sha256').update(banner).digest('hex'),'8426937afe75648b5c3430cece2e08fd15b10b6628561227f733cebf98d7cec0');assert.equal(normalize(ref).mediaUrl,ref.mediaUrl);assert.equal(eligible(data.items,'home').length,1);assert.match(source,/BUNDLED_AD_MEDIA\.get\(address\)/);
+ const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,7);const ref=data.items.find(x=>x.id==='referencia-tupedidopr-80');assert.equal(ref.example,true);assert.equal(ref.enabled,true);assert.equal(ref.placement,'home');assert.equal(ref.url,'');assert.equal(ref.whatsapp,'');assert.equal(ref.mediaUrl,'https://jairo-franco-team.github.io/App-liga-/ads-media/tupedidojr-20261227.jpg');assert.equal(ref.image,ref.mediaUrl);assert.match(ref.body,/No implica un patrocinio/);const banner=readFileSync(new URL('public/ads-media/tupedidojr-20261227.jpg',root));assert.equal(banner.subarray(0,2).toString('hex'),'ffd8');assert.equal(createHash('sha256').update(banner).digest('hex'),'8426937afe75648b5c3430cece2e08fd15b10b6628561227f733cebf98d7cec0');assert.equal(normalize(ref).mediaUrl,ref.mediaUrl);assert.equal(eligible(data.items,'home').length,1);assert.match(source,/BUNDLED_AD_MEDIA\.get\(address\)/);
  assert.match(source,/screen\.append\(section\)/);
  assert.doesNotMatch(read('src/league-advertisements.css'),/position\s*:\s*(?:fixed|sticky)/);
 });
@@ -146,4 +146,31 @@ test('route aliases, secondary position, and example suppression',()=>{
  assert.match(source,/Ejemplo de publicidad/);assert.doesNotMatch(source,/Ver referencia original/);assert.match(source,/ad\.url&&!ad\.example&&!isGreenUrl\(ad\.url\)/);
  const js=read('public/anuncios-editor.js');assert.match(js,/key==='enabled'\|\|key==='example'/);assert.match(js,/example:f\.get\('example'\)==='on'/);
  assert.match(read('src/v777-media.js'),/video\.matches\('\.ljr-ad-video,/);
+});
+
+test('seven independent example ads occupy the supported slots, with own static, animated and video assets',()=>{
+ const data=JSON.parse(read('public/data/advertisements.json'));
+ const prefix='https://jairo-franco-team.github.io/App-liga-/ads-media/';
+ const routes=['home','home-end','competition','standings','scorers','news','video'];
+ assert.deepEqual(data.items.map(x=>x.placement).sort(),routes.sort());
+ assert.equal(new Set(data.items.map(x=>x.id)).size,7);
+ assert.deepEqual([...new Set(data.items.map(x=>x.mediaType))].sort(),['gif','image','video']);
+ for(const ad of data.items){
+  assert.equal(ad.enabled,true);assert.equal(ad.example,true);assert.equal(ad.url,'');assert.equal(ad.whatsapp,'');
+  assert.ok(ad.mediaUrl.startsWith(prefix));assert.ok(normalize(ad));assert.match(ad.body,/No implica un patrocinio/);
+  const file=ad.mediaUrl.slice(prefix.length);assert.match(file,/^[a-z0-9-]+\.(jpg|gif|mp4)$/);
+  const bytes=readFileSync(new URL('public/ads-media/'+file,root));
+  assert.ok(bytes.length>1000&&bytes.length<1024*1024,'bounded media '+file);
+  if(ad.mediaType==='image')assert.equal(bytes.subarray(0,2).toString('hex'),'ffd8');
+  if(ad.mediaType==='gif')assert.match(bytes.subarray(0,6).toString(),/^GIF8[79]a$/);
+  if(ad.mediaType==='video')assert.equal(bytes.subarray(4,8).toString(),'ftyp');
+  assert.match(source,new RegExp(file.replace('.','\\.')));
+  const slot=ad.placement==='home-end'?'secondary':'main',route=slot==='secondary'?'home':ad.placement;
+  assert.deepEqual(ids(eligible(data.items,route,'2026-12-27',slot)),[ad.id]);
+  assert.deepEqual(ids(eligible([...data.items,{...base,id:'paid',placement:ad.placement}],route,'2026-12-27',slot)),['paid'],'real ads replace examples');
+ }
+ const poster=readFileSync(new URL('public/ads-media/ejemplo-comercio-video.jpg',root));
+ assert.equal(poster.subarray(0,2).toString('hex'),'ffd8');
+ assert.match(source,/v\.poster=new URL\(poster,document\.baseURI\)\.href/);
+ assert.equal(data.items.filter(x=>x.mediaType==='image').length,5);
 });

@@ -18,7 +18,7 @@ async function assertHomePalette(page){
   ['#ljr-league-summary button[aria-pressed="true"]','color','rgb(255, 255, 255)'],
   ['#ljr-public-advertisements .ljr-ad-card','backgroundColor','rgb(13, 18, 103)'],
   ['#ljr-public-advertisements .ljr-ad-title','color','rgb(255, 255, 255)'],
-  ['#ljr-public-advertisements-secondary .ljr-ad-empty','backgroundColor','rgb(13, 18, 103)']
+  ['#ljr-public-advertisements-secondary .ljr-ad-card','backgroundColor','rgb(13, 18, 103)']
  ];
  for(const [selector,property,expected] of expectations){
   const element=page.locator(selector).first();await element.waitFor({state:'visible'});
@@ -41,6 +41,21 @@ async function assertRestoredMedia(page){
  const a=await img.evaluate(e=>({local:new URL(e.src).origin===location.origin,path:new URL(e.src).pathname,w:e.naturalWidth,h:e.naturalHeight,fit:getComputedStyle(e).objectFit,linked:!!e.closest('a')}));
  assert.equal(a.local,true);assert.match(a.path,/\/ads-media\/tupedidojr-20261227\.jpg$/);assert.deepEqual([a.w,a.h],[900,267]);assert.equal(a.fit,'contain');assert.equal(a.linked,false);assert.equal(await ad.locator('a[href]').count(),0,'original ad is not an outgoing link');
 }
+async function assertNewExample(page,selector,file,kind='image'){
+ const card=page.locator(selector);await card.waitFor({state:'visible',timeout:20000});
+ const visual=card.locator((kind==='video'?'video':'img.ljr-ad-image')+'[src$="/'+file+'"]');await visual.waitFor({state:'visible',timeout:20000});await visual.scrollIntoViewIfNeeded();
+ const details=await visual.evaluate(e=>({src:e.src,origin:new URL(e.src).origin,linked:!!e.closest('a'),width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,fit:getComputedStyle(e).objectFit}));
+ assert.equal(details.origin,'https://mobile.test');assert.ok(details.src.endsWith('/ads-media/'+file));assert.equal(details.linked,false);
+ assert.ok(details.width>100&&details.height>0);assert.equal(details.fit,'contain');assert.equal(await card.locator('a[href]').count(),0);
+ if(kind==='video'){
+  assert.equal(await visual.evaluate(v=>v.autoplay),false);assert.equal(await visual.evaluate(v=>v.controls&&v.muted&&v.playsInline),true);
+  assert.match(await visual.getAttribute('poster'),/ejemplo-comercio-video\.jpg$/);
+  await visual.evaluate(v=>v.play());await page.waitForFunction(()=>document.querySelector('#ljr-public-advertisements video')?.currentTime>0,null,{timeout:10000});await visual.evaluate(v=>v.pause());
+ }else{
+  await page.waitForFunction(s=>document.querySelector(s+' img.ljr-ad-image')?.naturalWidth>0,selector,{timeout:10000});
+  if(file.includes('cuadrado'))assert.equal(await visual.evaluate(e=>e.naturalWidth===e.naturalHeight),true);
+ }
+}
 try{
  const page=await browser.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -49,7 +64,7 @@ try{
   const u=new URL(r.request().url());if(u.origin!=='https://mobile.test')return r.abort();
   const name=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(root,'dist',name);
   if(blockOptionalBundle&&/^assets\/index-.*\.js$/.test(name))return r.abort();
-  try{await r.fulfill({body:fs.readFileSync(file),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg'})[path.extname(file)]||'application/octet-stream'})}catch{await r.fulfill({status:404,body:'missing'})}
+  try{await r.fulfill({body:fs.readFileSync(file),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.gif':'image/gif','.mp4':'video/mp4'})[path.extname(file)]||'application/octet-stream'})}catch{await r.fulfill({status:404,body:'missing'})}
  });
  blockOptionalBundle=true;
  await page.goto('https://mobile.test/?mode=apk&boot-isolation=1#/home',{waitUntil:'domcontentloaded'});
@@ -71,6 +86,8 @@ try{
  assert.equal(await page.locator('#ljr-public-advertisements a[href*="juventinorosasliga.com"]').count(),0);
  console.log('PASS: Home champions, reports and advertising operate independently of the reference website');
  await assertHomePalette(page);
+ await assertNewExample(page,'#ljr-public-advertisements-secondary .ljr-ad-example','ejemplo-tacos-cuadrado.jpg');
+ console.log('PASS: extra square local advertising on Home');
  console.log('PASS: mobile Home champions, summary and advertising use the blue and white palette');
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(950)};
  await go('history');
@@ -129,7 +146,7 @@ try{
  await wide.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.origin!=='https://mobile.test')return r.abort();
   const name=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(root,'dist',name);
-  try{await r.fulfill({body:fs.readFileSync(file),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg'})[path.extname(file)]||'application/octet-stream'})}catch{await r.fulfill({status:404,body:'missing'})}
+  try{await r.fulfill({body:fs.readFileSync(file),contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.gif':'image/gif','.mp4':'video/mp4'})[path.extname(file)]||'application/octet-stream'})}catch{await r.fulfill({status:404,body:'missing'})}
  });
  try{
   await wide.goto('https://mobile.test/?mode=mobile#/home',{waitUntil:'domcontentloaded'});
@@ -160,5 +177,12 @@ try{
   console.log('PASS: original championship poster and TuPedidoJR banner load locally without external links on wide mobile');
   await assertHomePalette(wide);
   console.log('PASS: forced wide mobile Home uses the same blue and white palette');
+  await assertNewExample(wide,'#ljr-public-advertisements-secondary .ljr-ad-example','ejemplo-tacos-cuadrado.jpg');
+  for(const [route,file,kind] of [['competition','ejemplo-deportes-banner.jpg'],['standings','ejemplo-barberia-cuadrado.jpg'],['scorers','ejemplo-bebidas-animado.gif'],['news','ejemplo-comercio-banner.jpg'],['video','ejemplo-comercio-video.mp4','video']]){
+   await wide.goto('https://mobile.test/?mode=mobile#/'+route,{waitUntil:'domcontentloaded'});
+   await wide.waitForFunction(()=>!document.documentElement.classList.contains('ljr-preboot')&&!document.documentElement.classList.contains('ljr-route-staging'));
+   await assertNewExample(wide,'#ljr-public-advertisements .ljr-ad-example',file,kind);
+  }
+  console.log('PASS: all seven own advertising examples load across Home, competition, standings, scorers, news and video; square images, GIF and playable silent video');
  }finally{await wide.close()}
 }finally{await browser.close()}

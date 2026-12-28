@@ -9,8 +9,9 @@ const PUBLIC_CATALOG='https://jairo-franco-team.github.io/App-liga-/'+CATALOG;
 const EDIT_CATALOG='https://github.com/jairo-franco-team/App-liga-/edit/main/public/'+CATALOG;
 const FREE_EDITOR='https://jairo-franco-team.github.io/App-liga-/anuncios.html';
 const ASSET_BASE='https://jairo-franco-team.github.io/App-liga-/ads-media/';
-// This catalogued banner is stored in the app, including its offline APK assets.
-const BUNDLED_AD_MEDIA=new Map([[ASSET_BASE+'tupedidojr-20261227.jpg','ads-media/tupedidojr-20261227.jpg']]);
+// Catalogued examples are served from own assets, not external advertisers.
+const BUNDLED_AD_MEDIA=new Map(['tupedidojr-20261227.jpg','ejemplo-tacos-cuadrado.jpg','ejemplo-deportes-banner.jpg','ejemplo-barberia-cuadrado.jpg','ejemplo-bebidas-animado.gif','ejemplo-comercio-banner.jpg','ejemplo-comercio-video.mp4'].map(file=>[ASSET_BASE+file,'ads-media/'+file]));
+const BUNDLED_AD_POSTERS=new Map([[ASSET_BASE+'ejemplo-comercio-video.mp4','ads-media/ejemplo-comercio-video.jpg']]);
 const ASSET_UPLOAD='https://github.com/jairo-franco-team/App-liga-/upload/main/public/ads-media';
 const MEDIA_TYPES=['image','gif','video'];
 const MEDIA_NAMES={image:'Imagen',gif:'GIF animado',video:'Video'};
@@ -133,7 +134,8 @@ function createMediaNode(ad,localPreview=''){
  const src=preview||(bundled?new URL(bundled,document.baseURI).href:address);if(!src||(!preview&&isGreenUrl(src)))return null;
  if(ad.mediaType==='video'){
   const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=preview?'metadata':'none';v.muted=true;
-  v.src=src;v.setAttribute('aria-label','Video publicitario: '+ad.title);
+  v.src=src;const poster=BUNDLED_AD_POSTERS.get(address);if(!preview&&poster)v.poster=new URL(poster,document.baseURI).href;
+  v.setAttribute('aria-label','Video publicitario: '+ad.title);
   v.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Video no disponible.');v.replaceWith(msg)},{once:true});
   return v;
  }
