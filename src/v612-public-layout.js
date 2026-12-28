@@ -40,7 +40,7 @@ document.addEventListener('click',event=>{
  if(entry){
    event.preventDefault();event.stopImmediatePropagation();
    const media=window.LJR_MEDIA;
-   if(owner())media.manage?.();
+   if(owner())media.openOwnerPanel?.();
    return;
  }
  const button=event.target.closest('[data-route]');

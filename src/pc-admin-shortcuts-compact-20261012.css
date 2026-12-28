@@ -329,3 +329,10 @@ html.ljpc-unified-pc.ljpc-admin-auth body.lj-desktop #screen#screen [data-captur
  [data-v105-action="schedule-match"],[data-v105-action="new-sanction"],[data-v105-action="meeting"],[data-v105-action="poll"],[data-v105-action="calendar-generator"],[data-v105-action="delegates"],[data-v105-action="motm"],[data-v105-action="incidents"],[data-v105-action="audit"],[data-v105-action="backup-export"],[data-v105-action="csv-import"],[data-v105-action="officials"],[data-v105-action="sponsors"],
  [data-ljpc-hub-route^="tool:"],[data-v606-hub]){display:none!important}
 }
+
+@layer ljr-mobile-repairs{
+ html body .liga-media-modal .ljr-owner-tools{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important;gap:10px!important;margin:12px 0!important}
+ html body .liga-media-modal .ljr-owner-tools button{display:block!important;text-align:left!important;border:1px solid #5689cb!important;border-radius:14px!important;min-height:60px!important;white-space:normal!important;background:#103379!important;color:white!important;padding:14px!important}
+ html body .liga-media-modal .ljr-owner-tools button:focus-visible{outline:3px solid #58ebff!important}
+ html body .liga-media-modal .ljr-owner-tools button small{display:block!important;font-size:13px!important;line-height:1.4!important;color:#d1e6ff!important}
+}
