@@ -52,3 +52,27 @@ test('Firebase: rechaza ambos secretos, JSON inválido y proyecto ajeno sin most
  assert.throws(()=>parseAndroidFirebaseSecret({json:JSON.stringify(fakeConfig())}),/proyecto Firebase Spark/);
  assert.throws(()=>parseAndroidFirebaseSecret({json:'x'.repeat(49153)}),/48 KiB/);
 });
+
+test('Firebase: solo pasa a Gradle la configuración de mensajería de la Liga',()=>{
+ const value=leagueConfig();
+ value.client[0].api_key[0].extra='omit';
+ value.client[0].oauth_client=[{client_id:'omit'}];
+ value.client.unshift({client_info:{android_client_info:{package_name:'mx.otra.app'}}});
+ value.project_info.extra='omit';
+ for(const input of [{json:JSON.stringify(value)},{encoded:Buffer.from(JSON.stringify(value)).toString('base64')}])
+  assert.deepEqual(parseAndroidFirebaseSecret(input),leagueConfig());
+});
+test('Firebase: una clave válida posterior no oculta una primera clave inválida',()=>{
+ for(const current_key of [' '.repeat(30),['x'.repeat(30)],'x'.repeat(19),null]){
+  const value=leagueConfig();
+  value.client[0].api_key.unshift({current_key});
+  assert.throws(()=>parseAndroidFirebaseSecret({json:JSON.stringify(value)}),/api_key/);
+ }
+});
+test('Firebase: rechaza credenciales del servidor sin imprimir su contenido',()=>{
+ for(const extra of [{type:'service_account'},{private_key:'test-private'},{client_secret:'test-private'}]){
+  const json=JSON.stringify({...leagueConfig(),...extra});
+  assert.throws(()=>parseAndroidFirebaseSecret({json}),err=>
+   /credenciales de servidor/.test(err.message)&&!err.message.includes('test-private'));
+ }
+});

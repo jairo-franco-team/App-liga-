@@ -16,7 +16,7 @@ export function validateAndroidFirebaseConfig(config, appId=ANDROID_APP_ID){
   if(matches.length!==1)throw Error('Firebase debe contener exactamente una app Android con paquete '+appId+'.');
   const client=matches[0];
   if(!/^1:\d+:android:[a-fA-F0-9]+$/.test(String(client.client_info?.mobilesdk_app_id||'')))throw Error('Firebase mobilesdk_app_id inválido.');
-  if(!Array.isArray(client.api_key)||!client.api_key.some(x=>String(x?.current_key||'').length>=20))throw Error('Firebase Android api_key ausente.');
+  if(!Array.isArray(client.api_key)||!client.api_key.length||!client.api_key.every(x=>typeof x?.current_key==='string'&&/^[A-Za-z0-9_-]{20,128}$/.test(x.current_key)))throw Error('Firebase Android api_key ausente o inválida.');
   return {valid:true,appId,projectId:String(config.project_info.project_id)};
 }
 export function validateLeagueFirebaseConfig(config){
@@ -37,8 +37,19 @@ export function parseAndroidFirebaseSecret({encoded='',json=''}={}){
   let parsed;
   try{parsed=JSON.parse(raw||Buffer.from(base64,'base64').toString('utf8'))}
   catch{throw Error('El secreto Firebase Android no es JSON válido.');}
+  if(parsed?.type==='service_account'||parsed?.private_key||parsed?.client_secret)
+    throw Error('Usa google-services.json de Android. No se admiten credenciales de servidor.');
   validateLeagueFirebaseConfig(parsed);
-  return parsed;
+  // FCM only needs the sender, project, app and Android API key.
+  // Never copy unrelated apps or additional credentials into Gradle.
+  const client=parsed.client.find(c=>c?.client_info?.android_client_info?.package_name===ANDROID_APP_ID);
+  return {
+    project_info:{project_number:LEAGUE_FIREBASE_NUMBER,project_id:LEAGUE_FIREBASE_PROJECT},
+    client:[{
+      client_info:{mobilesdk_app_id:LEAGUE_FIREBASE_APP,android_client_info:{package_name:ANDROID_APP_ID}},
+      api_key:client.api_key.map(({current_key})=>({current_key}))
+    }]
+  };
 }
 export function reportReadiness({configured=false,receiver=false,sender=false,enrollment=false}={}){
   return configured&&receiver&&sender&&enrollment
