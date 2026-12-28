@@ -38,7 +38,7 @@ async function openApp(dist,original=false){
   catch{await route.fulfill({status:404,body:'Offline test asset'});}
  });
  await page.goto('http://royal.test/App-liga-/?mode=apk#/home',{waitUntil:'domcontentloaded'});
- await page.waitForFunction(()=>!!window.LJR_MAIN_ROUTE?.go&&document.documentElement.classList.contains('ljr-owner-session'));
+ await page.waitForFunction(()=>!!window.LJR_MAIN_ROUTE?.go&&window.LJR_MEDIA?.admin?.owner===true&&document.documentElement.classList.contains('ljr-owner-session'));
  return page;
 }
 async function go(page,route){
@@ -52,7 +52,6 @@ async function fixtureAccount(page){
   const a={id:'visual-test',name:'Prueba visual',alias:'prueba',email:'test@example.invalid',devices:[]};
   localStorage.setItem('ljr-auth-v569',JSON.stringify({version:1,currentId:a.id,accounts:[a]}));
   localStorage.setItem('lj-store-v3',JSON.stringify({user:a}));
-  Object.defineProperty(window.LJR_MEDIA,'admin',{configurable:true,get:()=>({id:'visual-admin',name:'Prueba',owner:true})});
   window.LJR_MEDIA.api=async(path,options={})=>{
    if(options.method&&options.method!=='GET')throw Error('External writes prohibited by visual test');
    return {admin:{id:'visual-admin',name:'Prueba',owner:true},users:[],content:[],items:[],notices:[],pages:[]};
