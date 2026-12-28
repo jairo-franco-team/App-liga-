@@ -636,7 +636,14 @@ const SECTIONS=[
  ['Sancionados','discipline','sanction'],['Cédulas y documentos','cedulas','document'],
  ['Vídeos y transmisiones','video','transmission'],['Historia','history','page'],
  ['Tienda','club-store','product'],['Match Center','match','fixture'],
- ['Más y herramientas','more','page']
+ ['Más y herramientas','more','page'],
+ ['Campos y ubicaciones','venues','page'],['Reglamento','rulebook','page'],
+ ['Estadísticas','stats','page'],['Ranking de jugadores','rankings','page'],
+ ['Comparar jugadores','playerCompare','page'],['Momentos','moments','page'],
+ ['Publicaciones','publications','page'],['Fichajes','transfers','page'],
+ ['Fantasy','fantasy','page'],['Pronósticos','predictor','page'],
+ ['Pronostica Seis','predictorSix','page'],['Quiz Arena','quizArena','page'],
+ ['Quiniela','quiniela','page'],['Simulador','simulator','page']
 ];
 /* Auditoria local: solo analiza la pantalla; no lee ni transmite datos privados. */
 function inspectEditorScreen(item){
@@ -713,14 +720,30 @@ function showEditorAudit(item){
   finally{try{session?.destroy?.()}catch(_){} button.disabled=false}
  };
 }
-function openPages(){
+function pageRoute(){
+ return String(location.hash||'').replace(/^#\/?/,'').split(/[/?]/)[0]||'home';
+}
+function sameOwner(account){
+ const current=media()?.admin;
+ return !!account?.id&&current?.owner===true&&current.id===account.id;
+}
+async function checkEditorOwner(account){
+ if(!sameOwner(account))throw Error('Se requiere la cuenta propietaria de la Liga.');
+ const user=await verified();
+ if(!sameOwner(account)||user.owner!==true||user.id!==account.id)throw Error('Cambió la sesión. Vuelve a abrir Administración.');
+}
+async function openPages(){
  if(!admin())return media()?.login?.(openPages);
- const stored=(()=>{try{return Number(localStorage.getItem('ljr-editor-last-section-v1'))}catch(_){return NaN}})();
- const route=String(location.hash||'').replace(/^#\/?/,'').split(/[/?]/)[0];
- const currentIndex=SECTIONS.findIndex(x=>x[1]===route);
- let picked=Number.isInteger(stored)&&stored>=0&&stored<SECTIONS.length?stored:Math.max(0,currentIndex);
+ const account=media().admin;
+ if(document.querySelector('.ljr-editor-page-picker'))return;
+ try{await checkEditorOwner(account)}catch(err){media()?.modal?.('Editar mi página',esc(err.message));return}
+ if(!sameOwner(account)||document.querySelector('.ljr-editor-page-picker'))return;
+ const stored=(()=>{try{return Number(localStorage.getItem('ljr-editor-last-section-v1')??NaN)}catch(_){return NaN}})();
+ const currentIndex=SECTIONS.findIndex(x=>x[1]===pageRoute());
+ let picked=currentIndex>=0?currentIndex:Number.isInteger(stored)&&stored>=0&&stored<SECTIONS.length?stored:0;
  const modal=createModal('Editar mi página','<section class="ljr-editor-review ljr-editor-page-panel">'+
   '<p class="ljr-editor-note">Elige una sección para editar información oficial o modificar elementos en pantalla sin programar.</p>'+
+  '<div class="ljr-editor-two-choice"><button type="button" data-edit-ads>Publicidad</button><button type="button" data-edit-saved>Diseños guardados</button></div>'+
   '<label class="ljr-editor-target">Buscar sección<input type="search" data-page-search placeholder="Ej. Goleadores, equipos, historia" autocomplete="off"></label>'+
   '<label class="ljr-editor-target">Sección de la aplicación<select data-section aria-label="Sección a editar"></select></label>'+
   '<p class="ljr-editor-section-info" data-page-detail aria-live="polite"></p>'+
@@ -734,13 +757,18 @@ function openPages(){
   '<small class="ljr-editor-note">La revisión detecta problemas visuales en tu dispositivo. Solo se publica al guardar con una sesión autorizada por el servidor.</small>'+
   '<p data-status aria-live="polite"></p>'+
   '</section>','ljr-editor-page-picker');
+ const closePicker=()=>modal.querySelector('[data-close]')?.click();
+ const onSession=()=>{if(!sameOwner(account))closePicker()};
+ window.addEventListener('liga:admin',onSession);
+ modal.addEventListener('media-close',()=>window.removeEventListener('liga:admin',onSession),{once:true});
  const select=$('[data-section]',modal),search=$('[data-page-search]',modal),detail=$('[data-page-detail]',modal);
  const buttons=[...modal.querySelectorAll('[data-page-content],[data-page-visual],[data-page-preview],[data-page-analyze],[data-page-copy]')];
  const fold=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  function describe(){
   const item=select.options.length?SECTIONS[Number(select.value)]:null;
-  detail.textContent=item?'Pantalla: '+item[0]+' · '+item[1]+' · '+(item[2]==='fixture'?'Partidos y jornadas':item[2]==='team'?'Equipos':item[2]==='player'?'Jugadores':'Contenido de la Liga'):'No se encontraron secciones. Prueba con otra palabra.';
+  detail.textContent=item?item[0]+' · '+(item[2]==='page'?'Edita textos e imágenes en pantalla.':'Edita los datos de la Liga o el diseño de esta sección.'):'No se encontraron secciones. Prueba con otra palabra.';
   buttons.forEach(b=>b.disabled=!item);
+  $('[data-page-content]',modal).hidden=item?.[2]==='page';
  }
  function paint(){
   const matches=SECTIONS.map((item,i)=>({item,i})).filter(x=>fold(x.item[0]+' '+x.item[1]+' '+x.item[2]).includes(fold(search.value.trim())));
@@ -750,33 +778,47 @@ function openPages(){
  }
  function remember(){picked=Number(select.value);try{localStorage.setItem('ljr-editor-last-section-v1',String(picked))}catch(_){}describe()}
  select.addEventListener('change',remember);search.addEventListener('input',paint);paint();
+ let busy=false;
  async function execute(mode){
-  const item=select.options.length?SECTIONS[Number(select.value)]:null;if(!item||!select.options.length)return;
+  if(busy)return;
+  const item=select.options.length?SECTIONS[Number(select.value)]:null;
+  if(!item&&!['ads','design'].includes(mode))return;
+  busy=true;select.disabled=search.disabled=true;
   try{
-   await verified();remember();
-   if(mode==='content'){
-    if(typeof window.LJR_CMS?.open!=='function')throw Error('Editor de contenido no disponible.');
-    modal.querySelector('[data-close]')?.click();window.LJR_CMS.open(item[2]);return;
+   await checkEditorOwner(account);
+   if(!modal.isConnected||!sameOwner(account))return;
+   if(item)remember();
+   if(mode==='ads'||mode==='design'||mode==='content'){
+    const manager=mode==='ads'?window.LJR_ADVERTISEMENTS:window.LJR_CMS;
+    if(typeof manager?.open!=='function')throw Error('El editor aún no está disponible.');
+    if(mode==='ads')await manager.open();
+    else await manager.open(mode==='design'?'design':item[2]);
+    closePicker();return;
    }
-   modal.querySelector('[data-close]')?.click();
-   location.hash='#/'+item[1];
+   const target=item[1];
+   closePicker();
+   document.querySelector('.ljr-admin-manage > header [data-close]')?.click();
+   if(pageRoute()!==target)location.hash='#/'+target;
    if(mode==='preview')return;
    setTimeout(()=>{
-    if(!admin())return;
+    if(!sameOwner(account)||pageRoute()!==target)return;
     if(mode==='analyze'){showEditorAudit(item);return}
     if(typeof window.LJR_EDITOR_STUDIO?.open==='function')window.LJR_EDITOR_STUDIO.open(item);
     else if(typeof window.LJR_CMS?.editPage==='function')window.LJR_CMS.editPage();
     else media()?.modal?.('Edición visual','El editor visual todavía no está disponible.');
    },850);
   }catch(err){status(modal,'No se puede abrir: '+(err?.message||'Error de sesión'))}
+  finally{busy=false;select.disabled=search.disabled=false}
  }
+ $('[data-edit-ads]',modal).onclick=()=>execute('ads');
+ $('[data-edit-saved]',modal).onclick=()=>execute('design');
  $('[data-page-content]',modal).onclick=()=>execute('content');
  $('[data-page-visual]',modal).onclick=()=>execute('visual');
  $('[data-page-preview]',modal).onclick=()=>execute('preview');
  $('[data-page-analyze]',modal).onclick=()=>execute('analyze');
  $('[data-page-copy]',modal).onclick=async()=>{
   const item=select.options.length?SECTIONS[Number(select.value)]:null;if(!item||!select.options.length)return;
-  try{await verified();const url=new URL(location.href);url.hash='#/'+item[1];await navigator.clipboard.writeText(url.href);remember();status(modal,'Enlace de la sección copiado.')}
+  try{await checkEditorOwner(account);const url=new URL(location.href);url.searchParams.delete('panel');url.hash='#/'+item[1];await navigator.clipboard.writeText(url.href);remember();status(modal,'Enlace de la sección copiado.')}
   catch(err){status(modal,'No se pudo copiar el enlace: '+(err?.message||'Permiso denegado'))}
  };
 }
@@ -825,8 +867,8 @@ function addPanel(dialog){
   '<button type="button" data-editor-open="compose"><b>✎</b><span>Crear aviso<small>Texto guiado y publicación</small></span></button>'+
   '<button type="button" data-editor-open="review"><b>✓</b><span>Revisar avisos<small>Borradores y publicados</small></span></button>'+
   '<button type="button" data-editor-open="schedule"><b>◷</b><span>Programar avisos<small>Recordatorios en este teléfono</small></span></button>'+ 
-  '<button type="button" data-editor-open="page"><b>▣</b><span>Editar páginas<small>Texto, fotos y secciones</small></span></button>'+ 
-  (media()?.admin?.owner?'<button type="button" data-editor-open="backup"><b>↓</b><span>Respaldo privado<small>Solo acceso total verificado</small></span></button>':'')+'</div>'+
+  (media()?.admin?.owner===true?'<button type="button" data-editor-open="page"><b>▣</b><span>Editar páginas<small>Datos, publicidad y diseño</small></span></button>':'')+
+  (media()?.admin?.owner===true?'<button type="button" data-editor-open="backup"><b>↓</b><span>Respaldo privado<small>Solo acceso total verificado</small></span></button>':'')+'</div>'+
   '<p class="ljr-editor-security">🔒 Los visitantes solo consultan información. Editar y publicar requiere una sesión autorizada y permiso del servidor.</p>';
  home.after(box);
  box.addEventListener('click',event=>{
