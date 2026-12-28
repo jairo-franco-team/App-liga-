@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 const source=read('src/league-advertisements.js'),index=read('index.html');
@@ -11,10 +12,10 @@ vm.runInNewContext(source,{window,document,location,URL,Date,Intl});
 const {normalize,eligible,sharedRecords,leagueDay,catalogUrl}=window.LJR_ADVERTISEMENTS;
 const base={id:'a',title:'Negocio local',body:'Apoya al fútbol',enabled:true,placement:'all',from:'2026-12-25',to:'2026-12-31',priority:1};
 const ids=items=>Array.from(items,x=>x.id);
-test('imported example stays disabled; no source links or third-party artwork',()=>{
+test('original advertisement is enabled with bundled banner and no reference links',()=>{
  assert.equal((index.match(/src\/league-advertisements\.js\?/g)||[]).length,1);
  assert.equal((index.match(/src\/league-advertisements\.css\?/g)||[]).length,1);
- const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,1);const ref=data.items[0];assert.equal(ref.example,true);assert.equal(ref.enabled,false);assert.equal(ref.placement,'home');assert.equal(ref.url,'');assert.equal(ref.mediaUrl,'');assert.equal(ref.image,'');assert.match(ref.body,/No implica un patrocinio/);assert.equal(normalize(ref),null);assert.equal(eligible(data.items,'home').length,0);
+ const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,1);const ref=data.items[0];assert.equal(ref.example,true);assert.equal(ref.enabled,true);assert.equal(ref.placement,'home');assert.equal(ref.url,'');assert.equal(ref.whatsapp,'');assert.equal(ref.mediaUrl,'https://jairo-franco-team.github.io/App-liga-/ads-media/tupedidojr-20261227.jpg');assert.equal(ref.image,ref.mediaUrl);assert.match(ref.body,/No implica un patrocinio/);const banner=readFileSync(new URL('public/ads-media/tupedidojr-20261227.jpg',root));assert.equal(banner.subarray(0,2).toString('hex'),'ffd8');assert.equal(createHash('sha256').update(banner).digest('hex'),'8426937afe75648b5c3430cece2e08fd15b10b6628561227f733cebf98d7cec0');assert.equal(normalize(ref).mediaUrl,ref.mediaUrl);assert.equal(eligible(data.items,'home').length,1);assert.match(source,/BUNDLED_AD_MEDIA\.get\(address\)/);
  assert.match(source,/screen\.append\(section\)/);
  assert.doesNotMatch(read('src/league-advertisements.css'),/position\s*:\s*(?:fixed|sticky)/);
 });

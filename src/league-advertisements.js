@@ -9,6 +9,8 @@ const PUBLIC_CATALOG='https://jairo-franco-team.github.io/App-liga-/'+CATALOG;
 const EDIT_CATALOG='https://github.com/jairo-franco-team/App-liga-/edit/main/public/'+CATALOG;
 const FREE_EDITOR='https://jairo-franco-team.github.io/App-liga-/anuncios.html';
 const ASSET_BASE='https://jairo-franco-team.github.io/App-liga-/ads-media/';
+// This catalogued banner is stored in the app, including its offline APK assets.
+const BUNDLED_AD_MEDIA=new Map([[ASSET_BASE+'tupedidojr-20261227.jpg','ads-media/tupedidojr-20261227.jpg']]);
 const ASSET_UPLOAD='https://github.com/jairo-franco-team/App-liga-/upload/main/public/ads-media';
 const MEDIA_TYPES=['image','gif','video'];
 const MEDIA_NAMES={image:'Imagen',gif:'GIF animado',video:'Video'};
@@ -127,7 +129,8 @@ function bindMediaFields(form,onChange=()=>{}){
 }
 function createMediaNode(ad,localPreview=''){
  const preview=typeof localPreview==='string'&&localPreview;
- const src=preview||ad.mediaUrl||ad.image;if(!src||(!preview&&isGreenUrl(src)))return null;
+ const address=ad.mediaUrl||ad.image,bundled=BUNDLED_AD_MEDIA.get(address);
+ const src=preview||(bundled?new URL(bundled,document.baseURI).href:address);if(!src||(!preview&&isGreenUrl(src)))return null;
  if(ad.mediaType==='video'){
   const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=preview?'metadata':'none';v.muted=true;
   v.src=src;v.setAttribute('aria-label','Video publicitario: '+ad.title);
@@ -164,7 +167,7 @@ function card(ad,localPreview=''){
  if(ad.body)copy.append(element('p','ljr-ad-body',ad.body));
  if(ad.locality)copy.append(element('p','ljr-ad-locality',ad.locality));
  if(ad.url&&!ad.example&&!isGreenUrl(ad.url)){const a=element('a','ljr-ad-link','Más información');a.href=ad.url;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
- if(ad.whatsapp){const a=element('a','ljr-ad-link ljr-ad-whatsapp','Contactar por WhatsApp');a.href='https://wa.me/'+ad.whatsapp;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
+ if(ad.whatsapp&&!ad.example){const a=element('a','ljr-ad-link ljr-ad-whatsapp','Contactar por WhatsApp');a.href='https://wa.me/'+ad.whatsapp;a.target='_blank';a.rel='noopener noreferrer sponsored';a.referrerPolicy='no-referrer';copy.append(a)}
  art.append(copy);return art;
 }
 function showSlot(currentRoute,ads){return ROUTES.includes(canonicalRoute(currentRoute))||ads.length>0}

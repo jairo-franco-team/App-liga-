@@ -83,7 +83,7 @@ try{
  for(const [width,mode] of [[360,'mobile'],[412,'mobile'],[412,'desktop'],[691,'desktop'],[980,'desktop'],[1440,'desktop']]){
   const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
   await page.route('https://media.invalid/**',fulfillMedia);
-  await page.route('https://www.juventinorosasliga.com/s/campeon/**/imagen.png',r=>r.fulfill({contentType:'image/png',body:pngBytes}));
+  await page.route('https://www.juventinorosasliga.com/**',r=>r.abort());
   let activeCatalog=[];
   await page.route('**/data/advertisements.json*',r=>r.fulfill({json:{version:1,items:activeCatalog}}));
   await page.goto(base+'?mode='+mode+'#/home',{waitUntil:'domcontentloaded'});
@@ -109,9 +109,9 @@ try{
   await champions.getByRole('heading',{name:'LINCES',exact:true}).waitFor({state:'visible',timeout:20000});
   const championPoster=champions.locator('.ljr-champion-poster');
   await championPoster.scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>document.querySelector('.ljr-champion-poster-crest')?.naturalWidth>0,{},{timeout:15000});
-  const fullPoster=await championPoster.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,local:new URL(e.querySelector('img').src).origin===location.origin,fit:getComputedStyle(e.querySelector('img')).objectFit}));
-  assert.ok(fullPoster.w>0&&fullPoster.scroll<=fullPoster.w+2&&fullPoster.local&&fullPoster.fit==='contain','Champion artwork uses local crest and fits '+JSON.stringify(fullPoster));
+  await page.waitForFunction(()=>document.querySelector('img.ljr-champion-poster')?.naturalWidth>0,{},{timeout:15000});
+  const fullPoster=await championPoster.evaluate(e=>({w:e.clientWidth,scroll:e.scrollWidth,local:new URL(e.src).origin===location.origin,fit:getComputedStyle(e).objectFit,naturalW:e.naturalWidth,naturalH:e.naturalHeight,linked:!!e.closest('a')}));
+  assert.ok(fullPoster.w>0&&fullPoster.scroll<=fullPoster.w+2&&fullPoster.local&&fullPoster.fit==='contain'&&fullPoster.naturalW===600&&fullPoster.naturalH===469&&!fullPoster.linked,'Original champion poster is local and fits '+JSON.stringify(fullPoster));
   assert.equal(await champions.locator('a[href]').count(),0,'Champion has no outgoing publication links');
   assert.equal(await champions.locator('.ljr-champion-logo').count(),1);
   await champions.getByLabel('Categoría del campeón').selectOption('4');
@@ -136,9 +136,9 @@ try{
     inactive:css('.ljr-summary-tabs button[aria-pressed="false"]','backgroundColor'),
     buttonText:css('.ljr-summary-tabs button','color')};
   });
-  assert.deepEqual(summaryPalette,{panel:'rgb(13, 18, 103)',stat:'rgb(26, 38, 136)',
-    label:'rgb(255, 255, 255)',number:'rgb(255, 255, 255)',selector:'rgb(25, 44, 145)',
-    active:'rgb(23, 70, 200)',inactive:'rgb(25, 44, 145)',buttonText:'rgb(255, 255, 255)'});
+  assert.deepEqual(summaryPalette,{panel:'rgb(13, 18, 103)',stat:mode==='mobile'?'rgb(23, 37, 131)':'rgb(26, 38, 136)',
+    label:'rgb(255, 255, 255)',number:'rgb(255, 255, 255)',selector:mode==='mobile'?'rgb(25, 60, 169)':'rgb(25, 44, 145)',
+    active:'rgb(23, 70, 200)',inactive:mode==='mobile'?'rgb(25, 60, 169)':'rgb(25, 44, 145)',buttonText:'rgb(255, 255, 255)'});
   await summary.screenshot({path:'pc-audit/summary-blue-white-'+mode+'-'+width+'.png'});
   console.log('PASS blue and white summary palette '+mode+' '+width+'px');
   await summary.getByRole('button',{name:'Finales / Liguilla',exact:true}).click();

@@ -25,7 +25,7 @@ function normalise(raw){
   if(!valid(x?.categoryId)||typeof x.team!=='string'||!x.team.trim()||!x.tournament||!x.description)continue;
   try{
    const source=new URL(x.source),poster=new URL(x.poster);
-   if(source.protocol!=='https:'||poster.protocol!=='https:'||source.host!=='www.juventinorosasliga.com'||poster.host!=='www.juventinorosasliga.com'||!/^assets\/season-2026\/[a-z0-9-]+\.webp$/i.test(x.logo))continue;
+   if(source.protocol!=='https:'||poster.protocol!=='https:'||source.host!=='www.juventinorosasliga.com'||poster.host!=='www.juventinorosasliga.com'||!/^assets\/season-2026\/[a-z0-9-]+\.webp$/i.test(x.logo)||!/^assets\/season-2026\/champions\/[a-z0-9-]+\.png$/i.test(x.posterLocal))continue;
    list.set(String(x.categoryId),{...x,source:source.href,poster:poster.href});
   }catch{}
  }
@@ -41,11 +41,11 @@ function buildContent(id){
   box.append(element('h3','ljr-champion-name','Campeón pendiente de publicación'),element('p','ljr-champion-desc','La liga todavía no muestra un campeón oficial para esta categoría.'));
   return box;
  }
- // The original publication URL remains provenance in the catalogue, never a public destination or image request.
- const visual=element('div','ljr-champion-poster');visual.setAttribute('aria-hidden','true');
- const crest=element('img','ljr-champion-poster-crest');crest.src=localUrl(item.logo);crest.alt='';crest.loading='lazy';crest.decoding='async';
- crest.addEventListener('error',()=>crest.remove(),{once:true});
- visual.append(element('span','ljr-champion-poster-award','CAMPEÓN'),crest,element('strong','ljr-champion-poster-team',item.team),element('span','ljr-champion-poster-tournament',item.tournament),element('span','ljr-champion-poster-league','Liga Municipal de Fútbol · Juventino Rosas'));
+ // Original poster kept as a bundled image; source and original URL are provenance only.
+ const visual=element('div','ljr-champion-poster-frame');
+ const poster=element('img','ljr-champion-poster');poster.src=localUrl(item.posterLocal);poster.alt='Cartel de campeón: '+item.team+' · '+item.tournament;poster.loading='lazy';poster.decoding='async';
+ poster.addEventListener('error',()=>{visual.replaceChildren(element('span','ljr-champion-status','Cartel no disponible.'))},{once:true});
+ visual.append(poster);
  const details=element('div','ljr-champion-info');const lockup=element('div','ljr-champion-lockup');
  const logo=element('img','ljr-champion-logo');logo.src=localUrl(item.logo);logo.alt='Escudo '+item.team;logo.loading='lazy';logo.addEventListener('error',()=>logo.remove(),{once:true});
  const text=element('div','ljr-champion-text');text.append(element('p','ljr-champion-label','CAMPEÓN · '+categories[id]),element('h3','ljr-champion-name',item.team),element('p','ljr-champion-tournament',item.tournament));
