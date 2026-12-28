@@ -261,8 +261,8 @@ function renderTemporadas(){
  ];
  const classicVids=[
   ['19 sep 2026','02:13','Gran Final Veteranos 35+: Deportivo CG campeón','./deportiva-sur-partido.jpg','video'],
-  ['09 feb 2025','01:48','Galácticos de Pozos conquista el Campeón de Campeones','./assets/moments/moments-original-a.png','video'],
-  ['08 nov 2025','03:05','La Esperanza levanta la Copa en Veteranos 50+','./assets/moments/moments-original-b.png','video']
+  ['09 feb 2025','01:48','Galácticos de Pozos conquista el Campeón de Campeones','./deportiva-sur-partido.jpg','video'],
+  ['08 nov 2025','03:05','La Esperanza levanta la Copa en Veteranos 50+','./assets/liga-logo.webp','video']
  ];
  return '<div class="ljpc-uh-seasons-bar" role="region" aria-label="Temporadas históricas">'
   +'<div class="ljpc-uh-bound ljpc-uh-seasons-inner">'
@@ -363,22 +363,22 @@ function renderVideos(){
  const playlist=[
   {title:'Resumen y mejores jugadas de la jornada · Liga Juventino Rosas',time:'hace 4 horas',desc:'Revive las mejores acciones, goles y atajadas en los campos de Juventino Rosas.',img:'./deportiva-sur-partido.jpg',dur:'03:42'},
   {title:'Gran Final Veteranos 35+: Ambiente y coronación en el empastado',time:'hace 2 días',desc:'Cobertura especial de la gran final con las aficiones de Juventino Rosas.',img:'./assets/home-players-user.png',dur:'04:15'},
-  {title:'Goles destacados de Primera Fuerza e Intermedia',time:'hace 5 días',desc:'Selección de goles verificados en las cédulas arbitrales de la jornada.',img:'./assets/moments/moments-original-a.png',dur:'02:50'}
+  {title:'Goles destacados de Primera Fuerza e Intermedia',time:'hace 5 días',desc:'Selección de goles verificados en las cédulas arbitrales de la jornada.',img:'./deportiva-sur-partido.jpg',dur:'02:50'}
  ];
  const cur=playlist[state.activeVideo]||playlist[0];
  const rails=[
   {title:'Clásicos',items:[
-   ['18 ene 2025','03:55','Boavista Campeón de Campeones · Archivo histórico','./assets/moments/moments-original-a.png'],
-   ['09 feb 2025','02:40','Galácticos de Pozos levanta el título en definición histórica','./assets/moments/moments-original-b.png'],
+   ['18 ene 2025','03:55','Boavista Campeón de Campeones · Archivo histórico','./deportiva-sur-partido.jpg'],
+   ['09 feb 2025','02:40','Galácticos de Pozos levanta el título en definición histórica','./assets/liga-logo.webp'],
    ['08 nov 2025','03:18','La Esperanza conquista el campeonato de Veteranos 50+','./deportiva-sur-partido.jpg']
   ]},
   {title:'Finales',items:[
    ['19 sep 2026','04:12','Final Veteranos 35+: Deportivo CG se proclama campeón','./assets/home-players-user.png'],
    ['15 mar 2026','03:30','Final Primera Fuerza: Linces levanta el trofeo municipal','./deportiva-sur-partido.jpg'],
-   ['10 may 2026','02:58','Final Intermedia: Franco FC campeón de temporada','./assets/moments/moments-original-a.png']
+   ['10 may 2026','02:58','Final Intermedia: Franco FC campeón de temporada','./deportiva-sur-partido.jpg']
   ]},
   {title:'Leyendas y protagonistas',items:[
-   ['25 oct 2026','02:22','Líderes de goleo y figuras de la Jornada 8','./assets/moments/moments-original-b.png'],
+   ['25 oct 2026','02:22','Líderes de goleo y figuras de la Jornada 8','./assets/liga-logo.webp'],
    ['24 oct 2026','01:55','Atajadas y momentos defensivos de la semana','./deportiva-sur-partido.jpg'],
    ['18 oct 2026','03:04','La afición y el ambiente familiar en Juventino Rosas','./assets/home-players-user.png']
   ]}
@@ -500,18 +500,18 @@ function renderNoticias(){
    lead:['Jornada vibrante en la Liga Juventino Rosas: Linces y La Esperanza lideran sus categorías','./deportiva-sur-partido.jpg','competition'],
    cards:[
     ['Tabla de goleo al día: Alan Manuel Noria y J. Carmen Subías encabezan las redes','./assets/home-players-user.png','pc-scorers'],
-    ['Reporte de cédulas arbitrales: consulta los resultados verificados de las 5 categorías','./assets/moments/moments-original-a.png','cedulas']
+    ['Reporte de cédulas arbitrales: consulta los resultados verificados de las 5 categorías','./deportiva-sur-partido.jpg','cedulas']
    ]},
   {leadLeft:false,
    lead:['Veteranos 35+ y 50+: resultados oficiales, goleadores y próximos encuentros programados','./assets/home-players-user.png','pc-fixtures'],
    cards:[
-    ['Plantillas y registros: más de 1,360 jugadores activos con credencial digital en la liga','./assets/moments/moments-original-b.png','teams'],
+    ['Plantillas y registros: más de 1,360 jugadores activos con credencial digital en la liga','./assets/liga-logo.webp','teams'],
     ['Guía de campos y clima en tiempo real para la próxima jornada dominical','./deportiva-sur-partido.jpg','weatherFields']
    ]},
   {leadLeft:true,
-   lead:['Simulador interactivo de clasificación y cuadro de liguilla disponible en versión PC','./assets/moments/moments-original-a.png','pc-standings'],
+   lead:['Simulador interactivo de clasificación y cuadro de liguilla disponible en versión PC','./deportiva-sur-partido.jpg','pc-standings'],
    cards:[
-    ['Gaming Liga Juventino: participa en Fantasy, Quiniela, Quiz Arena y Pronostica Seis','./assets/moments/moments-original-b.png','predictorSix'],
+    ['Gaming Liga Juventino: participa en Fantasy, Quiniela, Quiz Arena y Pronostica Seis','./assets/liga-logo.webp','predictorSix'],
     ['Reglamento oficial 2026-2027 y comunicados del tribunal disciplinario','./deportiva-sur-partido.jpg','rulebook']
    ]}
  ];
@@ -536,13 +536,13 @@ function renderNoticias(){
 function renderSobre(){
  const cards=[
   ['Guía de campos y sedes oficiales','./deportiva-sur-partido.jpg','venues'],
-  ['Reglamento oficial 2026-2027','./assets/moments/moments-original-a.png','rulebook'],
+  ['Reglamento oficial 2026-2027','./deportiva-sur-partido.jpg','rulebook'],
   ['Historia y archivo de campeones','./assets/home-players-user.png','history'],
-  ['Calendario y rol de juegos','./assets/moments/moments-original-b.png','pc-fixtures'],
+  ['Calendario y rol de juegos','./assets/liga-logo.webp','pc-fixtures'],
   ['Centro de datos y estadísticas','./deportiva-sur-partido.jpg','pc-data'],
   ['Cédulas arbitrales verificadas','./assets/home-players-user.png','cedulas'],
-  ['Liga TV y momentos destacados','./assets/moments/moments-original-a.png','video'],
-  ['Noticias y avisos oficiales','./assets/moments/moments-original-b.png','news']
+  ['Liga TV y momentos destacados','./deportiva-sur-partido.jpg','video'],
+  ['Noticias y avisos oficiales','./assets/liga-logo.webp','news']
  ];
  return '<div class="ljpc-uh-bound ljpc-uh-pad-page">'
   +'<h2 class="ljpc-uh-page-title">Sobre</h2>'
