@@ -198,7 +198,7 @@ try{
  // Regression: forced PC in an Android browser that reports desktop screen
  // metrics. The browser width, not its advertised screen or touch capability,
  // must govern both the initial layout and the native Shadow DOM Home.
- for(const [width,mobile,touch,screenWidth] of [[390,true,false,1366],[412,true,true,1366],[691,false,false,1366]]){
+ for(const [width,mobile,touch,screenWidth] of [[390,true,false,1366],[412,true,true,1366],[691,false,false,1366],[980,false,false,1366],[1440,false,false,1440]]){
   const page=await browser.newPage({viewport:{width,height:844},screen:{width:screenWidth,height:900},isMobile:mobile,hasTouch:touch,serviceWorkers:'block'});
   await page.route('**/*',async r=>{
    const u=new URL(r.request().url());if(u.origin!=='https://mobile.test')return r.abort();
