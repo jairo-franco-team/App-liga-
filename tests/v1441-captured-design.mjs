@@ -14,8 +14,16 @@ const pages=[];
 async function openApp(dist,original=false){
  const page=await browser.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true});
  pages.push(page);
+ // Exercise the same session restoration and owner visibility gate as the app.
+ await page.addInitScript(()=>sessionStorage.setItem('liga-media-session','offline-visual-fixture'));
  await page.route('**/*',async route=>{
   const url=new URL(route.request().url());
+  if(url.origin==='https://liga-juventino-media.ruchiz27mb0698.chatgpt.site'&&url.pathname==='/api/me'){
+   const headers={'Access-Control-Allow-Origin':'http://royal.test','Access-Control-Allow-Headers':'Authorization, Content-Type','Access-Control-Allow-Methods':'GET, OPTIONS'};
+   if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+   if(route.request().method()!=='GET'||route.request().headers().authorization!=='Bearer offline-visual-fixture')return route.abort();
+   return route.fulfill({headers,json:{admin:{id:'visual-admin',name:'Prueba',owner:true}}});
+  }
   if(url.origin!=='http://royal.test')return route.abort();
   if(original&&url.pathname.includes('v1441-captured-design.js'))return route.fulfill({body:'',contentType:'application/javascript'});
   let pathname=url.pathname.replace(/^\/App-liga-\//,'/');
@@ -35,11 +43,11 @@ async function go(page,route){
 }
 // Cuenta ficticia sólo en la página aislada. Todas las peticiones externas se bloquean.
 async function fixtureAccount(page){
+ await page.waitForFunction(()=>window.LJR_MEDIA?.admin?.owner===true&&document.documentElement.classList.contains('ljr-owner-session'));
  await page.evaluate(()=>{
   const a={id:'visual-test',name:'Prueba visual',alias:'prueba',email:'test@example.invalid',devices:[]};
   localStorage.setItem('ljr-auth-v569',JSON.stringify({version:1,currentId:a.id,accounts:[a]}));
   localStorage.setItem('lj-store-v3',JSON.stringify({user:a}));
-  Object.defineProperty(window.LJR_MEDIA,'admin',{configurable:true,get:()=>({id:'visual-admin',name:'Prueba',owner:true})});
   window.LJR_MEDIA.api=async(path,options={})=>{
    if(options.method&&options.method!=='GET')throw Error('External writes prohibited by visual test');
    return {admin:{id:'visual-admin',name:'Prueba',owner:true},users:[],content:[],items:[],notices:[],pages:[]};
