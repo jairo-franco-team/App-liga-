@@ -48,4 +48,4 @@ Todos los formatos usan la misma configuración en PC, móvil y el APK que incor
 
 Agrega opcionalmente una localidad o dirección comercial pública y un número de WhatsApp comercial mexicano (10 dígitos o +52). El anuncio ofrece un botón de contacto directo sin recopilar datos del visitante, sin rastrear ubicaciones y sin usar redes publicitarias. Publica exclusivamente datos comerciales autorizados. Los ejemplos están marcados como referencias, no como convenios comerciales.
 
-El ejemplo importado de TuPedidoJR permanece desactivado y no carga imágenes ni enlaces externos. Los espacios disponibles de Liga Juventino son independientes; publica únicamente anuncios propios autorizados. Los ejemplos no se presentan como convenios comerciales ni enlazan a publicaciones de referencia.
+El ejemplo de TuPedidoJR conserva su imagen original en `public/ads-media/tupedidojr-20261227.jpg`, servida por la propia app sin cargar ni enlazar la publicación externa. Está identificado como ejemplo, no patrocinio contratado. Los demás espacios siguen disponibles para anuncios propios autorizados.

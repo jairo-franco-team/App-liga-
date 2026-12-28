@@ -5,9 +5,9 @@
       "id": "referencia-tupedidopr-80",
       "title": "TuPedidoJR · Ejemplo",
       "body": "Ejemplo de publicidad local. No implica un patrocinio contratado.",
-      "image": "",
+      "image": "https://jairo-franco-team.github.io/App-liga-/ads-media/tupedidojr-20261227.jpg",
       "mediaType": "image",
-      "mediaUrl": "",
+      "mediaUrl": "https://jairo-franco-team.github.io/App-liga-/ads-media/tupedidojr-20261227.jpg",
       "url": "",
       "locality": "Juventino Rosas, Guanajuato",
       "whatsapp": "",
@@ -15,7 +15,7 @@
       "from": "",
       "to": "",
       "priority": 0,
-      "enabled": false,
+      "enabled": true,
       "example": true
     }
   ]

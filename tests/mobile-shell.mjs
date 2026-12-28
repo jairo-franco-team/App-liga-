@@ -16,28 +16,30 @@ async function assertHomePalette(page){
   ['#ljr-league-summary .ljr-summary-stat','backgroundColor','rgb(23, 37, 131)'],
   ['#ljr-league-summary button[aria-pressed="true"]','backgroundColor','rgb(23, 70, 200)'],
   ['#ljr-league-summary button[aria-pressed="true"]','color','rgb(255, 255, 255)'],
-  ['#ljr-public-advertisements .ljr-ad-empty','backgroundColor','rgb(13, 18, 103)'],
-  ['#ljr-public-advertisements .ljr-ad-empty-icon','backgroundColor','rgb(25, 60, 169)'],
-  ['#ljr-public-advertisements .ljr-ad-empty-title','color','rgb(255, 255, 255)']
+  ['#ljr-public-advertisements .ljr-ad-card','backgroundColor','rgb(13, 18, 103)'],
+  ['#ljr-public-advertisements .ljr-ad-title','color','rgb(255, 255, 255)'],
+  ['#ljr-public-advertisements-secondary .ljr-ad-empty','backgroundColor','rgb(13, 18, 103)']
  ];
  for(const [selector,property,expected] of expectations){
   const element=page.locator(selector).first();await element.waitFor({state:'visible'});
   assert.equal(await element.evaluate((e,p)=>getComputedStyle(e)[p],property),expected,selector+' '+property);
  }
 }
-async function assertChampionCardFits(page){
- const card=page.locator('#ljr-current-champions .ljr-champion-card');
- await page.locator('#ljr-current-champions .ljr-champion-select').selectOption('4');
- await page.locator('#ljr-current-champions .ljr-champion-name',{hasText:'TAVERA FC'}).waitFor({state:'visible'});
- const fit=await card.evaluate(e=>{
-  const poster=e.querySelector('.ljr-champion-poster'),award=poster.querySelector('.ljr-champion-poster-award'),name=e.querySelector('.ljr-champion-name'),pr=poster.getBoundingClientRect();
-  const textLines=n=>{const range=document.createRange();range.selectNodeContents(n);return [...new Set([...range.getClientRects()].filter(r=>r.width>0).map(r=>Math.round(r.top)))].length};
-  return {columns:getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length,posterOverflow:poster.scrollHeight-poster.clientHeight,allInside:[...poster.children].every(n=>{const r=n.getBoundingClientRect();return r.top>=pr.top-1&&r.bottom<=pr.bottom+1&&r.left>=pr.left-1&&r.right<=pr.right+1}),awardLines:textLines(award),nameLines:textLines(name)};
- });
- assert.equal(fit.columns,1,'mobile champion layout has one column: '+JSON.stringify(fit));
- assert.ok(fit.posterOverflow<=1&&fit.allInside,'poster grows to fit the crest and all text: '+JSON.stringify(fit));
- assert.equal(fit.awardLines,1,'CAMPEÓN is not split across lines');
- assert.equal(fit.nameLines,1,'TAVERA FC stays on one line');
+async function assertRestoredMedia(page){
+ const champion=page.locator('#ljr-current-champions');
+ await champion.locator('select').selectOption('4');
+ await champion.locator('.ljr-champion-name',{hasText:'TAVERA FC'}).waitFor({state:'visible'});
+ const poster=champion.locator('img.ljr-champion-poster');await poster.scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('#ljr-current-champions img.ljr-champion-poster')?.naturalWidth>0);
+ const p=await poster.evaluate(e=>({local:new URL(e.src).origin===location.origin,path:new URL(e.src).pathname,w:e.naturalWidth,h:e.naturalHeight,fit:getComputedStyle(e).objectFit,linked:!!e.closest('a'),columns:getComputedStyle(e.closest('.ljr-champion-card')).gridTemplateColumns.trim().split(/\s+/).length,ratio:e.getBoundingClientRect().width/e.getBoundingClientRect().height}));
+ assert.equal(p.local,true);assert.match(p.path,/\/assets\/season-2026\/champions\/tavera-copa-2026\.png$/);assert.deepEqual([p.w,p.h],[600,469]);assert.equal(p.fit,'contain');assert.equal(p.linked,false);assert.equal(p.columns,1);assert.ok(Math.abs(p.ratio-600/469)<.02,'original poster aspect ratio');
+ assert.equal(await champion.locator('a[href]').count(),0,'no external links on champion card');
+ const ad=page.locator('#ljr-public-advertisements .ljr-ad-example');
+ await ad.getByRole('heading',{name:'TuPedidoJR · Ejemplo'}).waitFor({state:'visible'});
+ const img=ad.locator('img.ljr-ad-image');await img.scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('#ljr-public-advertisements img.ljr-ad-image')?.naturalWidth>0);
+ const a=await img.evaluate(e=>({local:new URL(e.src).origin===location.origin,path:new URL(e.src).pathname,w:e.naturalWidth,h:e.naturalHeight,fit:getComputedStyle(e).objectFit,linked:!!e.closest('a')}));
+ assert.equal(a.local,true);assert.match(a.path,/\/ads-media\/tupedidojr-20261227\.jpg$/);assert.deepEqual([a.w,a.h],[900,267]);assert.equal(a.fit,'contain');assert.equal(a.linked,false);assert.equal(await ad.locator('a[href]').count(),0,'original ad is not an outgoing link');
 }
 try{
  const page=await browser.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true});
@@ -58,25 +60,17 @@ try{
  await page.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot'));
  assert.equal(await page.locator('#app>.topbar').evaluate(e=>getComputedStyle(e,'::before').display),'block','Home retains its league crest over the restored artwork');
  // Home must remain usable with all non-app requests blocked, including the former reference site.
- await page.locator('#ljr-current-champions .ljr-champion-select').waitFor({state:'visible'});
- await page.locator('#ljr-current-champions .ljr-champion-select').selectOption('4');
- await page.locator('#ljr-current-champions .ljr-champion-name',{hasText:'TAVERA FC'}).waitFor({state:'visible'});
- const champion=page.locator('#ljr-current-champions');
- assert.equal(await champion.locator('a[href]').count(),0);
- await champion.locator('.ljr-champion-poster-crest').scrollIntoViewIfNeeded();
- await page.waitForFunction(()=>document.querySelector('#ljr-current-champions .ljr-champion-poster-crest')?.naturalWidth>0);
- assert.equal(await champion.locator('.ljr-champion-poster-crest').evaluate(e=>new URL(e.src).origin===location.origin),true,'poster crest is local');
+ await assertRestoredMedia(page);
+ console.log('PASS: original championship poster and TuPedidoJR banner load locally without external links on mobile');
  await page.locator('#ljr-league-summary .ljr-summary-stat').first().waitFor({state:'visible'});
  for(const tab of ['Goleo','Resultados','Disciplina','Reportes']){
   await page.locator('#ljr-league-summary').getByRole('button',{name:tab,exact:true}).click();
   assert.equal(await page.locator('#ljr-league-summary a[href*="juventinorosasliga.com"]').count(),0,'no green redirect in '+tab);
  }
- await page.locator('#ljr-public-advertisements .ljr-ad-empty').waitFor({state:'visible'});
+ await page.locator('#ljr-public-advertisements .ljr-ad-example').waitFor({state:'visible'});
  assert.equal(await page.locator('#ljr-public-advertisements a[href*="juventinorosasliga.com"]').count(),0);
  console.log('PASS: Home champions, reports and advertising operate independently of the reference website');
  await assertHomePalette(page);
- await assertChampionCardFits(page);
- console.log('PASS: narrow mobile champion card fits all text without clipping');
  console.log('PASS: mobile Home champions, summary and advertising use the blue and white palette');
  const go=async r=>{await page.evaluate(r=>window.LJR_MAIN_ROUTE.go(r),r);await page.waitForTimeout(950)};
  await go('history');
@@ -162,9 +156,9 @@ try{
   await wide.waitForFunction(()=>window.scrollY===0);
   assert.ok(Math.abs((await measure()).y-before.y)<1,'profile restores its exact initial position');
   console.log('PASS: forced mobile preview profile stays fixed at the original location');
+  await assertRestoredMedia(wide);
+  console.log('PASS: original championship poster and TuPedidoJR banner load locally without external links on wide mobile');
   await assertHomePalette(wide);
-  await assertChampionCardFits(wide);
-  console.log('PASS: wide forced mobile champion card stacks and fits all text without clipping');
   console.log('PASS: forced wide mobile Home uses the same blue and white palette');
  }finally{await wide.close()}
 }finally{await browser.close()}

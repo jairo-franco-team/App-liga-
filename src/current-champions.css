@@ -5,13 +5,9 @@
 #ljr-current-champions .ljr-champion-select-label{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:650;color:#d4eaff;min-width:0}
 #ljr-current-champions .ljr-champion-select{box-sizing:border-box;background:#16356e;color:white;border:1px solid #5d87c2;border-radius:8px;padding:10px 12px;min-height:42px;font:inherit;max-width:100%}
 #ljr-current-champions .ljr-champion-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:20px;padding:16px;background:linear-gradient(135deg,#18366b,#101b52);border:1px solid #507bb7;border-radius:14px;box-sizing:border-box;position:relative;min-width:0;overflow:visible}
-#ljr-current-champions .ljr-champion-card:not(:has(.ljr-champion-poster)){grid-template-columns:1fr;gap:10px}
-#ljr-current-champions .ljr-champion-poster{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;width:100%;padding:22px 16px;text-align:center;aspect-ratio:4/3;min-height:220px;border-radius:9px;border:1px solid #627bbc;background:radial-gradient(ellipse at 50% 36%,#234c9d 0%,#122c69 42%,#090f2e 88%);color:#fff;overflow-wrap:anywhere}
-#ljr-current-champions .ljr-champion-poster-award{font-size:clamp(22px,5vw,36px);font-weight:900;letter-spacing:.08em;color:#ffd870}
-#ljr-current-champions .ljr-champion-poster-crest{display:block;object-fit:contain!important;width:clamp(72px,24%,116px)!important;height:clamp(72px,18vw,116px)!important;max-width:100%;margin:0 auto}
-#ljr-current-champions .ljr-champion-poster-team{font-size:clamp(21px,4vw,34px);line-height:1.15;font-weight:900}
-#ljr-current-champions .ljr-champion-poster-tournament{font-size:clamp(12px,2vw,15px);font-weight:700;color:#d5e6ff}
-#ljr-current-champions .ljr-champion-poster-league{font-size:11px;color:#c1d6f4}
+#ljr-current-champions .ljr-champion-card:not(:has(.ljr-champion-poster-frame)){grid-template-columns:1fr;gap:10px}
+#ljr-current-champions .ljr-champion-poster-frame{display:block;min-width:0;width:100%;max-width:100%;background:#090f2e;border-radius:9px;overflow:hidden}
+#ljr-current-champions .ljr-champion-poster{display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;margin:auto}
 #ljr-current-champions .ljr-champion-info{min-width:0;overflow-wrap:anywhere}
 #ljr-current-champions .ljr-champion-lockup{display:flex;gap:14px;align-items:center;min-width:0}
 #ljr-current-champions .ljr-champion-logo{width:70px!important;height:70px!important;object-fit:contain!important;flex:0 0 70px}
@@ -22,18 +18,11 @@
 html.ljpc-unified-pc body.lj-desktop > #ljr-current-champions{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;order:9997!important;flex:0 0 auto!important;align-self:center!important;height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;margin:24px auto!important;inset:auto!important;z-index:auto!important}
 @media(max-width:650px){#ljr-current-champions .ljr-champion-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px}#ljr-current-champions .ljr-champion-head{align-items:flex-start}#ljr-current-champions .ljr-champion-select-label{width:100%}#ljr-current-champions .ljr-champion-select{flex:1;min-width:0}#ljr-current-champions .ljr-champion-logo{width:56px!important;height:56px!important;flex-basis:56px}}
 
-/* Match the existing blue mobile shell, including forced mobile/APK preview. PC, geometry and club colours are unchanged. */
-html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-card{background:#0d1267;border-color:#637be0;color:#fff}
+/* Keep the original image and card layout; blue-and-white mobile palette only.
+   A forced mobile preview is narrow even when the browser viewport is wide. */
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px;background:#0d1267;border-color:#637be0;color:#fff}
 html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-select{background:#193ca9;border-color:#7091ea;color:#fff}
-html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster{background:radial-gradient(ellipse at 50% 36%,#1746c8 0%,#172583 42%,#06075f 88%);border-color:#7091ea;color:#fff}
-html:not(.ljpc-unified-pc) #screen #ljr-current-champions :is(.ljr-champion-poster-award,.ljr-champion-label,.ljr-champion-name,.ljr-champion-heading){color:#fff}
-html:not(.ljpc-unified-pc) #screen #ljr-current-champions :is(.ljr-champion-select-label,.ljr-champion-poster-tournament,.ljr-champion-poster-league,.ljr-champion-tournament,.ljr-champion-desc,.ljr-champion-status){color:#e4edff}
-
-/* Mobile is defined by the app surface, not the outer browser width. A wide
-   forced preview still has the same narrow card and must use the mobile stack.
-   Allow the poster to grow with its real content instead of clipping text. */
-html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px}
-html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster{aspect-ratio:auto;min-height:220px;height:auto}
-html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster>*{flex-shrink:0;max-width:100%;min-width:0}
-html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster-award{font-size:clamp(22px,5vw,30px);line-height:1.15;letter-spacing:.06em;overflow-wrap:normal;word-break:normal}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-poster-frame{background:#06075f}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions :is(.ljr-champion-label,.ljr-champion-name,.ljr-champion-heading){color:#fff}
+html:not(.ljpc-unified-pc) #screen #ljr-current-champions :is(.ljr-champion-select-label,.ljr-champion-tournament,.ljr-champion-desc,.ljr-champion-status){color:#e4edff}
 html:not(.ljpc-unified-pc) #screen #ljr-current-champions .ljr-champion-logo{width:56px!important;height:56px!important;flex-basis:56px}
