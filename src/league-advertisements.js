@@ -37,8 +37,9 @@ function validDate(value){
  const d=new Date(value+'T00:00:00Z');
  return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===value;
 }
+const calendar=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'});
 function leagueDay(now=new Date()){
- const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));
+ const p=Object.fromEntries(calendar.formatToParts(now).map(x=>[x.type,x.value]));
  return p.year+'-'+p.month+'-'+p.day;
 }
 function businessWhatsApp(value){
@@ -152,10 +153,13 @@ function createMediaNode(ad,localPreview=''){
  return im;
 }
 function eligible(items,route,day=leagueDay(),slot='main'){
+ return eligibleNormalized(items.map(normalize),route,day,slot);
+}
+function eligibleNormalized(items,route,day,slot){
  route=canonicalRoute(route);
  if(!ROUTES.includes(route)||slot==='secondary'&&route!=='home')return [];
  const seen=new Set(),target=slot==='secondary'?'home-end':route;
- const candidates=items.map(normalize).filter(x=>x&&(x.placement===target||(slot==='main'&&x.placement==='all'))&&(!x.from||x.from<=day)&&(!x.to||x.to>=day))
+ const candidates=items.filter(x=>x&&(x.placement===target||(slot==='main'&&x.placement==='all'))&&(!x.from||x.from<=day)&&(!x.to||x.to>=day))
  .sort((a,b)=>Number(a.example)-Number(b.example)||b.priority-a.priority||a.id.localeCompare(b.id)).filter(x=>{if(seen.has(x.id))return false;seen.add(x.id);return true});
  const real=candidates.filter(x=>!x.example);return (real.length?real:candidates).slice(0,LIMIT);
 }
@@ -223,13 +227,15 @@ function positionSlot(screen,section,currentRoute,slot='main'){
 function render(){
  const screen=$('#screen');if(!screen)return;
  const boot=document.documentElement.classList.contains('ljr-preboot')||!screen.firstElementChild;
- const currentRoute=route(),items=[...sharedRecords(cms()?.advertisements),...catalog];
+ const currentRoute=route();
  const slots=boot?[]:currentRoute==='home'?['main','secondary']:showSlot(currentRoute,[])?['main']:[];
+ const items=slots.length?[...sharedRecords(cms()?.advertisements),...catalog].map(normalize).filter(Boolean):[];
+ const today=slots.length?leagueDay():'';
  for(const name of ['main','secondary']){
   const id=name==='secondary'?'ljr-public-advertisements-secondary':'ljr-public-advertisements';
   let section=document.getElementById(id);
   if(!slots.includes(name)){section?.remove();continue}
-  const ads=eligible(items,currentRoute,leagueDay(),name),sig=JSON.stringify(ads);
+  const ads=eligibleNormalized(items,currentRoute,today,name),sig=JSON.stringify(ads);
   if(!section){section=element('section','ljr-advertisements');section.id=id;section.dataset.ljrAdvertisements='';section.setAttribute('aria-label',name==='secondary'?'Publicidad local adicional':'Publicidad local de patrocinadores')}
   if(section.dataset.signature!==sig){section.dataset.signature=sig;section.classList.toggle('ljr-ad-reserved',!ads.length);section.replaceChildren(...(ads.length?ads.map(ad=>card(ad)):[emptySlot(name)]))}
   positionSlot(screen,section,currentRoute,name);
@@ -326,11 +332,15 @@ function manager(){
  load();
 }
 function mountAdmin(){
+ if(!media()?.admin){
+  document.querySelectorAll('[data-ljr-ad-admin],[data-ljr-ad-sponsor]').forEach(n=>n.remove());
+  return;
+ }
  for(const panel of document.querySelectorAll('.sp-page[data-sp-page="advertising"]')){
   if($('[data-ljr-ad-sponsor]',panel))continue;
   const b=element('button','sp-btn sp-primary','Gestionar anuncios públicos');b.type='button';b.dataset.ljrAdSponsor='';b.onclick=manager;panel.append(b);
  }
- if(!media()?.admin){document.querySelectorAll('[data-ljr-ad-admin]').forEach(n=>n.remove());return}
+
  for(const grid of document.querySelectorAll('.liga-media-modal > section.ljr-admin-manage .ljr-editor-hub-grid')){
   if($('[data-ljr-ad-admin]',grid))continue;
   const b=element('button');b.type='button';b.dataset.ljrAdAdmin='';const t=element('span','','Anuncios y publicidad');t.append(element('small','','Publicar para PC, móvil y APK'));b.append(element('b','','▣'),t);b.onclick=manager;grid.append(b);
