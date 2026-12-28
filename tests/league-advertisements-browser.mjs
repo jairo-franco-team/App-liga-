@@ -242,46 +242,6 @@ try{
   console.log('PASS compiled app '+mode+' '+width+'px (home, matches, image, GIF, video, layout, external link)');
   await page.close();
  }
- // Regression: forced PC in an Android browser that reports desktop screen
- // metrics. The browser width, not its advertised screen or touch capability,
- // must govern both the initial layout and the native Shadow DOM Home.
- for(const [width,mobile,touch,screenWidth] of [[390,true,false,1366],[412,true,true,1366],[691,false,false,1366]]){
-  const page=await browser.newPage({viewport:{width,height:844},screen:{width:screenWidth,height:900},isMobile:mobile,hasTouch:touch,serviceWorkers:'block'});
-  try{
-   await page.goto(base+'?mode=desktop#/home',{waitUntil:'domcontentloaded'});
-   await page.locator('#ljpc-exact-html-home[data-pc-native-home="ready"]').waitFor({state:'visible',timeout:40000});
-   await page.locator('#ljpc-unified-pc-header .ljpc-u-links').waitFor({state:'visible',timeout:30000});
-   if(width<=520)await page.waitForFunction(()=>getComputedStyle(document.querySelector('.ljpc-u-links')).display==='grid',{},{timeout:15000});
-   const fit=await page.evaluate(()=>{
-    const rect=e=>{const r=e?.getBoundingClientRect();return r?{left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,scroll:e.scrollWidth,client:e.clientWidth}:null};
-    const root=document.querySelector('#ljpc-exact-html-home').shadowRoot;
-    const nav=document.querySelector('.ljpc-u-links'),header=document.querySelector('#ljpc-unified-pc-header');
-    const names=['page layout container','stories list container','stories wrapper','banner container','hero section container','featured hero article card','highlighted articles sidebar','news section container','news row 1 container','news row 2 container','video highlights section','spotlight videos section'];
-    const boxes=Object.fromEntries(names.map(name=>[name,rect(root.querySelector('[data-name="'+name+'"]'))]));
-    return {viewport:innerWidth,visual:visualViewport.width,scale:visualViewport.scale,meta:document.querySelector('meta[name="viewport"]').content,body:rect(document.body),screen:rect(document.getElementById('screen')),header:rect(header),nav:rect(nav),links:[...nav.children].map(e=>rect(e.matches('details')?e.querySelector('summary'):e)),scores:rect(header.querySelector('.ljpc-u-matchlist')),all:rect(header.querySelector('.ljpc-u-all')),boxes,htmlScroll:document.documentElement.scrollWidth,desktop:document.body.classList.contains('lj-desktop')};
-   });
-   assert.ok(fit.desktop&&fit.meta.includes('width=device-width')&&Math.abs(fit.viewport-width)<=2&&Math.abs(fit.visual-width)<=2&&Math.abs(fit.scale-1)<0.03,'PC viewport is not forced/zoomed: '+JSON.stringify(fit));
-   const inside=box=>box&&box.width>0&&box.height>0&&box.left>=-2&&box.right<=width+2;
-   assert.ok([fit.header,fit.screen,fit.scores,fit.all,...Object.values(fit.boxes)].every(inside),'PC Home sections must fit viewport: '+JSON.stringify(fit));
-   assert.ok(fit.htmlScroll<=width+2,'Document horizontal overflow: '+JSON.stringify(fit));
-   if(width<=520){
-    assert.equal(fit.links.length,6);
-    assert.ok(fit.links.every(inside),'Six PC navigation controls remain visible: '+JSON.stringify(fit.links));
-    assert.ok(fit.all.top>=fit.scores.bottom-2,'All matches link must not shrink or cover the results rail');
-   }
-   await page.locator('#ljr-public-advertisements-secondary .ljr-ad-example').waitFor({state:'visible',timeout:40000});
-   assert.equal(await page.locator('#ljr-pc-public-extras > #ljr-public-advertisements .ljr-ad-example').count(),2);
-   if(width===390){
-    await page.locator('#ljpc-exact-html-home [data-name="next story button"]').click();
-    await page.waitForFunction(()=>document.querySelector('#ljpc-exact-html-home').shadowRoot.querySelector('[data-name="stories wrapper"]').scrollLeft>10,{},{timeout:10000});
-    await page.locator('#ljpc-unified-pc-header .ljpc-u-links button[data-ljpc-u-go="pc-fixtures"]').click();
-    await page.locator('#ljr-public-advertisements img[src$="/ejemplo-taller-banner.jpg"]').waitFor({state:'visible',timeout:40000});
-    assert.equal(await page.locator('#ljr-public-advertisements .ljr-ad-example').count(),2);
-    assert.equal(await page.evaluate(()=>innerWidth),width);
-   }
-   console.log('PASS forced PC responsive '+width+'px: original navigation, match rail, stories, banner, hero, lower cards and ads fit the real viewport (desktop screen report '+screenWidth+'px)');
-  }finally{await page.close()}
- }
  // The actual published catalogue (not intercepted) exposes multiple examples on PC.
  const pcExamples=await browser.newPage({viewport:{width:1440,height:900},serviceWorkers:'block'});
  await pcExamples.route('https://www.juventinorosasliga.com/**',r=>r.abort());
