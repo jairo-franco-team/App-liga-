@@ -12,7 +12,7 @@ function modal(title){
 }
 async function open(){
  if(!media()?.admin){media()?.login?.(()=>open());return}
- const d=modal('Dos cuentas principales');
+ const d=modal('Administrador adicional');
  if(!d)return;
  const status=d.querySelector('[data-v1208-status]'),host=d.querySelector('[data-v1208-content]');
  try{
@@ -26,7 +26,7 @@ async function open(){
    ? 'Acceso principal confirmado por su servidor.'
    : 'Cuenta administrativa sin rol principal confirmado. El CMS principal todavía debe autorizarla para editar toda la página.');
   host.append(cmsStatus);
-  const isPrincipal=me?.actor?.permissions?.includes('roles:write')===true;
+  const isPrincipal=cmsAdmin.owner===true&&me?.actor?.owner===true&&me?.actor?.permissions?.includes('roles:write')===true&&String(cmsAdmin.id||'')===String(me.actor.id)&&!!cmsAdmin.id;
   const notificationsStatus=document.createElement('p');
   notificationsStatus.textContent='Avisos, Juntas y Cédulas: '+(isPrincipal
    ? 'Acceso principal confirmado por Railway.'
@@ -48,10 +48,10 @@ async function open(){
   host.append(owner);
   const secondary=principals.secondary;
   if(secondary){
-   const p=document.createElement('p');p.textContent='Segunda cuenta autorizada (ID del servidor): '+secondary.subject;
+   const p=document.createElement('p');p.textContent='Administrador adicional activo · ID '+secondary.subject;
    host.append(p);
    if(principals.canAuthorize===true){
-    const revoke=document.createElement('button');revoke.type='button';revoke.textContent='Revocar segundo acceso de Avisos y Juntas';
+    const revoke=document.createElement('button');revoke.type='button';revoke.textContent='Retirar acceso de administrador adicional';
     revoke.onclick=async()=>{
      if(!confirm('¿Revocar el segundo acceso? No se modificará la cuenta original ni la administración del CMS principal.'))return;
      revoke.disabled=true;
@@ -62,10 +62,10 @@ async function open(){
    }
   }else if(principals.canAuthorize===true){
    const info=document.createElement('p');
-   info.textContent='Primero debe existir una segunda cuenta autorizada en el CMS de la Liga. Después selecciónala aquí para concederle todos los permisos de Avisos y Juntas.';
+   info.textContent='Elige una cuenta activa. Podrá aprobar avisos, gestionar juntas y cédulas, consultar el historial y asignar cargos limitados. Para moderación, usa Permisos.';
    host.append(info);
    const a=await media().api('admins');
-   const available=(a.admins||[]).filter(x=>x.active===true&&x.owner!==true&&/^[A-Za-z0-9:_-]{1,128}$/.test(String(x.id||'')));
+   const available=(a.admins||[]).filter(x=>x.active===true&&x.owner!==true&&String(x.id)!==String(cmsAdmin.id)&&/^[A-Za-z0-9:_-]{1,128}$/.test(String(x.id||'')));
    if(!available.length){
     const note=document.createElement('p');note.textContent='Todavía no hay otra cuenta administrativa válida para seleccionar.';host.append(note);
     const create=document.createElement('button');create.type='button';create.textContent='Abrir administración para registrar la segunda cuenta';
@@ -73,15 +73,17 @@ async function open(){
     host.append(create);
    }
    else{
-    const select=document.createElement('select');select.setAttribute('aria-label','Seleccionar segunda cuenta principal');
-    for(const x of available){const option=document.createElement('option');option.value=String(x.id);option.textContent=String(x.name||x.username||x.id);select.append(option)}
-    const button=document.createElement('button');button.type='button';button.textContent='Autorizar segundo administrador principal';
+    const select=document.createElement('select');select.setAttribute('aria-label','Seleccionar administrador adicional');
+    select.add(new Option('Elige una cuenta…','',true,true));
+    for(const x of available){const option=document.createElement('option');option.value=String(x.id);option.textContent=String(x.name||'Cuenta')+' · '+String(x.username||x.id);select.append(option)}
+    const button=document.createElement('button');button.type='button';button.textContent='Autorizar administrador adicional';button.disabled=true;
+    select.onchange=()=>{button.disabled=!select.value};
     button.onclick=async()=>{
-     if(!confirm('¿Confirmas que ésta es la cuenta independiente del presidente? Se habilitará acceso total a Avisos y Juntas. Los demás módulos siguen dependiendo del CMS principal.'))return;
-     button.disabled=true;
+     if(!select.value||!available.some(x=>String(x.id)===select.value)||!confirm('¿Dar a '+select.selectedOptions[0].textContent+' acceso completo a avisos, juntas, cédulas y asignación de cargos limitados? La propiedad del sitio no cambia.'))return;
+     button.disabled=true;select.disabled=true;
      try{await media().notifyAPI('/admin/principals',{method:'POST',body:{subject:select.value}});
       d.querySelector('[data-close]')?.click();open();
-     }catch(e){status.textContent=e.message;button.disabled=false}
+     }catch(e){status.textContent=e.message;select.disabled=false;button.disabled=false}
     };
     host.append(select,button);
    }
@@ -90,7 +92,7 @@ async function open(){
    host.append(note);
   }
   const note=document.createElement('small');
-  note.textContent='Para administrar todas las páginas, sanciones y resultados del CMS principal, también deben autorizarse ambas cuentas en ese servidor. Aquí no se asignan esos permisos.';
+  note.textContent='Esta autorización no cambia los permisos de resultados, sanciones ni edición general del sitio.';
   host.append(note);
   const audit=document.createElement('button');audit.type='button';audit.textContent='Ver historial de cambios';
   audit.onclick=async()=>{
@@ -113,10 +115,10 @@ async function open(){
 }
 function mount(){
  const pane=document.querySelector('.liga-media-modal > section.ljr-admin-manage [data-ljr-editor-center] .ljr-editor-hub-grid');
- if(!pane||!media()?.admin||pane.querySelector('[data-v1208-open]'))return;
+ if(!pane||media()?.admin?.owner!==true||pane.querySelector('[data-v1208-open]'))return;
  const button=document.createElement('button');button.type='button';button.dataset.v1208Open='';
  button.className='v1208-entry';
- button.innerHTML='<b aria-hidden="true">♙</b><span>Dos administradores<small>Consultar y configurar permisos reales</small></span>';
+ button.innerHTML='<b aria-hidden="true">♙</b><span>Administrador adicional<small>Avisos, juntas y cédulas</small></span>';
  button.onclick=open;pane.append(button);
  // El estado de acceso se puede consultar; los botones de aprobación solo aparecen al propietario real.
  // Esta visibilidad no concede permisos de escritura. Todos los cambios pasan por autorización del servidor.
