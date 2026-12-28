@@ -580,7 +580,8 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   html body #screen .v589-page.intro{display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;min-height:100%!important;overflow:visible!important;padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}
   html body #screen .v589-page.intro>:is(.v589-intro-icons,.v589-intro-copy,.v589-intro-actions,.v1390-before-start){position:relative!important;inset:auto!important;flex:none!important;margin:12px auto!important;width:min(94%,440px)!important;box-sizing:border-box!important}
   html body #screen .v589-page.intro .v589-intro-icons{height:clamp(150px,27dvh,250px)!important;min-height:0!important}
-  html body #screen .v589-page.intro .v589-intro-copy{height:auto!important;max-height:none!important;padding:0 14px!important}
+  html body #screen .v589-page.intro .v589-intro-copy{min-height:0!important;height:auto!important;max-height:none!important;padding:0 14px!important}
+  html body #screen .v589-page.intro .v589-dots{position:static!important;transform:none!important;margin:14px auto 0!important}
   html body #screen .v589-page.intro .v589-intro-actions{transform:none!important;height:auto!important;padding:0 10px!important}
   html body #screen .v589-page:is(.predictions,.leagues)>.v589-switch{position:relative!important;inset:auto!important;transform:none!important;margin:10px auto!important;z-index:auto!important;background:#102578!important;box-shadow:none!important;width:min(94%,420px)!important}
   html body #screen .v589-page.predictions>.v589-journeys{position:sticky!important;top:82px!important;background:#080b58!important;z-index:30!important}
