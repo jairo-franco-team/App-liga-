@@ -30,15 +30,20 @@ function refreshGames(){
   if(!r?.[2]||!r?.[6])return;
   const d=String(r[8]||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);if(!d)return;
   const iso=d[3]+'-'+d[2].padStart(2,'0')+'-'+d[1].padStart(2,'0');
-  out.push({id:'p6-'+cid+'-'+bi+'-'+ri,cid,round:String(r[1]||bi+1),home:r[2],away:r[6],homeLogo:officialLogo(r[2]),awayLogo:officialLogo(r[6]),date:iso,time:d[4]?d[4].padStart(2,'0')+':'+d[5]:'Por confirmar',field:r[7]||'Campo por confirmar',homeScore:String(r[3]??''),awayScore:String(r[5]??'')});
+  out.push({id:'p6-'+cid+'-'+bi+'-'+ri,cid,round:String(r[1]||bi+1),home:r[2],away:r[6],date:iso,time:d[4]?d[4].padStart(2,'0')+':'+d[5]:'Por confirmar',field:r[7]||'Campo por confirmar',homeScore:String(r[3]??''),awayScore:String(r[5]??'')});
  })));
  officialGames=out;
- const grouped=new Map();out.filter(g=>g.cid==='3').forEach(g=>{if(!grouped.has(g.round))grouped.set(g.round,[]);grouped.get(g.round).push(g)});
+ const grouped=new Map(),byDate=new Map();
+ for(const game of out){
+  const primary=game.cid==='3',index=primary?grouped:byDate,key=primary?game.round:game.date;
+  if(!index.has(key))index.set(key,[]);
+  index.get(key).push(game);
+ }
  const categoryOrder=['3','5','4','2','1'];
  const next=[...grouped].map(([round,list])=>{
   const date=list[0].date,chosen=list.slice(0,6);
   // An eleven-team division has five fixtures; complete the six with published games from the same date.
-  const extras=out.filter(g=>g.cid!=='3'&&g.date===date).sort((a,b)=>categoryOrder.indexOf(a.cid)-categoryOrder.indexOf(b.cid)||a.time.localeCompare(b.time)||a.id.localeCompare(b.id));
+  const extras=chosen.length===6?[]:(byDate.get(date)||[]).sort((a,b)=>categoryOrder.indexOf(a.cid)-categoryOrder.indexOf(b.cid)||a.time.localeCompare(b.time)||a.id.localeCompare(b.id));
   for(const g of extras){if(chosen.length===6)break;chosen.push(g)}
   return {round,games:chosen,date};
  }).sort((a,b)=>a.date.localeCompare(b.date));
@@ -230,11 +235,11 @@ function card(g,i){
   return '<article class="v589-match-card" data-v589-card="'+g.id+'">'+
     '<small class="v871-game-category">'+esc(({'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'})[g.cid])+'</small><div class="v589-card-head"><button type="button" data-v589-info aria-label="Cómo conseguir puntos">ⓘ</button><b>'+esc(fixtureDate(g))+', '+esc(g.time)+'</b><button type="button" class="v851-card-form" data-v851-card-form="'+g.id+'" aria-label="Ver últimos 5 partidos"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 21V13M14 21V7M22 21V11"/></svg></button></div>'+
     '<div class="v589-teams">'+
-      '<div class="v589-team">'+logo(g.homeLogo,g.home)+'<b>'+esc(g.home)+'</b></div>'+
+      '<div class="v589-team">'+logo(officialLogo(g.home),g.home)+'<b>'+esc(g.home)+'</b></div>'+
       '<button type="button" class="v589-score-pair" data-v589-open="'+g.id+'" aria-label="Pronosticar '+esc(g.home)+' contra '+esc(g.away)+'">'+
         '<span>'+esc(saved?saved.split(' - ')[0]:'+')+'</span><span>'+esc(saved?saved.split(' - ')[1]:'+')+'</span>'+
       '</button>'+
-      '<div class="v589-team">'+logo(g.awayLogo,g.away)+'<b>'+esc(g.away)+'</b></div>'+
+      '<div class="v589-team">'+logo(officialLogo(g.away),g.away)+'<b>'+esc(g.away)+'</b></div>'+
     '</div>'+
     '<div class="v589-popular"><small>Pronósticos populares</small><div><span>1 - 0</span><span>1 - 1</span><span>0 - 1</span></div><div class="v589-pct"><em>—</em><em>—</em><em>—</em></div></div>'+
     '<button type="button" class="v589-card-foot" data-v589-open="'+g.id+'">'+(locked(g)?'Partido cerrado':saved?'Pronóstico guardado · '+esc(saved):'Toca para pronosticar')+'</button>'+
@@ -294,10 +299,10 @@ function predictionSheet(g){
   return '<div class="v589-overlay v897-reference-overlay" data-v589-overlay><button class="v589-dim" type="button" data-v589-close aria-label="Cerrar"></button>'+
     '<section class="v589-sheet prediction-sheet v897-reference-sheet"><button type="button" class="v1002-dismiss-grip" data-v1002-dismiss-grip aria-label="Deslizar hacia abajo para cerrar el pronóstico"><span class="v589-handle" aria-hidden="true"></span></button>'+
       '<div class="v589-sheet-score v897-sheet-score">'+
-        '<div class="v589-team v897-team home">'+logo(g.homeLogo,g.home)+'<b>'+esc(g.home)+'</b></div>'+
+        '<div class="v589-team v897-team home">'+logo(officialLogo(g.home),g.home)+'<b>'+esc(g.home)+'</b></div>'+
         scorePicker('home',ui.tempHome)+
         scorePicker('away',ui.tempAway)+
-        '<div class="v589-team v897-team away">'+logo(g.awayLogo,g.away)+'<b>'+esc(g.away)+'</b></div>'+
+        '<div class="v589-team v897-team away">'+logo(officialLogo(g.away),g.away)+'<b>'+esc(g.away)+'</b></div>'+
       '</div>'+
       '<div class="v589-score-reset v897-score-line"><span></span></div>'+
       '<div class="v589-popular modal v897-popular"><small>Pronósticos populares</small><div><span>1 - 0</span><span>1 - 1</span><span>0 - 1</span></div><div class="v589-pct"><em>—</em><em>—</em><em>—</em></div></div>'+
@@ -369,7 +374,6 @@ function bindIntroSwipe(){
 
 function render(){
   if(route()!==ROUTE)return;
-  refreshGames();
   const screen=$('#screen');if(!screen)return;
   let html='';
   if(ui.view==='intro')html=intro();
@@ -606,7 +610,14 @@ window.addEventListener('hashchange',()=>{
   mount();
   schedule(24);
 });
-new MutationObserver(()=>{if(route()===ROUTE)schedule(30)}).observe(document.documentElement,{childList:true,subtree:true});
+function observeGameScreen(){
+ const screen=$('#screen');if(!screen)return;
+ new MutationObserver(()=>{
+  if(route()===ROUTE&&!screen.querySelector('[data-v589-root]'))schedule(30);
+ }).observe(screen,{childList:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observeGameScreen,{once:true});
+else observeGameScreen();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mount();schedule(40)},{once:true});else{mount();schedule(20)}
 setTimeout(mount,180);
 })();

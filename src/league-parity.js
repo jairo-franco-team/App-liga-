@@ -86,7 +86,7 @@ function render(id,r){
  region.append(counts);
  const tabs=el('div','ljr-summary-tabs');tabs.setAttribute('aria-label','Secciones del resumen');
  for(const [value,label] of [['goals','Goleo'],['recent','Resultados'],['discipline','Disciplina'],['reports','Reportes']]){
-  tabs.append(button(label,()=>{tab=value;update();[...region.querySelectorAll('.ljr-summary-tabs button')].find(b=>b.textContent===label)?.focus()},tab===value));
+  tabs.append(button(label,()=>{tab=value;if(tab==='reports')loadReport();update();[...region.querySelectorAll('.ljr-summary-tabs button')].find(b=>b.textContent===label)?.focus()},tab===value));
  }
  region.append(tabs);
  const panel=el('div','ljr-summary-panel');panel.setAttribute('aria-label',{'goals':'Goleadores y equipos','recent':'Resultados recientes','discipline':'Disciplina de la última jornada publicada','reports':'Reportes deportivos'}[tab]);
@@ -153,12 +153,26 @@ async function fetchData(path){
  for(const url of urls){try{const r=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(7000)});if(r.ok)return await r.json()}catch{}}
  return null;
 }
+let loadingReport=false;
+async function loadReport(){
+ if(live||loadingReport)return;
+ loadingReport=true;liveAttemptFinished=false;
+ try{
+  const data=await fetchData('official-live.json');
+  if(data?.categories)live=data;
+ }finally{
+  loadingReport=false;liveAttemptFinished=true;revision++;queue();
+ }
+}
 function start(){
- const observer=new MutationObserver(queue);observer.observe(doc.body,{childList:true,subtree:true});
+ const observer=new MutationObserver(queue);
+ observer.observe(doc.body,{childList:true});
+ const screen=doc.getElementById('screen');
+ if(screen)observer.observe(screen,{childList:true});
  const modeObs=new MutationObserver(queue);modeObs.observe(doc.documentElement,{attributes:true,attributeFilter:['class']});modeObs.observe(doc.body,{attributes:true,attributeFilter:['class','data-app-route']});
  ['hashchange','storage','focus','liga:category'].forEach(e=>root.addEventListener(e,queue));doc.addEventListener('change',queue);doc.addEventListener('click',queue);
  fetchData('dashboard-verified.json').then(x=>{if(validSnapshot(x))snapshot=x;else failed=true;revision++;queue()});
- fetchData('official-live.json').then(x=>{if(x?.categories)live=x;liveAttemptFinished=true;revision++;queue()});
+
  queue();
 }
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
