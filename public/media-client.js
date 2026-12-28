@@ -3,7 +3,7 @@
 const base=window.LJR_MEDIA_BASE||location.origin,key='liga-media-session',e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token='';try{token=localStorage.getItem(key)||sessionStorage.getItem(key)||''}catch{}let admin=null,items=[],busy=false,authReady=false,authRestore=null;const rememberKey='liga-media-remembered-until',THIRTY_DAYS=30*24*60*60*1000;
 async function api(path,options={}){const headers=new Headers(options.headers);if(token&&!headers.has('Authorization'))headers.set('Authorization','Bearer '+token);if(options.body&&typeof options.body==='object'&&!(options.body instanceof Blob)&&!(options.body instanceof ArrayBuffer)){options.body=JSON.stringify(options.body);headers.set('Content-Type','application/json')}const r=await fetch(base+'/api/'+path,{...options,headers});const result=await r.json();if(!r.ok)throw Object.assign(Error(result.error||'No se pudo conectar'),{status:r.status});return result}
-function setAdmin(value){admin=value;document.body.classList.toggle('liga-editor',!!admin);window.dispatchEvent(new CustomEvent('liga:admin',{detail:{admin}}));mount()}
+function setAdmin(value){admin=value;document.documentElement.classList.toggle('ljr-owner-session',value?.owner===true);document.body.classList.toggle('liga-editor',!!admin);window.dispatchEvent(new CustomEvent('liga:admin',{detail:{admin}}));mount()}
 function message(text){const n=document.createElement('div');n.className='liga-media-toast';n.textContent=text;document.body.append(n);setTimeout(()=>n.remove(),4500)}
 function modal(title,body){const n=document.createElement('div');n.className='liga-media-modal';n.innerHTML='<section role="dialog" aria-modal="true" aria-label="'+e(title)+'"><header><h2>'+e(title)+'</h2><button data-close aria-label="Cerrar">×</button></header>'+body+'<p role="status" data-status></p></section>';document.body.append(n);let closed=false;const close=()=>{if(closed)return;closed=true;n.dispatchEvent(new Event('media-close'));n.remove()};n.querySelector('[data-close]').onclick=close;n.addEventListener('click',ev=>{if(ev.target===n)close()});const esc=ev=>{if(ev.key==='Escape')close()};document.addEventListener('keydown',esc);n.addEventListener('media-close',()=>document.removeEventListener('keydown',esc),{once:true});return n}
 function deviceInfo(){let id=localStorage.getItem('liga-admin-device');if(!id){id=crypto.randomUUID();localStorage.setItem('liga-admin-device',id)}return {device:id,label:(navigator.userAgentData?.platform||navigator.platform||'Dispositivo')+' · '+(window.LJR_ADMIN_BIOMETRIC?'App Android':'Navegador')}}
@@ -236,6 +236,18 @@ async function notifyAPI(path,options={}){
  return body;
 }
 window.LJR_MEDIA={api,notifyAPI,get admin(){return admin},get authReady(){return authReady},login,manage,edit,broadcast,transmit,invitations,refresh,base,modal,view,get items(){return items},restoreAdminSession,deviceRemembered,hasSession:()=>!!token};
+// The private link opens the regular CMS login. It never confers a role.
+if(new URLSearchParams(location.search).get('panel')==='liga'){
+ const enter=async()=>{
+  const url=new URL(location.href);
+  url.searchParams.delete('panel');
+  history.replaceState(history.state,'',url);
+  const account=await ensureAdmin();
+  if(account)manage();else login(manage);
+ };
+ if(document.readyState==='complete')enter();
+ else window.addEventListener('load',enter,{once:true});
+}
 restoreAdminSession().catch(err=>console.warn('Restauración de administración:',err?.message||err));
 refresh();window.addEventListener('hashchange',()=>setTimeout(mount,150));new MutationObserver(()=>mount()).observe(document.querySelector('#screen')||document.querySelector('[data-media-page]')||document.body,{childList:true});setInterval(refresh,60000);const live=new URL(location.href).searchParams.get('live');if(live)watch(live);
 })();
