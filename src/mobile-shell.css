@@ -63,8 +63,7 @@
  html body .v1390-prestart>summary{cursor:pointer!important;font-size:13px!important;font-weight:750!important;list-style:none!important}
  html body .v1390-prestart>div{max-height:35dvh!important;overflow:auto!important;margin-top:10px!important}
  html body .v1390-prestart .v1390-rank{padding:8px!important;border:0!important;background:transparent!important}
- html body .v1390-before-start{position:absolute!important;left:0!important;right:0!important;top:32%!important;z-index:20!important;margin:0!important}
- html body .v589-page.intro .v1390-before-start{top:auto!important;bottom:190px!important}
+ html body .v1390-before-start{position:relative!important;inset:auto!important;z-index:auto!important;margin:12px auto!important;width:100%!important;box-sizing:border-box!important;flex:none!important}
  html body [data-v531-view="hub"] .v1390-before-start{position:relative!important;top:auto!important;margin-bottom:12px!important}
  html body [data-v1390-ranking][hidden]{display:none!important}
  html body :is(.ljr-chrome-actions,.v33-data-head,.v32-head,.v501-top,.v959-back,.v959-profile) button{box-shadow:none!important;-webkit-tap-highlight-color:transparent!important}
@@ -561,4 +560,36 @@ html.ljr-insets-loading #ljr-route-loader{display:grid}
   }
  }
  @media(min-width:1024px){body>.v16-tv-original-header{display:none!important}}
+}
+
+@layer ljr-mobile-repairs {
+ html body #screen .v569-inline,html body [data-v569-page] .v569-inline{
+   display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;
+   background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;min-width:0!important
+ }
+ html body .v569-inline:is(.v569-inline)::before,html body .v569-inline:is(.v569-inline)::after{content:none!important}
+ html body #screen .v569-inline>input{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ html body #screen .v569-inline>button{min-height:44px!important;border-radius:12px!important;background:#133782!important;color:white!important;border:1px solid #557ec6!important}
+ html body #screen [data-v589-root] .v589-journeys{scroll-behavior:auto!important;scroll-snap-type:none!important;overflow-x:auto!important;overflow-anchor:none}
+ html body #screen [data-v589-root] .v589-journeys button{flex:0 0 max(104px,33.333%)!important;transition:none!important;transform:none!important}
+ html body #screen [data-v589-root] [data-v589-journey][aria-pressed=true]{color:#6fefff!important;box-shadow:inset 0 -4px #26dce8!important;font-weight:800!important}
+ html body #screen [data-v589-root] [data-v589-journey]::after{content:none!important}
+ html body #screen [data-v589-root] .v589-match-card{background:#102786!important;box-shadow:none!important}
+ html body #screen [data-v589-root] .v589-match-card::before,html body #screen [data-v589-root] .v589-match-card::after{content:none!important}
+ @media(max-width:1023px){
+  html body #screen .v589-page.intro{display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;min-height:100%!important;overflow:visible!important;padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}
+  html body #screen .v589-page.intro>:is(.v589-intro-icons,.v589-intro-copy,.v589-intro-actions,.v1390-before-start){position:relative!important;inset:auto!important;flex:none!important;margin:12px auto!important;width:min(94%,440px)!important;box-sizing:border-box!important}
+  html body #screen .v589-page.intro .v589-intro-icons{height:clamp(150px,27dvh,250px)!important;min-height:0!important}
+  html body #screen .v589-page.intro .v589-intro-copy{min-height:0!important;height:auto!important;max-height:none!important;padding:0 14px!important}
+  html body #screen .v589-page.intro .v589-dots{position:static!important;transform:none!important;margin:14px auto 0!important}
+  html body #screen .v589-page.intro .v589-intro-actions{transform:none!important;height:auto!important;padding:0 10px!important}
+  html body #screen .v589-page:is(.predictions,.leagues)>.v589-switch{position:relative!important;inset:auto!important;transform:none!important;margin:10px auto!important;z-index:auto!important;background:#102578!important;box-shadow:none!important;width:min(94%,420px)!important}
+  html body #screen .v589-page.predictions>.v589-journeys{position:sticky!important;top:82px!important;background:#080b58!important;z-index:30!important}
+  html body #screen .v589-page.predictions>.v589-list{padding-bottom:24px!important}
+  html body #screen .v589-page:is(.predictions,.leagues){padding-bottom:24px!important;overflow:visible!important}
+ }
+}
+
+@layer ljr-mobile-repairs{
+ @media(max-width:390px){html body #screen .v589-page.predictions>.v589-journeys{top:76px!important}}
 }

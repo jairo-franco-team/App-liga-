@@ -149,6 +149,42 @@ try{
  fs.mkdirSync(path.resolve(root,'artifacts/mobile-shell'),{recursive:true});await page.screenshot({path:path.resolve(root,'artifacts/mobile-shell/quiniela.png')});
  console.log('PASS: lowered/collapsible headers, stable competition tabs, loader, edge back, QR, game ranking and offline access');
  // The forced mobile preview on a wide browser must retain the *same* existing account control.
+ await page.goto('https://mobile.test/?mode=apk#/predictorSix',{waitUntil:'domcontentloaded'});
+ const intro=page.locator('.v589-page.intro');
+ await intro.locator('[data-v1390-ranking] summary').waitFor({state:'visible'});
+ for(const expanded of [false,true]){
+  if(expanded)await intro.locator('summary').first().click();
+  const boxes=await intro.evaluate(root=>['.v589-intro-copy','.v589-intro-actions','[data-v1390-ranking]'].map(sel=>root.querySelector(sel).getBoundingClientRect().toJSON()));
+  assert.ok(boxes[0].bottom<=boxes[1].top+1&&boxes[1].bottom<=boxes[2].top+1,'Ranking and actions fit below instructions '+JSON.stringify(boxes));
+ }
+ await page.locator('[data-v589-guest]').click();
+ const second=page.locator('[data-v589-journey="2"]');
+ await second.waitFor({state:'visible'});
+ await second.click();
+ const selected=await second.textContent();
+ const beforeX=await second.evaluate(b=>b.getBoundingClientRect().x);
+ await page.evaluate(()=>window.dispatchEvent(new Event('ljr:official-data')));
+ assert.equal(await second.getAttribute('aria-pressed'),'true');
+ assert.equal(await second.textContent(),selected);
+ assert.ok(Math.abs(await second.evaluate(b=>b.getBoundingClientRect().x)-beforeX)<2);
+ assert.equal(await page.locator('.v589-switch').evaluate(e=>getComputedStyle(e).position),'relative');
+ console.log('PASS: Pronostica Seis ranking flows below actions and selected round remains stable');
+ for(const mode of ['mobile','apk']){
+  await page.goto('https://mobile.test/?mode='+mode+'#/jrControl',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.LJR_MAIN_ROUTE?.go&&!document.documentElement.classList.contains('ljr-preboot'));
+  await page.locator('#screen .v726-tools-page').waitFor({state:'attached',timeout:15000});
+  assert.equal(await page.evaluate(()=>location.hash),'#/leagueTools');
+  assert.equal(await page.locator('[data-liga-tools]:visible,[data-v569-admin-link]:visible,.ljr-cms-entry:visible,[data-route="jrControl"]:visible,[data-route="publicationCenter"]:visible').count(),0);
+  assert.ok(await page.locator('#screen [data-route="ligaQR"]').count()>0);
+  assert.equal(await page.locator('[data-v105-route="jrControl"]:visible,[data-v105-action="audit"]:visible,[data-v606-hub]:visible').count(),0);
+  await page.evaluate(()=>window.LJR_MAIN_ROUTE.go('publicationCenter'));
+  assert.equal(await page.evaluate(()=>location.hash),'#/leagueTools');
+ }
+ await page.goto('https://mobile.test/?mode=mobile&panel=liga#/home',{waitUntil:'load'});
+ await page.locator('.liga-media-modal input[name="username"]').first().waitFor({state:'attached',timeout:15000});
+ assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('ljr-owner-session')),false);
+ assert.equal(await page.locator('.ljr-cms-entry:visible,[data-liga-tools]:visible').count(),0);
+ console.log('PASS: public mobile and APK hide management and redirect private routes');
  const wide=await browser.newPage({viewport:{width:1363,height:936}});
  await wide.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.origin!=='https://mobile.test')return r.abort();
@@ -210,6 +246,7 @@ try{
    await page.locator('#ljpc-exact-html-home[data-pc-native-home="ready"]').waitFor({state:'visible',timeout:40000});
    await page.locator('#ljpc-unified-pc-header .ljpc-u-links').waitFor({state:'visible',timeout:30000});
    if(width<=520)await page.waitForFunction(()=>getComputedStyle(document.querySelector('.ljpc-u-links')).display==='grid',{},{timeout:15000});
+   assert.equal(await page.locator('.ljr-cms-entry:visible,[data-liga-tools]:visible,[data-v569-admin-link]:visible').count(),0,'desktop visitor does not see management');
    const fit=await page.evaluate(()=>{
     const rect=e=>{const r=e?.getBoundingClientRect();return r?{left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,scroll:e.scrollWidth,client:e.clientWidth}:null};
     const root=document.querySelector('#ljpc-exact-html-home').shadowRoot;

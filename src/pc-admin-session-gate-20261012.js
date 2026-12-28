@@ -16,13 +16,13 @@ async function check(){
  if(verifiedUntil>Date.now()){show(true);return}
  show(false);
  if(pending||retryAfter>Date.now())return;
- pending=true;const token=++generation;
+ pending=true;const token=++generation,account=media.admin;
  try{
   const result=await Promise.race([
    Promise.resolve().then(()=>media.api('me')),
    new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),6000))
   ]);
-  if(token===generation&&desktop()&&window.LJR_MEDIA?.admin&&result?.admin?.owner===true&&media.admin===window.LJR_MEDIA.admin){
+  if(token===generation&&desktop()&&window.LJR_MEDIA?.admin&&result?.admin?.owner===true&&account===window.LJR_MEDIA.admin&&result.admin.id===account.id){
    verifiedUntil=Date.now()+18000;show(true);setTimeout(schedule,18100);
   }else if(token===generation){verifiedUntil=0;show(false)}
  }catch(_){if(token===generation){verifiedUntil=0;show(false)}}

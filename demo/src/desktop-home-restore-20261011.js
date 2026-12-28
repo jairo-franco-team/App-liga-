@@ -7,8 +7,8 @@ const pic={
  hero:'./public/home-feature-reference.webp',
  players:'./assets/home-players-user.png',
  action:'./public/video-hero-reference.webp',
- momentA:'./assets/moments/moments-original-a.png',
- momentB:'./assets/moments/moments-original-b.png',
+ momentA:'./deportiva-sur-partido.jpg',
+ momentB:'./assets/liga-logo.webp',
  gallery:'./assets/home-players-fictional.jpg'
 };
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

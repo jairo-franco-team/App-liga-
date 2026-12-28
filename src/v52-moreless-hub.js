@@ -5,8 +5,8 @@
   const LEAGUE=RAW+'assets/liga-logo.webp';
   const IMAGES=[
     RAW+'media/gran-final-veteranos-35.png',
-    './assets/moments/moments-original-a.png',
-    './assets/moments/moments-original-b.png'
+    './deportiva-sur-partido.jpg',
+    './assets/liga-logo.webp'
   ];
   const RANK=[
   [

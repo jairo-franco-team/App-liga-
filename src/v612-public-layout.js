@@ -3,7 +3,7 @@ window.LJR_ADMIN_BIOMETRIC=Capacitor.isNativePlatform()?registerPlugin('LigaBiom
 
 const adminRoutes=new Set(["publicationCenter","ligaControl","adminFut","jrControl","recruitment","refereeOffline","credentialBuilder","permissionBuilder","agendaBuilder","motionHub","suspensionTool","bracketBuilder","disciplineTool","scheduleChanges","cedulaBuilder","matchday","v38Alerts","v38Stats","v38Weekly"]);
 const owner=()=>window.LJR_MEDIA?.admin?.owner===true;
-let opening=false;
+
 
 function hasSavedAccess(){
  const media=window.LJR_MEDIA;
@@ -52,7 +52,7 @@ document.addEventListener('click',event=>{
 
 window.addEventListener('liga:admin',event=>{
  update();
- const admin=event?.detail?.admin||window.LJR_MEDIA?.admin;
+
  let pending='';
  try{pending=sessionStorage.getItem('ljr-admin-pending-route-v624')||''}catch(_){}
  if(owner()&&adminRoutes.has(pending)){
@@ -64,7 +64,9 @@ window.addEventListener('liga:admin',event=>{
 });
 window.addEventListener('hashchange',()=>setTimeout(update,80));
 const screen=document.querySelector('#screen');
-if(screen)new MutationObserver(update).observe(screen,{childList:true,subtree:true});
+if(screen)new MutationObserver(records=>{
+ if(records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&(node.matches('[data-route]')||node.querySelector('[data-route]')))))update();
+}).observe(screen,{childList:true,subtree:true});
 update();
 setTimeout(()=>{
  update();

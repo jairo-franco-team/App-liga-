@@ -3,11 +3,7 @@
 const base=window.LJR_MEDIA_BASE||location.origin,key='liga-media-session',e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token='';try{token=localStorage.getItem(key)||sessionStorage.getItem(key)||''}catch{}let admin=null,items=[],busy=false,authReady=false,authRestore=null;const rememberKey='liga-media-remembered-until',THIRTY_DAYS=30*24*60*60*1000;
 async function api(path,options={}){const headers=new Headers(options.headers);if(token&&!headers.has('Authorization'))headers.set('Authorization','Bearer '+token);if(options.body&&typeof options.body==='object'&&!(options.body instanceof Blob)&&!(options.body instanceof ArrayBuffer)){options.body=JSON.stringify(options.body);headers.set('Content-Type','application/json')}const r=await fetch(base+'/api/'+path,{...options,headers});const result=await r.json();if(!r.ok)throw Object.assign(Error(result.error||'No se pudo conectar'),{status:r.status});return result}
-function setAdmin(value){
- admin=value?.owner===true?value:null;
- document.documentElement.classList.toggle('ljr-owner-session',!!admin);
- if(!admin)document.querySelectorAll('.liga-media-modal:has(.ljr-owner-tools)').forEach(n=>n.querySelector('[data-close]')?.click());
- document.body.classList.toggle('liga-editor',!!admin);window.dispatchEvent(new CustomEvent('liga:admin',{detail:{admin}}));mount()}
+function setAdmin(value){if(admin!==value)document.querySelectorAll('.ljr-owner-tools').forEach(grid=>grid.closest('.liga-media-modal')?.querySelector('[data-close]')?.click());admin=value;document.documentElement.classList.toggle('ljr-owner-session',value?.owner===true);document.body.classList.toggle('liga-editor',!!admin);window.dispatchEvent(new CustomEvent('liga:admin',{detail:{admin}}));mount()}
 function message(text){const n=document.createElement('div');n.className='liga-media-toast';n.textContent=text;document.body.append(n);setTimeout(()=>n.remove(),4500)}
 function modal(title,body){const n=document.createElement('div');n.className='liga-media-modal';n.innerHTML='<section role="dialog" aria-modal="true" aria-label="'+e(title)+'"><header><h2>'+e(title)+'</h2><button data-close aria-label="Cerrar">×</button></header>'+body+'<p role="status" data-status></p></section>';document.body.append(n);let closed=false;const close=()=>{if(closed)return;closed=true;n.dispatchEvent(new Event('media-close'));n.remove()};n.querySelector('[data-close]').onclick=close;n.addEventListener('click',ev=>{if(ev.target===n)close()});const esc=ev=>{if(ev.key==='Escape')close()};document.addEventListener('keydown',esc);n.addEventListener('media-close',()=>document.removeEventListener('keydown',esc),{once:true});return n}
 function deviceInfo(){let id=localStorage.getItem('liga-admin-device');if(!id){id=crypto.randomUUID();localStorage.setItem('liga-admin-device',id)}return {device:id,label:(navigator.userAgentData?.platform||navigator.platform||'Dispositivo')+' · '+(window.LJR_ADMIN_BIOMETRIC?'App Android':'Navegador')}}
@@ -38,7 +34,7 @@ async function restoreAdminSession(){
   if(!token){authReady=true;setAdmin(null);return null}
   try{
    const r=await api('me');
-   if(r?.admin){setAdmin(r.admin);authReady=true;return admin}
+   if(r?.admin){setAdmin(r.admin);authReady=true;return r.admin}
    authReady=true;setAdmin(null);return null;
   }catch(err){
    authReady=true;
@@ -73,7 +69,7 @@ async function login(after){
  else if(window.LJR_V620_ADMIN_ACCESS?.remembered?.())bioButton.hidden=false;
  bioButton?.addEventListener('click',async()=>{try{
    if(bio){
-     const saved=await bio.unlockSession();token=saved.token;const r=await api('me');if(r.admin?.owner!==true)throw Error('Se requiere la cuenta principal.');setAdmin(r.admin);n.querySelector('[data-close]').click();finish();return;
+     const saved=await bio.unlockSession();token=saved.token;const r=await api('me');setAdmin(r.admin);n.querySelector('[data-close]').click();finish();return;
    }
    await window.LJR_V620_ADMIN_ACCESS?.unlockBiometric?.();
    if(window.LJR_MEDIA?.admin){n.querySelector('[data-close]').click();finish()}
@@ -85,7 +81,6 @@ async function login(after){
    if(/^\+?[\d\s()-]{8,}$/.test(raw)){const p=raw.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');b.username=p||raw}
    Object.assign(b,deviceInfo());try{
  const r=await api('login',{method:'POST',body:b});
- if(r.admin?.owner!==true)throw Error('Se requiere la cuenta principal de la Liga.');
  saveSession(r.token,b.remember);
  if(b.remember&&bio){try{await bio.storeSession({token});status.textContent='Dispositivo recordado · huella activa.'}catch(err){message('Dispositivo recordado. No se pudo activar la huella: '+err.message)}}
  setAdmin(r.admin);authReady=true;
@@ -102,7 +97,7 @@ async function login(after){
 
 async function confirmOwner(){
  const current=admin;
- if(!current)return false;
+ if(current?.owner!==true||current.id==null)return false;
  try{
   const response=await api('me');
   if(current!==admin)return false;
@@ -119,16 +114,17 @@ async function openOwnerPanel(){
   ['Editar esta pantalla','Textos, imágenes y distribución',()=>window.LJR_CMS?.editPage?.()],
   ['Publicar contenido','Fotos, historias y videos',()=>edit()],
   ['Herramientas','Jornadas, credenciales y documentos',()=>window.LJR_MAIN_ROUTE?.go('leagueTools')],
-  ['Mi cuenta','Contraseña, dispositivos y cerrar sesión',()=>manage()]
+  ['Mi cuenta','Contraseña, dispositivos y cerrar sesión',()=>manage()],
+  ['Publicidad','Anuncios, imágenes, GIF y videos',()=>window.LJR_ADVERTISEMENTS.open()]
  ];
  const panel=modal('Gestionar la Liga','<div class="ljr-owner-tools">'+actions.map(([title,desc])=>'<button type="button"><b>'+title+'</b><small>'+desc+'</small></button>').join('')+'</div>');
  panel.querySelectorAll('.ljr-owner-tools button').forEach((btn,i)=>btn.onclick=async()=>{
   if(!await confirmOwner()||!panel.isConnected)return;
-  if((i===0&&!window.LJR_EDITOR_CENTER?.openPages)||(i===1&&!window.LJR_CMS?.editPage)||(i===3&&!window.LJR_MAIN_ROUTE?.go)){message('El editor todavía está cargando. Intenta de nuevo.');return}
+  if((i===5&&!window.LJR_ADVERTISEMENTS?.open)||(i===0&&!window.LJR_EDITOR_CENTER?.openPages)||(i===1&&!window.LJR_CMS?.editPage)||(i===3&&!window.LJR_MAIN_ROUTE?.go)){message('El editor todavía está cargando. Intenta de nuevo.');return}
   panel.querySelector('[data-close]').click();actions[i][2]();
  });
 }
-async function manage(){if(!admin){await ensureAdmin();if(!admin)return login()}if(!await confirmOwner())return;const n=modal('Administración de la Liga','<p>'+e(admin.name)+'</p><div class="liga-media-actions"><button data-edit>Publicar historia, foto o video</button><button data-live>Transmitir desde el teléfono</button></div><div class="liga-media-actions"><button data-password>Cambiar contraseña</button><button data-devices>Mis dispositivos</button><button data-posts>Mis publicaciones</button><button data-invites>Invitaciones de hospitalidad</button><button data-logout>Cerrar sesión</button></div>'+(admin.owner?'<h3>Dos cuentas principales · objetivo del CMS</h3><p>El propietario del sitio y el presidente de la Liga entran con cuentas distintas. El servidor determina quién tiene acceso total; escribir un correo o teléfono no lo concede.</p><div data-principals role="status" aria-live="polite">Comprobando cuentas autorizadas…</div><h3>Otros accesos autorizados · máximo seis</h3><div data-users></div><form><label>Nombre<input name="name" required maxlength="80"></label><label>Usuario<input name="username" required pattern="[a-z0-9._-]{3,40}"></label><label>Teléfono con código de país<input name="phone" type="tel" autocomplete="tel"></label><label>Contraseña inicial<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button>Añadir administrador</button></form>':''));n.querySelector('[data-devices]').onclick=devices;n.querySelector('[data-posts]').onclick=publications;n.querySelector('[data-invites]').onclick=invitations;n.querySelector('[data-edit]').onclick=edit;const content=document.createElement('button');content.textContent='Contenido y datos de la Liga';content.onclick=()=>window.LJR_CMS?.open?.();n.querySelector('section').prepend(content);n.querySelector('[data-live]').onclick=broadcast;const status=n.querySelector('[data-status]');n.querySelector('[data-logout]').onclick=async()=>{try{await api('logout',{method:'POST'})}finally{clearSession(true);setAdmin(null);n.querySelector('[data-close]').click()}};n.querySelector('[data-password]').onclick=()=>{const d=modal('Cambiar contraseña','<form><label>Nueva contraseña<input type="password" name="password" required minlength="12" autocomplete="new-password"></label><button>Guardar y volver a entrar</button></form>');d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await api('password',{method:'POST',body:Object.fromEntries(new FormData(ev.target))});token='';localStorage.removeItem(key);sessionStorage.removeItem(key);window.LJR_ADMIN_BIOMETRIC?.clearSession().catch(()=>{});setAdmin(null);d.querySelector('[data-close]').click();n.querySelector('[data-close]').click();login()}catch(err){d.querySelector('[data-status]').textContent=err.message}}};if(admin.owner){async function users(){
+async function manage(){if(!admin){await ensureAdmin();if(!admin)return login()}const n=modal('Administración de la Liga','<p>'+e(admin.name)+'</p><div class="liga-media-actions"><button data-edit>Publicar historia, foto o video</button><button data-live>Transmitir desde el teléfono</button></div><div class="liga-media-actions"><button data-password>Cambiar contraseña</button><button data-devices>Mis dispositivos</button><button data-posts>Mis publicaciones</button><button data-invites>Invitaciones de hospitalidad</button><button data-logout>Cerrar sesión</button></div>'+(admin.owner?'<h3>Dos cuentas principales · objetivo del CMS</h3><p>El propietario del sitio y el presidente de la Liga entran con cuentas distintas. El servidor determina quién tiene acceso total; escribir un correo o teléfono no lo concede.</p><div data-principals role="status" aria-live="polite">Comprobando cuentas autorizadas…</div><h3>Otros accesos autorizados · máximo seis</h3><div data-users></div><form><label>Nombre<input name="name" required maxlength="80"></label><label>Usuario<input name="username" required pattern="[a-z0-9._-]{3,40}"></label><label>Teléfono con código de país<input name="phone" type="tel" autocomplete="tel"></label><label>Contraseña inicial<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button>Añadir administrador</button></form>':''));n.querySelector('[data-devices]').onclick=devices;n.querySelector('[data-posts]').onclick=publications;n.querySelector('[data-invites]').onclick=invitations;n.querySelector('[data-edit]').onclick=edit;const content=document.createElement('button');content.textContent='Contenido y datos de la Liga';content.onclick=()=>window.LJR_CMS?.open?.();n.querySelector('section').prepend(content);n.querySelector('[data-live]').onclick=broadcast;const status=n.querySelector('[data-status]');n.querySelector('[data-logout]').onclick=async()=>{try{await api('logout',{method:'POST'})}finally{clearSession(true);setAdmin(null);n.querySelector('[data-close]').click()}};n.querySelector('[data-password]').onclick=()=>{const d=modal('Cambiar contraseña','<form><label>Nueva contraseña<input type="password" name="password" required minlength="12" autocomplete="new-password"></label><button>Guardar y volver a entrar</button></form>');d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await api('password',{method:'POST',body:Object.fromEntries(new FormData(ev.target))});token='';localStorage.removeItem(key);sessionStorage.removeItem(key);window.LJR_ADMIN_BIOMETRIC?.clearSession().catch(()=>{});setAdmin(null);d.querySelector('[data-close]').click();n.querySelector('[data-close]').click();login()}catch(err){d.querySelector('[data-status]').textContent=err.message}}};if(admin.owner){async function users(){
  const r=await api('admins');
  const active=Array.isArray(r.admins)?r.admins.filter(a=>a&&a.active):[];
  // owner is returned by the authenticated server; never trust local email or telephone.
@@ -269,10 +265,18 @@ async function notifyAPI(path,options={}){
  return body;
 }
 window.LJR_MEDIA={api,notifyAPI,get admin(){return admin},get authReady(){return authReady},login,openOwnerPanel,manage,edit,broadcast,transmit,invitations,refresh,base,modal,view,get items(){return items},restoreAdminSession,deviceRemembered,hasSession:()=>!!token};
+// The private link opens the regular CMS login. It never confers a role.
 if(new URLSearchParams(location.search).get('panel')==='liga'){
- window.addEventListener('load',async()=>{
-  if(await ensureAdmin())openOwnerPanel();else login(openOwnerPanel);
- },{once:true});
+ const enter=async()=>{
+  const url=new URL(location.href);
+  url.searchParams.delete('panel');
+  history.replaceState(history.state,'',url);
+  const account=await ensureAdmin();
+  const open=()=>admin?.owner===true?openOwnerPanel():manage();
+  if(account)open();else login(open);
+ };
+ if(document.readyState==='complete')enter();
+ else window.addEventListener('load',enter,{once:true});
 }
 restoreAdminSession().catch(err=>console.warn('Restauración de administración:',err?.message||err));
 refresh();window.addEventListener('hashchange',()=>setTimeout(mount,150));new MutationObserver(()=>mount()).observe(document.querySelector('#screen')||document.querySelector('[data-media-page]')||document.body,{childList:true});setInterval(refresh,60000);const live=new URL(location.href).searchParams.get('live');if(live)watch(live);
