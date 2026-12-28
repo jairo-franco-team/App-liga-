@@ -389,7 +389,7 @@ function block(r){
      head(k,title,desc)+
      '<div class="v105-grid">'+cards.map(card).join('')+'</div>'+
      '<p class="v105-footnote">Estas funciones complementan las preferencias de arriba y no cambian datos oficiales.</p>'+
-     motion(asset,'LIGA JUVENTINO · AZUL','FÚTBOL QUE SE MUEVE','Animaciones de la app verde adaptadas visualmente al diseño azul y colocadas al final.')+
+     motion(asset,'LIGA JUVENTINO · AZUL','FÚTBOL QUE SE MUEVE','Partidos, historias y momentos de la Liga.')+
    '</section>';
  }
  return '<section class="v105-bottom" id="v105-bottom" data-v105-route="'+esc(r)+'">'+head(k,title,desc)+motion(asset,'LIGA JUVENTINO · AZUL','FÚTBOL QUE SE MUEVE','Partidos, historias y momentos de la Liga.')+html+(cards.length?'<div class="v105-grid">'+cards.map(card).join('')+'</div>':'')+'</section>';

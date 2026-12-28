@@ -257,7 +257,7 @@ function inlineTool(icon,title,sub,action,routeName){
   return '<button type="button" class="v60-tool-card v100-inline-tool" data-v100-inline-tool="1" '+(routeName?'data-v100-route="'+esc(routeName)+'"':'data-v100-action="'+esc(action)+'"')+'><span class="v100-inline-emoji" aria-hidden="true">'+icon+'</span><span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span></button>';
 }
 function toolsInline(){
-  return '<div class="v100-inline-tools-title"><small>FUNCIONES ADICIONALES</small><strong>Más herramientas</strong><span>Funciones de la app verde adaptadas al diseño azul y colocadas aquí, no en “Más”.</span></div>'+
+  return '<div class="v100-inline-tools-title"><small>FUNCIONES ADICIONALES</small><strong>Más herramientas</strong><span>Herramientas y servicios de la Liga Juventino Rosas.</span></div>'+
   [
     inlineTool('🌦️','Clima inteligente del partido','Pronóstico, terreno y decisión oficial','', 'weatherFields'),
     inlineTool('⏱️','Centro de jornada','Tiempo cronológico y operación del día','', 'matchday'),

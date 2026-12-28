@@ -86,6 +86,9 @@ jobs:
       - name: Optimize APK media copies without changing artwork or URLs
         run: node scripts/optimize-apk-media.mjs dist
 
+      - name: Compact eligible Android PNG artwork with bounded pixel changes
+        run: node scripts/compact-apk-pngs.mjs dist
+
       - name: Create Android project
         run: npx cap add android
 
@@ -99,7 +102,7 @@ jobs:
         run: npx cap sync android
 
       - name: Validate native APK features
-        run: node --test tests/calendar-event.test.mjs tests/android-video-capture.test.mjs tests/android-fcm-preflight.test.mjs tests/android-fcm-conditional-setup.test.mjs tests/android-asset-dedup.test.mjs
+        run: node --test tests/calendar-event.test.mjs tests/android-video-capture.test.mjs tests/android-fcm-preflight.test.mjs tests/android-fcm-conditional-setup.test.mjs tests/android-asset-dedup.test.mjs tests/android-png-compaction.test.mjs tests/navigation-scroll-capture.test.mjs
 
       - name: Check Firebase Android readiness without exposing credentials
         env:
@@ -135,7 +138,7 @@ jobs:
           (cd android && ./gradlew clean assembleDebug)
 
       - name: Verify all original asset bytes in APK and measure actual reduction
-        run: python native/android/verify-apk-assets.py --apk android/app/build/outputs/apk/debug/app-debug.apk --baseline "$RUNNER_TEMP/liga-baseline.apk"
+        run: python native/android/verify-apk-assets.py --apk android/app/build/outputs/apk/debug/app-debug.apk --baseline "$RUNNER_TEMP/liga-baseline.apk" --png-report android-png-compaction.json
 
       - name: Verify compiled mobile app against the actual optimized Android assets
         run: |
@@ -153,6 +156,7 @@ jobs:
           path: |
             android-asset-report.json
             android-media-optimization.json
+            android-png-compaction.json
           if-no-files-found: error
           retention-days: 30
 

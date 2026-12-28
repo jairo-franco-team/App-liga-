@@ -257,6 +257,18 @@ function prioritizeRegistrationOrder(order,checkpoint,d,now){
  const pending=([id])=>{const cat=checkpoint.categories[id];return !cat?Infinity:cat.options.filter(item=>!recentTeamObservation(checkpoint,id,item,d.categories?.[id]||{},now)).length};
  return [...order].sort((a,b)=>{const x=pending(a),y=pending(b);return x===y?0:x===Infinity?-1:y===Infinity?1:y-x});
 }
+// A blank generic registration screen is not proof that a team has zero
+// registrations. Require its own public team page, matching team and category,
+// and the explicit empty-plantilla message between the section labels.
+function confirmsEmptyTeamDetail(html,item,c){
+ if(!item?.team||!c?.name||!/^\d+$/.test(item.id||''))return false;
+ const safe=String(html||'').replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<!--[\s\S]*?-->/g,' ');
+ const title=clean(safe.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'');
+ const heading=[...safe.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].some(m=>norm(clean(m[1]))===norm(item.team));
+ if(!heading||!norm(title).includes(norm(item.team))||!norm(title).includes(norm(c.name)))return false;
+ const visible=norm(clean(safe.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,' ')));
+ return visible.includes(norm(c.name))&&visible.includes('PLANTILLASINJUGADORESREGISTRADOSGOLEADORES');
+}
 function normalizeRegistrationCheckpoint(raw,now){
  const out={version:1,source:SITE,categories:{}};
  if(raw?.version!==1||raw.source!==SITE)return out;
@@ -269,7 +281,9 @@ function normalizeRegistrationCheckpoint(raw,now){
   for(const item of options){
    const record=old.observations?.[item.id];
    if(record?.team!==item.team||!recentDate(record.checkedOn,now)||!/^[a-f0-9]{64}$/.test(record.baseline||''))continue;
-   const players=sanitizeRegistrationPlayers(record.players);if(players.length)next.observations[item.id]={team:item.team,checkedOn:record.checkedOn,baseline:record.baseline,...(/^[a-f0-9]{64}$/.test(record.appliedBaseline||'')?{appliedBaseline:record.appliedBaseline}:{}),players};
+   const players=sanitizeRegistrationPlayers(record.players);
+   const empty=record.emptyConfirmed===true&&Array.isArray(record.players)&&record.players.length===0&&record.source===SITE+'/equipo/'+item.id+'/';
+   if(players.length||empty)next.observations[item.id]={team:item.team,checkedOn:record.checkedOn,baseline:record.baseline,...(/^[a-f0-9]{64}$/.test(record.appliedBaseline||'')?{appliedBaseline:record.appliedBaseline}:{}),players,...(empty?{emptyConfirmed:true,source:record.source}:{})};
   }
  }
  return out;
@@ -286,12 +300,20 @@ function updateRegistrationList(checkpoint,category,season,options,now){
 function recentTeamObservation(checkpoint,category,item,c,now){
  const cat=checkpoint.categories[category],record=cat?.observations?.[item.id];
  if(!recentDate(cat?.listCheckedOn,now)||record?.team!==item.team||!recentDate(record.checkedOn,now)||![record.baseline,record.appliedBaseline].includes(teamBaseline(c,item.team)))return null;
+ // Empty teams are checked again on a new day; they may register players.
+ if(record.emptyConfirmed&&record.checkedOn!==dayStamp(now))return null;
  return record;
 }
 function rememberRegistrationTeam(checkpoint,category,item,c,players,now){
  const valid=sanitizeRegistrationPlayers(players),cat=checkpoint.categories[category];
  if(!valid.length||!cat?.options.some(x=>x.id===item.id&&x.team===item.team))return false;
  cat.observations[item.id]={team:item.team,checkedOn:dayStamp(now),baseline:teamBaseline(c,item.team),players:valid};
+ return true;
+}
+function rememberEmptyRegistrationTeam(checkpoint,category,item,c,html,now){
+ const cat=checkpoint.categories[category];
+ if(!cat?.options.some(x=>x.id===item.id&&x.team===item.team)||!confirmsEmptyTeamDetail(html,item,c))return false;
+ cat.observations[item.id]={team:item.team,checkedOn:dayStamp(now),baseline:teamBaseline(c,item.team),players:[],emptyConfirmed:true,source:SITE+'/equipo/'+item.id+'/'};
  return true;
 }
 function applyRegistrationCheckpoint(d,checkpoint,counters,replacements,now){
@@ -304,7 +326,9 @@ function applyRegistrationCheckpoint(d,checkpoint,counters,replacements,now){
   for(const item of cat.options){
    const record=recentTeamObservation(checkpoint,category,item,c,now);
    if(!record)continue;
-   mergeTeam(c,item.team,record.players,counters,replacements);
+   if(record.emptyConfirmed){
+    (state.confirmedEmptyTeams??=[]).push({team:item.team,source:record.source,checkedOn:record.checkedOn});
+   }else mergeTeam(c,item.team,record.players,counters,replacements);
    record.appliedBaseline=teamBaseline(c,item.team);
    state.verified++;state.players+=record.players.length;
    if(!state.oldestObservation||record.checkedOn<state.oldestObservation)state.oldestObservation=record.checkedOn;
@@ -362,7 +386,14 @@ async function main(){
     await pause(900);
     try{
      const players=parsePlayers(await gate.read(base+'&equipo='+item.id));
-     if(!rememberRegistrationTeam(checkpoint,category,item,c,players,now)){state.failed++;continue;}
+     if(!rememberRegistrationTeam(checkpoint,category,item,c,players,now)){
+      if(!players.length&&canReadRegistration()){
+       await pause(900);
+       const detail=await gate.read(SITE+'/equipo/'+item.id+'/');
+       if(rememberEmptyRegistrationTeam(checkpoint,category,item,c,detail,now)){state.verified++;state.emptyConfirmed=(state.emptyConfirmed||0)+1;continue;}
+      }
+      state.failed++;continue;
+     }
      cats[category]??={teams:0,players:0};cats[category].teams++;cats[category].players+=players.length;state.verified++;
     }catch(e){state.failed++;console.warn('Registro categoría '+category+': '+e.message);}
    }
@@ -407,6 +438,6 @@ async function main(){
  if(reportChanged)await writeFile(auditPath,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({listedTeams,registrationCoverage:coverage,cumulativeRegistrationCoverage,requestBudget:gate.stats(),dailyRequestBudget:report.dailyRequestBudget,cedulasAudit:report.cedulasAudit,updates:counters,changed:changed||reportChanged}));
 }
-export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,teamBaseline,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling};
+export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,teamBaseline,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling,confirmsEmptyTeamDetail,rememberEmptyRegistrationTeam};
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1});
 

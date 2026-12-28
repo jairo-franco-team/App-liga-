@@ -90,11 +90,28 @@ try{
   assert.match(checkText,/IA local/);
   assert.match(checkText,/Avisos programados/);
   assert.match(checkText,/Conexión|Servidor y PostgreSQL/);
+  async function checkHeader(){
+   const state=await root.evaluate(el=>{
+    const header=el.querySelector(':scope > header');
+    const style=getComputedStyle(header);
+    const box=header.getBoundingClientRect();
+    const title=header.querySelector('h2').getBoundingClientRect();
+    const close=header.querySelector('[data-close]').getBoundingClientRect();
+    return {background:style.backgroundColor,opacity:style.opacity,
+     separated:title.right<=close.left+1,
+     onTop:header.contains(document.elementFromPoint(title.left+3,title.top+title.height/2)),
+     visible:box.top>=el.getBoundingClientRect().top-2};
+   });
+   assert.match(state.background,/^rgb\(/,'Se transparenta la cabecera '+JSON.stringify(state));
+   assert.ok(state.opacity==='1' && state.separated && state.onTop && state.visible,JSON.stringify(state));
+  }
+  await checkHeader();
   await root.screenshot({path:path.join(output,'aviso-'+viewport.width+'-arriba.png')});
   await root.evaluate(el=>{el.scrollTop=el.scrollHeight});
   await page.waitForTimeout(150);
   await page.locator('[data-editor-publish]').waitFor({state:'visible'});
   await page.screenshot({path:path.join(output,'aviso-'+viewport.width+'-abajo.png')});
+  await checkHeader();
   assert.equal(writes,0,'La prueba móvil no debe publicar ni enviar mensajes');
   process.stdout.write('Android '+viewport.width+'x'+viewport.height+': formulario y diagnóstico correctos; cero escrituras.\n');
   await context.close();

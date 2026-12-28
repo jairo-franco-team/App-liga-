@@ -18,6 +18,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const route=()=>String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||'home';
 
 let games=[],journeys=[],officialGames=[];
+let selectedRound='',railOffset=0;
+try{selectedRound=sessionStorage.getItem('ljr-six-round')||''}catch{}
 const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function officialLogo(name){return window.LJR_SEASON_LOGOS?.get?.(name)||window.LJR_TEAM_LOGOS?.get?.(name)||window.LJR_OFFICIAL_API?.getLogo?.(name)||LEAGUE}
 function refreshGames(){
@@ -28,20 +30,27 @@ function refreshGames(){
   if(!r?.[2]||!r?.[6])return;
   const d=String(r[8]||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);if(!d)return;
   const iso=d[3]+'-'+d[2].padStart(2,'0')+'-'+d[1].padStart(2,'0');
-  out.push({id:'p6-'+cid+'-'+bi+'-'+ri,cid,round:String(r[1]||bi+1),home:r[2],away:r[6],homeLogo:officialLogo(r[2]),awayLogo:officialLogo(r[6]),date:iso,time:d[4]?d[4].padStart(2,'0')+':'+d[5]:'Por confirmar',field:r[7]||'Campo por confirmar',homeScore:String(r[3]??''),awayScore:String(r[5]??'')});
+  out.push({id:'p6-'+cid+'-'+bi+'-'+ri,cid,round:String(r[1]||bi+1),home:r[2],away:r[6],date:iso,time:d[4]?d[4].padStart(2,'0')+':'+d[5]:'Por confirmar',field:r[7]||'Campo por confirmar',homeScore:String(r[3]??''),awayScore:String(r[5]??'')});
  })));
  officialGames=out;
- const grouped=new Map();out.filter(g=>g.cid==='3').forEach(g=>{if(!grouped.has(g.round))grouped.set(g.round,[]);grouped.get(g.round).push(g)});
+ const grouped=new Map(),byDate=new Map();
+ for(const game of out){
+  const primary=game.cid==='3',index=primary?grouped:byDate,key=primary?game.round:game.date;
+  if(!index.has(key))index.set(key,[]);
+  index.get(key).push(game);
+ }
  const categoryOrder=['3','5','4','2','1'];
  const next=[...grouped].map(([round,list])=>{
   const date=list[0].date,chosen=list.slice(0,6);
   // An eleven-team division has five fixtures; complete the six with published games from the same date.
-  const extras=out.filter(g=>g.cid!=='3'&&g.date===date).sort((a,b)=>categoryOrder.indexOf(a.cid)-categoryOrder.indexOf(b.cid)||a.time.localeCompare(b.time)||a.id.localeCompare(b.id));
+  const extras=chosen.length===6?[]:(byDate.get(date)||[]).sort((a,b)=>categoryOrder.indexOf(a.cid)-categoryOrder.indexOf(b.cid)||a.time.localeCompare(b.time)||a.id.localeCompare(b.id));
   for(const g of extras){if(chosen.length===6)break;chosen.push(g)}
   return {round,games:chosen,date};
  }).sort((a,b)=>a.date.localeCompare(b.date));
  const firstLoad=!journeys.length;journeys=next;
- if(firstLoad||!ui.journey){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());const nextIndex=journeys.findIndex(j=>j.date>=today);ui.journey=nextIndex<0?Math.max(1,journeys.length):nextIndex+1}
+ const preferred=next.findIndex(entry=>entry.round===selectedRound);
+ if(preferred>=0)ui.journey=preferred+1;
+ else if(firstLoad||!ui.journey){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());const nextIndex=journeys.findIndex(j=>j.date>=today);ui.journey=nextIndex<0?Math.max(1,journeys.length):nextIndex+1}
  ui.journey=Math.max(1,Math.min(journeys.length||1,ui.journey));games=journeys[ui.journey-1]?.games||[];
 }
 function fixtureDate(g){return new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(g.date+'T12:00:00Z'))}
@@ -226,11 +235,11 @@ function card(g,i){
   return '<article class="v589-match-card" data-v589-card="'+g.id+'">'+
     '<small class="v871-game-category">'+esc(({'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'})[g.cid])+'</small><div class="v589-card-head"><button type="button" data-v589-info aria-label="Cómo conseguir puntos">ⓘ</button><b>'+esc(fixtureDate(g))+', '+esc(g.time)+'</b><button type="button" class="v851-card-form" data-v851-card-form="'+g.id+'" aria-label="Ver últimos 5 partidos"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 21V13M14 21V7M22 21V11"/></svg></button></div>'+
     '<div class="v589-teams">'+
-      '<div class="v589-team">'+logo(g.homeLogo,g.home)+'<b>'+esc(g.home)+'</b></div>'+
+      '<div class="v589-team">'+logo(officialLogo(g.home),g.home)+'<b>'+esc(g.home)+'</b></div>'+
       '<button type="button" class="v589-score-pair" data-v589-open="'+g.id+'" aria-label="Pronosticar '+esc(g.home)+' contra '+esc(g.away)+'">'+
         '<span>'+esc(saved?saved.split(' - ')[0]:'+')+'</span><span>'+esc(saved?saved.split(' - ')[1]:'+')+'</span>'+
       '</button>'+
-      '<div class="v589-team">'+logo(g.awayLogo,g.away)+'<b>'+esc(g.away)+'</b></div>'+
+      '<div class="v589-team">'+logo(officialLogo(g.away),g.away)+'<b>'+esc(g.away)+'</b></div>'+
     '</div>'+
     '<div class="v589-popular"><small>Pronósticos populares</small><div><span>1 - 0</span><span>1 - 1</span><span>0 - 1</span></div><div class="v589-pct"><em>—</em><em>—</em><em>—</em></div></div>'+
     '<button type="button" class="v589-card-foot" data-v589-open="'+g.id+'">'+(locked(g)?'Partido cerrado':saved?'Pronóstico guardado · '+esc(saved):'Toca para pronosticar')+'</button>'+
@@ -241,7 +250,7 @@ function predictions(){
   const date=games[0]?fixtureDate(games[0]):'Partidos por publicar';
   return '<section class="v589-page predictions" data-v589-root>'+top('Pronósticos',true)+
     bottomSwitch('predictions')+sponsor()+
-    '<nav class="v589-journeys">'+journeys.map((j,i)=>{const n=i+1;return '<button type="button" data-v589-journey="'+n+'" class="'+(ui.journey===n?'active':'')+'">Jornada '+esc(j.round)+'</button>'}).join('')+'</nav>'+
+    '<nav class="v589-journeys" aria-label="Selecciona jornada">'+journeys.map((j,i)=>{const n=i+1;return '<button type="button" data-v589-journey="'+n+'" aria-pressed="'+(ui.journey===n)+'" class="'+(ui.journey===n?'active':'')+'">Jornada '+esc(j.round)+'</button>'}).join('')+'</nav>'+
     '<main class="v589-list"><h2>'+date+'</h2>'+games.map(card).join('')+(games.length<6?'<p>Hay '+games.length+' de 6 partidos publicados para esta fecha. Se completarán al publicarse el calendario.</p>':'')+'</main>'+
     (ui.menu?menuHtml():'')+
   '</section>';
@@ -290,10 +299,10 @@ function predictionSheet(g){
   return '<div class="v589-overlay v897-reference-overlay" data-v589-overlay><button class="v589-dim" type="button" data-v589-close aria-label="Cerrar"></button>'+
     '<section class="v589-sheet prediction-sheet v897-reference-sheet"><button type="button" class="v1002-dismiss-grip" data-v1002-dismiss-grip aria-label="Deslizar hacia abajo para cerrar el pronóstico"><span class="v589-handle" aria-hidden="true"></span></button>'+
       '<div class="v589-sheet-score v897-sheet-score">'+
-        '<div class="v589-team v897-team home">'+logo(g.homeLogo,g.home)+'<b>'+esc(g.home)+'</b></div>'+
+        '<div class="v589-team v897-team home">'+logo(officialLogo(g.home),g.home)+'<b>'+esc(g.home)+'</b></div>'+
         scorePicker('home',ui.tempHome)+
         scorePicker('away',ui.tempAway)+
-        '<div class="v589-team v897-team away">'+logo(g.awayLogo,g.away)+'<b>'+esc(g.away)+'</b></div>'+
+        '<div class="v589-team v897-team away">'+logo(officialLogo(g.away),g.away)+'<b>'+esc(g.away)+'</b></div>'+
       '</div>'+
       '<div class="v589-score-reset v897-score-line"><span></span></div>'+
       '<div class="v589-popular modal v897-popular"><small>Pronósticos populares</small><div><span>1 - 0</span><span>1 - 1</span><span>0 - 1</span></div><div class="v589-pct"><em>—</em><em>—</em><em>—</em></div></div>'+
@@ -365,14 +374,27 @@ function bindIntroSwipe(){
 
 function render(){
   if(route()!==ROUTE)return;
-  refreshGames();
   const screen=$('#screen');if(!screen)return;
   let html='';
   if(ui.view==='intro')html=intro();
   else if(ui.view==='leagues')html=leagues();
   else if(ui.view==='rules')html=rules();
   else html=predictions();
+  const oldRail=screen.querySelector('.v589-journeys');
+  if(oldRail)railOffset=oldRail.scrollLeft;
+  const keyboard=oldRail?.contains(document.activeElement);
   screen.innerHTML=html;
+  const rail=screen.querySelector('.v589-journeys');
+  if(rail){
+    const active=rail.querySelector('[aria-pressed="true"]');
+    rail.scrollLeft=railOffset;
+    if(active){
+      const a=active.getBoundingClientRect(),b=rail.getBoundingClientRect();
+      if(a.left<b.left-1)rail.scrollLeft+=a.left-b.left;
+      else if(a.right>b.right+1)rail.scrollLeft+=a.right-b.right;
+      if(keyboard)active.focus({preventScroll:true});
+    }
+  }
   if(ui.view==='intro'){screen.scrollTop=0;bindIntroSwipe()}
   document.body.dataset.v589Predictor='1';
 }
@@ -521,7 +543,10 @@ function handleClick(e){
   const j=t.getAttribute('data-v589-journey');
   if(j){
     e.preventDefault();e.stopPropagation();
-    ui.journey=Number(j)||2;render();return
+    const entry=journeys[Number(j)-1];if(!entry)return;
+    selectedRound=entry.round;
+    try{sessionStorage.setItem('ljr-six-round',selectedRound)}catch{}
+    ui.journey=Number(j);render();return
   }
   const open=t.getAttribute('data-v589-open')||t.closest('[data-v589-card]')?.getAttribute('data-v589-card');
   if(open&&!t.matches('[data-v589-info]')){
@@ -585,7 +610,14 @@ window.addEventListener('hashchange',()=>{
   mount();
   schedule(24);
 });
-new MutationObserver(()=>{if(route()===ROUTE)schedule(30)}).observe(document.documentElement,{childList:true,subtree:true});
+function observeGameScreen(){
+ const screen=$('#screen');if(!screen)return;
+ new MutationObserver(()=>{
+  if(route()===ROUTE&&!screen.querySelector('[data-v589-root]'))schedule(30);
+ }).observe(screen,{childList:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observeGameScreen,{once:true});
+else observeGameScreen();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mount();schedule(40)},{once:true});else{mount();schedule(20)}
 setTimeout(mount,180);
 })();

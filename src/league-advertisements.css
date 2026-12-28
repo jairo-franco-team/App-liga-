@@ -65,3 +65,12 @@ html.ljpc-unified-pc body.lj-desktop:has(> #ljr-pc-public-extras) > #ljpc-unifie
  position:relative!important;inset:auto!important;transform:none!important;order:9999!important;
  flex:0 0 auto!important;clear:both!important;margin-block-start:0!important;
 }
+
+/* Public mobile cards share the league shell palette; no change to admin or PC advertising. */
+html:not(.ljpc-unified-pc) #screen .ljr-advertisements :is(.ljr-ad-card,.ljr-ad-empty){background:#0d1267;border-color:#637be0;color:#fff}
+html:not(.ljpc-unified-pc) #screen .ljr-advertisements :is(.ljr-ad-link,.ljr-ad-empty-icon){background:#193ca9;border-color:#7091ea;color:#fff}
+html:not(.ljpc-unified-pc) #screen .ljr-advertisements .ljr-ad-empty-icon::before,
+html:not(.ljpc-unified-pc) #screen .ljr-advertisements .ljr-ad-empty-icon::after{background:#fff}
+html:not(.ljpc-unified-pc) #screen .ljr-advertisements :is(.ljr-ad-label,.ljr-ad-body,.ljr-ad-locality,.ljr-ad-empty-text){color:#e4edff}
+html:not(.ljpc-unified-pc) #screen .ljr-advertisements :is(.ljr-ad-title,.ljr-ad-empty-title){color:#fff}
+html:not(.ljpc-unified-pc) #screen .ljr-advertisements :is(.ljr-ad-has-media .ljr-ad-image,.ljr-ad-video){background:#06075f}
