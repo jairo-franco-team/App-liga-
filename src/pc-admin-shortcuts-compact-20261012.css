@@ -317,3 +317,7 @@ html.ljpc-unified-pc.ljpc-admin-auth body.lj-desktop #screen#screen > .ljr-cms-e
 html.ljpc-unified-pc.ljpc-admin-auth body.lj-desktop #screen#screen [data-captured-design] .ljr-cms-entry:has(>button[data-cms-open]) {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
 }
 }
+
+@layer ljr-mobile-repairs{
+ html:not(.ljr-owner-session) body :is([data-v569-admin-link],[data-liga-tools],.ljr-cms-entry,.v612-admin-only,[data-cms-open],[data-cms-design],[data-cms-edit-page],[data-cms-story],[data-route="publicationCenter"],[data-route="ligaControl"],[data-route="adminFut"],[data-route="jrControl"],[data-route="recruitment"],[data-route="refereeOffline"],[data-route="credentialBuilder"],[data-route="permissionBuilder"],[data-route="agendaBuilder"],[data-route="motionHub"],[data-route="suspensionTool"],[data-route="bracketBuilder"],[data-route="disciplineTool"],[data-route="scheduleChanges"],[data-route="cedulaBuilder"],[data-route="matchday"],[data-route="v38Alerts"],[data-route="v38Stats"],[data-route="v38Weekly"]){display:none!important}
+}
