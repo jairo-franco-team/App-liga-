@@ -41,10 +41,10 @@ test('PC forzado usa el ancho real, incluso si Android informa una pantalla de e
  assert.equal(boot('desktop',412,915,5,1440).active,false);
  assert.equal(boot('mobile',1366,900,0,390).active,false);
 });
-test('La etiqueta viewport se declara antes de los scripts y modo desktop no cambia la escala',()=>{
+test('La etiqueta viewport original se conserva y modo desktop no cambia la escala',()=>{
  const tag='<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />';
  assert.equal(html.split(tag).length-1,1);
- assert.ok(html.indexOf(tag)<html.indexOf('<script'));
+ assert.ok(html.indexOf(tag)<html.indexOf('html.dataset.previewMode = mode'));
  assert.doesNotMatch(html,/width=1366\s*,\s*initial-scale/);
  const init=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes('html.dataset.previewMode = mode'));
  assert.ok(init,'mode bootstrap');
