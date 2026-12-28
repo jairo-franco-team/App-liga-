@@ -277,4 +277,51 @@ try{
    console.log('PASS forced PC responsive '+width+'px: original navigation, match rail, stories, banner, hero, lower cards and ads fit the real viewport (desktop screen report '+screenWidth+'px)');
   }finally{await page.close()}
  }
+ // Isolated admin login with simulated authenticators. No external requests.
+ for(const mode of ['unsupported','native','denied','web','cancel']){
+  const page=await browser.newPage({viewport:{width:360,height:740}});
+  try{
+   let checks=0;
+   await page.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.pathname==='/api/me'){
+     checks++;
+     return route.fulfill({status:mode==='denied'?401:200,json:{admin:{name:'Mock',owner:true}}});
+    }
+    if(url.pathname==='/api/media')return route.fulfill({json:{items:[]}});
+    return route.fulfill({contentType:'text/html',body:'<main id="screen"></main>'});
+   });
+   await page.goto('https://local.test/');
+   await page.evaluate(mode=>{
+    if(['native','denied'].includes(mode))window.LJR_ADMIN_BIOMETRIC={
+     hasSession:async()=>({saved:true}),unlockSession:async()=>({token:'mock'})
+    };
+    PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable=async()=>mode!=='unsupported';
+    navigator.credentials.get=async()=>{
+     if(mode==='cancel')throw new DOMException('cancel','NotAllowedError');
+     return {};
+    };
+   },mode);
+   await page.addScriptTag({path:path.join(root,'public/media-client.js')});
+   await page.evaluate(()=>{
+    localStorage.setItem('ljr-admin-webauthn-v620',JSON.stringify({credentialId:'YWJj'}));
+    localStorage.setItem('liga-media-session','mock');
+    localStorage.setItem('ljr-admin-remember-v620',JSON.stringify({expiresAt:Date.now()+60000}));
+   });
+   await page.addScriptTag({path:path.join(root,'src/v620-admin-access-biometric.js')});
+   await page.evaluate(()=>window.LJR_MEDIA.login(()=>document.body.dataset.done='yes'));
+   await page.waitForSelector('[data-v620-phone]');
+   const button=page.getByRole('button',{name:/Entrar con huella/});
+   assert.equal(await button.count(),mode==='unsupported'?0:1);
+   assert.equal(await page.locator('[data-v620-register-bio]').isChecked(),false);
+   const valid=['native','web'].includes(mode);
+   if(mode!=='unsupported'){
+    await button.click();
+    await page.waitForSelector(valid?'body[data-done=yes]':'[data-status]:has-text("contraseña")',{timeout:10000});
+   }
+   assert.equal(checks,['unsupported','cancel'].includes(mode)?0:1);
+   assert.equal(await page.evaluate(()=>!!window.LJR_MEDIA.admin),valid);
+   console.log('PASS biometric admin',mode);
+  }finally{await page.close()}
+ }
 }finally{await browser.close()}
