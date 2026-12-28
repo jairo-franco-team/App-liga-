@@ -4,10 +4,9 @@
 if(window.__LJPC_FORCED_HANDSET_FIX_20261012__)return;
 window.__LJPC_FORCED_HANDSET_FIX_20261012__=true;
 const mode=()=>new URLSearchParams(location.search).get('mode')||'';
-const handset=()=>{
- const w=Math.min(Number(screen?.width)||9999,Number(screen?.height)||9999);
- return mode()==='desktop'&&((w<=820&&((navigator.maxTouchPoints||0)>0))||window.innerWidth<=820);
-};
+// Match the actual CSS viewport, not physical screen dimensions or touch.
+// Android's desktop-site mode can report a large, non-touch screen.
+const handset=()=>mode()==='desktop'&&window.innerWidth<=820;
 const embeddedCSS=`
 /* Se inyecta solo dentro del iframe PC, nunca en la aplicacion movil. */
 html,body{min-width:0!important;max-width:100%!important;overflow-x:hidden!important}
@@ -178,9 +177,7 @@ function sync(){
  const enabled=handset();
  document.documentElement.classList.toggle('ljpc-forced-handset',enabled);
  if(!enabled)return;
- // El modo PC del celular debe usar ancho real y evitar escala de 1024 px.
- const view=document.querySelector('meta[name="viewport"]');
- if(view)view.setAttribute('content','width=device-width,initial-scale=1');
+ // The early device-width meta is shared by all layouts; never rewrite it after paint.
  const frame=document.querySelector('#screen #ljpc-exact-html-home');
  if(frame){
   if(frame.dataset.ljpcHandsetObserved!=='1'){
