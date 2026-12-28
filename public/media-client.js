@@ -2,7 +2,7 @@
 (()=>{
 const base=window.LJR_MEDIA_BASE||location.origin,key='liga-media-session',e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token='';try{token=localStorage.getItem(key)||sessionStorage.getItem(key)||''}catch{}let admin=null,items=[],busy=false,authReady=false,authRestore=null;const rememberKey='liga-media-remembered-until',THIRTY_DAYS=30*24*60*60*1000;
-async function api(path,options={}){const headers=new Headers(options.headers);if(token&&!headers.has('Authorization'))headers.set('Authorization','Bearer '+token);if(options.body&&typeof options.body==='object'&&!(options.body instanceof Blob)&&!(options.body instanceof ArrayBuffer)){options.body=JSON.stringify(options.body);headers.set('Content-Type','application/json')}const r=await fetch(base+'/api/'+path,{...options,headers});const result=await r.json();if(!r.ok)throw Object.assign(Error(result.error||'No se pudo conectar'),{status:r.status});return result}
+async function api(path,options={}){const headers=new Headers(options.headers);if(token&&!headers.has('Authorization'))headers.set('Authorization','Bearer '+token);if(options.body&&typeof options.body==='object'&&!(options.body instanceof Blob)&&!(options.body instanceof ArrayBuffer)){options.body=JSON.stringify(options.body);headers.set('Content-Type','application/json')}const r=await fetch(base+'/api/'+path,{...options,headers});const result=await r.json();if(!r.ok)throw Object.assign(Error(result.error||'No se pudo conectar'),{status:r.status,retryAfter:r.headers.get('Retry-After'),retrySeconds:result.retryAfterSeconds});return result}
 function setAdmin(value){admin=value;document.documentElement.classList.toggle('ljr-owner-session',value?.owner===true);document.body.classList.toggle('liga-editor',!!admin);window.dispatchEvent(new CustomEvent('liga:admin',{detail:{admin}}));mount()}
 function message(text){const n=document.createElement('div');n.className='liga-media-toast';n.textContent=text;document.body.append(n);setTimeout(()=>n.remove(),4500)}
 function modal(title,body){const n=document.createElement('div');n.className='liga-media-modal';n.innerHTML='<section role="dialog" aria-modal="true" aria-label="'+e(title)+'"><header><h2>'+e(title)+'</h2><button data-close aria-label="Cerrar">×</button></header>'+body+'<p role="status" data-status></p></section>';document.body.append(n);let closed=false;const close=()=>{if(closed)return;closed=true;n.dispatchEvent(new Event('media-close'));n.remove()};n.querySelector('[data-close]').onclick=close;n.addEventListener('click',ev=>{if(ev.target===n)close()});const esc=ev=>{if(ev.key==='Escape')close()};document.addEventListener('keydown',esc);n.addEventListener('media-close',()=>document.removeEventListener('keydown',esc),{once:true});return n}
@@ -55,6 +55,11 @@ async function ensureAdmin(){
  catch(err){message('No se pudo verificar el dispositivo guardado. Revisa la conexión.');return null}
 }
 
+function loginRetrySeconds(err,now=Date.now()){
+ const raw=String(err.retryAfter||'').trim();
+ const seconds=raw?(/^\d+$/.test(raw)?Number(raw):Math.ceil((Date.parse(raw)-now)/1000)):Number(err.retrySeconds);
+ return Number.isSafeInteger(seconds)&&seconds>0?seconds:0;
+}
 async function login(after){
  const already=Array.from(document.querySelectorAll('.liga-media-modal')).find(x=>x.querySelector('section[aria-label="Administración"]'));if(already){if(after)already.pendingAction=after;return already;}
  const bio=window.LJR_ADMIN_BIOMETRIC;
@@ -70,7 +75,7 @@ async function login(after){
    if(r?.saved){bioButton.hidden=false;bioButton.style.removeProperty('display')}
  }).catch(()=>{});
  bioButton.addEventListener('click',async()=>{
-   if(bioButton.disabled||bioButton.hidden)return;
+   if(bioButton.disabled||bioButton.hidden||submit.disabled)return;
    bioButton.disabled=true;
    status.textContent='Verificando acceso…';
    try{
@@ -86,7 +91,24 @@ async function login(after){
      status.textContent=err?.name==='NotAllowedError'?'Verificación cancelada. Puedes entrar con contraseña.':'No se pudo validar la sesión. Entra con tu contraseña.';
    }finally{bioButton.disabled=false}
  });
- n.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(bioButton.disabled)return;const b=Object.fromEntries(new FormData(ev.target));b.remember=b.remember==='on';
+ const submit=n.querySelector('button[type=submit]');
+ let countdown;
+ n.addEventListener('media-close',()=>clearTimeout(countdown),{once:true});
+ function showDelay(seconds){
+   const until=Date.now()+seconds*1000;
+   function tick(){
+     if(!n.isConnected)return;
+     const left=Math.max(0,Math.ceil((until-Date.now())/1000));
+     submit.disabled=left>0;
+     submit.textContent=left?'Entrar en '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Entrar';
+     if(left)countdown=setTimeout(tick,1000);
+     else status.textContent='Ya puedes volver a intentarlo.';
+   }
+   status.textContent='Demasiados intentos. Espera a que termine la cuenta regresiva.';
+   tick();
+ }
+ n.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(bioButton.disabled||submit.disabled)return;
+ submit.disabled=true;submit.textContent='Verificando…';status.textContent='';const b=Object.fromEntries(new FormData(ev.target));b.remember=b.remember==='on';
    const raw=String(b.username||'').trim();
    // La identidad local NO concede privilegios ni se convierte en «presidente».
    // El servidor valida cada identificador con su propia contraseña.
@@ -102,13 +124,16 @@ async function login(after){
  }catch(err){message('Sesión iniciada. Huella pendiente: '+(err?.message||'no disponible'))}
  n.querySelector('[data-close]').click();finish();
  }catch(err){
+   submit.disabled=false;submit.textContent='Entrar';
+   const delay=loginRetrySeconds(err);
+   if(delay && (err.status===429||/demasiados intentos/i.test(err.message))){showDelay(delay);return}
    status.textContent=err.message==='Usuario o contraseña incorrectos.'
      ?'Usuario o contraseña incorrectos. Introduce las credenciales oficiales de tu propia cuenta administrativa.'
      :err.message
  }}
 }
 
-async function manage(){if(!admin){await ensureAdmin();if(!admin)return login()}const n=modal('Administración de la Liga','<p>'+e(admin.name)+'</p><div class="liga-media-actions"><button data-edit>Publicar historia, foto o video</button><button data-live>Transmitir desde el teléfono</button></div><div class="liga-media-actions"><button data-password>Cambiar contraseña</button><button data-devices>Mis dispositivos</button><button data-posts>Mis publicaciones</button><button data-invites>Invitaciones de hospitalidad</button><button data-logout>Cerrar sesión</button></div>'+(admin.owner?'<h3>Dos cuentas principales · objetivo del CMS</h3><p>El propietario del sitio y el presidente de la Liga entran con cuentas distintas. El servidor determina quién tiene acceso total; escribir un correo o teléfono no lo concede.</p><div data-principals role="status" aria-live="polite">Comprobando cuentas autorizadas…</div><h3>Otros accesos autorizados · máximo seis</h3><div data-users></div><form><label>Nombre<input name="name" required maxlength="80"></label><label>Usuario<input name="username" required pattern="[a-z0-9._-]{3,40}"></label><label>Teléfono con código de país<input name="phone" type="tel" autocomplete="tel"></label><label>Contraseña inicial<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button>Añadir administrador</button></form>':''));n.querySelector('[data-devices]').onclick=devices;n.querySelector('[data-posts]').onclick=publications;n.querySelector('[data-invites]').onclick=invitations;n.querySelector('[data-edit]').onclick=edit;const content=document.createElement('button');content.textContent='Contenido y datos de la Liga';content.onclick=()=>window.LJR_CMS?.open?.();n.querySelector('section').prepend(content);n.querySelector('[data-live]').onclick=broadcast;const status=n.querySelector('[data-status]');n.querySelector('[data-logout]').onclick=async()=>{try{await api('logout',{method:'POST'})}finally{clearSession(true);setAdmin(null);n.querySelector('[data-close]').click()}};n.querySelector('[data-password]').onclick=()=>{const d=modal('Cambiar contraseña','<form><label>Nueva contraseña<input type="password" name="password" required minlength="12" autocomplete="new-password"></label><button>Guardar y volver a entrar</button></form>');d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await api('password',{method:'POST',body:Object.fromEntries(new FormData(ev.target))});token='';localStorage.removeItem(key);sessionStorage.removeItem(key);window.LJR_ADMIN_BIOMETRIC?.clearSession().catch(()=>{});setAdmin(null);d.querySelector('[data-close]').click();n.querySelector('[data-close]').click();login()}catch(err){d.querySelector('[data-status]').textContent=err.message}}};if(admin.owner){async function users(){
+async function manage(){if(!admin){await ensureAdmin();if(!admin)return login()}const n=modal('Administración de la Liga','<p>'+e(admin.name)+'</p><div class="liga-media-actions"><button data-edit>Publicar historia, foto o video</button><button data-live>Transmitir desde el teléfono</button></div><div class="liga-media-actions"><button data-password>Cambiar contraseña</button><button data-devices>Mis dispositivos</button><button data-posts>Mis publicaciones</button><button data-invites>Invitaciones de hospitalidad</button><button data-logout>Cerrar sesión</button></div>'+(admin.owner===true?'<h3>Personas y permisos</h3><p>Registra una cuenta independiente. En Permisos puedes elegir un cargo limitado y en Administrador adicional puedes delegar la gestión de avisos, juntas y cédulas. La propiedad del sitio se conserva.</p><div data-principals role="status" aria-live="polite">Comprobando cuentas autorizadas…</div><h3>Otros accesos autorizados · máximo seis</h3><div data-users></div><form><label>Nombre<input name="name" required maxlength="80"></label><label>Usuario<input name="username" required pattern="[a-z0-9._-]{3,40}"></label><label>Teléfono con código de país<input name="phone" type="tel" autocomplete="tel"></label><label>Contraseña inicial<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button>Crear cuenta con acceso limitado</button></form>':''));n.querySelector('[data-devices]').onclick=devices;n.querySelector('[data-posts]').onclick=publications;n.querySelector('[data-invites]').onclick=invitations;n.querySelector('[data-edit]').onclick=edit;const content=document.createElement('button');content.textContent='Contenido y datos de la Liga';content.onclick=()=>window.LJR_CMS?.open?.();n.querySelector('section').prepend(content);n.querySelector('[data-live]').onclick=broadcast;const status=n.querySelector('[data-status]');n.querySelector('[data-logout]').onclick=async()=>{try{await api('logout',{method:'POST'})}finally{clearSession(true);setAdmin(null);n.querySelector('[data-close]').click()}};n.querySelector('[data-password]').onclick=()=>{const d=modal('Cambiar contraseña','<form><label>Nueva contraseña<input type="password" name="password" required minlength="12" autocomplete="new-password"></label><button>Guardar y volver a entrar</button></form>');d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await api('password',{method:'POST',body:Object.fromEntries(new FormData(ev.target))});token='';localStorage.removeItem(key);sessionStorage.removeItem(key);window.LJR_ADMIN_BIOMETRIC?.clearSession().catch(()=>{});setAdmin(null);d.querySelector('[data-close]').click();n.querySelector('[data-close]').click();login()}catch(err){d.querySelector('[data-status]').textContent=err.message}}};if(admin.owner===true){async function users(){
  const r=await api('admins');
  const active=Array.isArray(r.admins)?r.admins.filter(a=>a&&a.active):[];
  // owner is returned by the authenticated server; never trust local email or telephone.
@@ -134,9 +159,9 @@ async function manage(){if(!admin){await ensureAdmin();if(!admin)return login()}
    }
  }
  n.querySelector('[data-users]').innerHTML=active.map(a=>'<div class="liga-user">'+e(a.name)+' · '+e(a.username)+(a.owner===true?' · Acceso principal CMS':' · Acceso limitado en CMS <button data-revoke="'+e(a.id)+'">Revocar</button>')+'</div>').join('');
- n.querySelectorAll('[data-revoke]').forEach(b=>b.onclick=async()=>{try{await api('admins/'+b.dataset.revoke,{method:'DELETE'});await users()}catch(err){status.textContent=err.message}})
+ n.querySelectorAll('[data-revoke]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Revocar el acceso de esta cuenta?'))return;try{await api('admins/'+encodeURIComponent(b.dataset.revoke),{method:'DELETE'});await users()}catch(err){status.textContent=err.message}})
 }
-users().catch(err=>status.textContent=err.message);n.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await api('admins',{method:'POST',body:Object.fromEntries(new FormData(ev.target))});ev.target.reset();await users();status.textContent='Administrador creado con permisos ordinarios. Dar acceso total requiere autorización en el servidor.'}catch(err){status.textContent=err.message}}}}
+users().catch(err=>status.textContent=err.message);n.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await api('admins',{method:'POST',body:Object.fromEntries(new FormData(ev.target))});ev.target.reset();await users();status.textContent='Cuenta creada. Abre Permisos para asignar un cargo en avisos y cédulas.'}catch(err){status.textContent=err.message}}}}
 async function publications(){if(!admin){await ensureAdmin();if(!admin)return login()}const n=modal('Publicaciones de la Liga','<div data-post-list></div>');const r=await api('media');n.querySelector('[data-post-list]').innerHTML=r.items.map(x=>'<div class="liga-user"><b>'+e(x.title)+'</b><small> · '+(x.kind==='story'?'Historia de 24 horas':x.kind==='photo'?'Fotografía':'Video')+'</small><button data-delete="'+e(x.id)+'">Retirar</button></div>').join('')||'<p>No hay publicaciones activas.</p>';n.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{try{await api('media/'+b.dataset.delete,{method:'DELETE'});b.closest('.liga-user').remove();await refresh()}catch(err){n.querySelector('[data-status]').textContent=err.message}})}
 
 async function devices(){if(!admin){await ensureAdmin();if(!admin)return login()}const n=modal('Mis dispositivos','<div data-devices-list>Cargando…</div>');try{const r=await api('devices');n.querySelector('[data-devices-list]').innerHTML=r.devices.map(d=>'<div class="liga-user"><b>'+e(d.label)+'</b><small> · '+e(new Date(d.created||Date.now()).toLocaleDateString('es-MX'))+'</small><button data-device-revoke="'+e(d.id)+'">Cerrar sesión</button></div>').join('');n.querySelectorAll('[data-device-revoke]').forEach(b=>b.onclick=async()=>{try{await api('devices/'+b.dataset.deviceRevoke,{method:'DELETE'});b.closest('.liga-user').remove();await api('me')}catch(err){if(err.status===401){clearSession(true);setAdmin(null);n.querySelector('[data-close]').click()}else n.querySelector('[data-status]').textContent=err.message}})}catch(err){n.querySelector('[data-status]').textContent=err.message}}
