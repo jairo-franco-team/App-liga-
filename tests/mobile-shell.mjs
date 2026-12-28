@@ -44,6 +44,10 @@ async function assertRestoredMedia(page){
 async function assertNewExample(page,selector,file,kind='image'){
  selector+=(kind==='video'?':has(video[src$="/'+file+'"])':':has(img[src$="/'+file+'"])');
  const card=page.locator(selector);await card.waitFor({state:'visible',timeout:20000});
+ // Scroll the card before waiting for lazy media. The media box must already have geometry.
+ const reserved=await card.locator(kind==='video'?'video':'img.ljr-ad-image').evaluate(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,width:e.getAttribute('width'),height:e.getAttribute('height')}));
+ assert.ok(reserved.w>100&&reserved.h>0&&Number(reserved.width)>0&&Number(reserved.height)>0,'bundled media reserves its dimensions: '+file+' '+JSON.stringify(reserved));
+ await card.scrollIntoViewIfNeeded();
  const visual=card.locator((kind==='video'?'video':'img.ljr-ad-image')+'[src$="/'+file+'"]');await visual.waitFor({state:'visible',timeout:20000});await visual.scrollIntoViewIfNeeded();
  const details=await visual.evaluate(e=>({src:e.src,origin:new URL(e.src).origin,linked:!!e.closest('a'),width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,fit:getComputedStyle(e).objectFit}));
  assert.equal(details.origin,'https://mobile.test');assert.ok(details.src.endsWith('/ads-media/'+file));assert.equal(details.linked,false);

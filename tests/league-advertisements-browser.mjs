@@ -252,7 +252,7 @@ try{
  const pcSecondary=pcExamples.locator('#ljr-pc-public-extras > #ljr-public-advertisements-secondary .ljr-ad-example');
  await pcSecondary.waitFor({state:'visible',timeout:40000});
  for(const node of [...await pcMain.all(),pcSecondary]){
-  const img=node.locator('img');await img.scrollIntoViewIfNeeded();
+  await node.scrollIntoViewIfNeeded();const img=node.locator('img');await img.scrollIntoViewIfNeeded();
   await img.evaluate(im=>im.decode());
   const info=await img.evaluate(im=>({local:new URL(im.src).origin===location.origin,w:im.naturalWidth,h:im.naturalHeight,fit:getComputedStyle(im).objectFit,link:!!im.closest('a')}));
   assert.ok(info.local&&info.w>0&&info.h>0&&info.fit==='contain'&&!info.link);

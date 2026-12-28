@@ -176,3 +176,17 @@ test('nine independent example ads occupy the supported slots, with own static, 
  assert.deepEqual(ids(eligible(data.items,'home','2026-12-27')),['referencia-tupedidopr-80','sample-panaderia']);
  assert.deepEqual(ids(eligible(data.items,'competition','2026-12-27')),['ejemplo-deportes','ejemplo-taller']);
 });
+
+
+test('local advertisements reserve intrinsic aspect ratios before lazy images load',()=>{
+ const data=JSON.parse(read('public/data/advertisements.json'));
+ const expected={"tupedidojr-20261227.jpg":[900,267],"ejemplo-tacos-cuadrado.jpg":[640,640],"ejemplo-deportes-banner.jpg":[720,480],"ejemplo-barberia-cuadrado.jpg":[640,640],"ejemplo-bebidas-animado.gif":[480,320],"ejemplo-comercio-banner.jpg":[720,328],"ejemplo-comercio-video.mp4":[640,360],"ejemplo-panaderia-banner.jpg":[900,300],"ejemplo-taller-banner.jpg":[900,300]};
+ document.createElement=tag=>({tag,append(){},setAttribute(){},addEventListener(){},classList:{add(){}},style:{setProperty(name,value,priority){this[name]=value;this.priority=priority}}});
+ for(const ad of data.items){
+  const node=window.LJR_ADVERTISEMENTS.createMediaNode(normalize(ad));
+  const file=ad.mediaUrl.split('/').pop(),[w,h]=expected[file];
+  assert.equal(node.width,w);assert.equal(node.height,h);assert.equal(node.style['aspect-ratio'],'auto '+w+' / '+h);assert.equal(node.style.priority,'important');
+  assert.ok(node.src.endsWith('/ads-media/'+file));
+  if(ad.mediaType!=='video')assert.equal(node.loading,'lazy');
+ }
+});

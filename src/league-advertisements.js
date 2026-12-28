@@ -11,6 +11,7 @@ const FREE_EDITOR='https://jairo-franco-team.github.io/App-liga-/anuncios.html';
 const ASSET_BASE='https://jairo-franco-team.github.io/App-liga-/ads-media/';
 // Catalogued examples are served from own assets, not external advertisers.
 const BUNDLED_AD_MEDIA=new Map(['tupedidojr-20261227.jpg','ejemplo-tacos-cuadrado.jpg','ejemplo-deportes-banner.jpg','ejemplo-barberia-cuadrado.jpg','ejemplo-bebidas-animado.gif','ejemplo-comercio-banner.jpg','ejemplo-comercio-video.mp4','ejemplo-panaderia-banner.jpg','ejemplo-taller-banner.jpg'].map(file=>[ASSET_BASE+file,'ads-media/'+file]));
+const BUNDLED_AD_SIZES=new Map([[ASSET_BASE+'tupedidojr-20261227.jpg',[900,267]],[ASSET_BASE+'ejemplo-tacos-cuadrado.jpg',[640,640]],[ASSET_BASE+'ejemplo-deportes-banner.jpg',[720,480]],[ASSET_BASE+'ejemplo-barberia-cuadrado.jpg',[640,640]],[ASSET_BASE+'ejemplo-bebidas-animado.gif',[480,320]],[ASSET_BASE+'ejemplo-comercio-banner.jpg',[720,328]],[ASSET_BASE+'ejemplo-comercio-video.mp4',[640,360]],[ASSET_BASE+'ejemplo-panaderia-banner.jpg',[900,300]],[ASSET_BASE+'ejemplo-taller-banner.jpg',[900,300]]]);
 const BUNDLED_AD_POSTERS=new Map([[ASSET_BASE+'ejemplo-comercio-video.mp4','ads-media/ejemplo-comercio-video.jpg']]);
 const ASSET_UPLOAD='https://github.com/jairo-franco-team/App-liga-/upload/main/public/ads-media';
 const MEDIA_TYPES=['image','gif','video'];
@@ -128,18 +129,25 @@ function bindMediaFields(form,onChange=()=>{}){
   if(pending&&url.value===pending.url&&(!verified||type.value!==pending.type))throw Error('Primero sube el archivo preparado a GitHub y comprueba que esté publicado, con el formato correcto.');
  }};
 }
+// Give known local media its intrinsic dimensions before the lazy URL is set.
+function reserveBundledSize(node,address,preview){
+ const size=!preview&&BUNDLED_AD_SIZES.get(address);
+ if(!size)return;
+ node.width=size[0];node.height=size[1];
+ node.style.setProperty('aspect-ratio','auto '+size[0]+' / '+size[1],'important');
+}
 function createMediaNode(ad,localPreview=''){
  const preview=typeof localPreview==='string'&&localPreview;
  const address=ad.mediaUrl||ad.image,bundled=BUNDLED_AD_MEDIA.get(address);
  const src=preview||(bundled?new URL(bundled,document.baseURI).href:address);if(!src||(!preview&&isGreenUrl(src)))return null;
  if(ad.mediaType==='video'){
   const v=element('video','ljr-ad-video');v.controls=true;v.playsInline=true;v.preload=preview?'metadata':'none';v.muted=true;
-  v.src=src;const poster=BUNDLED_AD_POSTERS.get(address);if(!preview&&poster)v.poster=new URL(poster,document.baseURI).href;
+  reserveBundledSize(v,address,preview);v.src=src;const poster=BUNDLED_AD_POSTERS.get(address);if(!preview&&poster)v.poster=new URL(poster,document.baseURI).href;
   v.setAttribute('aria-label','Video publicitario: '+ad.title);
   v.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Video no disponible.');v.replaceWith(msg)},{once:true});
   return v;
  }
- const im=element('img','ljr-ad-image');im.alt=ad.title;im.loading=preview?'eager':'lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.src=src;
+ const im=element('img','ljr-ad-image');im.alt=ad.title;im.loading=preview?'eager':'lazy';im.decoding='async';im.referrerPolicy='no-referrer';reserveBundledSize(im,address,preview);im.src=src;
  im.addEventListener('error',()=>{const msg=element('p','ljr-ad-media-error','Imagen no disponible.');im.replaceWith(msg)},{once:true});
  return im;
 }
