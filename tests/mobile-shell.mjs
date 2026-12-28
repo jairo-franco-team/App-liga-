@@ -176,9 +176,14 @@ try{
   assert.equal(await page.evaluate(()=>location.hash),'#/leagueTools');
   assert.equal(await page.locator('[data-liga-tools]:visible,[data-v569-admin-link]:visible,.ljr-cms-entry:visible,[data-route="jrControl"]:visible,[data-route="publicationCenter"]:visible').count(),0);
   assert.ok(await page.locator('#screen [data-route="ligaQR"]').count()>0);
+  assert.equal(await page.locator('[data-v105-route="jrControl"]:visible,[data-v105-action="audit"]:visible,[data-v606-hub]:visible').count(),0);
   await page.evaluate(()=>window.LJR_MAIN_ROUTE.go('publicationCenter'));
   assert.equal(await page.evaluate(()=>location.hash),'#/leagueTools');
  }
+ await page.goto('https://mobile.test/?mode=mobile&panel=liga#/home',{waitUntil:'load'});
+ await page.locator('.liga-media-modal input[name="username"]').first().waitFor({state:'attached',timeout:15000});
+ assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('ljr-owner-session')),false);
+ assert.equal(await page.locator('.ljr-cms-entry:visible,[data-liga-tools]:visible').count(),0);
  console.log('PASS: public mobile and APK hide management and redirect private routes');
  const wide=await browser.newPage({viewport:{width:1363,height:936}});
  await wide.route('**/*',async r=>{
