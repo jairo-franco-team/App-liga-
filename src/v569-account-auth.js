@@ -836,8 +836,7 @@ document.addEventListener('click',async e=>{
     if(!media?.login){toast('El servicio de administración no está disponible');return}
     try{
       const verified=media.admin||await media.restoreAdminSession?.();
-      if(verified)media.manage();
-      else media.login(()=>media.manage());
+      if(verified?.owner===true)media.openOwnerPanel?.();
     }catch(_){toast('No se pudo comprobar el acceso. Revisa tu conexión.')}
     return;
   }

@@ -4680,7 +4680,10 @@ function v726ReferenceIcon(name,title){
     whistle:'referee',alert:'warning',users:title==='Jugadores'?'player':'team'};
   return window.LJR_ICONS?.svg(keys[name]||name)||v60Icon(name);
 }
+const editorRoutes=new Set(["publicationCenter","ligaControl","adminFut","jrControl","recruitment","refereeOffline","credentialBuilder","permissionBuilder","agendaBuilder","motionHub","suspensionTool","bracketBuilder","disciplineTool","scheduleChanges","cedulaBuilder","matchday","v38Alerts","v38Stats","v38Weekly"]);
+function canManageLeague(){return window.LJR_MEDIA?.admin?.owner===true}
 function v726ToolCard(icon,title,desc,route,extra='',tag=''){
+  if(editorRoutes.has(route)&&!canManageLeague())return '';
   const attrs=((route?'data-route="'+route+'" ':'')+(extra||'')).trim();
   return '<article class="v726-tool-card v734-tool-card">'+
     '<button type="button" class="v734-tool-open" '+attrs+' aria-label="Abrir '+title+'">'+
@@ -4696,6 +4699,7 @@ function v726ToolCard(icon,title,desc,route,extra='',tag=''){
   '</article>';
 }
 function v726QuickCard(icon,title,desc,route){
+  if(editorRoutes.has(route)&&!canManageLeague())return '';
   return '<button type="button" class="v726-quick-card" data-route="'+route+'">'+
     '<span class="v726-quick-icon">'+v726ReferenceIcon(icon,title)+'</span>'+
     '<span><b>'+title+'</b><small>'+desc+'</small></span><i aria-hidden="true">›</i>'+
@@ -4750,7 +4754,7 @@ function leagueToolsView(){
     '<header class="v726-tools-hero">'+
       '<span class="v726-hero-kicker">CENTRO DE HERRAMIENTAS</span>'+
       '<h1>Todo ordenado por función</h1>'+
-      '<p>Encuentra cada herramienta según lo que necesitas hacer: competencia, jornada, documentos, información o administración. Cada tarjeta explica para qué sirve.</p>'+
+      '<p>Encuentra cada herramienta según lo que necesitas hacer: competencia, jornada, documentos e información. Cada tarjeta explica para qué sirve.</p>'+
 
     '</header>'+
     '<section class="v726-quick-section"><div class="v726-quick-head"><span><small>ACCESOS RÁPIDOS</small><h2>Lo que más se consulta</h2></span><p>Entradas directas sin repetirlas en los bloques inferiores.</p></div>'+
@@ -4763,12 +4767,12 @@ function leagueToolsView(){
         v726QuickCard('news','Publicar','PNG y comunicados','publicationCenter')+
       '</div>'+
     '</section>'+
-    '<button type="button" class="v612-tools-entry v726-admin-entry" data-liga-tools><span>'+v60Icon('admin')+'</span><b>Acceso de administración</b><small>Sesión, permisos y herramientas privadas</small><i>›</i></button>'+
+    (canManageLeague()?'<button type="button" class="v612-tools-entry v726-admin-entry" data-liga-tools><span>'+v60Icon('admin')+'</span><b>Acceso de administración</b><small>Sesión, permisos y herramientas privadas</small><i>›</i></button>':'')+
     v726ToolSection('trophy','COMPETICIÓN','Competición y estadísticas','Resultados, clasificación y herramientas para entender cómo va cada categoría.',competition)+
     v726ToolSection('matchday','OPERACIÓN','Partido y jornada','Todo lo necesario para preparar, operar y comunicar lo que ocurre alrededor de un partido.',matchday)+
     v726ToolSection('file','DOCUMENTOS','Documentos y publicaciones','Generadores para cédulas, credenciales, permisos, reglamento y contenido para compartir.',documents)+
     v726ToolSection('history','CONSULTA','Información y archivo','Accesos para buscar información, revisar el archivo histórico y seguir avisos.',info)+
-    v726ToolSection('admin','GESTIÓN','Administración de la Liga','Herramientas internas de registro, disciplina, arbitraje, reportes y control operativo.',admin,'v612-admin-only v726-admin-section')+
+    (canManageLeague()?v726ToolSection('admin','GESTIÓN','Administración de la Liga','Herramientas internas de registro, disciplina, arbitraje, reportes y control operativo.',admin,'v612-admin-only v726-admin-section'):v726ToolSection('matchday','LIGA','Disciplina y descargas','Consulta las sanciones, las cédulas y las opciones de instalación.',admin))+
   '</section>';
 }
 
@@ -6688,18 +6692,10 @@ function render(){
     window.dispatchEvent(new Event('ljr:desktop-home-request'));
     return;
   }
-  const editorRoutes=new Set(['publicationCenter','ligaControl','adminFut','jrControl','recruitment','refereeOffline','credentialBuilder','permissionBuilder','agendaBuilder','motionHub','suspensionTool','bracketBuilder','disciplineTool','scheduleChanges']);
-  /* V636 — Las herramientas administrativas ya no bloquean la navegación.
-     La pantalla siempre abre. Si existe una sesión recordada, se restaura
-     en segundo plano; las escrituras remotas siguen dependiendo del backend. */
-  if(editorRoutes.has(state.route)&&!window.LJR_MEDIA?.admin){
-    const media=window.LJR_MEDIA;
-    try{
-      const saved=!!(media?.hasSession?.()||media?.deviceRemembered?.()||localStorage.getItem('liga-media-session')||sessionStorage.getItem('liga-media-session'));
-      if(saved&&typeof media?.restoreAdminSession==='function')media.restoreAdminSession().catch(()=>{});
-    }catch(_){}
+  if(editorRoutes.has(state.route)&&!canManageLeague()){
+    state.route='leagueTools';
+    history.replaceState(null,'','#/leagueTools');
   }
-
   if(state.route==='quiz'){
     state.route='quizArena';
     if(location.hash!=='#/quizArena')history.replaceState(null,'','#/quizArena');
@@ -6735,6 +6731,7 @@ function render(){
   setTimeout(bindV553Weekly,0);
 }
 function go(route,push=true){
+  if(editorRoutes.has(String(route).split('?')[0])&&!canManageLeague())route='leagueTools';
   if(route==='quiz')route='quizArena';
   const page=String(route).split('?')[0];
   if(push&&state.route!==page)state.history.push(state.route);

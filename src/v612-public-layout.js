@@ -1,7 +1,8 @@
 import {Capacitor,registerPlugin} from '@capacitor/core';
 window.LJR_ADMIN_BIOMETRIC=Capacitor.isNativePlatform()?registerPlugin('LigaBiometric'):null;
 
-const adminRoutes=new Set(['publicationCenter','ligaControl','adminFut','jrControl','recruitment','refereeOffline','credentialBuilder','permissionBuilder','agendaBuilder','motionHub','suspensionTool','bracketBuilder','disciplineTool','scheduleChanges']);
+const adminRoutes=new Set(["publicationCenter","ligaControl","adminFut","jrControl","recruitment","refereeOffline","credentialBuilder","permissionBuilder","agendaBuilder","motionHub","suspensionTool","bracketBuilder","disciplineTool","scheduleChanges","cedulaBuilder","matchday","v38Alerts","v38Stats","v38Weekly"]);
+const owner=()=>window.LJR_MEDIA?.admin?.owner===true;
 let opening=false;
 
 function hasSavedAccess(){
@@ -18,30 +19,19 @@ function routeNow(route){
  location.hash='#/'+route;
 }
 async function openAdminRoute(route){
- if(!route)return false;
- /* V636 — abrir primero. Nunca hacer depender el clic de una petición,
-    contraseña, sesión o del estado de LJR_MEDIA. */
- routeNow(route);
- const media=window.LJR_MEDIA;
- try{
-   if(!media?.admin&&hasSavedAccess()&&typeof media?.restoreAdminSession==='function'){
-     media.restoreAdminSession().catch(()=>{});
-   }
- }catch(_){}
- return true;
+ if(!route||!owner()||!adminRoutes.has(route))return false;
+ routeNow(route);return true;
 }
 
 function update(){
- const allowed=!!window.LJR_MEDIA?.admin;
+ const allowed=owner();
  document.querySelectorAll('[data-route]').forEach(button=>{
   if(adminRoutes.has(button.dataset.route)){
     button.classList.toggle('v612-admin-only',true);
     button.classList.toggle('v612-admin-locked',!allowed);
-    /* V624: todos los cuadros de administración permanecen visibles y pulsables.
-       Si falta sesión, el mismo clic abre el acceso; si está recordada, entra directo. */
-    button.hidden=false;
-    button.disabled=false;
-    button.removeAttribute('aria-disabled');
+    button.hidden=!allowed;
+    button.disabled=!allowed;
+    button.closest('.v734-tool-card')?.toggleAttribute('hidden',!allowed);
   }
  });
 }
@@ -50,23 +40,13 @@ document.addEventListener('click',event=>{
  if(entry){
    event.preventDefault();event.stopImmediatePropagation();
    const media=window.LJR_MEDIA;
-   if(media?.admin)media.manage?.();
-   else if(hasSavedAccess()&&typeof media?.restoreAdminSession==='function'){
-     media.restoreAdminSession().then(a=>a?media.manage?.():media.login?.()).catch(()=>media?.login?.());
-   }else media?.login?.();
+   if(owner())media.openOwnerPanel?.();
    return;
  }
  const button=event.target.closest('[data-route]');
  const route=button?.dataset?.route;
- if(button&&adminRoutes.has(route)){
-   /* V636 — no interceptar ni cancelar el clic.
-      El enrutador principal lo procesa normalmente. */
-   try{
-     const media=window.LJR_MEDIA;
-     if(!media?.admin&&hasSavedAccess()&&typeof media?.restoreAdminSession==='function'){
-       media.restoreAdminSession().catch(()=>{});
-     }
-   }catch(_){}
+ if(button&&adminRoutes.has(route)&&!owner()){
+   event.preventDefault();event.stopImmediatePropagation();
  }
 },true);
 
@@ -75,7 +55,7 @@ window.addEventListener('liga:admin',event=>{
  const admin=event?.detail?.admin||window.LJR_MEDIA?.admin;
  let pending='';
  try{pending=sessionStorage.getItem('ljr-admin-pending-route-v624')||''}catch(_){}
- if(admin&&pending){
+ if(owner()&&adminRoutes.has(pending)){
    try{sessionStorage.removeItem('ljr-admin-pending-route-v624')}catch(_){}
    setTimeout(()=>routeNow(pending),0);
    return;

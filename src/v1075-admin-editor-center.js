@@ -17,7 +17,7 @@ const TYPES={
  clima:['Clima','Aviso por condiciones climáticas','Se informa una medida relacionada con las condiciones climáticas.']
 };
 const $=(s,r=document)=>r.querySelector(s);
-const admin=()=>!!window.LJR_MEDIA?.admin;
+const admin=()=>window.LJR_MEDIA?.admin?.owner===true;
 const media=()=>window.LJR_MEDIA;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateString=s=>{try{return s?new Date(s+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}):''}catch(_){return ''}};
@@ -26,7 +26,7 @@ function status(modal,value){const box=$('.ljr-editor-compose [data-status]',mod
 async function verified(){
  if(!admin())throw Error('Solo los administradores autorizados pueden editar la Liga.');
  const response=await media().api('me');
- if(!response?.admin)throw Error('La sesión de administración expiró. Vuelve a entrar.');
+ if(response?.admin?.owner!==true)throw Error('La sesión de administración expiró. Vuelve a entrar.');
  return response.admin;
 }
 function createModal(title,html,className){
