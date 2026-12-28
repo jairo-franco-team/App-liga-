@@ -185,6 +185,46 @@ try{
  assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('ljr-owner-session')),false);
  assert.equal(await page.locator('.ljr-cms-entry:visible,[data-liga-tools]:visible').count(),0);
  console.log('PASS: public mobile and APK hide management and redirect private routes');
+ // Local-only session fixture. This page aborts all requests outside mobile.test.
+ await page.addInitScript(()=>{
+  const original=window.fetch.bind(window);
+  sessionStorage.setItem('liga-media-session','test-only');
+  window.testOwner=true;
+  window.testWrites=0;
+  window.fetch=async(input,opts)=>{
+   const url=new URL(input.url||input,location.href);
+   if(url.pathname.startsWith('/api/')){
+    if((opts?.method||'GET')!=='GET'){window.testWrites++;throw Error('No writes in panel test')}
+    const result=url.pathname==='/api/me'?{admin:{id:'fixture',owner:window.testOwner,name:'Prueba'}}:{items:[]};
+    return new Response(JSON.stringify(result),{headers:{'Content-Type':'application/json'}});
+   }
+   return original(input,opts);
+  };
+ });
+ await page.goto('https://mobile.test/?mode=mobile&panel=liga#/home',{waitUntil:'load'});
+ const panel=page.locator('.ljr-owner-tools');
+ await panel.waitFor({state:'visible',timeout:20000});
+ assert.equal(await panel.locator('button').count(),6);
+ await page.evaluate(()=>Promise.all([window.LJR_MEDIA.openOwnerPanel(),window.LJR_MEDIA.openOwnerPanel()]));
+ assert.equal(await panel.count(),1);
+ await panel.locator('button').filter({hasText:'Editar secciones'}).click();
+ const search=page.locator('[data-page-search]');
+ await search.waitFor({state:'visible',timeout:10000});
+ await search.fill('Jugadores');
+ assert.equal(await page.locator('.ljr-editor-page-panel [data-section] option:checked').textContent(),'Jugadores');
+ await page.locator('.liga-media-modal:has([data-page-search]) [data-close]').first().click();
+ await page.evaluate(()=>window.LJR_MEDIA.openOwnerPanel());
+ await panel.locator('button').filter({hasText:'Publicidad'}).click();
+ await page.locator('[data-ad-new]').waitFor({state:'visible',timeout:10000});
+ await page.locator('.liga-media-modal:has([data-ad-new]) [data-close]').first().click();
+ await page.evaluate(()=>window.LJR_MEDIA.openOwnerPanel());
+ await page.evaluate(()=>{window.testOwner=false});
+ await panel.locator('button').filter({hasText:'Editar esta pantalla'}).click();
+ await panel.waitFor({state:'detached'});
+ assert.equal(await page.locator('[data-pick-element]').count(),0);
+ assert.equal(await page.evaluate(()=>window.LJR_MEDIA.admin),null);
+ assert.equal(await page.evaluate(()=>window.testWrites),0);
+ console.log('PASS: simulated owner opens section and ad editors; revoked session blocks editing without writes');
  const wide=await browser.newPage({viewport:{width:1363,height:936}});
  await wide.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.origin!=='https://mobile.test')return r.abort();

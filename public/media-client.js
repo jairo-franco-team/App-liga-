@@ -97,9 +97,9 @@ async function login(after){
 
 async function confirmOwner(){
  const current=admin;
- if(current?.owner!==true||current.id==null)return false;
+ if(current?.owner!==true||current.id==null||!String(current.id).trim())return false;
  try{
-  const response=await api('me');
+  const response=await api('me',{signal:AbortSignal.timeout(10000)});
   if(current!==admin)return false;
   if(response?.admin?.owner===true&&response.admin.id===current.id)return true;
  }catch{}
@@ -108,7 +108,7 @@ async function confirmOwner(){
  return false;
 }
 async function openOwnerPanel(){
- if(!await confirmOwner())return;
+ if(document.querySelector('.ljr-owner-tools')||!await confirmOwner()||document.querySelector('.ljr-owner-tools'))return;
  const actions=[
   ['Editar secciones','Resultados, tablas, equipos y jugadores',()=>window.LJR_EDITOR_CENTER?.openPages?.()],
   ['Editar esta pantalla','Textos, imágenes y distribución',()=>window.LJR_CMS?.editPage?.()],
@@ -119,7 +119,14 @@ async function openOwnerPanel(){
  ];
  const panel=modal('Gestionar la Liga','<div class="ljr-owner-tools">'+actions.map(([title,desc])=>'<button type="button"><b>'+title+'</b><small>'+desc+'</small></button>').join('')+'</div>');
  panel.querySelectorAll('.ljr-owner-tools button').forEach((btn,i)=>btn.onclick=async()=>{
-  if(!await confirmOwner()||!panel.isConnected)return;
+  if(panel.getAttribute('aria-busy')==='true')return;
+  panel.setAttribute('aria-busy','true');
+  const status=panel.querySelector('[data-status]');
+  status.textContent='Verificando acceso…';
+  const verified=await confirmOwner();
+  panel.removeAttribute('aria-busy');
+  status.textContent='';
+  if(!verified||!panel.isConnected)return;
   if((i===5&&!window.LJR_ADVERTISEMENTS?.open)||(i===0&&!window.LJR_EDITOR_CENTER?.openPages)||(i===1&&!window.LJR_CMS?.editPage)||(i===3&&!window.LJR_MAIN_ROUTE?.go)){message('El editor todavía está cargando. Intenta de nuevo.');return}
   panel.querySelector('[data-close]').click();actions[i][2]();
  });
