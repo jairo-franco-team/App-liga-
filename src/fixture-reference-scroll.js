@@ -41,14 +41,25 @@
    pane.scrollTo({top:Math.max(0,scrollY()+day.getBoundingClientRect().top-inset()),behavior:smooth&&!reduce?'smooth':'auto'});
    if(!smooth||reduce){target='';schedule();}
   }
-  function release(){target='';schedule();}
+  let interacted=false;
+  function release(){interacted=true;target='';schedule();}
   function destroy(){abort.abort();cancelAnimationFrame(frame);delete root.__fixtureScroll;}
   pane.addEventListener('scroll',schedule,{passive:true,signal:abort.signal});
   pane.addEventListener('wheel',release,{passive:true,signal:abort.signal});
   pane.addEventListener('touchstart',release,{passive:true,signal:abort.signal});
   window.addEventListener('resize',schedule,{passive:true,signal:abort.signal});
   root.__fixtureScroll={go,destroy};
-  requestAnimationFrame(()=>{if(root.isConnected)go(active,false);else destroy();});
+  // A pending date jump must not override a user's scroll or a history restore.
+  const restoring=()=>Boolean(window.LJR_NAVIGATION?.isRestoring?.());
+  const initialY=scrollY(), restoringAtMount=restoring();
+  requestAnimationFrame(()=>{
+   if(abort.signal.aborted)return;
+   if(!root.isConnected){destroy();return;}
+   if(interacted||initialY>0||scrollY()!==initialY||restoringAtMount||restoring()){
+    schedule();return;
+   }
+   go(active,false);
+  });
  }
  window.LJR_FIXTURE_SCROLL={mount};
 })();
