@@ -11,21 +11,34 @@ const output=resolve(root,'artifacts/v1441');
 mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const pages=[];
+const visualAdmin={id:'visual-admin',name:'Prueba',owner:true};
+const visualToken='offline-visual-test';
 async function openApp(dist,original=false){
  const page=await browser.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true});
  pages.push(page);
+ // Exercise the real session restoration and owner marker from a local fixture.
+ await page.addInitScript(token=>sessionStorage.setItem('liga-media-session',token),visualToken);
  await page.route('**/*',async route=>{
   const url=new URL(route.request().url());
+  if(url.origin==='http://royal.test'&&
+     url.pathname==='/api/me'&&route.request().method()==='GET'&&
+     route.request().headers().authorization==='Bearer '+visualToken){
+   return route.fulfill({json:{admin:visualAdmin},headers:{'access-control-allow-origin':'*'}});
+  }
   if(url.origin!=='http://royal.test')return route.abort();
   if(original&&url.pathname.includes('v1441-captured-design.js'))return route.fulfill({body:'',contentType:'application/javascript'});
   let pathname=url.pathname.replace(/^\/App-liga-\//,'/');
   if(pathname==='/')pathname='/index.html';
   const path=resolve(dist,'.'+pathname);
-  try{await route.fulfill({body:readFileSync(path),contentType:({'.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'})[extname(path)]||'text/html'});}
+  try{
+   const body=pathname==='/index.html'
+    ?readFileSync(path,'utf8').replace(/window\.LJR_MEDIA_BASE="[^"]+"/,'window.LJR_MEDIA_BASE="http://royal.test"')
+    :readFileSync(path);
+   await route.fulfill({body,contentType:({'.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'})[extname(path)]||'text/html'});}
   catch{await route.fulfill({status:404,body:'Offline test asset'});}
  });
  await page.goto('http://royal.test/App-liga-/?mode=apk#/home',{waitUntil:'domcontentloaded'});
- await page.waitForFunction(()=>!!window.LJR_MAIN_ROUTE?.go);
+ await page.waitForFunction(()=>!!window.LJR_MAIN_ROUTE?.go&&window.LJR_MEDIA?.admin?.owner===true&&document.documentElement.classList.contains('ljr-owner-session'));
  return page;
 }
 async function go(page,route){
@@ -39,7 +52,6 @@ async function fixtureAccount(page){
   const a={id:'visual-test',name:'Prueba visual',alias:'prueba',email:'test@example.invalid',devices:[]};
   localStorage.setItem('ljr-auth-v569',JSON.stringify({version:1,currentId:a.id,accounts:[a]}));
   localStorage.setItem('lj-store-v3',JSON.stringify({user:a}));
-  Object.defineProperty(window.LJR_MEDIA,'admin',{configurable:true,get:()=>({id:'visual-admin',name:'Prueba',owner:true})});
   window.LJR_MEDIA.api=async(path,options={})=>{
    if(options.method&&options.method!=='GET')throw Error('External writes prohibited by visual test');
    return {admin:{id:'visual-admin',name:'Prueba',owner:true},users:[],content:[],items:[],notices:[],pages:[]};

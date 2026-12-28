@@ -10,7 +10,6 @@ window.__LJR_V620_ADMIN_ACCESS__=true;
 const SESSION_KEY='liga-media-session';
 const REMEMBER_KEY='ljr-admin-remember-v620';
 const WEB_AUTHN_KEY='ljr-admin-webauthn-v620';
-const PENDING_KEY='ljr-admin-pending-v620';
 const THIRTY_DAYS=30*24*60*60*1000;
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -49,7 +48,7 @@ function rememberSession(method='password'){
   return true;
 }
 function clearRemember(){
-  try{localStorage.removeItem(REMEMBER_KEY);localStorage.removeItem(WEB_AUTHN_KEY);sessionStorage.removeItem(PENDING_KEY)}catch(_){}
+  try{localStorage.removeItem(REMEMBER_KEY);localStorage.removeItem(WEB_AUTHN_KEY)}catch(_){}
 }
 function modal(){
   return $$('.liga-media-modal').find(m=>/administraci[oó]n/i.test(m.textContent||''))||null;
@@ -101,48 +100,11 @@ async function verifyBrowserBio(){
     timeout:60000,userVerification:'required'
   }});
   if(!result)throw new Error('No se pudo verificar la huella');
-  await refreshAdminAfterUnlock();
-}
-async function storeNativeBio(){
-  const plugin=window.LJR_ADMIN_BIOMETRIC,token=sessionToken();
-  if(!plugin||!token||!window.LJR_MEDIA?.admin)return false;
-  try{
-    const check=await plugin.hasSession?.();
-    if(check?.saved){rememberSession('biometric');return true}
-    if(!/^[a-f0-9]{64}$/i.test(token))return false;
-    const r=await plugin.storeSession({token});
-    if(r?.saved){rememberSession('biometric');toast('Huella registrada para Administración');return true}
-  }catch(err){toast(err?.message||'No se pudo registrar la huella')}
-  return false;
-}
-async function verifyNativeBio(){
-  const plugin=window.LJR_ADMIN_BIOMETRIC;if(!plugin)throw new Error('La biometría nativa está disponible en la APK');
-  const has=await plugin.hasSession?.();if(!has?.saved)throw new Error('Primero activa la huella después de entrar una vez con contraseña');
-  const r=await plugin.unlockSession?.();const token=String(r?.token||'').trim();
-  if(!token)throw new Error('No se pudo recuperar la sesión');
-  localStorage.setItem(SESSION_KEY,token);rememberSession('biometric');
-  await refreshAdminAfterUnlock();
-}
-async function refreshAdminAfterUnlock(){
-  try{
-    await window.LJR_MEDIA?.refresh?.();
-    await new Promise(r=>setTimeout(r,220));
-    if(window.LJR_MEDIA?.admin){
-      rememberSession('biometric');
-      document.body.classList.add('liga-editor');
-      window.dispatchEvent(new CustomEvent('liga:admin'));
-      modal()?.remove();
-      toast('Acceso con huella correcto');
-      return true;
-    }
-  }catch(_){}
-  throw new Error('La sesión guardada ya no es válida. Entra nuevamente con tu contraseña');
+  return true;
 }
 async function bioUnlock(){
-  try{
-    if(hasNativeBio())await verifyNativeBio();
-    else await verifyBrowserBio();
-  }catch(err){toast(err?.name==='NotAllowedError'?'Verificación cancelada':(err?.message||'No se pudo usar la huella'))}
+  const button=modal()?.querySelector('[data-bio]');
+  if(button && !button.hidden)button.click();
 }
 function prefillPhone(root){
   const {identifier}=fields(root);if(!identifier)return;
@@ -152,29 +114,21 @@ function prefillPhone(root){
   if(phone){identifier.value=phone;toast('Teléfono de tu cuenta colocado')}
   else{identifier.value='';identifier.focus();toast('Escribe el número autorizado por el presidente')}
 }
-function markPending(root){
-  const {remember}=fields(root);
-  try{sessionStorage.setItem(PENDING_KEY,JSON.stringify({remember:remember?.checked!==false,bio:root.querySelector('[data-v620-register-bio]')?.checked!==false,at:Date.now()}))}catch(_){}
-}
-async function finalizeIfAdmin(){
-  if(!window.LJR_MEDIA?.admin)return;
-  let p=null;try{p=JSON.parse(sessionStorage.getItem(PENDING_KEY)||'null')}catch(_){}
-  if(p?.remember!==false)rememberSession('password');
-  if(p?.bio!==false){
-    if(hasNativeBio())await storeNativeBio();
-    else if(await browserBioAvailable()){
-      const existing=read(WEB_AUTHN_KEY,null);
-      if(!existing?.credentialId){
-        try{await enrollBrowserBio()}catch(err){if(err?.name!=='NotAllowedError')toast(err?.message||'No se pudo registrar huella')}
-      }
-    }
+async function setupBiometric(root, remember, option){
+  const available=hasNativeBio() || await browserBioAvailable();
+  if(!available || !root.isConnected)return;
+  const sync=()=>{if(remember.checked)option.style.removeProperty('display');else option.style.setProperty('display','none','important');if(!remember.checked)option.querySelector('input').checked=false};
+  remember.addEventListener('change',sync);
+  sync();
+  if(!hasNativeBio() && read(WEB_AUTHN_KEY,null)?.credentialId && remembered() && sessionToken()){
+    const button=root.querySelector('[data-bio]');
+    if(button){button.hidden=false;button.style.removeProperty('display')}
   }
-  try{sessionStorage.removeItem(PENDING_KEY)}catch(_){}
 }
 function enhance(root){
-  if(!root||root.dataset.v620AdminEnhanced==='1')return;
+  if(!root?.querySelector('input[name=password]')||root.dataset.v620AdminEnhanced==='1')return;
   root.dataset.v620AdminEnhanced='1';
-  const {identifier,password,remember,enter}=fields(root);
+  const {identifier,password,remember}=fields(root);
   if(identifier){
     identifier.autocomplete='username';
     identifier.inputMode='text';
@@ -186,39 +140,26 @@ function enhance(root){
   }
   if(password)password.autocomplete='current-password';
   if(remember){
-    remember.checked=true;
     const label=remember.closest('label');if(label){
       const txt=label.querySelector('span')||label;
       if(!/30 d[ií]as/i.test(txt.textContent||''))txt.append(document.createTextNode(' · 30 días'));
     }
   }
 
-  const actions=document.createElement('div');actions.className='v620-admin-actions';
+  const actions=document.createElement('div');actions.className='v620-admin-actions';actions.style.gridTemplateColumns='1fr';
   actions.innerHTML=
-    '<button type="button" data-v620-phone><span>☎</span><b>Entrar con teléfono</b></button>'+
-    '<button type="button" data-v620-bio><span>◉</span><b>Entrar con huella</b></button>';
+    '<button type="button" data-v620-phone><span>☎</span><b>Entrar con teléfono</b></button>';
   const bioOpt=document.createElement('label');bioOpt.className='v620-admin-bio-opt';
-  bioOpt.innerHTML='<input type="checkbox" data-v620-register-bio checked><span><b>Registrar huella en este dispositivo</b><small>Se activa sólo después de un acceso de administrador correcto.</small></span>';
+  bioOpt.innerHTML='<input type="checkbox" data-v620-register-bio><span><b>Registrar huella en este dispositivo</b><small>Se activa sólo después de un acceso de administrador correcto.</small></span>';
 
+  bioOpt.style.setProperty('display','none','important');
   const anchor=remember?.closest('label')||password?.closest('label')||password;
   if(anchor?.parentElement){
     anchor.insertAdjacentElement('afterend',actions);
     actions.insertAdjacentElement('afterend',bioOpt);
   }
   actions.querySelector('[data-v620-phone]')?.addEventListener('click',()=>prefillPhone(root));
-  actions.querySelector('[data-v620-bio]')?.addEventListener('click',bioUnlock);
-  if(enter){
-    enter.addEventListener('click',()=>{
-      markPending(root);
-      if(enter.dataset.v620Busy==='1')return;
-      enter.dataset.v620Busy='1';
-      setTimeout(()=>{delete enter.dataset.v620Busy},1800);
-      setTimeout(finalizeIfAdmin,350);
-      setTimeout(finalizeIfAdmin,1100);
-    },false);
-  }
-  root.addEventListener('submit',()=>{markPending(root);setTimeout(finalizeIfAdmin,500)},false);
-
+  if(remember)setupBiometric(root,remember,bioOpt);
   const errorEls=$$('*',root).filter(x=>x.children.length===0&&/demasiados intentos/i.test(x.textContent||''));
   if(errorEls.length){
     const hint=document.createElement('p');hint.className='v620-admin-lock-hint';
@@ -228,7 +169,7 @@ function enhance(root){
 }
 function scan(){
   const m=modal();if(m)enhance(m);
-  if(window.LJR_MEDIA?.admin)finalizeIfAdmin();
+
 }
 function expireRemembered(){
   const r=read(REMEMBER_KEY,null);
@@ -238,15 +179,15 @@ function expireRemembered(){
 }
 expireRemembered();
 new MutationObserver(scan).observe(document.documentElement,{subtree:true,childList:true});
-window.addEventListener('liga:admin',()=>{scan();finalizeIfAdmin()});
+
 window.addEventListener('focus',scan);
-setInterval(scan,1200);
 setTimeout(scan,300);
 
 window.LJR_V620_ADMIN_ACCESS={
   usePhone:()=>{const m=modal();if(m)prefillPhone(m)},
   unlockBiometric:bioUnlock,
-  enrollBiometric:async()=>{if(hasNativeBio())return storeNativeBio();return enrollBrowserBio()},
+  verifyBrowserBio,
+  enrollBiometric:async()=>{if(hasNativeBio())return;if(read(WEB_AUTHN_KEY,null)?.credentialId)return rememberSession('biometric');return enrollBrowserBio()},
   remember:()=>rememberSession('manual'),
   forget:()=>{clearRemember();window.LJR_ADMIN_BIOMETRIC?.clearSession?.();toast('Dispositivo olvidado')},
   remembered

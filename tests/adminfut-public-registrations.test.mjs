@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling} from '../scripts/sync-adminfut-public-players.mjs';
+import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling,confirmsEmptyTeamDetail,rememberEmptyRegistrationTeam} from '../scripts/sync-adminfut-public-players.mjs';
 const html='<select name="equipo"><option value="">Todos</option><option value="25">FRANCO FC</option><option value="21">JUVENTUS</option></select>'+
 '<table class="table"><thead><tr><th>Jugador</th><th>Documento (CURP)</th></tr></thead><tbody>'+
 '<tr><td><img src="https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/foto-01" alt="Jugador"></td><td><strong>José García</strong></td><td><code>SENSITIVE_DOCUMENT_SHOULD_NOT_BE_STORED</code></td><td>9</td><td>Delantero</td><td>34 años</td></tr>'+
@@ -171,4 +171,28 @@ test('scheduled review checks the eight pending teams plus five category lists b
  assert.equal(registrationReadCeiling('scheduled',10),10);
  assert.equal(registrationReadCeiling('players',24),24);
  assert.equal(registrationReadCeiling('reports',40),36);
+});
+
+
+test('only an explicit matching official team detail verifies an empty roster, never the generic report',()=>{
+ const item={id:'18',team:'GALACTICOS'},c={name:'Primera Fuerza',rosters:{GALACTICOS:['Jugador histórico']},player_profiles:{GALACTICOS:[{name:'Jugador histórico'}]}};
+ const html='<html><head><title>GALACTICOS - Primera Fuerza</title></head><body><h1>GALACTICOS</h1><p>Primera Fuerza · TORNEO DE COPA 2026 PRIMERA</p><div>Plantilla</div><p>Sin jugadores registrados.</p><h3>Goleadores</h3><p>Sin goles registrados.</p></body></html>';
+ assert.equal(confirmsEmptyTeamDetail(html,item,c),true);
+ assert.equal(confirmsEmptyTeamDetail('<p>Selecciona una categoría</p>',item,c),false);
+ assert.equal(confirmsEmptyTeamDetail(html.replaceAll('GALACTICOS','OTRO'),item,c),false);
+ assert.equal(confirmsEmptyTeamDetail(html.replaceAll('Primera Fuerza','Segunda Fuerza'),item,c),false);
+ assert.equal(confirmsEmptyTeamDetail(html.replace('Sin jugadores registrados.','Un jugador'),item,c),false);
+ assert.equal(confirmsEmptyTeamDetail(html.replace('<p>Sin jugadores registrados.</p>','<script>Sin jugadores registrados.</script>'),item,c),false);
+ const now=new Date('2026-12-27T07:00:00Z'),cache=normalizeRegistrationCheckpoint(null,now);
+ updateRegistrationList(cache,'3','3',[item,{id:'19',team:'A'},{id:'20',team:'B'}],now);
+ assert.equal(rememberEmptyRegistrationTeam(cache,'3',item,c,html,now),true);
+ const saved=normalizeRegistrationCheckpoint(cache,now);
+ assert.equal(recentTeamObservation(saved,'3',item,c,now).emptyConfirmed,true);
+ const d={categories:{'3':c}},before=JSON.stringify(d),counters={added:0,profiles:0,photo:0};
+ const summary=applyRegistrationCheckpoint(d,saved,counters,{},now);
+ assert.equal(summary['3'].verified,1);
+ assert.equal(summary['3'].players,0);
+ assert.deepEqual(summary['3'].confirmedEmptyTeams,[{team:'GALACTICOS',source:'https://www.juventinorosasliga.com/equipo/18/',checkedOn:'2026-12-27'}]);
+ assert.equal(JSON.stringify(d),before,'no delete historical players or add empty fields');
+ assert.equal(recentTeamObservation(saved,'3',item,c,new Date('2026-12-28T07:00:00Z')),null);
 });

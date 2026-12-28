@@ -122,3 +122,19 @@ html body .liga-media-modal .ljr-notice-1212 .ljr-editor-progress{overflow-wrap:
 @media(prefers-reduced-motion:reduce){
  html body .liga-media-modal .ljr-notice-1212 *{transition:none!important;animation:none!important}
 }
+/* La capa compartida hacía transparente la cabecera al desplazar el aviso. */
+@layer ljr-mobile-repairs {
+ @media (max-width: 768px) {
+  html body .liga-media-modal > section.ljr-editor-compose.ljr-notice-1212 > header {
+   background: #091b58 !important;
+   border-radius: 0 !important;
+   color: #fff !important;
+   opacity: 1 !important;
+   isolation: isolate;
+   z-index: 10 !important;
+  }
+  html body .liga-media-modal > section.ljr-editor-compose.ljr-notice-1212 {
+   scroll-padding-top: 76px !important;
+  }
+ }
+}

@@ -9,7 +9,7 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:['--no-sandbox']});
-let page;
+let page,previous;
 try {
  page=await b.newPage({viewport:{width:412,height:915},isMobile:true,hasTouch:true});
  // Install before boot so asynchronously replaced screen nodes are also observed.
@@ -53,10 +53,24 @@ try {
 
  await page.goto('http://app.test/?mode=apk#/competition',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.getElementById('screen')?.scrollHeight>0&&!document.documentElement.classList.contains('ljr-preboot')&&!document.documentElement.classList.contains('ljr-route-staging'));
- await page.evaluate(()=>{scrollTo(0,650);document.getElementById('screen').scrollTop=650});
- const previous=await page.evaluate(()=>({windowY:scrollY,screenY:document.getElementById('screen').scrollTop}));
+ await page.waitForFunction(()=>{const s=document.getElementById('screen'),d=document.scrollingElement;return document.body.dataset.appRoute==='competition'&&(s.scrollHeight-s.clientHeight>=650||d.scrollHeight-d.clientHeight>=650)});
+ // The fixture list can jump to the current match during initial rendering.
+ // Establish the exact test position after that layout, never during the back check.
+ await page.waitForFunction(()=>window.LJR_NAVIGATION && !window.LJR_NAVIGATION.isRestoring());
+ await page.waitForFunction(async()=>{
+  const screen=document.getElementById('screen');
+  if(!screen || window.LJR_NAVIGATION.isRestoring())return false;
+  const target=screen.scrollHeight-screen.clientHeight>=650 ? screen : window;
+  target.scrollTo({top:650,behavior:'instant'});
+  const atTarget=()=>screen.isConnected && Math.abs((target===window?scrollY:screen.scrollTop)-650)<5;
+  for(let i=0;i<3;i++){
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   if(!atTarget())return false;
+  }
+  return true;
+ },null,{polling:150,timeout:10000});
+ previous=await page.evaluate(()=>{const position={windowY:scrollY,screenY:document.getElementById('screen').scrollTop};window.__entryFrames=[];window.__entryMotion=[];location.hash='#/leagueData';return position});
  assert.ok(previous.windowY>0||previous.screenY>0,'competition has a real prior scroll position');
- await page.evaluate(()=>{window.__entryFrames=[];window.__entryMotion=[];location.hash='#/leagueData'});
  await page.waitForFunction(()=>window.__entryMotion.some(r=>r.url==='#/leagueData'&&r.from==='100% 0'&&r.samples.some(s=>s.visible&&s.x>1)),{},{timeout:5000});
  assert.ok(await page.evaluate(()=>window.__entryMotion.some(r=>r.url==='#/leagueData'&&r.from==='100% 0'&&r.samples.some(s=>s.visible&&s.x>1))),'visible page actually slides in from the right');
  await page.waitForFunction(()=>window.__entryMotion.some(r=>r.url==='#/leagueData'&&r.finished));
@@ -64,11 +78,9 @@ try {
  await page.waitForFunction(()=>location.hash==='#/competition');
  await page.waitForFunction(()=>window.__entryMotion.some(r=>r.url==='#/competition'&&r.from==='-100% 0'&&r.samples.some(s=>s.visible&&s.x < -1)),{},{timeout:5000});
  await page.waitForFunction(()=>window.__entryMotion.some(r=>r.url==='#/competition'&&r.finished));
- // V31c: wait for the real asynchronous restoration to finish (v776 retries
- // through 3100ms). An exact intermediate match is not sufficient: a late
- // renderer may temporarily clamp the offset before the next restore attempt.
- await page.waitForFunction(({windowY,screenY})=>(windowY>0&&Math.abs(scrollY-windowY)<5)||(screenY>0&&Math.abs(document.getElementById('screen').scrollTop-screenY)<5),previous,{timeout:5000});
- await page.waitForTimeout(3300);
+ // Wait for the restorer's actual completion (it can take up to 8s), then
+ // assert the original position rather than accepting a transient match.
+ await page.waitForFunction(()=>window.LJR_NAVIGATION&& !window.LJR_NAVIGATION.isRestoring(),{},{timeout:10000});
  assert.equal(await page.evaluate(()=>location.hash),'#/competition');
  const restored=await page.evaluate(()=>({windowY:scrollY,screenY:document.getElementById('screen').scrollTop}));
  const matches=position=>(previous.windowY>0&&Math.abs(position.windowY-previous.windowY)<5)||(previous.screenY>0&&Math.abs(position.screenY-previous.screenY)<5);
@@ -81,6 +93,7 @@ try {
  assert.equal(await page.evaluate(()=>{const api=window.LJR_OFFICIAL_API;return api.getData().categories===api.getData().categories}),true,'official reads reuse unchanged data');
  console.log('PASS: visible forward/reverse page slides, leagueData back alias and exact previous scroll; rapid navigation stable');
 }catch(error){
+ console.error('Expected previous scroll:',JSON.stringify(previous));
  console.error('Navigation motion diagnostic:',JSON.stringify(await page?.evaluate(()=>({
   route:location.hash,direction:window.LJR_NAVIGATION?.direction?.(),
   staging:document.documentElement.classList.contains('ljr-route-staging'),

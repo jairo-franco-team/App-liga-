@@ -515,8 +515,8 @@ function aboutPage(){
  ['Partidos importantes','Consulta el calendario oficial de encuentros.','pc-fixtures','./deportiva-sur-partido.jpg'],
  ['Estadísticas y clasificación','Datos verificados por categoría.','pc-data','./home-feature-reference.webp'],
  ['Vídeos de la Liga','Jugadas, momentos y recuerdos.','video','./video-hero-reference.webp'],
- ['Noticias y avisos','Comunicados oficiales de la competición.','news','./assets/moments/moments-original-a.png'],
- ['Más títulos','Consulta el archivo de reconocimientos.','history','./assets/moments/moments-original-b.png']
+ ['Noticias y avisos','Comunicados oficiales de la competición.','news','./deportiva-sur-partido.jpg'],
+ ['Más títulos','Consulta el archivo de reconocimientos.','history','./assets/liga-logo.webp']
  ];
  return shell('Sobre','Liga Juventino Rosas, Guanajuato',
  '<div class="u18-aboutgrid">'+cards.map(([title,detail,r,img])=>'<button type="button" data-u18-go="'+r+'" class="u18-aboutcard">'+

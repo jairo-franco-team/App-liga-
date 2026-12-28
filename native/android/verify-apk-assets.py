@@ -37,10 +37,19 @@ def main():
     parser.add_argument('--apk', required=True)
     parser.add_argument('--baseline', required=True)
     parser.add_argument('--report', default='android-asset-report.json')
+    parser.add_argument('--png-report', help='Optional independently measured Android PNG compaction report')
     args = parser.parse_args()
     report_path = Path(args.report)
     report = json.loads(report_path.read_text())
     report['verifiedApkPublicBytes'] = verify_apk(args.apk, report)
+    if args.png_report:
+        compaction = json.loads(Path(args.png_report).read_text())
+        for change in compaction['changes']:
+            asset = report['inventory'][change['path']]
+            if (asset['sha256'] != change['outputSHA256'] or asset['bytes'] != change['after']
+                    or change['maxAlpha'] != 0 or change['maxRGB'] > 4 or change['psnr'] < 40):
+                raise ValueError('Android PNG quality or integrity report mismatch: ' + change['path'])
+        report['pngCompaction'] = {key:compaction[key] for key in ('files','savedBytes','savedUniqueBytes','limits')}
     report['baselineApkBytes'] = Path(args.baseline).stat().st_size
     report['optimizedApkBytes'] = Path(args.apk).stat().st_size
     report['savedApkBytes'] = report['baselineApkBytes'] - report['optimizedApkBytes']
@@ -72,6 +81,9 @@ def main():
     for label, key in [('APK before', 'baselineApkBytes'), ('APK after', 'optimizedApkBytes'), ('APK reduction', 'savedApkBytes'), ('Web assets before', 'beforeBytes'), ('Web assets after (including aliases)', 'afterAssetBytes')]:
         lines.append(f'| {label} | {report[key]:,} | {report[key] / 1_000_000:.2f} |')
     lines.append(f'\nVerified identical original bytes for all {report["originalFileCount"]} web URLs; removed {report["removedFileCount"]} redundant image copies. Original media, scripts, CSS, video files and request handling remain intact.')
+    if 'pngCompaction' in report:
+        png = report['pngCompaction']
+        lines.append(f"PNG compaction: {png['files']} URLs optimized, {png['savedUniqueBytes']:,} unique bytes saved before deduplication; same PNG format and dimensions, exact alpha, RGB delta <= 4 and PSNR >= 40 dB.")
     summary = '\n'.join(lines) + '\n'
     print(summary)
     import os

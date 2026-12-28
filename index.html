@@ -74,7 +74,7 @@
       },true);
     })();
   </script>
-  <script src="./src/v776-navigation.js?v=20261226-scroll-restore"></script>
+  <script src="./src/v776-navigation.js?v=20261227-scroll-capture"></script>
   <meta name="app-build" content="v1466x-audit-recovery">
   <script src="./src/mobile-list-pages-20261011.js?v=20261011-six-row-source-pages&pcsearch=20261214v29a"></script>
   <style data-ljr-entry-guard>
@@ -350,16 +350,11 @@
     (function () {
       const mode = new URLSearchParams(location.search).get('mode') || '';
       const html = document.documentElement;
-      const smallTouchscreen = navigator.maxTouchPoints > 0 &&
-        Math.min(Number(screen.width)||1366,Number(screen.height)||1366) < 700;
       if (mode === 'desktop') {
+        // PC is a layout choice, not a fixed virtual screen. The initial
+        // device-width viewport is also correct when Android reports a
+        // desktop-sized screen or does not expose touch capability.
         html.classList.add('preview-desktop');
-        const viewport = document.querySelector('meta[name="viewport"]');
-        // Chrome Android must not shrink an entire 1366px desktop into the phone viewport.
-        if (smallTouchscreen) {
-          html.classList.add('ljpc-compact-phone');
-          if (viewport) viewport.setAttribute('content','width=device-width, initial-scale=1.0, viewport-fit=cover');
-        } else if (viewport) viewport.setAttribute('content', 'width=1366, initial-scale=1.0');
       } else if (mode === 'mobile' || mode === 'apk') {
         html.classList.add('preview-mobile');
         if (mode === 'apk') html.classList.add('preview-apk');
@@ -996,10 +991,10 @@ html body.v587-fantasy-team-open .v576-field-row.por{
       display:none!important;content:none!important;
     }
   </style>
-  <link rel="stylesheet" href="./src/mobile-shell.css?v=20261012-v1462&storyclear=20261216&edges=v1466e&tvprofile=20261216&matchcolor=v1466l&mobilearrows=v1466g&tvcrest=v1466h&tvbar=original&tvlock=v1466t&storefit=v1466k&rulebookfit=v1466n" />
+  <link rel="stylesheet" href="./src/mobile-shell.css?v=20261012-v1462&storyclear=20261216&edges=v1466e&tvprofile=20261216&matchcolor=v1466l&mobilearrows=v1466g&tvcrest=v1466h&tvbar=original&tvlock=v1466t&storefit=v1466k&rulebookfit=v1466n&ligaFit=20261227c" />
   <link rel="stylesheet" href="./src/mobile-rainbow-bottom-nav-20261012.css?v=rainbow-five-20261012-v1" media="screen" />
   <link rel="stylesheet" href="./src/mobile-static-loader-safe-insets-20261012.css?v=20261012-static-loading-v1" media="screen" />
-  <link rel="stylesheet" href="./src/league-parity.css?v=20261226-parity-v2">
+  <link rel="stylesheet" href="./src/league-parity.css?v=20261227-mobile-blue-v1">
 </head>
 <body>
 <div id="ljr-route-loader" role="status" aria-label="Cargando sección"><i aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M10 18a20 20 0 0 1 38 10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></svg></i><span aria-hidden="true"></span></div>
@@ -1080,17 +1075,17 @@ html body.v587-fantasy-team-open .v576-field-row.por{
   <script src="./src/reference-icons.js?v=20261011-v1442-visible-pip-icon"></script>
   <script defer src="./src/native-insets.js"></script>
 <script defer src="./src/main.js?v=20261012-v1462-core-independent"></script>
-  <script type="module" src="./src/v589-pronostica-six-drive-exact.js?v=20261009-v1002-sheet-swipe-close"></script>
+  <script type="module" src="./src/v589-pronostica-six-drive-exact.js?v=20261009-v1002-sheet-swipe-close&ligaFit=20261227c"></script>
   <script type="module" src="./src/runtime-fixes.js?v=20261001-v493-official-all-categories&restore=v765"></script>
   <script type="module" src="./src/v4-super.js?v=20261001-v493-official-all-categories&restore=v765"></script>
   <script type="module" src="./src/v6-safe.js?v=20261007-galacticos-home-logo-v882"></script>
   <script defer src="./src/v882-home-galacticos-logo-hardfix.js?v=20261007-v882"></script>
-  <script defer src="./src/desktop-home-restore-20261011.js?v=20261011-restore-pc-reference"></script>
+  <script defer src="./src/desktop-home-restore-20261011.js?v=20261011-restore-pc-reference&ligaFit=20261227c"></script>
   <script defer src="./src/desktop-home-bottom-integration-20261011.js?v=20261011-compact-inside-v1"></script>
   <script type="module" src="./src/desktop-shell.js?v=20261012-pc-suspended-v2&scrollowner=20261012v3&history=inside-more-v3&nativebar=removed-v2&scrollrev=20261213v8"></script>
   <script type="module" src="./src/desktop-sections.js?v=20261012-pc-suspended-v2"></script>
   <script defer src="./src/desktop-parity-20261008.js?v=20261010-v1175-pc-global"></script>
-  <script defer src="./src/desktop-parity-runtime-20261008.js?v=20261012-pc-mobile-parity-v2"></script>
+  <script defer src="./src/desktop-parity-runtime-20261008.js?v=20261012-pc-mobile-parity-v2&privateTools=2"></script>
   <script defer src="./src/desktop-official-data-v976.js?v=pc-official-v976&catrev=20261214v26a"></script>
   <script type="module" src="./src/desktop-nav-class-bridge.js?v=20261007-v928-refresh-latest"></script>
   <script type="module" src="./src/desktop-nav-enhancements.js?v=20261010-v1176-global-pc&history=inside-more-v3"></script>
@@ -1100,10 +1095,10 @@ html body.v587-fantasy-team-open .v576-field-row.por{
   <script defer src="./src/pc-unified-navigation-20261011.js?v=pc-data-menu-compact-20261012-v1&rev=20261213v4&scrollrev=20261213v6&designrev=20261213v8&menufix=20261213v11&lowerrev=20261214v14a&drawlower=20261214v15&crestrev=20261214v16&crestfix=20261214v16a&crestguard=20261214v16b&simrev=20261214v16a&moremenu=20261214v23&globalpc=20261214v24&aliasfix=20261214v24b&navrev=20261214v27b&headerrev=20261214v31&headerrev=20261214v32&narrowowner=20261214v34a"></script>
   <script defer src="./src/desktop-home-score-story-gap-20261011.js?v=pc-only-score-story-tight-v1&scrollrev=20261213v6"></script>
   <script defer src="./src/pc-remove-legacy-topbar-20261012.js?v=pc-topbar-removed-20261012-dom-detach-v2"></script>
-  <script defer src="./src/pc-history-hub-20261011.js?v=pc-history-hub-oct11-v2&historyrev=20261214v25&catrev=20261214v26a&honoursrev=20261214v27b&viewport=20261214v27b"></script>
+  <script defer src="./src/pc-history-hub-20261011.js?v=pc-history-hub-oct11-v2&historyrev=20261214v25&catrev=20261214v26a&honoursrev=20261214v27b&viewport=20261214v27b&ligaFit=20261227c"></script>
   <script type="module" src="./src/v7-brand.js?v=20261003-v680-pre-scroll-snapshot&restore=v765"></script>
   <script src="./src/knockout-reference.js?v=20261010-v1100-reference-layout"></script>
-  <script src="./src/fixture-reference-scroll.js?v=20261010-v1100-category-scroll"></script>
+  <script src="./src/fixture-reference-scroll.js?v=20261228-preserve-scroll"></script>
   <script type="module" src="./src/v12-reference-parts.js?v=20261010-v1382-moreless-es-title"></script>
   <script type="module" src="./src/v576-fantasy-game.js?v=20261008-v945-random-filters"></script>
   <script defer src="./src/v813-fantasy-jersey-library.js?v=20261005-v819-no-catalog"></script>
@@ -1134,12 +1129,12 @@ html body.v587-fantasy-team-open .v576-field-row.por{
   <script type="module" src="./src/v40-competition-master.js?v=20261008-v960-official-standings-refresh"></script>
   <script type="module" src="./src/v46-account-reference.js?v=20261001-v493-official-all-categories&restore=v765"></script>
   <script type="module" src="./src/v51-bottom-nav-icon-lock.js?v=20261010-v1101-stable-icons"></script>
-  <script type="module" src="./src/v52-moreless-hub.js?v=20261001-v493-official-all-categories&restore=v765"></script>
+  <script type="module" src="./src/v52-moreless-hub.js?v=20261001-v493-official-all-categories&restore=v765&ligaFit=20261227c"></script>
   <script type="module" src="./src/v531-quiz-moreless-drive-reference.js?v=20261010-v1382-moreless-es-title"></script>
   <script type="module" src="./src/v194-scorers-filters.js?v=20261008-v945-category-logos"></script>
   <script type="module" src="./src/v62-official-league-data.js?v=20261011-stats-all-categories&registry=20261226-v1"></script>
   <script type="module" src="./src/v576-player-media-global.js?v=20261002-v579-player-faces-stats-profile&restore=v765"></script>
-  <script type="module" src="./src/v562-registry-public-profiles.js?v=20261003-v696-registry-header-isolated&restore=v765"></script>
+  <script type="module" src="./src/v562-registry-public-profiles.js?v=20261227-registry-refresh-and-fallback&restore=v765"></script>
   <script type="module" src="./src/v576-player-photos-global.js?v=20261009-v1008-anti-freeze"></script>
   <script type="module" src="./src/v66-official-directory.js?v=20261011-v1460-mobile-corrections&registry=20261226-v1"></script>
   <script type="module" src="./src/v66-compact-app-ui.js?v=20261001-v493-official-all-categories&restore=v765"></script>
@@ -1364,9 +1359,9 @@ html body.v587-fantasy-team-open .v576-field-row.por{
 <script type="module" src="./src/v599-player-face-center-global.js?v=20261009-v1007-credential-circle"></script>
   <script defer src="./src/v607-shirt-logo-cutout.js?v=20261002-v607-shirt-logo-cutout&restore=v765"></script>
 <script>window.LJR_MEDIA_BASE="https://liga-juventino-media.ruchiz27mb0698.chatgpt.site";</script>
-<script defer src="./media-client.js?v=20261010-v1246-content-library"></script>
-<script type="module" src="./src/v612-public-layout.js?v=20261003-v637-admin-tools-open&restore=v765"></script>
-<script defer src="./src/v620-admin-access-biometric.js?v=20261003-v621-phone-default&restore=v765"></script>
+<script defer src="./media-client.js?v=20261010-v1246-content-library&privateTools=2&bio=3&feed=1"></script>
+<script type="module" src="./src/v612-public-layout.js?v=20261003-v637-admin-tools-open&restore=v765&privateTools=2"></script>
+<script defer src="./src/v620-admin-access-biometric.js?v=20261003-v621-phone-default&restore=v765&bio=3"></script>
   <script type="module" src="./src/v643-bracket-category-pdf.js?v=20261007-v887-real-league-logo&restore=v765"></script>
   <script defer src="./src/v609-more-bottom-cleanup.js?v=20261003-v725-tools-dedup-force&restore=v765"></script>
 <script defer src="./src/v657-global-gap-audit.js?v=20261003-v657-global-gap-audit&restore=v765"></script>
@@ -1533,171 +1528,7 @@ html body.v587-fantasy-team-open .v576-field-row.por{
   </script>
 
 
-  <style id="V912_PRONOSTICA_ACTIONS_CENTER_AND_DOTS">
-    /* V912 — botones centrados y puntos en flujo, sin tapar el texto. */
-    @media (max-width:1023px){
-      body[data-app-route="predictorSix"] #screen .v589-page.intro{
-        position:relative!important;
-      }
-
-      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-actions{
-        position:absolute!important;
-        left:50%!important;
-        right:auto!important;
-        bottom:64px!important;
-        width:min(calc(100% - 56px),430px)!important;
-        max-width:430px!important;
-        margin:0!important;
-        padding:0!important;
-        transform:translateX(-50%)!important;
-        display:grid!important;
-        grid-template-columns:1fr!important;
-        gap:12px!important;
-        z-index:40!important;
-      }
-
-      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-actions button{
-        box-sizing:border-box!important;
-        width:100%!important;
-        min-width:0!important;
-        max-width:none!important;
-        margin:0!important;
-        padding-left:16px!important;
-        padding-right:16px!important;
-        display:flex!important;
-        align-items:center!important;
-        justify-content:center!important;
-        text-align:center!important;
-      }
-
-      /* Los puntos vuelven al flujo natural: debajo del texto y arriba de los botones. */
-      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-dots{
-        position:static!important;
-        left:auto!important;
-        right:auto!important;
-        bottom:auto!important;
-        top:auto!important;
-        width:max-content!important;
-        height:10px!important;
-        margin:18px auto 0!important;
-        padding:0!important;
-        display:flex!important;
-        align-items:center!important;
-        justify-content:center!important;
-        gap:9px!important;
-        transform:none!important;
-        z-index:auto!important;
-      }
-
-      /* Reserva inferior para que botones y puntos jamás se monten sobre el texto. */
-      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-copy{
-        padding-bottom:190px!important;
-      }
-    }
-
-    @media (max-width:420px){
-      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-actions{
-        left:50%!important;
-        bottom:54px!important;
-        width:min(calc(100% - 44px),360px)!important;
-        max-width:360px!important;
-        transform:translateX(-50%)!important;
-      }
-      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-dots{
-        margin-top:14px!important;
-      }
-      body[data-app-route="predictorSix"] #screen .v589-page.intro .v589-intro-copy{
-        padding-bottom:174px!important;
-      }
-    }
-  </style>
-  <script>
-    (function(){
-      if(window.__LJR_V912_PRONOSTICA_ACTIONS_CENTER_AND_DOTS__)return;
-      window.__LJR_V912_PRONOSTICA_ACTIONS_CENTER_AND_DOTS__=true;
-
-      function route(){
-        return String(location.hash||'').replace(/^#\/?/,'').split('?')[0]||
-          String(document.body&&document.body.dataset&&document.body.dataset.appRoute||'home');
-      }
-      function imp(el,name,value){
-        if(el)el.style.setProperty(name,value,'important');
-      }
-      function sync(){
-        if(route()!=='predictorSix')return;
-        var page=document.querySelector('#screen .v589-page.intro');
-        if(!page)return;
-
-        var actions=page.querySelector('.v589-intro-actions');
-        var dots=page.querySelector('.v589-dots');
-        var copy=page.querySelector('.v589-intro-copy');
-        var small=window.matchMedia&&window.matchMedia('(max-width:420px)').matches;
-
-        if(actions){
-          imp(actions,'position','absolute');
-          imp(actions,'left','50%');
-          imp(actions,'right','auto');
-          imp(actions,'bottom',small?'54px':'64px');
-          imp(actions,'width',small?'min(calc(100% - 44px),360px)':'min(calc(100% - 56px),430px)');
-          imp(actions,'max-width',small?'360px':'430px');
-          imp(actions,'margin','0');
-          imp(actions,'padding','0');
-          imp(actions,'transform','translateX(-50%)');
-          imp(actions,'display','grid');
-          imp(actions,'grid-template-columns','1fr');
-          imp(actions,'gap','12px');
-          imp(actions,'z-index','40');
-
-          actions.querySelectorAll('button').forEach(function(btn){
-            imp(btn,'width','100%');
-            imp(btn,'min-width','0');
-            imp(btn,'max-width','none');
-            imp(btn,'margin','0');
-            imp(btn,'display','flex');
-            imp(btn,'align-items','center');
-            imp(btn,'justify-content','center');
-            imp(btn,'text-align','center');
-          });
-        }
-
-        if(dots){
-          imp(dots,'position','static');
-          imp(dots,'left','auto');
-          imp(dots,'right','auto');
-          imp(dots,'bottom','auto');
-          imp(dots,'top','auto');
-          imp(dots,'width','max-content');
-          imp(dots,'height','10px');
-          imp(dots,'margin',small?'14px auto 0':'18px auto 0');
-          imp(dots,'padding','0');
-          imp(dots,'display','flex');
-          imp(dots,'align-items','center');
-          imp(dots,'justify-content','center');
-          imp(dots,'gap','9px');
-          imp(dots,'transform','none');
-        }
-
-        if(copy){
-          imp(copy,'padding-bottom',small?'174px':'190px');
-        }
-      }
-
-      var queued=false;
-      function queue(){
-        if(queued)return;
-        queued=true;
-        requestAnimationFrame(function(){queued=false;sync()});
-      }
-      window.addEventListener('hashchange',queue);
-      window.addEventListener('resize',queue);
-      document.addEventListener('DOMContentLoaded',queue,{once:true});
-      var screen=document.getElementById('screen');
-      if(screen)new MutationObserver(queue).observe(screen,{childList:true,subtree:true});
-      queue();
-      setTimeout(sync,250);
-      setTimeout(sync,900);
-    })();
-  </script>
+  <!-- El flujo de Pronostica Seis se controla en mobile-shell.css. -->
 
   <link rel="stylesheet" href="./src/v918-transfers-visible-header.css?v=20261007-v918-visible-name-bell">
   <script>
@@ -2007,10 +1838,10 @@ html body.v587-fantasy-team-open .v576-field-row.por{
   <!-- V1132: patrocinadores PRO, seguimiento privado (sin publicación automática) -->
   <link rel="stylesheet" href="./src/v1132-sponsors-pro.css?v=20261010-v1174-sponsors-payments-deliverables-qr" />
   <script defer src="./src/v1132-sponsors-pro.js?v=20261010-v1174-sponsors-payments-deliverables-qr"></script>
-  <link rel="stylesheet" href="./src/league-advertisements.css?v=20261226-ads-v9a" />
-  <script defer src="./src/league-advertisements.js?v=20261226-ads-v9a"></script>
-  <link rel="stylesheet" href="./src/current-champions.css?v=20261226-v1" />
-  <script defer src="./src/current-champions.js?v=20261226-v1a"></script>
+  <link rel="stylesheet" href="./src/league-advertisements.css?v=20261227-mobile-blue-v1" />
+  <script defer src="./src/league-advertisements.js?v=20261227-examples-v5&perf=2"></script>
+  <link rel="stylesheet" href="./src/current-champions.css?v=20261227-original-media-v2" />
+  <script defer src="./src/current-champions.js?v=20261227-original-media-v2"></script>
   <!-- Texto normalizado al instalar la aplicación, incluso al volver a Más. -->
   <link rel="stylesheet" href="./src/v1142-more-install-sentence-case.css?v=20261010-v1142" />
   <script defer src="./src/v1142-more-install-sentence-case.js?v=20261010-v1142"></script>
@@ -2202,7 +2033,7 @@ html body.v587-fantasy-team-open .v576-field-row.por{
   <!-- PC footer limpio: columnas y ultimo cuadro en flujo normal. -->
   <link rel="stylesheet" href="./src/pc-footer-flow-columns-20261012.css?v=pc-footer-flow-document-v3-20261013" media="screen" />
   <!-- CMS shortcuts PC only. Retain profile final visual priority. -->
-  <link rel="stylesheet" href="./src/pc-admin-shortcuts-compact-20261012.css?v=pc-admin-mini-20261012-v3" media="screen" />
+  <link rel="stylesheet" href="./src/pc-admin-shortcuts-compact-20261012.css?v=pc-admin-mini-20261012-v3&privateTools=2" media="screen" />
   <!-- Reparación de las capturas PC: CSS PC independiente; Perfil mantiene prioridad final. -->
   <link rel="stylesheet" href="./src/pc-desktop-screen-repair-20261012.css?v=pc-pixel-repair-20261012-v1" media="screen" />
   <link rel="stylesheet" href="./src/pc-draws-exact-uefa-geometry-20261012.css?v=pc-draws-ref-exact-20261012-v1" media="screen" />
@@ -2223,7 +2054,7 @@ html body.v587-fantasy-team-open .v576-field-row.por{
 
   <!-- V1455: Referencias Mi UEFA adaptadas a Mi Liga + viewport compacto legible para Chrome Android. -->
   <script defer src="./src/v1455-account-uefa-compact.js?v=20261011-v1460-mobile-corrections&catrev=20261214v26a"></script>
-    <script defer src="./src/pc-admin-session-gate-20261012.js?v=pc-admin-session-20261012-v1"></script>
+    <script defer src="./src/pc-admin-session-gate-20261012.js?v=pc-admin-session-20261012-v1&privateTools=2"></script>
   <script defer src="./src/pc-compact-scroll-guard-20261011.js?v=20261011-no-auto-scroll-v1"></script>
   <script defer src="./src/pc-independent-finish-20261011.js?v=pc-standings-height-guard-v8&scrollrev=20261213v6"></script>
   <!-- PC únicamente: diseño Datos tipo UEFA, original de móvil/APK intacto. -->
@@ -2235,16 +2066,16 @@ html body.v587-fantasy-team-open .v576-field-row.por{
   <script defer src="./src/pc-drive-eight-references-20261011.js?v=20261011-pixel-ref-exact-v4&globalpc=20261214v24"></script>
 <!-- 18 capturas UEFA: solamente en escritorio; navegación, datos y APK protegidos. -->
 
-<script defer src="./src/pc-uefa-18-references-20261012.js?v=pc-standings-inline-simulator-footer-v8&designrev=20261213v13-tv-header&lowerrev=20261214v14a&motionrev=20261214v15&drawlower=20261214v15&crestrev=20261214v16&crestfix=20261214v16a&simrev=20261214v16a&simcontrols=20261214v19"></script>
-  <script defer src="./src/pc-forced-handset-layout-20261012.js?v=pc-full-visible-20261012-v2&rev=20261213v4"></script>
-  <script defer src="./src/pc-footer-flow-columns-20261012.js?v=pc-footer-flow-document-v3-20261013&scrollrev=20261213v5&designrev=20261213v12-tv&lowerrev=20261214v14a&drawlower=20261214v15&crestrev=20261214v16&simrev=20261214v16a&simcolors=20261214v19&fantasyrev=20261214v20&fantasyrev=20261214v20&footerstore=20261214v21&masrev=20261214v22a&moremenu=20261214v23&morewidth=20261214v23a&nativewidth=20261214v23b&globalpc=20261214v24&legacyfit=20261214v24a&historyrev=20261214v25&catrev=20261214v26a&viewport=20261214v27b&topbarrev=20261214v28&accountmore=20261214v29&menurev=20261214v30&headerrev=20261214v31&uefacolors=20261214v31b&registerrev=20261214v32&railrev=20261214v33a&narrowrev=20261214v34a"></script>
+<script defer src="./src/pc-uefa-18-references-20261012.js?v=pc-standings-inline-simulator-footer-v8&designrev=20261213v13-tv-header&lowerrev=20261214v14a&motionrev=20261214v15&drawlower=20261214v15&crestrev=20261214v16&crestfix=20261214v16a&simrev=20261214v16a&simcontrols=20261214v19&ligaFit=20261227c"></script>
+  <script defer src="./src/pc-forced-handset-layout-20261012.js?v=pc-full-visible-20261012-v2&rev=20261213v4&fit=20261227"></script>
+  <script defer src="./src/pc-footer-flow-columns-20261012.js?v=pc-footer-flow-document-v3-20261013&scrollrev=20261213v5&designrev=20261213v12-tv&lowerrev=20261214v14a&drawlower=20261214v15&crestrev=20261214v16&simrev=20261214v16a&simcolors=20261214v19&fantasyrev=20261214v20&fantasyrev=20261214v20&footerstore=20261214v21&masrev=20261214v22a&moremenu=20261214v23&morewidth=20261214v23a&nativewidth=20261214v23b&globalpc=20261214v24&legacyfit=20261214v24a&historyrev=20261214v25&catrev=20261214v26a&viewport=20261214v27b&topbarrev=20261214v28&accountmore=20261214v29&menurev=20261214v30&headerrev=20261214v31&uefacolors=20261214v31b&registerrev=20261214v32&railrev=20261214v33a&narrowrev=20261214v34a&fit=20261227b"></script>
   <script defer src="./src/pc-category-surfaces-v26.js?v=20261214v26a&menurev=20261214v30"></script>
   <script defer src="./src/mobile-shell.js?v=20261012-v1462-r2"></script>
 
   <!-- Pronostica Seis: UEFA-inspired five-tab gaming layout, PC browser ONLY -->
   <script defer src="./src/pc-predict-six-uefa-20261012.js?v=pc-six-uefa-20261012-v1"></script>
   <script defer src="./src/pc-fantasy-uefa-builder-20261012.js?v=20261216-pc-gaming-link"></script>
-  <script defer src="./src/league-parity.js?v=20261226-parity-v2"></script>
+  <script defer src="./src/league-parity.js?v=20261227-independent-v1&perf=2"></script>
 </body>
 </html>
 
