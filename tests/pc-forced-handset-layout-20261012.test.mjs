@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const js=read('src/pc-forced-handset-layout-20261012.js');
 const css=read('src/pc-forced-handset-layout-20261012.css');
 const html=read('index.html');
-function boot(mode,width=412,height=915,touch=5){
+function boot(mode,width=412,height=915,touch=5,viewport=width){
  const classes=new Map();let metaChanged=false, lookedUp=false, ready;
  const document={
   readyState:'loading',
@@ -15,7 +15,7 @@ function boot(mode,width=412,height=915,touch=5){
   querySelector:(selector)=>{lookedUp=true;return selector==='meta[name="viewport"]'?{setAttribute:(k,v)=>{if(k==='content'&&v==='width=device-width,initial-scale=1')metaChanged=true}}:null},
   getElementById:()=>null
  };
- const window={addEventListener:()=>{}};
+ const window={innerWidth:viewport,addEventListener:()=>{}};
  const ctx={window,document,location:{search:'?mode='+mode},screen:{width,height},navigator:{maxTouchPoints:touch},URLSearchParams,requestAnimationFrame:cb=>cb()};
  vm.runInNewContext(js,ctx);
  assert.equal(typeof ready,'function');
@@ -31,11 +31,33 @@ test('El JS se interpreta y no altera los modos mobile y apk',()=>{
   assert.equal(result.lookedUp,false);
  }
 });
-test('La correccion se activa solo para escritorio forzado en telefono tactil',()=>{
+test('PC forzado usa el ancho real, incluso si Android informa una pantalla de escritorio sin tacto',()=>{
  assert.equal(boot('desktop').active,true);
- assert.equal(boot('desktop').metaChanged,true);
+ assert.equal(boot('desktop').metaChanged,false);
  assert.equal(boot('desktop',1440,900,0).active,false);
- assert.equal(boot('desktop',412,915,0).active,false);
+ assert.equal(boot('desktop',412,915,0).active,true);
+ assert.equal(boot('desktop',1366,900,0,390).active,true);
+ assert.equal(boot('desktop',1366,900,5,691).active,true);
+ assert.equal(boot('desktop',412,915,5,1440).active,false);
+ assert.equal(boot('mobile',1366,900,0,390).active,false);
+});
+test('La etiqueta viewport se declara antes de los scripts y modo desktop no cambia la escala',()=>{
+ const tag='<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />';
+ assert.equal(html.split(tag).length-1,1);
+ assert.ok(html.indexOf(tag)<html.indexOf('<script'));
+ assert.doesNotMatch(html,/width=1366\s*,\s*initial-scale/);
+ const init=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes('html.dataset.previewMode = mode'));
+ assert.ok(init,'mode bootstrap');
+ for(const mode of ['desktop','mobile','apk']){
+  const classes=new Set(),bodyClasses=new Set();
+  const htmlNode={classList:{add:k=>classes.add(k)},dataset:{}};
+  const document={documentElement:htmlNode,body:{classList:{add:k=>bodyClasses.add(k)}},querySelector:()=>{throw Error('viewport must not be rewritten')}};
+  vm.runInNewContext(init[1],{document,location:{search:'?mode='+mode},URLSearchParams});
+  assert.equal(htmlNode.dataset.previewMode,mode);
+  assert.equal(classes.has('preview-desktop'),mode==='desktop');
+  assert.equal(bodyClasses.has('lj-desktop'),mode==='desktop');
+  assert.equal(classes.has('preview-mobile'),mode!=='desktop');
+ }
 });
 test('Imagen y circulos se acotan; iframe PC puede reordenar sus columnas sin esconder controles',()=>{
  assert.match(css,/html\.ljpc-forced-handset body\.lj-desktop/);
