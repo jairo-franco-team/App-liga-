@@ -186,28 +186,72 @@ async function edit(subject='',placement='all',onPublished,options={}){subject=t
 }}
 
 function view(item){const url=base+'/api/file/'+item.id,n=modal(item.title,item.mime.startsWith('video/')?'<video controls autoplay playsinline src="'+e(url)+'"></video>':'<img class="liga-story-picture" src="'+e(url)+'" alt="'+e(item.title)+'">');if(item.kind==='story'){const next=items.filter(x=>x.kind==='story'),idx=next.indexOf(item),row=document.createElement('div');row.className='liga-media-actions';for(const [label,step]of[['Anterior',-1],['Siguiente',1]]){const b=document.createElement('button');b.textContent=label;b.disabled=!next[idx+step];b.onclick=()=>{n.querySelector('[data-close]').click();view(next[idx+step])};row.append(b)}n.querySelector('section').append(row)}n.addEventListener('media-close',()=>n.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()}),{once:true})}
+function loadPreview(video){
+ if(!video.isConnected||!video.dataset.previewSrc)return;
+ video.src=video.dataset.previewSrc;
+ delete video.dataset.previewSrc;
+}
+const previewObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue;
+  previewObserver.unobserve(entry.target);
+  loadPreview(entry.target);
+ }
+},{rootMargin:'280px'}):null;
 let renderSig='';function mount(){
  const route=(location.hash.replace(/^#\/?/,'')||'home').split('?')[0],standalone=!!document.querySelector('[data-media-page]');
  const places={home:'home',video:'video',history:'history',moments:'moments','safe-performance':'performance',performance:'performance',stats:'performance',match:'match'};
  const place=standalone?'all':places[route];let root=document.querySelector('[data-liga-media]');
  const target=document.querySelector('[data-media-page]')||document.querySelector('#screen');if(!target)return;
  const category=String(window.LJR_STATE?.categoryId||window.LJR?.state?.categoryId||localStorage.getItem('v62-category')||'all');
+ if(!place){previewObserver?.disconnect();root?.remove();renderSig='';return}
  const list=items.filter(x=>x.placement!=='cms'&&x.mime!=='application/pdf'&&(!x.expires||x.expires>Date.now())&&(place==='all'||x.placement===place||x.placement==='all')&&(category==='all'||x.category==='all'||x.category===category));
- if(!place||(!list.length&&!admin&&!standalone)){root?.remove();renderSig='';return}
+ if(!list.length&&!admin&&!standalone){previewObserver?.disconnect();root?.remove();renderSig='';return}
  const sig=JSON.stringify([place,admin?.id,category,list]);if(root&&renderSig===sig)return;renderSig=sig;
  if(!root){root=document.createElement('section');root.dataset.ligaMedia='';root.className='liga-media-feed';target.append(root)}
  const stories=list.filter(x=>x.kind==='story'),videos=list.filter(x=>x.kind!=='story');
+ previewObserver?.disconnect();
  root.innerHTML=(standalone?'<div class="liga-media-actions"><button data-login>Herramientas</button>'+(admin?'<button data-edit>Publicar</button><button data-live>Transmitir</button>':'')+'</div>':'')+
  (admin?'<div class="liga-media-actions"><button data-story-add>Añadir historia</button><button data-video-add>Subir video</button><button data-transmit>Transmitir</button></div>':'')+
- '<div class="liga-stories" aria-label="Historias de 24 horas">'+stories.map(x=>'<button data-view="'+e(x.id)+'" aria-label="Ver historia: '+e(x.title)+'"><span>'+ (x.mime.startsWith('video/')?'<video muted playsinline preload="metadata" src="'+e(base+'/api/file/'+x.id)+'#t=0.1"></video>':'<img src="'+e(base+'/api/file/'+x.id)+'" alt="">')+'</span><small>'+e(x.title)+'</small></button>').join('')+'</div>'+
- '<div class="liga-media-grid">'+videos.slice(0,18).map(x=>'<article><button data-view="'+e(x.id)+'">'+(x.mime.startsWith('video/')?'<video muted playsinline preload="metadata" src="'+e(base+'/api/file/'+x.id)+'#t=0.1"></video><span class="liga-media-play-icon">▶</span>':'<img loading="lazy" src="'+e(base+'/api/file/'+x.id)+'" alt="">')+'<b>'+e(x.title)+'</b></button>'+'</article>').join('')+'</div>';
+ '<div class="liga-stories" aria-label="Historias de 24 horas">'+stories.map(x=>'<button data-view="'+e(x.id)+'" aria-label="Ver historia: '+e(x.title)+'"><span>'+ (x.mime.startsWith('video/')?'<video muted playsinline preload="metadata" data-preview-src="'+e(base+'/api/file/'+x.id)+'#t=0.1"></video>':'<img loading="lazy" decoding="async" src="'+e(base+'/api/file/'+x.id)+'" alt="">')+'</span><small>'+e(x.title)+'</small></button>').join('')+'</div>'+
+ '<div class="liga-media-grid">'+videos.slice(0,18).map(x=>'<article><button data-view="'+e(x.id)+'">'+(x.mime.startsWith('video/')?'<video muted playsinline preload="metadata" data-preview-src="'+e(base+'/api/file/'+x.id)+'#t=0.1"></video><span class="liga-media-play-icon">▶</span>':'<img loading="lazy" decoding="async" src="'+e(base+'/api/file/'+x.id)+'" alt="">')+'<b>'+e(x.title)+'</b></button>'+'</article>').join('')+'</div>';
+ root.querySelectorAll('video[data-preview-src]').forEach(video=>{
+  if(previewObserver)previewObserver.observe(video);
+  else loadPreview(video);
+ });
  root.querySelector('[data-login]')?.addEventListener('click',manage);root.querySelector('[data-edit]')?.addEventListener('click',edit);root.querySelector('[data-live]')?.addEventListener('click',broadcast);
  if(admin)root.querySelector('[data-story-add]').onclick=()=>edit('',standalone?'all':place,undefined,{kind:'story'});if(admin)root.querySelector('[data-video-add]').onclick=()=>edit('',standalone?'all':place,undefined,{kind:'video'});if(admin)root.querySelector('[data-transmit]').onclick=()=>transmit();
  root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(items.find(x=>x.id===b.dataset.view)));
  const rail=target.querySelector('.stories,.v20-stories');if(stories.length||['home','moments','video'].includes(route)){if(rail)rail.insertAdjacentElement('afterend',root);else {const grid=target.querySelector('.v26-moments-grid');if(grid)grid.insertAdjacentElement('beforebegin',root);else target.append(root)}}
 }
 
-async function refresh(){try{items=(await api('media')).items;mount()}catch(err){console.warn('Contenido de la Liga:',err.message)}}
+const mediaInterval=60000;
+let lastMediaSync=0,mediaTimer,mediaRequest=0,mediaBusy=false;
+function scheduleMedia(){
+ clearTimeout(mediaTimer);
+ if(mediaBusy||document.hidden||navigator.onLine===false)return;
+ mediaTimer=setTimeout(()=>refresh(),Math.max(0,mediaInterval-(Date.now()-lastMediaSync)));
+}
+async function refresh(){
+ clearTimeout(mediaTimer);
+ mediaBusy=true;
+ const request=++mediaRequest;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),25000);
+ try{
+  const data=await api('media',{signal:controller.signal});
+  if(request!==mediaRequest||!Array.isArray(data.items))return;
+  items=data.items;mount();
+ }catch(err){console.warn('Contenido de la Liga:',err.message)}
+ finally{
+  clearTimeout(timeout);
+  if(request===mediaRequest){mediaBusy=false;lastMediaSync=Date.now();scheduleMedia()}
+ }
+}
+function resumeMedia(){
+ if(!document.hidden)mount();
+ scheduleMedia();
+}
 async function ice(){return api('ice')}
 async function gather(pc){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{const done=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(timeout);pc.removeEventListener('icegatheringstatechange',done);resolve()}};const timeout=setTimeout(()=>{pc.removeEventListener('icegatheringstatechange',done);resolve()},8000);pc.addEventListener('icegatheringstatechange',done)})}
 
@@ -262,5 +306,9 @@ if(new URLSearchParams(location.search).get('panel')==='liga'){
  else window.addEventListener('load',enter,{once:true});
 }
 restoreAdminSession().catch(err=>console.warn('Restauración de administración:',err?.message||err));
-refresh();window.addEventListener('hashchange',()=>setTimeout(mount,150));new MutationObserver(()=>mount()).observe(document.querySelector('#screen')||document.querySelector('[data-media-page]')||document.body,{childList:true});setInterval(refresh,60000);const live=new URL(location.href).searchParams.get('live');if(live)watch(live);
+document.addEventListener('visibilitychange',resumeMedia);
+window.addEventListener('offline',scheduleMedia);
+window.addEventListener('online',()=>{lastMediaSync=0;scheduleMedia()});
+if(!document.hidden&&navigator.onLine!==false)refresh();
+window.addEventListener('hashchange',()=>setTimeout(mount,150));new MutationObserver(()=>mount()).observe(document.querySelector('#screen')||document.querySelector('[data-media-page]')||document.body,{childList:true});const live=new URL(location.href).searchParams.get('live');if(live)watch(live);
 })();
