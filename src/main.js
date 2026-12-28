@@ -4680,8 +4680,6 @@ function v726ReferenceIcon(name,title){
     whistle:'referee',alert:'warning',users:title==='Jugadores'?'player':'team'};
   return window.LJR_ICONS?.svg(keys[name]||name)||v60Icon(name);
 }
-const editorRoutes=new Set(["publicationCenter","ligaControl","adminFut","jrControl","recruitment","refereeOffline","credentialBuilder","permissionBuilder","agendaBuilder","motionHub","suspensionTool","bracketBuilder","disciplineTool","scheduleChanges","cedulaBuilder","matchday","v38Alerts","v38Stats","v38Weekly"]);
-function canManageLeague(){return window.LJR_MEDIA?.admin?.owner===true}
 function v726ToolCard(icon,title,desc,route,extra='',tag=''){
   if(editorRoutes.has(route)&&!canManageLeague())return '';
   const attrs=((route?'data-route="'+route+'" ':'')+(extra||'')).trim();
@@ -6730,6 +6728,8 @@ function render(){
   window.LJR_NAVIGATION?.rendered?.();
   setTimeout(bindV553Weekly,0);
 }
+const editorRoutes=new Set(["publicationCenter","ligaControl","adminFut","jrControl","recruitment","refereeOffline","credentialBuilder","permissionBuilder","agendaBuilder","motionHub","suspensionTool","bracketBuilder","disciplineTool","scheduleChanges","cedulaBuilder","matchday","v38Alerts","v38Stats","v38Weekly"]);
+function canManageLeague(){return window.LJR_MEDIA?.admin?.owner===true}
 function go(route,push=true){
   if(editorRoutes.has(String(route).split('?')[0])&&!canManageLeague())route='leagueTools';
   if(route==='quiz')route='quizArena';
