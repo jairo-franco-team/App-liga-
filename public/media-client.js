@@ -61,20 +61,32 @@ async function login(after){
  let localAccount=null;try{localAccount=window.LJR_V569_AUTH?.currentAccount?.()||null}catch{}
  const phone=String(localAccount?.phone||'').replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');
  const preferredUser=phone||'';
- const n=modal('Administración','<p>Entra con tu usuario, correo o teléfono autorizado de la administración.</p><form><label>Usuario, correo o teléfono<input name="username" required autocomplete="username" value="'+e(preferredUser)+'"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><label class="liga-remember"><input type="checkbox" name="remember" checked> Recordar este dispositivo · 30 días</label><button type="submit">Entrar</button></form><button type="button" data-bio '+(bio?'hidden':'')+'>Entrar con huella</button><p><a href="'+e(base)+'/admin-setup" target="_blank" rel="noopener">Configurar acceso del presidente</a></p><small data-login-hint>'+(phone?'Teléfono local sugerido; el servidor verificará la identidad.':'Introduce el usuario, correo o teléfono registrado en el CMS oficial.')+'</small>');
+ const n=modal('Administración','<p>Entra con tu usuario, correo o teléfono autorizado de la administración.</p><form><label>Usuario, correo o teléfono<input name="username" required autocomplete="username" value="'+e(preferredUser)+'"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><label class="liga-remember"><input type="checkbox" name="remember" checked> Recordar este dispositivo · 30 días</label><button type="submit">Entrar</button></form><button type="button" data-bio hidden style="display:none!important">Entrar con huella</button><p><a href="'+e(base)+'/admin-setup" target="_blank" rel="noopener">Configurar acceso del presidente</a></p><small data-login-hint>'+(phone?'Teléfono local sugerido; el servidor verificará la identidad.':'Introduce el usuario, correo o teléfono registrado en el CMS oficial.')+'</small>');
  n.pendingAction=after;const finish=()=>n.pendingAction?n.pendingAction():manage();
  const status=n.querySelector('[data-status]'),user=n.querySelector('input[name="username"]');
  const bioButton=n.querySelector('[data-bio]');
- if(bio)bio.hasSession().then(r=>{bioButton.hidden=!r.saved}).catch(()=>{});
- else if(window.LJR_V620_ADMIN_ACCESS?.remembered?.())bioButton.hidden=false;
- bioButton?.addEventListener('click',async()=>{try{
-   if(bio){
-     const saved=await bio.unlockSession();token=saved.token;const r=await api('me');setAdmin(r.admin);n.querySelector('[data-close]').click();finish();return;
-   }
-   await window.LJR_V620_ADMIN_ACCESS?.unlockBiometric?.();
-   if(window.LJR_MEDIA?.admin){n.querySelector('[data-close]').click();finish()}
- }catch(err){token='';status.textContent=err.message||'Vuelve a entrar con tu contraseña.'}});
- n.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const b=Object.fromEntries(new FormData(ev.target));b.remember=b.remember==='on';
+ status.setAttribute('role','status');
+ if(bio)bio.hasSession().then(r=>{
+   if(r?.saved){bioButton.hidden=false;bioButton.style.removeProperty('display')}
+ }).catch(()=>{});
+ bioButton.addEventListener('click',async()=>{
+   if(bioButton.disabled||bioButton.hidden)return;
+   bioButton.disabled=true;
+   status.textContent='Verificando acceso…';
+   try{
+     let candidate;
+     if(bio)candidate=(await bio.unlockSession())?.token;
+     else if(await window.LJR_V620_ADMIN_ACCESS?.verifyBrowserBio?.())candidate=localStorage.getItem(key);
+     if(!candidate||!n.isConnected)throw new Error();
+     const r=await api('me',{headers:{Authorization:'Bearer '+candidate}});
+     if(!r?.admin||!n.isConnected)throw new Error();
+     token=candidate;authReady=true;setAdmin(r.admin);
+     n.querySelector('[data-close]').click();finish();
+   }catch(err){
+     status.textContent=err?.name==='NotAllowedError'?'Verificación cancelada. Puedes entrar con contraseña.':'No se pudo validar la sesión. Entra con tu contraseña.';
+   }finally{bioButton.disabled=false}
+ });
+ n.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(bioButton.disabled)return;const b=Object.fromEntries(new FormData(ev.target));b.remember=b.remember==='on';
    const raw=String(b.username||'').trim();
    // La identidad local NO concede privilegios ni se convierte en «presidente».
    // El servidor valida cada identificador con su propia contraseña.
@@ -82,10 +94,11 @@ async function login(after){
    Object.assign(b,deviceInfo());try{
  const r=await api('login',{method:'POST',body:b});
  saveSession(r.token,b.remember);
- if(b.remember&&bio){try{await bio.storeSession({token});status.textContent='Dispositivo recordado · huella activa.'}catch(err){message('Dispositivo recordado. No se pudo activar la huella: '+err.message)}}
+ const register=b.remember&&n.querySelector('[data-v620-register-bio]')?.checked;
+ if(register&&bio){try{await bio.storeSession({token});status.textContent='Dispositivo recordado · huella activa.'}catch(err){message('Dispositivo recordado. No se pudo activar la huella: '+err.message)}}
  setAdmin(r.admin);authReady=true;
  try{
-   if(b.remember&&!bio&&window.LJR_V620_ADMIN_ACCESS?.enrollBiometric)await window.LJR_V620_ADMIN_ACCESS.enrollBiometric();
+   if(register&&!bio&&window.LJR_V620_ADMIN_ACCESS?.enrollBiometric)await window.LJR_V620_ADMIN_ACCESS.enrollBiometric();
  }catch(err){message('Sesión iniciada. Huella pendiente: '+(err?.message||'no disponible'))}
  n.querySelector('[data-close]').click();finish();
  }catch(err){
@@ -209,28 +222,72 @@ async function edit(subject='',placement='all',onPublished,options={}){subject=t
 }}
 
 function view(item){const url=base+'/api/file/'+item.id,n=modal(item.title,item.mime.startsWith('video/')?'<video controls autoplay playsinline src="'+e(url)+'"></video>':'<img class="liga-story-picture" src="'+e(url)+'" alt="'+e(item.title)+'">');if(item.kind==='story'){const next=items.filter(x=>x.kind==='story'),idx=next.indexOf(item),row=document.createElement('div');row.className='liga-media-actions';for(const [label,step]of[['Anterior',-1],['Siguiente',1]]){const b=document.createElement('button');b.textContent=label;b.disabled=!next[idx+step];b.onclick=()=>{n.querySelector('[data-close]').click();view(next[idx+step])};row.append(b)}n.querySelector('section').append(row)}n.addEventListener('media-close',()=>n.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()}),{once:true})}
+function loadPreview(video){
+ if(!video.isConnected||!video.dataset.previewSrc)return;
+ video.src=video.dataset.previewSrc;
+ delete video.dataset.previewSrc;
+}
+const previewObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue;
+  previewObserver.unobserve(entry.target);
+  loadPreview(entry.target);
+ }
+},{rootMargin:'280px'}):null;
 let renderSig='';function mount(){
  const route=(location.hash.replace(/^#\/?/,'')||'home').split('?')[0],standalone=!!document.querySelector('[data-media-page]');
  const places={home:'home',video:'video',history:'history',moments:'moments','safe-performance':'performance',performance:'performance',stats:'performance',match:'match'};
  const place=standalone?'all':places[route];let root=document.querySelector('[data-liga-media]');
  const target=document.querySelector('[data-media-page]')||document.querySelector('#screen');if(!target)return;
  const category=String(window.LJR_STATE?.categoryId||window.LJR?.state?.categoryId||localStorage.getItem('v62-category')||'all');
+ if(!place){previewObserver?.disconnect();root?.remove();renderSig='';return}
  const list=items.filter(x=>x.placement!=='cms'&&x.mime!=='application/pdf'&&(!x.expires||x.expires>Date.now())&&(place==='all'||x.placement===place||x.placement==='all')&&(category==='all'||x.category==='all'||x.category===category));
- if(!place||(!list.length&&!admin&&!standalone)){root?.remove();renderSig='';return}
+ if(!list.length&&!admin&&!standalone){previewObserver?.disconnect();root?.remove();renderSig='';return}
  const sig=JSON.stringify([place,admin?.id,category,list]);if(root&&renderSig===sig)return;renderSig=sig;
  if(!root){root=document.createElement('section');root.dataset.ligaMedia='';root.className='liga-media-feed';target.append(root)}
  const stories=list.filter(x=>x.kind==='story'),videos=list.filter(x=>x.kind!=='story');
+ previewObserver?.disconnect();
  root.innerHTML=(standalone?'<div class="liga-media-actions"><button data-login>Herramientas</button>'+(admin?'<button data-edit>Publicar</button><button data-live>Transmitir</button>':'')+'</div>':'')+
  (admin?'<div class="liga-media-actions"><button data-story-add>Añadir historia</button><button data-video-add>Subir video</button><button data-transmit>Transmitir</button></div>':'')+
- '<div class="liga-stories" aria-label="Historias de 24 horas">'+stories.map(x=>'<button data-view="'+e(x.id)+'" aria-label="Ver historia: '+e(x.title)+'"><span>'+ (x.mime.startsWith('video/')?'<video muted playsinline preload="metadata" src="'+e(base+'/api/file/'+x.id)+'#t=0.1"></video>':'<img src="'+e(base+'/api/file/'+x.id)+'" alt="">')+'</span><small>'+e(x.title)+'</small></button>').join('')+'</div>'+
- '<div class="liga-media-grid">'+videos.slice(0,18).map(x=>'<article><button data-view="'+e(x.id)+'">'+(x.mime.startsWith('video/')?'<video muted playsinline preload="metadata" src="'+e(base+'/api/file/'+x.id)+'#t=0.1"></video><span class="liga-media-play-icon">▶</span>':'<img loading="lazy" src="'+e(base+'/api/file/'+x.id)+'" alt="">')+'<b>'+e(x.title)+'</b></button>'+'</article>').join('')+'</div>';
+ '<div class="liga-stories" aria-label="Historias de 24 horas">'+stories.map(x=>'<button data-view="'+e(x.id)+'" aria-label="Ver historia: '+e(x.title)+'"><span>'+ (x.mime.startsWith('video/')?'<video muted playsinline preload="metadata" data-preview-src="'+e(base+'/api/file/'+x.id)+'#t=0.1"></video>':'<img loading="lazy" decoding="async" src="'+e(base+'/api/file/'+x.id)+'" alt="">')+'</span><small>'+e(x.title)+'</small></button>').join('')+'</div>'+
+ '<div class="liga-media-grid">'+videos.slice(0,18).map(x=>'<article><button data-view="'+e(x.id)+'">'+(x.mime.startsWith('video/')?'<video muted playsinline preload="metadata" data-preview-src="'+e(base+'/api/file/'+x.id)+'#t=0.1"></video><span class="liga-media-play-icon">▶</span>':'<img loading="lazy" decoding="async" src="'+e(base+'/api/file/'+x.id)+'" alt="">')+'<b>'+e(x.title)+'</b></button>'+'</article>').join('')+'</div>';
+ root.querySelectorAll('video[data-preview-src]').forEach(video=>{
+  if(previewObserver)previewObserver.observe(video);
+  else loadPreview(video);
+ });
  root.querySelector('[data-login]')?.addEventListener('click',manage);root.querySelector('[data-edit]')?.addEventListener('click',edit);root.querySelector('[data-live]')?.addEventListener('click',broadcast);
  if(admin)root.querySelector('[data-story-add]').onclick=()=>edit('',standalone?'all':place,undefined,{kind:'story'});if(admin)root.querySelector('[data-video-add]').onclick=()=>edit('',standalone?'all':place,undefined,{kind:'video'});if(admin)root.querySelector('[data-transmit]').onclick=()=>transmit();
  root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(items.find(x=>x.id===b.dataset.view)));
  const rail=target.querySelector('.stories,.v20-stories');if(stories.length||['home','moments','video'].includes(route)){if(rail)rail.insertAdjacentElement('afterend',root);else {const grid=target.querySelector('.v26-moments-grid');if(grid)grid.insertAdjacentElement('beforebegin',root);else target.append(root)}}
 }
 
-async function refresh(){try{items=(await api('media')).items;mount()}catch(err){console.warn('Contenido de la Liga:',err.message)}}
+const mediaInterval=60000;
+let lastMediaSync=0,mediaTimer,mediaRequest=0,mediaBusy=false;
+function scheduleMedia(){
+ clearTimeout(mediaTimer);
+ if(mediaBusy||document.hidden||navigator.onLine===false)return;
+ mediaTimer=setTimeout(()=>refresh(),Math.max(0,mediaInterval-(Date.now()-lastMediaSync)));
+}
+async function refresh(){
+ clearTimeout(mediaTimer);
+ mediaBusy=true;
+ const request=++mediaRequest;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),25000);
+ try{
+  const data=await api('media',{signal:controller.signal});
+  if(request!==mediaRequest||!Array.isArray(data.items))return;
+  items=data.items;mount();
+ }catch(err){console.warn('Contenido de la Liga:',err.message)}
+ finally{
+  clearTimeout(timeout);
+  if(request===mediaRequest){mediaBusy=false;lastMediaSync=Date.now();scheduleMedia()}
+ }
+}
+function resumeMedia(){
+ if(!document.hidden)mount();
+ scheduleMedia();
+}
 async function ice(){return api('ice')}
 async function gather(pc){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{const done=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(timeout);pc.removeEventListener('icegatheringstatechange',done);resolve()}};const timeout=setTimeout(()=>{pc.removeEventListener('icegatheringstatechange',done);resolve()},8000);pc.addEventListener('icegatheringstatechange',done)})}
 
@@ -286,5 +343,9 @@ if(new URLSearchParams(location.search).get('panel')==='liga'){
  else window.addEventListener('load',enter,{once:true});
 }
 restoreAdminSession().catch(err=>console.warn('Restauración de administración:',err?.message||err));
-refresh();window.addEventListener('hashchange',()=>setTimeout(mount,150));new MutationObserver(()=>mount()).observe(document.querySelector('#screen')||document.querySelector('[data-media-page]')||document.body,{childList:true});setInterval(refresh,60000);const live=new URL(location.href).searchParams.get('live');if(live)watch(live);
+document.addEventListener('visibilitychange',resumeMedia);
+window.addEventListener('offline',scheduleMedia);
+window.addEventListener('online',()=>{lastMediaSync=0;scheduleMedia()});
+if(!document.hidden&&navigator.onLine!==false)refresh();
+window.addEventListener('hashchange',()=>setTimeout(mount,150));new MutationObserver(()=>mount()).observe(document.querySelector('#screen')||document.querySelector('[data-media-page]')||document.body,{childList:true});const live=new URL(location.href).searchParams.get('live');if(live)watch(live);
 })();

@@ -431,14 +431,18 @@ function renderTools(){
  function filter(){
   const term=normalize(field?.value).trim();
   let matches=0;
-  buttons.forEach(b=>{const visible=!term||normalize(b.textContent).includes(term);b.hidden=!visible;if(visible)matches++});
+  buttons.forEach(b=>{const target=b.dataset.ljpcHubRoute;
+   const restricted=target.startsWith('tool:')||window.LJR_ADMIN_ROUTE?.routes?.has(target);
+   const visible=(!restricted||window.LJR_MEDIA?.admin?.owner===true)&&(!term||normalize(b.textContent).includes(term));b.hidden=!visible;if(visible)matches++});
   wrapper.querySelectorAll('.ljpc-hub-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.ljpc-hub-btn')].some(b=>!b.hidden)});
   if(counter)counter.textContent=matches+' funciones';
   if(empty)empty.hidden=matches!==0;
  }
  field?.addEventListener('input',filter);
+ wrapper.addEventListener('ljr:refresh-access',filter);
  filter();
 }
+window.addEventListener('liga:admin',()=>document.querySelector('[data-pc-tools-hub]')?.dispatchEvent(new Event('ljr:refresh-access')));
 function restoreNative(){
  const name=route();if(!desktop()||!window.LJR_PC_NATIVE_ROUTES?.has(name))return;
  const screen=document.getElementById('screen'),api=window.LJR_MAIN_ROUTE;
