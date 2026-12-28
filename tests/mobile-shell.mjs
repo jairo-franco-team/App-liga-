@@ -360,4 +360,35 @@ try{
    console.log('PASS deferred video preview and single foreground media refresh');
   }finally{await page.close()}
  }
+for(const width of [360,412,1366]){
+ const page=await browser.newPage({viewport:{width,height:800}});
+ const errors=[];page.on('pageerror',err=>errors.push(err.message));
+ await page.route('https://test.invalid/**',r=>r.fulfill({contentType:'text/html',body:'<main id="screen"></main>'}));
+ await page.goto('https://test.invalid/?panel=liga#/predictorSix');
+ await page.evaluate(()=>{
+ window.calls=[];window.mock={id:'1',owner:true};
+ window.LJR_MEDIA={admin:{id:'1',owner:true},api:async()=>({admin:mock}),modal(title,html){
+ const n=document.createElement('div');n.className='liga-media-modal';n.innerHTML='<section><header><button data-close>Close</button></header>'+html+'</section>';document.body.append(n);n.querySelector('button').onclick=()=>{n.dispatchEvent(new Event('media-close'));n.remove()};return n}};
+ window.LJR_CMS={open:k=>calls.push(k)};window.LJR_ADVERTISEMENTS={open:()=>calls.push('ads')};window.LJR_EDITOR_STUDIO={open:item=>calls.push(item[1])};
+ const n=LJR_MEDIA.modal('Admin','<div class="ljr-admin-area"></div>');n.firstChild.className='ljr-admin-manage';
+ });
+ await page.addScriptTag({path:path.join(root,'src/v1075-admin-editor-center.js')});
+ const open=()=>page.evaluate(()=>LJR_EDITOR_CENTER.openPages());
+ await page.click('[data-editor-open=page]',{timeout:2000});
+ assert.equal(await page.locator('[data-section] option').count(),29);
+ assert.equal(await page.locator('[data-section] option:checked').innerText(),'Pronostica Seis');
+ await page.fill('[data-page-search]','clasificacion');await page.click('[data-page-content]');
+ await open();await page.fill('[data-page-search]','zzzzz');await page.click('[data-edit-ads]');
+ await open();await page.click('[data-edit-saved]');
+ await open();await page.click('[data-page-visual]');await page.waitForTimeout(950);
+ assert.deepEqual(await page.evaluate(()=>calls),['standings','ads','design','predictorSix']);
+ assert.equal(await page.locator('.liga-media-modal').count(),0);
+ await open();await page.evaluate(()=>mock.owner=false);await page.click('[data-edit-ads]');
+ assert.equal(await page.evaluate(()=>calls.length),4);
+ await page.evaluate(()=>{LJR_MEDIA.admin=null;dispatchEvent(new Event('liga:admin'))});
+ assert.equal(await page.locator('.ljr-editor-page-picker').count(),0);
+ await page.evaluate(()=>{LJR_MEDIA.admin={id:'1',owner:false}});await open();
+ assert.equal(await page.locator('.ljr-editor-page-picker').count(),0);
+ console.log('PASS owner page picker / mocked access',width);await page.close();assert.deepEqual(errors,[]);
+ }
 }finally{await browser.close()}
