@@ -30,6 +30,24 @@ public class LigaBiometricPlugin extends Plugin {
         BiometricManager.Authenticators.BIOMETRIC_STRONG |
         BiometricManager.Authenticators.BIOMETRIC_WEAK;
 
+    // Android authenticates the device owner and manages all enrolled fingerprints.
+    @PluginMethod
+    public void openSecuritySettings(PluginCall call) {
+        if (getActivity() == null) {
+            call.reject("Abre Seguridad desde los ajustes del teléfono.");
+            return;
+        }
+        getActivity().runOnUiThread(() -> {
+            try {
+                getActivity().startActivity(new android.content.Intent(
+                    android.provider.Settings.ACTION_SECURITY_SETTINGS));
+                call.resolve();
+            } catch (RuntimeException unavailable) {
+                call.reject("Abre Seguridad desde los ajustes del teléfono.");
+            }
+        });
+    }
+
     @PluginMethod
     public void isAvailable(PluginCall call) {
         BiometricManager manager = BiometricManager.from(getContext());
