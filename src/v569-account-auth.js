@@ -197,9 +197,103 @@ function aliasBaseFromName(name,variant=0){
   ].map(cleanAlias).filter(Boolean);
   return choices[Math.abs(Number(variant)||0)%choices.length]||first;
 }
+function recoveryPanel(){
+  return '<section class="v569-card" data-kit style="overflow-wrap:anywhere;min-width:0">'+
+    '<h3>Respaldo de mi perfil</h3><p>Guarda un código para recuperar tu cuenta aquí o llevar tus datos personales a otro teléfono. Cada código nuevo reemplaza al anterior en este dispositivo.</p>'+
+    field('Contraseña actual',input('password','data-kit-pass','Confirma tu contraseña','','autocomplete="current-password"'))+
+    '<button type="button" class="v569-secondary" data-create-kit>Generar código y respaldo</button><div role="status" data-kit-output></div></section>';
+}
+function restorePanel(){
+  return '<details style="margin-block:14px"><summary>Usar código de recuperación</summary>'+
+    '<p>En este dispositivo escribe tu alias, teléfono o correo arriba. En otro, pega también el respaldo de tu correo. Se importarán solo tus datos personales.</p>'+
+    field('Código privado',input('password','data-private-code','Código guardado','','autocomplete="off"'))+
+    field('Respaldo para otro dispositivo',input('text','data-packet','LJR1…','','autocomplete="off" autocapitalize="off" spellcheck="false"'))+
+    '<p>Escribe y confirma tu nueva contraseña arriba.</p><button type="button" class="v569-secondary" data-restore-kit>Guardar nueva contraseña con código</button></details>';
+}
+async function transferKey(code){
+  return crypto.subtle.importKey('raw',b64ToBytes(code),'AES-GCM',false,['encrypt','decrypt']);
+}
+async function sealProfile({name,alias,email,phone},code){
+  const iv=randomBytes(12);
+  const data=new TextEncoder().encode(JSON.stringify({name,alias,email,phone}));
+  const box=await crypto.subtle.encrypt({name:'AES-GCM',iv},await transferKey(code),data);
+  return 'LJR1.'+bytesToB64(iv)+'.'+bytesToB64(box);
+}
+async function unpackProfile(packet,code){
+  if(packet.length>4096||!/^LJR1\.[\w-]{16}\.[\w-]+$/.test(packet))throw Error();
+  const [,iv,box]=packet.split('.');
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(iv)},await transferKey(code),b64ToBytes(box));
+  const {name,alias,email='',phone=''}=JSON.parse(new TextDecoder().decode(data));
+  if(![name,alias,email,phone].every(v=>typeof v==='string'&&v.length<=320)||
+     name.trim().length<2||alias.length<3||alias!==cleanAlias(alias)||
+     (phone&&!/^\d{10}$/.test(phone))||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))throw Error();
+  return {name,alias,email,phone};
+}
+async function createKit(button){
+  const root=button.closest('[data-kit]'),out=$('[data-kit-output]',root),a=currentAccount();
+  const pass=$('[data-kit-pass]',root);
+  button.disabled=true;
+  try{
+    if(!a||!await passwordOk(a,pass.value))return out.textContent='Comprueba tu contraseña actual.';
+    pass.value='';
+    const code=bytesToB64(randomBytes(24)),packet=await sealProfile(a,code);
+    await unpackProfile(packet,code);
+    const recovery=await newPasswordRecord(code),auth=authState(),saved=auth.accounts.find(x=>x.id===auth.currentId);
+    if(!root.isConnected||JSON.stringify(saved)!==JSON.stringify(a))return out.textContent='El perfil cambió. Vuelve a intentarlo.';
+    saved.recovery=recovery;
+    saveAuth(auth);
+    out.innerHTML='<p>Guarda este código privado por separado. Solo se muestra ahora.</p>'+
+      '<input readonly aria-label="Código privado" style="width:100%;box-sizing:border-box" value="'+code+'">'+
+      '<button type="button" class="v569-secondary" data-copy-value>Copiar código</button>'+
+      '<p>Para cambiar de equipo, envíate solo el respaldo cifrado. No incluye contraseña, huella, permisos ni historial. Las copias son independientes.</p>'+
+      '<input readonly aria-label="Respaldo cifrado" style="width:100%;box-sizing:border-box" value="'+packet+'">'+
+      '<button type="button" class="v569-secondary" data-copy-value>Copiar respaldo</button>'+
+      '<button type="button" class="v569-primary" data-mail-kit>Enviar respaldo por correo</button>'+
+      '<button type="button" class="v569-link" data-hide-kit>Ya lo guardé</button>';
+    $('[data-mail-kit]',out).onclick=()=>{
+      const to=a.email?encodeURIComponent(a.email):'';
+      location.href='mailto:'+to+'?subject=Respaldo%20Liga%20Juventino&body='+encodeURIComponent('En Perfil, abre Iniciar sesión, ¿Olvidaste tu contraseña? y Usar código de recuperación. Pega el respaldo en otro dispositivo. Necesitarás tu código privado.\n\n'+packet);
+    };
+    $('[data-hide-kit]',out).onclick=()=>out.replaceChildren();
+  }catch{out.textContent='No se pudo preparar el respaldo. Revisa el almacenamiento y tus datos.'}
+  finally{button.disabled=false}
+}
+async function restoreKit(button){
+  const root=button.closest('[data-v569-page]'),out=$('[data-reset-message]',root);
+  const code=$('[data-private-code]',root).value.trim(),packet=$('[data-packet]',root).value.replace(/\s/g,'');
+  const id=$('[data-v569-login-id]',root),next=$('[data-reset-first]',root).value;
+  if(next.length<8||next!==$('[data-reset-again]',root).value)return out.textContent='Confirma una contraseña de al menos 8 caracteres.';
+  button.disabled=true;
+  try{
+    if(!/^[\w-]{32}$/.test(code))throw Error();
+    const local=packet?null:findAccount(id.value);
+    if(!packet&&(!local||!await passwordOk({password:local.recovery},code)))throw Error();
+    const data=packet?await unpackProfile(packet,code):null;
+    const password=await newPasswordRecord(next),auth=authState();
+    if(!root.isConnected)return;
+    if(local){
+      const saved=auth.accounts.find(x=>x.id===local.id);
+      if(!saved||saved.recovery?.hash!==local.recovery.hash||saved.password.hash!==local.password.hash)throw Error();
+      delete saved.recovery;
+      saved.password=password;saved.updatedAt=nowIso();
+    }else{
+      if(aliasExists(data.alias)||contactExists(data.email,data.phone))return out.textContent='El perfil ya existe aquí. Deja vacío el respaldo y usa el código local.';
+      auth.accounts.push({...data,id:randomId(),createdAt:nowIso(),updatedAt:nowIso(),password,biometric:null,devices:[]});
+    }
+    saveAuth(auth);
+    id.value=(local||data).alias;
+    root.querySelectorAll('input[type=password],[data-packet]').forEach(el=>el.value='');
+    $('[data-ljr-help]',root).open=false;
+    $('[data-login-feedback]',root).textContent='Entra con tu nueva contraseña. En Seguridad puedes generar otro código.';
+    $('[data-v569-login-password]',root).focus();
+  }catch{out.textContent='Revisa el código y el perfil o el respaldo cifrado.'}
+  finally{button.disabled=false}
+}
 function generateAlias(name,phone,email,exceptId='',variant=0){
   const fromName=aliasBaseFromName(name,variant);
   const fromEmail=cleanAlias(normalizeEmail(email).split('@')[0]||'');
+  const digits=normalizePhone(phone);
+  if(!variant&&digits.length===10)return uniqueAlias((aliasBaseFromName(name,0)||'liga').slice(0,20)+digits.slice(-4),exceptId);
   return uniqueAlias(fromName||fromEmail||'aficionado',exceptId);
 }
 function fillSuggestedAlias(root,force=false){
@@ -216,7 +310,10 @@ function fillSuggestedAlias(root,force=false){
 }
 function findAccount(identifier){
   const raw=String(identifier||'').trim(),alias=cleanAlias(raw),email=normalizeEmail(raw),phone=normalizePhone(raw);
-  return allAccounts().find(a=>cleanAlias(a.alias)===alias||(email&&normalizeEmail(a.email)===email)||(phone&&normalizePhone(a.phone)===phone))||null;
+  const accounts=allAccounts();
+  return (raw.includes('@')&&!raw.startsWith('@')&&accounts.find(a=>normalizeEmail(a.email)===email))||
+    accounts.find(a=>alias&&cleanAlias(a.alias)===alias)||
+    (/^[+()\d .-]+$/.test(raw)&&phone&&accounts.find(a=>normalizePhone(a.phone)===phone))||null;
 }
 function generatedPassword(){
   const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$';
@@ -363,14 +460,15 @@ function guestProfileCardMarkup(){
 function profileRegisterMarkup(){
   return '<section class="v569-inline-auth" data-v569-page="register" data-method="phone">'+
     '<div class="v569-inline-head"><div><div class="v575-auth-badge">SEGURO · LIGA JUVENTINO</div><h2>Crear una cuenta</h2><p>Configura tu perfil en segundos. Tu alias se propone con tu nombre y puedes cambiarlo cuando quieras.</p></div></div>'+
-    '<div class="v569-methods"><button type="button" class="active" data-v569-method="phone"><span>📱</span> Teléfono</button><button type="button" data-v569-method="email"><span>✉</span> Gmail / correo</button></div>'+
+    '<div class="v569-methods"><button type="button" class="active" data-v569-method="phone"><span>📱</span> Teléfono</button><button type="button" data-v569-method="email"><span>✉</span> Correo</button></div><p class="v569-note">Basta con tu teléfono o tu correo de Gmail, Outlook u otro proveedor. Pulsa Generar para llenar ambas contraseñas y cópiala antes de continuar.</p>'+
     '<div class="v569-form">'+
       field('NOMBRE',input('text','data-v569-name','Tu nombre','','autocomplete="name"'))+
       field('ALIAS DEL PERFIL','<div class="v569-inline">'+input('text','data-v569-alias','Se crea con tu nombre')+'<button type="button" data-v569-generate-alias><span>↻</span> Otro</button></div><small>La app te propone un alias usando tu nombre. Si no te gusta, toca “Otro” o escribe el que quieras.</small>')+
       '<div data-v569-phone-wrap>'+field('NÚMERO TELEFÓNICO (opcional si usas correo)',input('tel','data-v569-phone','Ej. 461 123 4567','','inputmode="tel" autocomplete="tel"'))+'</div>'+
-      '<div data-v569-email-wrap>'+field('GMAIL / CORREO (opcional si usas teléfono)',input('email','data-v569-email','nombre@gmail.com','','autocomplete="email"'))+'</div>'+
+      '<div data-v569-email-wrap>'+field('CORREO (opcional si usas teléfono)',input('email','data-v569-email','nombre@correo.com','','autocomplete="email"'))+'</div>'+
       field('CONTRASEÑA','<div class="v569-inline">'+input('password','data-v569-password','Mínimo 8 caracteres','','autocomplete="new-password"')+'<button type="button" data-v569-generate-password><span>✦</span> Generar</button></div>')+
-      field('CONFIRMAR CONTRASEÑA',input('password','data-v569-confirm','Repite la contraseña','','autocomplete="new-password"'))+
+      '<button class="v569-link" type="button" data-copy-generated>Copiar contraseña</button>'+
+          field('CONFIRMAR CONTRASEÑA',input('password','data-v569-confirm','Repite la contraseña','','autocomplete="new-password"'))+
       '<label class="v569-check"><input type="checkbox" data-v569-face><i></i><span><b>Configurar rostro / Face ID después de crear la cuenta</b><small>Android/Chrome abrirá la seguridad del teléfono. La app no toma ni guarda una foto de tu cara.</small></span></label>'+      '<label class="v569-check"><input type="checkbox" data-v569-bio><i></i><span><b>Usar huella / biometría</b><small>Activa el acceso rápido con la seguridad biométrica del dispositivo.</small></span></label>'+      '<label class="v569-check v577-remember-device"><input type="checkbox" data-v569-remember-device checked><i></i><span><b>Recordar este dispositivo</b><small>Vincula esta instalación con tu perfil para reconocerla en próximos accesos.</small></span></label>'+
       '<label class="v569-check"><input type="checkbox" data-v569-terms checked><i></i><span><b>Guardar esta cuenta en este dispositivo</b><small>Tu contraseña se protege con derivación criptográfica; la app no guarda tu rostro ni tu huella.</small></span></label>'+
     '</div>'+
@@ -381,12 +479,12 @@ function profileRegisterMarkup(){
 function recoveryMarkup(){
   return '<details data-ljr-help style="margin:10px 0;line-height:1.45;overflow-wrap:anywhere">'+
     '<summary style="cursor:pointer;padding:12px 2px;font-weight:700">¿Olvidaste tu contraseña?</summary>'+
-    '<p>Este perfil se guarda en el dispositivo donde lo creaste. Escribe tu alias, correo o teléfono arriba. Si ya activaste la biometría, puedes elegir una nueva contraseña aquí.</p>'+
+    '<p>Escribe arriba tu usuario, correo o teléfono. Recupera el perfil con tu biometría o con el código que guardaste en Seguridad.</p>'+
     '<div class="v569-form">'+
     field('Nueva contraseña · mínimo 8 caracteres',input('password','data-reset-first','Nueva contraseña','','autocomplete="new-password"'))+
     field('Repite la contraseña',input('password','data-reset-again','Repite la contraseña','','autocomplete="new-password"'))+'</div>'+
     '<button type="button" class="v569-secondary" data-reset-local>Verificar con biometría y guardar</button>'+
-    '<p role="status" data-reset-message></p>'+
+    restorePanel()+'<p role="status" data-reset-message></p>'+
     '<p>¿Administras la Liga? Tu acceso administrativo se recupera por separado.</p>'+
     '<button type="button" class="v569-secondary" data-v569-admin-link>Abrir acceso administrativo</button></details>';
 }
@@ -415,7 +513,7 @@ async function recoverLocal(root,button){
     if(!root.isConnected||!saved||JSON.stringify(saved.biometric)!==JSON.stringify(account.biometric)||
        saved.password?.hash!==account.password?.hash||$('[data-v569-login-id]',root).value.trim()!==id)
       return out.textContent='El perfil cambió. Vuelve a empezar.';
-    saved.password=record;
+    delete saved.recovery; saved.password=record;
     saved.updatedAt=nowIso();
     saveAuth(auth);
     root.querySelectorAll('input[type=password]').forEach(el=>el.value='');
@@ -448,6 +546,7 @@ function profileSuccessMarkup(account){
     '<div class="v569-success-mark">✓</div><small>CUENTA CREADA</small><h2>'+esc(account.name||account.alias)+'</h2>'+
     '<p>Tu cuenta quedó lista y permanece dentro de la sección Perfil.</p>'+
     '<div class="v569-success-data"><span><small>ALIAS</small><b>@'+esc(account.alias)+'</b></span><span><small>CONTACTO</small><b>'+esc(contactText(account))+'</b></span><span><small>SEGURIDAD</small><b>'+(biometricEnabled(account)?biometricAccessLabel(account)+' activado':'Contraseña activa')+'</b></span><span><small>DISPOSITIVO</small><b>'+(isRememberedDevice(account)?'✓ Este dispositivo quedó recordado':'No recordado')+'</b></span></div>'+
+    '<button class="v569-secondary" type="button" data-v569-route="accountSecurity">Guardar respaldo y código</button>'+
     '<button class="v569-primary" type="button" data-v569-profile-finish>Ver mi perfil</button>'+
     '<button class="v569-secondary" type="button" data-v569-admin-link>Acceder a administración verificada</button>'+
     '<small>El cargo y los permisos se comprueban en el servidor. El teléfono y el correo no dan privilegios automáticamente.</small>'+
@@ -558,13 +657,14 @@ function authShell(kind){
     return '<section class="v569-page" data-v569-page="register">'+
       header('CUENTA LIGA JUVENTINO','Crear una cuenta','Regístrate con número telefónico o Gmail/correo y elige tu alias de perfil.')+
       '<section class="v569-card">'+
-        '<div class="v569-methods"><button type="button" class="active" data-v569-method="phone"><span>📱</span> Teléfono</button><button type="button" data-v569-method="email"><span>✉</span> Gmail / correo</button></div>'+
+        '<div class="v569-methods"><button type="button" class="active" data-v569-method="phone"><span>📱</span> Teléfono</button><button type="button" data-v569-method="email"><span>✉</span> Correo</button></div><p class="v569-note">Basta con tu teléfono o tu correo de Gmail, Outlook u otro proveedor. Pulsa Generar para llenar ambas contraseñas y cópiala antes de continuar.</p>'+
         '<div class="v569-form">'+
           field('NOMBRE',input('text','data-v569-name','Tu nombre','','autocomplete="name"'))+
           field('ALIAS DEL PERFIL','<div class="v569-inline">'+input('text','data-v569-alias','Se crea con tu nombre')+'<button type="button" data-v569-generate-alias><span>↻</span> Otro</button></div><small>La app te propone un alias usando tu nombre. Si no te gusta, toca “Otro” o escribe el que quieras.</small>')+
           '<div data-v569-phone-wrap>'+field('NÚMERO TELEFÓNICO (opcional si usas correo)',input('tel','data-v569-phone','Ej. 461 123 4567','','inputmode="tel" autocomplete="tel"'))+'</div>'+
-          '<div data-v569-email-wrap>'+field('GMAIL / CORREO (opcional si usas teléfono)',input('email','data-v569-email','nombre@gmail.com','','autocomplete="email"'))+'</div>'+
+          '<div data-v569-email-wrap>'+field('CORREO (opcional si usas teléfono)',input('email','data-v569-email','nombre@correo.com','','autocomplete="email"'))+'</div>'+
           field('CONTRASEÑA','<div class="v569-inline">'+input('password','data-v569-password','Mínimo 8 caracteres','','autocomplete="new-password"')+'<button type="button" data-v569-generate-password><span>✦</span> Generar</button></div>')+
+          '<button class="v569-link" type="button" data-copy-generated>Copiar contraseña</button>'+
           field('CONFIRMAR CONTRASEÑA',input('password','data-v569-confirm','Repite la contraseña','','autocomplete="new-password"'))+
           '<label class="v569-check"><input type="checkbox" data-v569-face><i></i><span><b>Configurar rostro / Face ID después de crear la cuenta</b><small>La verificación la hace la seguridad del teléfono; la app no guarda tu rostro.</small></span></label>'+          '<label class="v569-check"><input type="checkbox" data-v569-bio><i></i><span><b>Activar huella / biometría</b><small>También puedes usar huella o el método biométrico seguro del dispositivo.</small></span></label>'+          '<label class="v569-check v577-remember-device"><input type="checkbox" data-v569-remember-device checked><i></i><span><b>Recordar este dispositivo</b><small>Vincula esta instalación con tu perfil para reconocerla en próximos accesos.</small></span></label>'+
           '<label class="v569-check"><input type="checkbox" data-v569-terms checked><i></i><span><b>Acepto guardar esta cuenta en este dispositivo</b><small>Los datos de acceso se almacenan localmente en la app.</small></span></label>'+
@@ -597,7 +697,7 @@ function authShell(kind){
         field('NOMBRE',input('text','data-v569-edit-name','Tu nombre',a.name||'','autocomplete="name"'))+
         field('ALIAS',input('text','data-v569-edit-alias','Alias',a.alias||''))+
         field('TELÉFONO',input('tel','data-v569-edit-phone','Número telefónico',a.phone||'','inputmode="tel" autocomplete="tel"'))+
-        field('GMAIL / CORREO',input('email','data-v569-edit-email','nombre@gmail.com',a.email||'','autocomplete="email"'))+
+        field('CORREO',input('email','data-v569-edit-email','nombre@correo.com',a.email||'','autocomplete="email"'))+
       '</div><button class="v569-primary" type="button" data-v569-save-profile>Guardar cambios</button></section></section>';
   }
   if(kind==='accountSecurity'){
@@ -607,6 +707,7 @@ function authShell(kind){
     const faceScanAt=a.faceScan?.completedAt||'',faceScanDone=!!faceScanAt;
     return '<section class="v569-page" data-v569-page="security">'+
       header('SEGURIDAD','Rostro, huella y biometría','Primero comprueba la cámara con un escaneo visual. Después prueba la biometría segura del teléfono.')+
+      recoveryPanel()+
       '<section class="v569-card">'+
         '<div class="v806-scan-row '+(faceScanDone?'done':'')+'"><span>📷</span><div><b>'+(faceScanDone?'Rostro detectado por la cámara':'Escaneo visual de rostro pendiente')+'</b><small>'+(faceScanDone?'Escaneo completado '+esc(fmtDate(faceScanAt))+' · no se guardó ninguna foto.':'Abre la cámara frontal y mantén tu cara centrada dentro del óvalo.')+'</small></div></div>'+
         '<button class="v569-primary" type="button" data-v806-face-scan>📷 '+(faceScanDone?'Volver a escanear rostro':'Escanear rostro con cámara')+'</button>'+
@@ -664,11 +765,11 @@ async function registerFromPage(root){
   const name=$('[data-v569-name]',root)?.value.trim()||'';
   const phone=normalizePhone($('[data-v569-phone]',root)?.value||'');
   const email=normalizeEmail($('[data-v569-email]',root)?.value||'');
-  const method=root.dataset.method||'phone';
+
   const pass=$('[data-v569-password]',root)?.value||'',confirm=$('[data-v569-confirm]',root)?.value||'';
   if(name.length<2)return toast('Escribe tu nombre');
-  if(method==='phone'&&phone.length<10)return toast('Escribe un número telefónico válido');
-  if(method==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast('Escribe un Gmail o correo válido');
+  if(!phone&&!email)return toast('Escribe tu correo o teléfono');
+
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast('El correo adicional no es válido');
   if(phone&&phone.length!==10)return toast('Escribe un teléfono de 10 dígitos');
   if(pass.length<8)return toast('La contraseña debe tener al menos 8 caracteres');
@@ -681,7 +782,7 @@ async function registerFromPage(root){
   if(contactExists(email,phone))return toast('Ese teléfono o correo ya está registrado');
   const remember=$('[data-v569-remember-device]',root)?.checked!==false;
   const rec={id:randomId(),name,alias,phone,email,createdAt:nowIso(),updatedAt:nowIso(),lastLoginAt:nowIso(),password:await newPasswordRecord(pass),biometric:null,devices:[]};
-  const auth=authState();auth.accounts.push(rec);auth.currentId=rec.id;saveAuth(auth);
+  const auth=authState();if(aliasExists(alias)||contactExists(email,phone))return toast('Perfil ya registrado');auth.accounts.push(rec);auth.currentId=rec.id;saveAuth(auth);
   const active=remember?rememberDevice(rec,{verified:false,method:'registration'}):rec;setAppUser(active);
   const faceRequested=$('[data-v569-face]',root)?.checked===true;
   const bioRequested=$('[data-v569-bio]',root)?.checked===true;
@@ -704,8 +805,9 @@ function showCredentials(account){
   }
   $('.v569-credentials')?.remove();
   const el=document.createElement('div');el.className='v569-credentials';
-  el.innerHTML='<section><header><span>🔑</span><h2>Cuenta creada</h2><button type="button" data-v569-close-creds>×</button></header><div class="v569-cred-body"><p>Guarda tu alias. Puedes iniciar sesión con el alias, teléfono o Gmail/correo registrado.</p><div><small>ALIAS</small><b>@'+esc(account.alias)+'</b></div><div><small>CONTACTO</small><b>'+esc(contactText(account))+'</b></div></div><footer><button type="button" data-v569-copy-alias>Copiar alias</button><button type="button" data-v569-admin-link>Administración verificada</button><button class="primary" type="button" data-v569-finish>Ir a mi perfil</button></footer></section>';
+  el.innerHTML='<section style="max-height:90dvh;overflow:auto;overflow-wrap:anywhere"><header><span>🔑</span><h2>Cuenta creada</h2><button type="button" data-v569-close-creds>×</button></header><div class="v569-cred-body"><p>Guarda tu alias. Puedes iniciar sesión con el alias, teléfono o Gmail/correo registrado.</p><div><small>ALIAS</small><b>@'+esc(account.alias)+'</b></div><div><small>CONTACTO</small><b>'+esc(contactText(account))+'</b></div></div><footer><button type="button" data-open-kit>Guardar respaldo</button><button type="button" data-v569-copy-alias>Copiar alias</button><button type="button" data-v569-admin-link>Administración verificada</button><button class="primary" type="button" data-v569-finish>Ir a mi perfil</button></footer></section>';
   document.body.appendChild(el);
+  $('[data-open-kit]',el).onclick=()=>{el.remove();go('accountSecurity')};
   $('[data-v569-close-creds]',el).onclick=()=>{el.remove();go('profile')};
   $('[data-v569-finish]',el).onclick=()=>{el.remove();go('profile')};
   $('[data-v569-copy-alias]',el).onclick=async()=>{try{await navigator.clipboard.writeText(account.alias);toast('Alias copiado')}catch(_){toast('@'+account.alias)}};
@@ -738,7 +840,8 @@ async function saveProfile(root){
   if(alias.length<3)return toast('El alias debe tener al menos 3 caracteres');
   if(aliasExists(alias,a.id))return toast('Ese alias ya está ocupado');
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast('Correo no válido');
-  if(phone&&phone.length<10)return toast('Teléfono no válido');
+  if(!phone&&!email)return toast('Conserva un correo o teléfono para entrar');
+  if(phone&&phone.length!==10)return toast('Teléfono no válido');
   if(contactExists(email,phone,a.id))return toast('Ese teléfono o correo ya está registrado');
   const auth=authState(),idx=auth.accounts.findIndex(x=>x.id===a.id);
   auth.accounts[idx]={...auth.accounts[idx],name,alias,email,phone,updatedAt:nowIso()};saveAuth(auth);updateMainStoreAccount(auth.accounts[idx]);toast('Perfil actualizado');setTimeout(()=>go('profile'),250);
@@ -749,7 +852,10 @@ async function changePassword(root){
   if(!(await passwordOk(a,old)))return toast('La contraseña actual no es correcta');
   if(next.length<8)return toast('La nueva contraseña debe tener al menos 8 caracteres');
   if(next!==confirm)return toast('Las contraseñas nuevas no coinciden');
-  const auth=authState(),idx=auth.accounts.findIndex(x=>x.id===a.id);auth.accounts[idx].password=await newPasswordRecord(next);auth.accounts[idx].updatedAt=nowIso();saveAuth(auth);
+  const record=await newPasswordRecord(next);
+  const auth=authState(),idx=auth.accounts.findIndex(x=>x.id===a.id);
+  if(auth.currentId!==a.id||auth.accounts[idx]?.password?.hash!==a.password.hash)return toast('Vuelve a iniciar sesión');
+  delete auth.accounts[idx].recovery;auth.accounts[idx].password=record;auth.accounts[idx].updatedAt=nowIso();saveAuth(auth);
   toast('Contraseña actualizada');setTimeout(()=>go('profile'),300);
 }
 function logout(){
@@ -853,6 +959,7 @@ document.addEventListener('input',e=>{
   if(!(e.target instanceof Element))return;
   const root=e.target.closest('[data-v569-page]');
   if(!root||root.dataset.v569Page!=='register')return;
+  if(e.target.matches('[data-v569-phone],[data-v569-email]'))fillSuggestedAlias(root,false);
   if(e.target.matches('[data-v569-name]')){
     const alias=$('[data-v569-alias]',root);
     if(alias&&alias.dataset.v569AliasManual!=='1'){
@@ -869,6 +976,14 @@ document.addEventListener('input',e=>{
 // data-v569-alias-manual-input
 document.addEventListener('click',async e=>{
   if(!(e.target instanceof Element))return;
+  if(e.target.matches('[data-create-kit]'))return createKit(e.target);
+  if(e.target.matches('[data-restore-kit]'))return restoreKit(e.target);
+  if(e.target.matches('[data-copy-value],[data-copy-generated]')){
+    const input=e.target.matches('[data-copy-value]')?e.target.previousElementSibling:$('[data-v569-password]',e.target.closest('[data-v569-page]'));
+    if(!input.value)return toast('Primero genera una contraseña');
+    try{await navigator.clipboard.writeText(input.value);toast('Copiado')}catch{input.focus();input.select();toast('Selecciona Copiar')}
+    return;
+  }
   const profileClose=e.target.closest('[data-v569-profile-close]');
   if(profileClose){e.preventDefault();e.stopPropagation();restoreGuestProfile();return}
   const profileMode=e.target.closest('[data-v569-profile-mode]');
@@ -887,7 +1002,7 @@ document.addEventListener('click',async e=>{
   const routeBtn=e.target.closest('[data-v569-route]');
   if(routeBtn){e.preventDefault();e.stopPropagation();go(routeBtn.dataset.v569Route);return}
   const method=e.target.closest('[data-v569-method]');
-  if(method){e.preventDefault();const root=method.closest('[data-v569-page]');root.dataset.method=method.dataset.v569Method;$$('[data-v569-method]',root).forEach(b=>b.classList.toggle('active',b===method));$('[data-v569-phone-wrap]',root).hidden=false;$('[data-v569-email-wrap]',root).hidden=false;return}
+  if(method){e.preventDefault();const root=method.closest('[data-v569-page]');root.dataset.method=method.dataset.v569Method;$$('[data-v569-method]',root).forEach(b=>b.classList.toggle('active',b===method));$('[data-v569-phone-wrap]',root).hidden=false;$('[data-v569-email-wrap]',root).hidden=false;$('[data-v569-'+root.dataset.method+']',root).focus();return}
   if(e.target.closest('[data-v569-generate-alias]')){
     const root=e.target.closest('[data-v569-page]'),alias=$('[data-v569-alias]',root);
     if(!($('[data-v569-name]',root)?.value||'').trim()){toast('Primero escribe tu nombre');return}
@@ -908,7 +1023,15 @@ document.addEventListener('click',async e=>{
     }catch(_){toast('No se pudo comprobar el acceso. Revisa tu conexión.')}
     return;
   }
-  if(e.target.closest('[data-v569-register]')){e.preventDefault();await registerFromPage(e.target.closest('[data-v569-page]'));return}
+  const register=e.target.closest('[data-v569-register]');
+  if(register){
+    e.preventDefault();if(register.disabled)return;
+    register.disabled=true;
+    try{await registerFromPage(register.closest('[data-v569-page]'))}
+    catch{toast('No se pudo completar el registro. Revisa el almacenamiento.')}
+    finally{register.disabled=false}
+    return;
+  }
   const reset=e.target.closest('[data-reset-local]');
   if(reset){e.preventDefault();await recoverLocal(reset.closest('[data-v569-page]'),reset);return}
   if(e.target.closest('[data-v569-login]')){e.preventDefault();await loginFromPage(e.target.closest('[data-v569-page]'));return}
