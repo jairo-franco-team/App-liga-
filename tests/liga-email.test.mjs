@@ -38,3 +38,16 @@ test('Sin roles ni tokens en el perfil devuelto y sin cruce de identificadores',
  assert.deepEqual(await client.access(email,password),{uid:'uid',email,name:'José',alias:'jose'});
  await assert.rejects(client.access(email,password,'upload',{cloud:{uid:'different'}}));
 });
+import {readFileSync} from 'node:fs';
+test('Cambio de formulario sin recargar y conservación del texto en la misma ruta',()=>{
+ const src=readFileSync('src/v569-account-auth.js','utf8');
+ const mount=src.slice(src.indexOf('function mountPage()'),src.indexOf('function schedule()',src.indexOf('function mountPage()')));
+ let page,paints=0,path='accountRegister';
+ const screen={set innerHTML(v){page={dataset:{v569Page:v}};paints++}};
+ const get=sel=>sel==='#screen'?screen:sel==='[data-v569-page]'?page:null;
+ const run=Function('$','route','authShell','const ROUTES=new Set(["accountRegister","accountLogin"]);let showRecovery=false;'+mount+';return mountPage')(get,()=>path,r=>r==='accountRegister'?'register':'login');
+ run();page.draft='texto';run();assert.equal(page.draft,'texto');
+ path='accountLogin';run();assert.equal(page.dataset.v569Page,'login');
+ path='accountRegister';run();assert.equal(page.dataset.v569Page,'register');
+ assert.equal(paints,3);
+});

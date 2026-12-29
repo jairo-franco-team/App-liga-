@@ -546,7 +546,7 @@ async function cloudLogin(root,user,password){
 }
 async function mailAction(btn){
  const root=btn.closest('[data-v569-page]'),action=btn.dataset.mail;
- const security=root.dataset.v569Page==='security';
+ const security=['security','accountCloud'].includes(root.dataset.v569Page);
  const a=security?currentAccount():null;
  const out=$(security?'[data-mail-status]':action==='reset'?'[data-mail-reset-status]':'[data-login-feedback]',root);
  const email=normalizeEmail(security?a?.cloud?.email||a?.email:$('[data-v569-login-id]',root)?.value);
@@ -835,15 +835,15 @@ function authShell(kind){
   }
   if(['accountPreferences','accountAdvisor','accountCloud'].includes(kind)){
     if(!a)return authShell('accountLogin');
-    const titles={accountPreferences:['MI CUENTA','Preferencias','Ajustes personales y accesibilidad.'],accountAdvisor:['HERRAMIENTAS','Asistente local','Revisiones automáticas sin enviar datos privados.'],accountCloud:['MI CUENTA','Cuenta en la nube','Sincroniza tu personalización cuando exista un servidor autorizado.']};
+    const titles={accountPreferences:['MI CUENTA','Preferencias','Ajustes personales y accesibilidad.'],accountAdvisor:['HERRAMIENTAS','Asistente local','Revisiones automáticas sin enviar datos privados.'],accountCloud:['MI CUENTA','Cuenta en la nube','Vincula tu correo para usar el nombre y alias en otros dispositivos. La personalización se administra aparte.']};
     const headerData=titles[kind];
     return '<section class="v569-page" data-v569-page="'+kind+'" data-v1300-panel="'+kind+'">'+
-      header(...headerData)+'<section data-v1300-content></section></section>';
+      header(...headerData)+(kind==='accountCloud'?cloudOptions(a):'')+'<section data-v1300-content></section></section>';
   }
   if(kind==='accountPassword'){
     if(!a)return authShell('accountLogin');
     return '<section class="v569-page" data-v569-page="password">'+
-      header('SEGURIDAD','Cambiar contraseña','Confirma tu contraseña actual antes de crear una nueva.')+
+      header('SEGURIDAD','Cambiar contraseña','Esta contraseña es local. Para cambiar la de correo, solicita el enlace desde Seguridad.')+
       '<section class="v569-card"><div class="v569-form">'+
         field('CONTRASEÑA ACTUAL',input('password','data-v569-old-pass','Contraseña actual','','autocomplete="current-password"'))+
         field('NUEVA CONTRASEÑA',input('password','data-v569-new-pass','Mínimo 8 caracteres','','autocomplete="new-password"'))+
@@ -1054,7 +1054,12 @@ function mountPage(){
   const r=route();if(!ROUTES.has(r))return;
   const screen=$('#screen');if(!screen)return;
   const placeholder=$('[data-v569-auth-mount]',screen);
-  if(placeholder||!$('[data-v569-page]',screen))screen.innerHTML=authShell(r);
+  const activePage=$('[data-v569-page]',screen);
+  if(placeholder||activePage?.dataset.mountedRoute!==r){
+    screen.innerHTML=authShell(r);
+    const mounted=$('[data-v569-page]',screen);
+    if(mounted)mounted.dataset.mountedRoute=r;
+  }
   if(showRecovery&&r==='accountLogin'){
     const help=$('[data-ljr-help]',screen);
     if(help){showRecovery=false;help.open=true;help.querySelector('summary').focus()}

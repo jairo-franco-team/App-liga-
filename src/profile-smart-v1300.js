@@ -146,7 +146,9 @@ async function cloudState(){
  const cfg=await cloudConfig();
  if(!wrap.isConnected)return;
  if(!cfg){
-  state.textContent='Sin servidor de cuentas configurado. La cuenta local sigue disponible. Este módulo está preparado pero no está activado.';
+  const extra=$('[data-v1300-content]',wrap);
+  if(extra&&$('[data-mail="upload"],[data-v569-route="accountEdit"]',wrap))extra.hidden=true;
+  state.textContent='La sincronización opcional de camiseta y preferencias aún no está configurada.';
   return;
  }
  form.hidden=false;
