@@ -287,3 +287,42 @@
 
 }
 }
+
+/* Keep each suspension selector in normal flow, including after a resize. */
+@layer ljr-mobile-repairs {
+ @media screen and (max-width:768px) {
+  html body[data-app-route="suspensionTool"] #screen .v425-suspension .v425-panel .v64-form-grid:has(>label [data-v64-susp-reason]) {
+   display:flex!important;
+   flex-direction:column!important;
+   gap:18px!important;
+   height:auto!important;
+   max-height:none!important;
+  }
+  html body[data-app-route="suspensionTool"] #screen .v425-suspension .v425-panel .v64-form-grid>label:has(>select:is([data-v64-susp-reason],[data-v64-susp-priority])) {
+   display:flex!important;
+   flex-flow:column nowrap!important;
+   flex:none!important;
+   position:relative!important;
+   inset:auto!important;
+   contain:none!important;
+   content-visibility:visible!important;
+   height:auto!important;
+   min-height:calc(1.4rem + 60px)!important;
+   max-height:none!important;
+   gap:8px!important;
+   margin:0!important;
+   width:100%!important;
+   box-sizing:border-box!important;
+  }
+  html body[data-app-route="suspensionTool"] #screen .v425-suspension .v425-panel .v64-form-grid>label>select:is([data-v64-susp-reason],[data-v64-susp-priority]) {
+   position:static!important;
+   flex:none!important;
+   box-sizing:border-box!important;
+   width:100%!important;
+   min-width:0!important;
+   height:52px!important;
+   max-height:none!important;
+   margin:0!important;
+  }
+ }
+}
