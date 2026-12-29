@@ -70,6 +70,14 @@ async function login(after){
  n.pendingAction=after;const finish=()=>n.pendingAction?n.pendingAction():manage();
  const status=n.querySelector('[data-status]'),user=n.querySelector('input[name="username"]');
  const bioButton=n.querySelector('[data-bio]');
+ const help=document.createElement('details');
+ help.dataset.adminRecovery='';
+ help.style.cssText='margin:12px 0;line-height:1.45;overflow-wrap:anywhere';
+ help.innerHTML='<summary style="cursor:pointer;padding:12px 0;font-weight:700">¿Olvidaste tu contraseña?</summary>'+
+   '<p>Si tienes una sesión de administración abierta en otro dispositivo, consérvala. En ese dispositivo abre Administración de la Liga y elige Cambiar contraseña.</p>'+
+   '<p>Si ya activaste la huella para administración, usa Entrar con huella en ese dispositivo. Después podrás cambiar tu contraseña.</p>'+
+   '<p>Sin una sesión válida, solicita al responsable del servidor que verifique tu identidad. Este panel no ofrece restablecimiento por correo.</p>';
+ bioButton.after(help);
  status.setAttribute('role','status');
  if(bio)bio.hasSession().then(r=>{
    if(r?.saved){bioButton.hidden=false;bioButton.style.removeProperty('display')}
@@ -127,6 +135,7 @@ async function login(after){
    submit.disabled=false;submit.textContent='Entrar';
    const delay=loginRetrySeconds(err);
    if(delay && (err.status===429||/demasiados intentos/i.test(err.message))){showDelay(delay);return}
+   if(err.status===401||err.message==='Usuario o contraseña incorrectos.')help.open=true;
    status.textContent=err.message==='Usuario o contraseña incorrectos.'
      ?'Usuario o contraseña incorrectos. Introduce las credenciales oficiales de tu propia cuenta administrativa.'
      :err.message
