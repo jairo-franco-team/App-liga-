@@ -277,4 +277,34 @@ try{
  await page.screenshot({path:resolve(out,native?'native-packaged.png':'compiled-mobile.png')});
  writeFileSync(resolve(out,native?'native-report.json':'web-report.json'),JSON.stringify({native,frames:audit.frames,delegatedRoutes:delegated,capturedRoutes:Object.keys(themes),homeWrites:audit.homeWrites,wrongFrames:audit.wrongFrames,aliasesVerified:Object.keys(aliases).length,missing},null,2));
  console.log(JSON.stringify({native,visibleFrames:audit.frames,initialRoutes:delegated.length,capturedRoutes:Object.keys(themes).length,aliasURLsVerified:Object.keys(aliases).length,legacyFrames:audit.wrongFrames.length}));
+ // The public route guard redirects visitors. Verify the protected form
+ // separately with a local owner fixture, with external traffic blocked.
+ await page.evaluate(()=>window.LJR_MAIN_ROUTE.go('suspensionTool'));
+ await page.waitForFunction(()=>window.LJR_MAIN_ROUTE.state.route==='leagueTools',null,{timeout:5000});
+ assert.equal(await page.locator('#screen [data-v64-susp-reason]').count(),0);
+ await page.evaluate(()=>{
+  const media=window.LJR_MEDIA;
+  if(!media||media.admin)throw Error('Expected signed-out test page');
+  Object.defineProperty(media,'admin',{configurable:true,value:{id:'layout-fixture',owner:true}});
+  window.LJR_MAIN_ROUTE.go('suspensionTool');
+ });
+ await page.locator('#screen[data-captured-design] [data-v64-susp-priority]').waitFor({state:'visible',timeout:6000});
+ for(const width of [320,360,390,412,430]){
+  await page.setViewportSize({width,height:915});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.waitForTimeout(350);
+  const boxes=await page.evaluate(()=>['match','venue','reason','priority'].map(key=>{
+   const field=document.querySelector('#screen [data-v64-susp-'+key+']');
+   const label=field.closest('label').querySelector('b');
+   const r=field.getBoundingClientRect(),t=label.getBoundingClientRect();
+   return {key,label:t.top,labelBottom:t.bottom,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height};
+  }));
+  for(const [i,r] of boxes.entries()){
+   const info=width+'px '+JSON.stringify(boxes);
+   assert.ok(r.height>=44&&r.right-r.left>0&&r.left>=-1&&r.right<=width+1,'Select fits viewport '+info);
+   assert.ok(r.labelBottom>r.label&&r.top>=r.labelBottom-1,'Label above control '+info);
+   if(i)assert.ok(r.label>=boxes[i-1].bottom+4,'Separate consecutive fields '+info);
+  }
+  console.log('PASS suspension form '+width+'px, gap before Prioridad '+Math.round(boxes[3].label-boxes[2].bottom)+'px');
+ }
 }finally{await browser.close();}
