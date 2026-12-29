@@ -46,6 +46,12 @@ try{
     await client.query(rolesDDL);
     await client.query('INSERT INTO ljr_schema_migrations(name) VALUES($1)',[rolesMigration]);
   }
+  const fcmMigration='fcm-consented-installations-v1';
+  const fcmDone=await client.query('SELECT name FROM ljr_schema_migrations WHERE name=$1',[fcmMigration]);
+  if(!fcmDone.rowCount){
+    await client.query(await readFile(new URL('./fcm-schema.sql',import.meta.url),'utf8'));
+    await client.query('INSERT INTO ljr_schema_migrations(name) VALUES($1)',[fcmMigration]);
+  }
   await client.query('COMMIT');
   console.log('Esquema de avisos verificado.');
 }catch(error){

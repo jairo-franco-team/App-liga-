@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import {ROLE_PERMS,roleFor,can,safeSubject} from './authorization.mjs';
 import {registerMeetingRoutes} from './meeting-store.mjs';
 import {registerCedulaRoutes} from './cedula-store.mjs';
+import {initLeagueFcm,createFcmEnrollment,registerFcmEnrollmentRoutes,dispatchFcmNotice} from './fcm-subscriptions.mjs';
 const app=express();app.disable('x-powered-by');app.set('trust proxy',1);
 const E=process.env, origin=E.WEB_ORIGIN||'https://jairofrancog7-star.github.io';
 const publicUrl=(E.PUBLIC_API_ORIGIN||'').replace(/\/$/,'');
@@ -22,6 +23,7 @@ const internalDispatchEnabled=E.ENABLE_INTERNAL_DISPATCH!=='false';
 if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(E.LJR_MEDIA_AUTH_BASE||'')){
  throw new Error('Configura LJR_MEDIA_AUTH_BASE=https://servidor-autenticacion; sin acceso de visitante.');
 }
+const fcmTransport=initLeagueFcm(E),fcmReady=Boolean(fcmTransport);
 const vapidReady=Boolean(E.VAPID_PUBLIC_KEY&&E.VAPID_PRIVATE_KEY&&E.VAPID_SUBJECT);
 if(vapidReady)webpush.setVapidDetails(E.VAPID_SUBJECT,E.VAPID_PUBLIC_KEY,E.VAPID_PRIVATE_KEY);
 const twilioReady=Boolean(E.TWILIO_ACCOUNT_SID&&E.TWILIO_API_KEY&&E.TWILIO_API_SECRET);
@@ -111,16 +113,24 @@ registerCedulaRoutes({app,pool,admin,requirePermission,apiError});
 app.get('/health',(_q,res)=>res.json({ok:true,service:'Liga Juventino Rosas · notificaciones',schedulerEnabled:internalDispatchEnabled}));
 app.get('/health/ready',async(_req,res)=>{
  try{await pool.query('SELECT 1');res.json({ready:true,database:'connected',schedulerEnabled:internalDispatchEnabled,
-  pushEnabled:vapidReady,smsEnabled:smsReady,whatsappEnabled:whatsappReady,approvalRequired:true})}
+  pushEnabled:vapidReady,fcmEnabled:fcmReady,smsEnabled:smsReady,whatsappEnabled:whatsappReady,approvalRequired:true})}
  catch(_){res.status(503).json({ready:false,database:'unavailable',schedulerEnabled:internalDispatchEnabled})}
 });
 app.get('/api/push/public-key',(_q,res)=>vapidReady?res.json({publicKey:E.VAPID_PUBLIC_KEY}):res.status(503).json({error:'Push sin configurar'}));
-app.get('/config',(_q,res)=>res.json({pushEnabled:vapidReady,twilioEnabled:Boolean(smsReady||whatsappReady),
+app.get('/config',(_q,res)=>res.json({pushEnabled:vapidReady,fcmEnabled:fcmReady,twilioEnabled:Boolean(smsReady||whatsappReady),
  vapidPublicKey:vapidReady?E.VAPID_PUBLIC_KEY:null,smsEnabled:smsReady,whatsappEnabled:whatsappReady,channels:['push','sms','whatsapp']}));
 const lastRequest=new Map();
 function throttle(req,res,next){const key=hash(req.ip||'unknown'),now=Date.now(),value=lastRequest.get(key)||[];
  const recent=value.filter(t=>now-t<60000);if(recent.length>=12)return res.status(429).json({error:'Demasiadas solicitudes; espera un minuto'});
  recent.push(now);lastRequest.set(key,recent);if(lastRequest.size>8000)lastRequest.clear();next();}
+function normalizeFcmPreferences(pref){
+ const cat=category(typeof pref.category==='string'?pref.category:'Todas');
+ return {category:cat,team:text(typeof pref.team==='string'?pref.team:'',90),field:text(typeof pref.field==='string'?pref.field:'',100),
+  types:Array.isArray(pref.types)?pref.types.filter(t=>noticeTypes.includes(t)).slice(0,12):[]};
+}
+registerFcmEnrollmentRoutes({app,throttle,enrollment:createFcmEnrollment({
+ pool,enabled:fcmReady,normalizePreferences:normalizeFcmPreferences
+})});
 async function subscribe(req,res){
  if(!vapidReady)return res.status(503).json({error:'Push todavía no configurado'});
  const subscription=req.body?.subscription,pref=req.body?.preferences||{};
@@ -200,7 +210,7 @@ app.post('/admin/notices',admin,requirePermission('notices:write'),async(req,res
  const when=Date.parse(sendAt||'');
  if(!title||!body||title.length>120||body.length>700||!Number.isFinite(when)||when<Date.now()-120000||
  selected.length===0||selected.some(x=>!allowed.includes(x))||!noticeTypes.includes(type))return res.status(400).json({error:'Aviso inválido; define título, mensaje, canales, tipo y hora futura'});
- if(selected.includes('push')&&!vapidReady||selected.includes('sms')&&!smsReady||
+ if(selected.includes('push')&&!vapidReady&&!fcmReady||selected.includes('sms')&&!smsReady||
  selected.includes('whatsapp')&&!whatsappReady)
  return res.status(503).json({error:'Hay canales sin configurar'});
  const id=crypto.randomUUID();
@@ -325,7 +335,7 @@ app.put('/admin/notices/:id',admin,requirePermission('notices:write'),async(req,
  if(!Number.isInteger(revision)||revision<1||!title||!body||title.length>120||body.length>700||
  !Number.isFinite(when)||when<Date.now()||!selected.length||selected.some(x=>!allowed.includes(x))||!noticeTypes.includes(type))
  return res.status(400).json({error:'Datos de edición no válidos'});
- if((selected.includes('push')&&!vapidReady)||(selected.includes('sms')&&!smsReady)||(selected.includes('whatsapp')&&!whatsappReady))
+ if((selected.includes('push')&&!vapidReady&&!fcmReady)||(selected.includes('sms')&&!smsReady)||(selected.includes('whatsapp')&&!whatsappReady))
  return res.status(503).json({error:'Hay canales aún no configurados'});
  try{
   const r=await pool.query(`UPDATE ljr_scheduled_notices
@@ -417,11 +427,15 @@ async function dispatchDue(){
  processing_at=now() WHERE id IN(SELECT id FROM ljr_scheduled_notices
  WHERE (status='queued' OR (status='processing' AND processing_at<now()-interval '30 minutes'))
  AND approved_at IS NOT NULL AND send_at<=now() ORDER BY send_at LIMIT 10 FOR UPDATE SKIP LOCKED)
- RETURNING id,title,body,category,channels,notice_type,team,field`);
+ RETURNING id,title,body,category,channels,notice_type,team,field,revision`);
  let attempted=0;
  for(const job of jobs.rows){
   for(const channel of job.channels){
    if(channel==='app')continue;
+   if(channel==='push'){
+    attempted+=await dispatchFcmNotice({pool,transport:fcmTransport,job,matchPreferences,onceLog,logStatus});
+    if(!vapidReady)continue;
+   }
    const sql=channel==='push'
     ?'SELECT endpoint,subscription,category,preferences FROM ljr_push_subscriptions ORDER BY created_at LIMIT 1000'
     :'SELECT phone,category FROM ljr_message_consent WHERE channel=$1 AND opted_out_at IS NULL ORDER BY phone LIMIT 1000';
