@@ -292,7 +292,13 @@ try{
  for(const width of [320,360,390,412,430]){
   await page.setViewportSize({width,height:915});
   await page.evaluate(()=>document.fonts.ready);
-  await page.waitForTimeout(350);
+  await page.waitForFunction(()=>{
+   for(let el=document.querySelector('[data-v64-susp-priority]');el;el=el.parentElement){
+    if(el.getAnimations().some(a=>a.playState==='running'&&Number.isFinite(a.effect?.getComputedTiming().endTime)))return false;
+   }
+   return true;
+  },null,{timeout:6000});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   const boxes=await page.evaluate(()=>['match','venue','reason','priority'].map(key=>{
    const field=document.querySelector('#screen [data-v64-susp-'+key+']');
    const label=field.closest('label').querySelector('b');
