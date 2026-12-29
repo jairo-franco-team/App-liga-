@@ -1,3 +1,4 @@
+import {emailClient} from './liga-email.js';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 const nativeBiometric=registerPlugin('LigaBiometric');
 /* V569 — Cuenta propia de Liga Juventino.
@@ -470,6 +471,7 @@ function profileRegisterMarkup(){
       '<button class="v569-link" type="button" data-copy-generated>Copiar contraseña</button>'+
           field('CONFIRMAR CONTRASEÑA',input('password','data-v569-confirm','Repite la contraseña','','autocomplete="new-password"'))+
       '<label class="v569-check"><input type="checkbox" data-v569-face><i></i><span><b>Configurar rostro / Face ID después de crear la cuenta</b><small>Android/Chrome abrirá la seguridad del teléfono. La app no toma ni guarda una foto de tu cara.</small></span></label>'+      '<label class="v569-check"><input type="checkbox" data-v569-bio><i></i><span><b>Usar huella / biometría</b><small>Activa el acceso rápido con la seguridad biométrica del dispositivo.</small></span></label>'+      '<label class="v569-check v577-remember-device"><input type="checkbox" data-v569-remember-device checked><i></i><span><b>Recordar este dispositivo</b><small>Vincula esta instalación con tu perfil para reconocerla en próximos accesos.</small></span></label>'+
+      '<label class="v569-check"><input type="checkbox" data-cloud-signup><i></i><span><b>Entrar también desde otros dispositivos</b><small>Crear cuenta con correo y contraseña en Firebase. Se sincronizan nombre y alias. Confirma el enlace que recibirás.</small></span></label>'+
       '<label class="v569-check"><input type="checkbox" data-v569-terms checked><i></i><span><b>Guardar esta cuenta en este dispositivo</b><small>Tu contraseña se protege con derivación criptográfica; la app no guarda tu rostro ni tu huella.</small></span></label>'+
     '</div>'+
     '<button class="v569-primary v575-create-account" type="button" data-v569-register><span>Crear mi cuenta</span><i aria-hidden="true">➜</i></button>'+
@@ -489,9 +491,101 @@ function fingerprintHelp(){
     (isNative()?'<button type="button" class="v569-secondary" data-open-security>Abrir seguridad de Android</button>':'')+
     '<p>Al regresar, prueba la biometría. Conserva tu contraseña por si necesitas volver a vincular el acceso.</p></details>';
 }
+const emailAuth=emailClient();
+function cloudMessage(e){
+ switch(e.code){
+  case 'EMAIL_EXISTS':return 'Si ya tienes cuenta, entra con tu correo o solicita un enlace para recuperar la contraseña.';
+  case 'UNVERIFIED':return 'Confirma tu correo antes de entrar. Revisa también la carpeta de spam o solicita otro correo de verificación.';
+  case 'TOO_MANY_ATTEMPTS_TRY_LATER':case 'QUOTA_EXCEEDED':return 'Hay demasiadas solicitudes. Inténtalo más tarde.';
+  case 'INVALID_EMAIL':return 'Revisa tu dirección de correo.';
+  case 'WEAK_PASSWORD':case 'PASSWORD_DOES_NOT_MEET_REQUIREMENTS':return 'Elige una contraseña más fuerte.';
+  case 'INVALID_LOGIN_CREDENTIALS':case 'EMAIL_NOT_FOUND':case 'INVALID_PASSWORD':return 'Revisa tu correo y contraseña. Si creaste un perfil local, usa Entrar en este dispositivo.';
+  default:return 'No se pudo completar la operación. Revisa la conexión y vuelve a intentarlo.';
+ }
+}
+function cloudNotice(a){
+ if(!a.cloud)return '';
+ return '<p role="status">'+(a.cloud.sent?'Confirma el enlace que enviamos a tu correo para entrar en otros equipos.':'Solicita otro correo de verificación desde Iniciar sesión.')+
+  (a.cloud.uploaded?'':' Después, guarda tu nombre y alias desde Seguridad.')+'</p>';
+}
+function cloudOptions(a){
+ const address=a.cloud?.email||a.email;
+ return '<section class="v569-card" style="overflow-wrap:anywhere"><h3>Acceso en otros dispositivos</h3>'+
+  (address?'<p>'+esc(address)+'</p><p>Se guardan en Firebase tu nombre y alias. El teléfono, la biometría y los permisos quedan fuera. El correo de acceso es independiente del contacto local.</p>'+
+   field('Contraseña de este dispositivo',input('password','data-device-pass','Confirma tu acceso local','','autocomplete="current-password"'))+
+   field('Contraseña de la cuenta por correo',input('password','data-mail-pass','Mínimo 8 caracteres','','autocomplete="off"'))+
+   (!a.cloud?'<button type="button" class="v569-primary" data-mail="create">Activar acceso por correo</button>':'')+
+   '<button type="button" class="v569-secondary" data-mail="upload">'+(a.cloud?'Actualizar nombre y alias en la nube':'Vincular cuenta verificada y subir mis datos')+'</button>'+
+   '<p>Para cambiar la contraseña de la nube usa el enlace de recuperación. El cambio local solo aplica aquí.</p>'+
+   '<button type="button" class="v569-link" data-mail="reset">Enviar enlace para cambiar contraseña</button>'+
+   '<p role="status" data-mail-status></p>':
+   '<button class="v569-secondary" type="button" data-v569-route="accountEdit">Agrega un correo en Editar perfil</button>')+'</section>';
+}
+async function cloudLogin(root,user,password){
+ const auth=authState();
+ let a=auth.accounts.find(x=>x.cloud?.uid===user.uid);
+ if(!a&&contactExists(user.email,''))return 'Ya hay un perfil local con ese correo. Entra en este dispositivo y vincúlalo desde Seguridad.';
+ const alias=cleanAlias(user.alias),name=String(user.name||'').trim().slice(0,100);
+ const safeName=name.length>=2&&!/[<>]/.test(name)?name:'Aficionado';
+ if(!a){
+  a={id:randomId(),email:user.email,phone:'',biometric:null,devices:[],createdAt:nowIso(),cloud:{uid:user.uid,email:user.email}};
+  auth.accounts.push(a);
+ }
+ a.name=safeName;
+ a.alias=uniqueAlias(alias||safeName,a.id);
+ const before=JSON.stringify(authState());
+ const record=await newPasswordRecord(password);
+ if(!root.isConnected||before!==JSON.stringify(authState()))return 'El perfil cambió. Inténtalo de nuevo.';
+ a.password=record;a.updatedAt=a.lastLoginAt=nowIso();
+ auth.currentId=a.id;saveAuth(auth);
+ const active=$('[data-v569-remember-device]',root)?.checked?rememberDevice(a,{method:'password'}):a;
+ setAppUser(active);
+ const next=takeReturnRoute();
+ if(next)go(next);else if(route()==='profile')renderLoggedProfile(active);else go('profile');
+ return '';
+}
+async function mailAction(btn){
+ const root=btn.closest('[data-v569-page]'),action=btn.dataset.mail;
+ const security=root.dataset.v569Page==='security';
+ const a=security?currentAccount():null;
+ const out=$(security?'[data-mail-status]':action==='reset'?'[data-mail-reset-status]':'[data-login-feedback]',root);
+ const email=normalizeEmail(security?a?.cloud?.email||a?.email:$('[data-v569-login-id]',root)?.value);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return out.textContent='Escribe tu correo completo en el campo de usuario.';
+ if(root.dataset.sending)return;
+ root.dataset.sending='1';btn.disabled=true;out.textContent='Un momento…';
+ try{
+  if(action==='reset'){
+   await emailAuth.reset(email);
+   out.textContent='Si la cuenta está registrada en la nube, recibirás un enlace. Revisa spam y después usa Entrar con correo.';
+   return;
+  }
+  const pass=$(security?'[data-mail-pass]':'[data-v569-login-password]',root).value;
+  if(pass.length<8)return out.textContent='Escribe tu contraseña de al menos 8 caracteres.';
+  if(security){
+   const device=$('[data-device-pass]',root);
+   if(!a||!await passwordOk(a,device.value))return out.textContent='Revisa la contraseña local.';
+   device.value='';$('[data-mail-pass]',root).value='';
+   const result=action==='create'?await emailAuth.create(email,pass,a):await emailAuth.access(email,pass,'upload',a);
+   const auth=authState(),saved=auth.accounts.find(x=>x.id===a.id);
+   if(auth.currentId!==a.id||!root.isConnected||JSON.stringify(saved)!==JSON.stringify(a))return out.textContent='El perfil cambió. Vuelve a entrar.';
+   if(auth.accounts.some(x=>x.id!==a.id&&x.cloud?.uid===result.uid))return out.textContent='Esta cuenta ya está vinculada en este equipo.';
+   saved.cloud={uid:result.uid,email};saveAuth(auth);
+   if(action==='create'){
+    btn.remove();
+    out.textContent=(result.sent?'Confirma el enlace enviado a tu correo.':'Usa Reenviar verificación en Iniciar sesión.')+(result.uploaded?'':' Después actualiza el nombre y alias aquí.');
+   }else out.textContent='Nombre y alias guardados. Usa Entrar con correo en el otro dispositivo.';
+   return;
+  }
+  const result=await emailAuth.access(email,pass,action);
+  if(action==='resend')out.textContent=result.sent?'Revisa tu bandeja de entrada y spam.':'El correo ya está confirmado.';
+  else out.textContent=await cloudLogin(root,result,pass);
+ }catch(e){out.textContent=cloudMessage(e)}
+ finally{delete root.dataset.sending;btn.disabled=false}
+}
 function recoveryMarkup(){
   return '<details data-ljr-help style="margin:10px 0;line-height:1.45;overflow-wrap:anywhere">'+
     '<summary style="cursor:pointer;padding:12px 2px;font-weight:700">¿Olvidaste tu contraseña?</summary>'+
+    '<p>Para cuentas vinculadas, escribe tu correo en el campo de usuario.</p><button type="button" class="v569-secondary" data-mail="reset">Enviar enlace a mi correo</button><p role="status" data-mail-reset-status></p>'+
     '<p>Escribe arriba tu usuario, correo o teléfono. Recupera el perfil con tu biometría o con el código que guardaste en Seguridad.</p>'+
     '<div class="v569-form">'+
     field('Nueva contraseña · mínimo 8 caracteres',input('password','data-reset-first','Nueva contraseña','','autocomplete="new-password"'))+
@@ -545,11 +639,11 @@ function profileLoginMarkup(){
     '<div class="v569-inline-head"><div><small>CUENTA LIGA JUVENTINO</small><h2>Iniciar sesión</h2><p>Entra aquí mismo con alias, teléfono o Gmail/correo.</p></div></div>'+
     (known?'<div class="v577-known-device"><span>✓</span><div><b>Dispositivo reconocido</b><small>Vinculado con @'+esc(known.alias)+'</small></div></div>':'')+
     '<div class="v569-form">'+
-      field('ALIAS, TELÉFONO O GMAIL',input('text','data-v569-login-id','@alias, teléfono o correo',known?.alias||'','autocomplete="username"'))+
+      field('ALIAS, TELÉFONO O CORREO',input('text','data-v569-login-id','@alias, teléfono o correo',known?.alias||'','autocomplete="username"'))+
       field('CONTRASEÑA',input('password','data-v569-login-password','Tu contraseña','','autocomplete="current-password"'))+
       '<label class="v569-check v577-remember-device"><input type="checkbox" data-v569-remember-device checked><i></i><span><b>Recordar este dispositivo</b><small>La app reconocerá esta instalación como un dispositivo habitual de tu perfil.</small></span></label>'+
     '</div>'+
-    '<button class="v569-primary" type="button" data-v569-login>Entrar</button><p role="status" data-login-feedback></p>'+recoveryMarkup()+
+    '<button class="v569-primary" type="button" data-v569-login>Entrar en este dispositivo</button><button type="button" class="v569-secondary" data-mail="login">Entrar con correo</button><small>Trae nombre y alias y actualiza la contraseña local con la de la nube.</small><button class="v569-link" type="button" data-mail="resend">Reenviar verificación</button><p role="status" data-login-feedback></p>'+recoveryMarkup()+
     (bio?'<button class="v569-secondary bio" type="button" data-v569-login-bio>◉ Entrar con rostro / huella</button>':'')+
     '<button class="v569-link" type="button" data-v569-profile-mode="register">Crear una cuenta</button>'+
   '</section>';
@@ -557,7 +651,7 @@ function profileLoginMarkup(){
 function profileSuccessMarkup(account){
   return '<section class="v569-inline-auth v569-inline-success" data-v569-page="success">'+
     '<div class="v569-success-mark">✓</div><small>CUENTA CREADA</small><h2>'+esc(account.name||account.alias)+'</h2>'+
-    '<p>Tu cuenta quedó lista y permanece dentro de la sección Perfil.</p>'+
+    cloudNotice(account)+'<p>Tu cuenta quedó lista y permanece dentro de la sección Perfil.</p>'+
     '<div class="v569-success-data"><span><small>ALIAS</small><b>@'+esc(account.alias)+'</b></span><span><small>CONTACTO</small><b>'+esc(contactText(account))+'</b></span><span><small>SEGURIDAD</small><b>'+(biometricEnabled(account)?biometricAccessLabel(account)+' activado':'Contraseña activa')+'</b></span><span><small>DISPOSITIVO</small><b>'+(isRememberedDevice(account)?'✓ Este dispositivo quedó recordado':'No recordado')+'</b></span></div>'+
     '<button class="v569-secondary" type="button" data-v569-route="accountSecurity">Guardar respaldo y código</button>'+
     '<button class="v569-primary" type="button" data-v569-profile-finish>Ver mi perfil</button>'+
@@ -680,7 +774,8 @@ function authShell(kind){
           '<button class="v569-link" type="button" data-copy-generated>Copiar contraseña</button>'+
           field('CONFIRMAR CONTRASEÑA',input('password','data-v569-confirm','Repite la contraseña','','autocomplete="new-password"'))+
           '<label class="v569-check"><input type="checkbox" data-v569-face><i></i><span><b>Configurar rostro / Face ID después de crear la cuenta</b><small>La verificación la hace la seguridad del teléfono; la app no guarda tu rostro.</small></span></label>'+          '<label class="v569-check"><input type="checkbox" data-v569-bio><i></i><span><b>Activar huella / biometría</b><small>También puedes usar huella o el método biométrico seguro del dispositivo.</small></span></label>'+          '<label class="v569-check v577-remember-device"><input type="checkbox" data-v569-remember-device checked><i></i><span><b>Recordar este dispositivo</b><small>Vincula esta instalación con tu perfil para reconocerla en próximos accesos.</small></span></label>'+
-          '<label class="v569-check"><input type="checkbox" data-v569-terms checked><i></i><span><b>Acepto guardar esta cuenta en este dispositivo</b><small>Los datos de acceso se almacenan localmente en la app.</small></span></label>'+
+          '<label class="v569-check"><input type="checkbox" data-cloud-signup><i></i><span><b>Entrar también desde otros dispositivos</b><small>Crear cuenta con correo y contraseña en Firebase. Se sincronizan nombre y alias. Confirma el enlace que recibirás.</small></span></label>'+
+      '<label class="v569-check"><input type="checkbox" data-v569-terms checked><i></i><span><b>Acepto guardar esta cuenta en este dispositivo</b><small>Los datos de acceso se almacenan localmente en la app.</small></span></label>'+
         '</div>'+
         '<button class="v569-primary" type="button" data-v569-register>Crear cuenta</button>'+
         '<button class="v569-link" type="button" data-v569-route="accountLogin">Ya tengo cuenta · Iniciar sesión</button>'+
@@ -693,11 +788,11 @@ function authShell(kind){
       header('CUENTA LIGA JUVENTINO','Iniciar sesión','Entra con tu alias, número telefónico o Gmail/correo.')+
       '<section class="v569-card">'+(known?'<div class="v577-known-device"><span>✓</span><div><b>Dispositivo reconocido</b><small>Vinculado con @'+esc(known.alias)+'</small></div></div>':'')+
       '<div class="v569-form">'+
-        field('ALIAS, TELÉFONO O GMAIL',input('text','data-v569-login-id','@alias, teléfono o correo',known?.alias||'','autocomplete="username"'))+
+        field('ALIAS, TELÉFONO O CORREO',input('text','data-v569-login-id','@alias, teléfono o correo',known?.alias||'','autocomplete="username"'))+
         field('CONTRASEÑA',input('password','data-v569-login-password','Tu contraseña','','autocomplete="current-password"'))+
         '<label class="v569-check v577-remember-device"><input type="checkbox" data-v569-remember-device checked><i></i><span><b>Recordar este dispositivo</b><small>La app reconocerá esta instalación como un dispositivo habitual de tu perfil.</small></span></label>'+
       '</div>'+
-      '<button class="v569-primary" type="button" data-v569-login>Entrar</button><p role="status" data-login-feedback></p>'+recoveryMarkup()+
+      '<button class="v569-primary" type="button" data-v569-login>Entrar en este dispositivo</button><button type="button" class="v569-secondary" data-mail="login">Entrar con correo</button><small>Trae nombre y alias y actualiza la contraseña local con la de la nube.</small><button class="v569-link" type="button" data-mail="resend">Reenviar verificación</button><p role="status" data-login-feedback></p>'+recoveryMarkup()+
       (bio?'<button class="v569-secondary bio" type="button" data-v569-login-bio>◉ Entrar con rostro / huella</button>':'')+
       '<button class="v569-link" type="button" data-v569-route="accountRegister">Crear una cuenta</button>'+
       '</section></section>';
@@ -705,7 +800,7 @@ function authShell(kind){
   if(kind==='accountEdit'){
     if(!a)return authShell('accountLogin');
     return '<section class="v569-page" data-v569-page="edit">'+
-      header('MI PERFIL','Editar perfil','Cambia tu nombre, alias o datos de contacto.')+
+      header('MI PERFIL','Editar perfil','Edita tus datos locales. Si vinculaste tu correo, sube los cambios de nombre y alias desde Seguridad.')+
       '<section class="v569-card"><div class="v569-form">'+
         field('NOMBRE',input('text','data-v569-edit-name','Tu nombre',a.name||'','autocomplete="name"'))+
         field('ALIAS',input('text','data-v569-edit-alias','Alias',a.alias||''))+
@@ -720,7 +815,7 @@ function authShell(kind){
     const faceScanAt=a.faceScan?.completedAt||'',faceScanDone=!!faceScanAt;
     return '<section class="v569-page" data-v569-page="security">'+
       header('SEGURIDAD','Rostro, huella y biometría','Primero comprueba la cámara con un escaneo visual. Después prueba la biometría segura del teléfono.')+
-      recoveryPanel()+
+      cloudOptions(a)+recoveryPanel()+
       '<section class="v569-card">'+
         '<div class="v806-scan-row '+(faceScanDone?'done':'')+'"><span>📷</span><div><b>'+(faceScanDone?'Rostro detectado por la cámara':'Escaneo visual de rostro pendiente')+'</b><small>'+(faceScanDone?'Escaneo completado '+esc(fmtDate(faceScanAt))+' · no se guardó ninguna foto.':'Abre la cámara frontal y mantén tu cara centrada dentro del óvalo.')+'</small></div></div>'+
         '<button class="v569-primary" type="button" data-v806-face-scan>📷 '+(faceScanDone?'Volver a escanear rostro':'Escanear rostro con cámara')+'</button>'+
@@ -796,6 +891,10 @@ async function registerFromPage(root){
   if(contactExists(email,phone))return toast('Ese teléfono o correo ya está registrado');
   const remember=$('[data-v569-remember-device]',root)?.checked!==false;
   const rec={id:randomId(),name,alias,phone,email,createdAt:nowIso(),updatedAt:nowIso(),lastLoginAt:nowIso(),password:await newPasswordRecord(pass),biometric:null,devices:[]};
+  if($('[data-cloud-signup]',root)?.checked){
+    if(!email)return toast('Agrega tu correo para entrar desde otros equipos');
+    try{rec.cloud=await emailAuth.create(email,pass,rec)}catch(e){return toast(cloudMessage(e))}
+  }
   const auth=authState();if(aliasExists(alias)||contactExists(email,phone))return toast('Perfil ya registrado');auth.accounts.push(rec);auth.currentId=rec.id;saveAuth(auth);
   const active=remember?rememberDevice(rec,{verified:false,method:'registration'}):rec;setAppUser(active);
   const faceRequested=$('[data-v569-face]',root)?.checked===true;
@@ -819,7 +918,7 @@ function showCredentials(account){
   }
   $('.v569-credentials')?.remove();
   const el=document.createElement('div');el.className='v569-credentials';
-  el.innerHTML='<section style="max-height:90dvh;overflow:auto;overflow-wrap:anywhere"><header><span>🔑</span><h2>Cuenta creada</h2><button type="button" data-v569-close-creds>×</button></header><div class="v569-cred-body"><p>Guarda tu alias. Puedes iniciar sesión con el alias, teléfono o Gmail/correo registrado.</p><div><small>ALIAS</small><b>@'+esc(account.alias)+'</b></div><div><small>CONTACTO</small><b>'+esc(contactText(account))+'</b></div></div><footer><button type="button" data-open-kit>Guardar respaldo</button><button type="button" data-v569-copy-alias>Copiar alias</button><button type="button" data-v569-admin-link>Administración verificada</button><button class="primary" type="button" data-v569-finish>Ir a mi perfil</button></footer></section>';
+  el.innerHTML='<section style="max-height:90dvh;overflow:auto;overflow-wrap:anywhere"><header><span>🔑</span><h2>Cuenta creada</h2><button type="button" data-v569-close-creds>×</button></header><div class="v569-cred-body">'+cloudNotice(account)+'<p>Guarda tu alias. Puedes iniciar sesión con el alias, teléfono o Gmail/correo registrado.</p><div><small>ALIAS</small><b>@'+esc(account.alias)+'</b></div><div><small>CONTACTO</small><b>'+esc(contactText(account))+'</b></div></div><footer><button type="button" data-open-kit>Guardar respaldo</button><button type="button" data-v569-copy-alias>Copiar alias</button><button type="button" data-v569-admin-link>Administración verificada</button><button class="primary" type="button" data-v569-finish>Ir a mi perfil</button></footer></section>';
   document.body.appendChild(el);
   $('[data-open-kit]',el).onclick=()=>{el.remove();go('accountSecurity')};
   $('[data-v569-close-creds]',el).onclick=()=>{el.remove();go('profile')};
@@ -858,7 +957,7 @@ async function saveProfile(root){
   if(phone&&phone.length!==10)return toast('Teléfono no válido');
   if(contactExists(email,phone,a.id))return toast('Ese teléfono o correo ya está registrado');
   const auth=authState(),idx=auth.accounts.findIndex(x=>x.id===a.id);
-  auth.accounts[idx]={...auth.accounts[idx],name,alias,email,phone,updatedAt:nowIso()};saveAuth(auth);updateMainStoreAccount(auth.accounts[idx]);toast('Perfil actualizado');setTimeout(()=>go('profile'),250);
+  auth.accounts[idx]={...auth.accounts[idx],name,alias,email,phone,updatedAt:nowIso()};saveAuth(auth);updateMainStoreAccount(auth.accounts[idx]);toast(a.cloud?'Guardado aquí. Actualiza la nube en Seguridad.':'Perfil actualizado');setTimeout(()=>go(a.cloud?'accountSecurity':'profile'),250);
 }
 async function changePassword(root){
   const a=currentAccount();if(!a)return go('accountLogin');
@@ -870,7 +969,7 @@ async function changePassword(root){
   const auth=authState(),idx=auth.accounts.findIndex(x=>x.id===a.id);
   if(auth.currentId!==a.id||auth.accounts[idx]?.password?.hash!==a.password.hash)return toast('Vuelve a iniciar sesión');
   delete auth.accounts[idx].recovery;auth.accounts[idx].password=record;auth.accounts[idx].updatedAt=nowIso();saveAuth(auth);
-  toast('Contraseña actualizada');setTimeout(()=>go('profile'),300);
+  toast('Contraseña local actualizada');setTimeout(()=>go('profile'),300);
 }
 function logout(){
   overlay('Cerrando sesión…','Serás redirigido en un momento.');
@@ -1037,6 +1136,8 @@ document.addEventListener('click',async e=>{
     }catch(_){toast('No se pudo comprobar el acceso. Revisa tu conexión.')}
     return;
   }
+  const mail=e.target.closest('[data-mail]');
+  if(mail&&mail.closest('[data-v569-page]')){e.preventDefault();await mailAction(mail);return}
   const register=e.target.closest('[data-v569-register]');
   if(register){
     e.preventDefault();if(register.disabled)return;
