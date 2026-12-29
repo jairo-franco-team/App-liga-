@@ -312,7 +312,7 @@ async function configureFaceAccess(account){
   return enrollBiometric(account,'face');
 }
 
-async function verifyBiometric(account){
+async function confirmBiometric(account){
   if(!biometricEnabled(account))throw new Error('Esta cuenta no tiene biometría activada');
   overlay('Confirma tu identidad','Usa la seguridad biométrica del teléfono para verificar que eres tú.','bio');
 
@@ -332,6 +332,10 @@ async function verifyBiometric(account){
     if(!result)throw new Error('No se pudo verificar el dispositivo');
   }
 
+  closeOverlay();
+}
+async function verifyBiometric(account){
+  await confirmBiometric(account);
   const auth=authState(),idx=auth.accounts.findIndex(a=>a.id===account.id);
   let active=account;
   if(idx>=0){
@@ -374,6 +378,56 @@ function profileRegisterMarkup(){
     '<button class="v569-link" type="button" data-v569-profile-mode="login">Ya tengo cuenta · Iniciar sesión</button>'+
   '</section>';
 }
+function recoveryMarkup(){
+  return '<details data-ljr-help style="margin:10px 0;line-height:1.45;overflow-wrap:anywhere">'+
+    '<summary style="cursor:pointer;padding:12px 2px;font-weight:700">¿Olvidaste tu contraseña?</summary>'+
+    '<p>Este perfil se guarda en el dispositivo donde lo creaste. Escribe tu alias, correo o teléfono arriba. Si ya activaste la biometría, puedes elegir una nueva contraseña aquí.</p>'+
+    '<div class="v569-form">'+
+    field('Nueva contraseña · mínimo 8 caracteres',input('password','data-reset-first','Nueva contraseña','','autocomplete="new-password"'))+
+    field('Repite la contraseña',input('password','data-reset-again','Repite la contraseña','','autocomplete="new-password"'))+'</div>'+
+    '<button type="button" class="v569-secondary" data-reset-local>Verificar con biometría y guardar</button>'+
+    '<p role="status" data-reset-message></p>'+
+    '<p>¿Administras la Liga? Tu acceso administrativo se recupera por separado.</p>'+
+    '<button type="button" class="v569-secondary" data-v569-admin-link>Abrir acceso administrativo</button></details>';
+}
+function loginHelp(root,message){
+  const help=$('[data-ljr-help]',root);
+  if(!help)return toast(message);
+  help.open=true;
+  $('[data-login-feedback]',root).textContent=message;
+}
+async function recoverLocal(root,button){
+  if(button.disabled)return;
+  const out=$('[data-reset-message]',root);
+  const id=$('[data-v569-login-id]',root).value.trim();
+  const account=id&&findAccount(id);
+  if(!account)return out.textContent='Escribe arriba el identificador de un perfil guardado en este dispositivo.';
+  if(!biometricEnabled(account))return out.textContent='Este perfil no tiene biometría activada. No podemos verificarlo solo con el correo. Conserva tus datos en este dispositivo.';
+  const next=$('[data-reset-first]',root).value;
+  if(next.length<8)return out.textContent='Usa al menos 8 caracteres.';
+  if(next!==$('[data-reset-again]',root).value)return out.textContent='Las contraseñas no coinciden.';
+  button.disabled=true;
+  out.textContent='Confirma tu identidad para guardar el cambio.';
+  try{
+    await confirmBiometric(account);
+    const record=await newPasswordRecord(next);
+    const auth=authState(),saved=auth.accounts.find(x=>x.id===account.id);
+    if(!root.isConnected||!saved||JSON.stringify(saved.biometric)!==JSON.stringify(account.biometric)||
+       saved.password?.hash!==account.password?.hash||$('[data-v569-login-id]',root).value.trim()!==id)
+      return out.textContent='El perfil cambió. Vuelve a empezar.';
+    saved.password=record;
+    saved.updatedAt=nowIso();
+    saveAuth(auth);
+    root.querySelectorAll('input[type=password]').forEach(el=>el.value='');
+    out.textContent='';
+    $('[data-ljr-help]',root).open=false;
+    $('[data-login-feedback]',root).textContent='Contraseña local actualizada. Entra con tu nueva contraseña.';
+    $('[data-v569-login-password]',root).focus();
+  }catch{
+    closeOverlay();
+    out.textContent='No se completó la verificación o el guardado. Tu contraseña no cambió.';
+  }finally{button.disabled=false}
+}
 function profileLoginMarkup(){
   const bio=allAccounts().some(biometricEnabled),known=rememberedAccount();
   return '<section class="v569-inline-auth" data-v569-page="login">'+
@@ -384,7 +438,7 @@ function profileLoginMarkup(){
       field('CONTRASEÑA',input('password','data-v569-login-password','Tu contraseña','','autocomplete="current-password"'))+
       '<label class="v569-check v577-remember-device"><input type="checkbox" data-v569-remember-device checked><i></i><span><b>Recordar este dispositivo</b><small>La app reconocerá esta instalación como un dispositivo habitual de tu perfil.</small></span></label>'+
     '</div>'+
-    '<button class="v569-primary" type="button" data-v569-login>Entrar</button>'+
+    '<button class="v569-primary" type="button" data-v569-login>Entrar</button><p role="status" data-login-feedback></p>'+recoveryMarkup()+
     (bio?'<button class="v569-secondary bio" type="button" data-v569-login-bio>◉ Entrar con rostro / huella</button>':'')+
     '<button class="v569-link" type="button" data-v569-profile-mode="register">Crear una cuenta</button>'+
   '</section>';
@@ -530,7 +584,7 @@ function authShell(kind){
         field('CONTRASEÑA',input('password','data-v569-login-password','Tu contraseña','','autocomplete="current-password"'))+
         '<label class="v569-check v577-remember-device"><input type="checkbox" data-v569-remember-device checked><i></i><span><b>Recordar este dispositivo</b><small>La app reconocerá esta instalación como un dispositivo habitual de tu perfil.</small></span></label>'+
       '</div>'+
-      '<button class="v569-primary" type="button" data-v569-login>Entrar</button>'+
+      '<button class="v569-primary" type="button" data-v569-login>Entrar</button><p role="status" data-login-feedback></p>'+recoveryMarkup()+
       (bio?'<button class="v569-secondary bio" type="button" data-v569-login-bio>◉ Entrar con rostro / huella</button>':'')+
       '<button class="v569-link" type="button" data-v569-route="accountRegister">Crear una cuenta</button>'+
       '</section></section>';
@@ -658,10 +712,10 @@ function showCredentials(account){
 }
 async function loginFromPage(root){
   const id=$('[data-v569-login-id]',root)?.value||'',pass=$('[data-v569-login-password]',root)?.value||'';
-  const account=findAccount(id);if(!account)return toast('No encontramos esa cuenta en este dispositivo');
+  const account=findAccount(id);if(!account)return loginHelp(root,'No encontramos esa cuenta en este dispositivo.');
   overlay('Verificando cuenta…','Comprobando tus datos de acceso.');
   try{
-    if(!(await passwordOk(account,pass))){closeOverlay();return toast('Contraseña incorrecta')}
+    if(!(await passwordOk(account,pass))){closeOverlay();return loginHelp(root,'Contraseña incorrecta. Puedes recuperar el acceso abajo.')}
     const auth=authState(),idx=auth.accounts.findIndex(a=>a.id===account.id);auth.accounts[idx].lastLoginAt=nowIso();saveAuth(auth);
     const remember=$('[data-v569-remember-device]',root)?.checked!==false;
     const active=remember?rememberDevice(auth.accounts[idx],{verified:false,method:'password'}):touchRememberedDevice(auth.accounts[idx],{verified:false,method:'password'});
@@ -768,11 +822,24 @@ function enhanceProfile(){
     root.querySelector('[data-v569-logout]')?.remove();
   }
 }
+let showRecovery=false;
+document.addEventListener('click',event=>{
+  if(!event.target.closest?.('.lj-forgot[data-demo-auth="Recuperar contraseña"]'))return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  showRecovery=true;
+  go('accountLogin');
+  schedule();
+},true);
 function mountPage(){
   const r=route();if(!ROUTES.has(r))return;
   const screen=$('#screen');if(!screen)return;
   const placeholder=$('[data-v569-auth-mount]',screen);
   if(placeholder||!$('[data-v569-page]',screen))screen.innerHTML=authShell(r);
+  if(showRecovery&&r==='accountLogin'){
+    const help=$('[data-ljr-help]',screen);
+    if(help){showRecovery=false;help.open=true;help.querySelector('summary').focus()}
+  }
   const root=$('[data-v569-page]',screen);if(!root||root.dataset.bound)return;
   root.dataset.bound='1';
   if(root.dataset.v569Page==='register'){
@@ -842,6 +909,8 @@ document.addEventListener('click',async e=>{
     return;
   }
   if(e.target.closest('[data-v569-register]')){e.preventDefault();await registerFromPage(e.target.closest('[data-v569-page]'));return}
+  const reset=e.target.closest('[data-reset-local]');
+  if(reset){e.preventDefault();await recoverLocal(reset.closest('[data-v569-page]'),reset);return}
   if(e.target.closest('[data-v569-login]')){e.preventDefault();await loginFromPage(e.target.closest('[data-v569-page]'));return}
   if(e.target.closest('[data-v569-login-bio]')){e.preventDefault();await biometricLogin(e.target.closest('[data-v569-page]'));return}
   if(e.target.closest('[data-v569-save-profile]')){e.preventDefault();await saveProfile(e.target.closest('[data-v569-page]'));return}
