@@ -29,6 +29,34 @@
   };
   const svg=k=>'<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">'+glyph[k]+'</svg>';
 
+  // Keep a full row for the native control, even when older themes
+  // collapse an undecorated label to the height of its caption.
+  const originalStyles=new WeakMap();
+  function layoutFields(page){
+    const reason=page.querySelector('[data-v64-susp-reason]');
+    const grid=reason?.closest('.v64-form-grid');
+    if(!grid)return;
+    const mobile=matchMedia('(max-width:768px)').matches;
+    function style(el,rules){
+      if(!el)return;
+      if(!originalStyles.has(el))originalStyles.set(el,new Map());
+      const prev=originalStyles.get(el);
+      for(const [name,value] of Object.entries(rules)){
+        if(mobile){
+          if(!prev.has(name))prev.set(name,[el.style.getPropertyValue(name),el.style.getPropertyPriority(name)]);
+          if(el.style.getPropertyValue(name)!==value||el.style.getPropertyPriority(name)!=='important')el.style.setProperty(name,value,'important');
+        }else if(prev.has(name)){
+          el.style.setProperty(name,...prev.get(name));prev.delete(name);
+        }
+      }
+    }
+    style(grid,{display:'grid','grid-template-columns':'minmax(0, 1fr)','grid-template-rows':'none','grid-auto-rows':'minmax(88px, auto)','row-gap':'16px',height:'auto','max-height':'none'});
+    for(const label of grid.querySelectorAll(':scope > label')){
+      style(label,{display:'flex','flex-direction':'column','grid-row':'auto','grid-column':'1 / -1','min-height':'88px',height:'auto','max-height':'none',margin:'0px',padding:'0px',position:'relative',inset:'auto',gap:'8px',transform:'none',contain:'none','box-sizing':'border-box'});
+      style(label.querySelector('b'),{position:'static',margin:'0px',height:'auto',flex:'none',transform:'none'});
+      style(label.querySelector('select'),{position:'static',display:'block',flex:'none',height:'52px','min-height':'52px','max-height':'52px',margin:'0px',width:'100%','min-width':'0px','box-sizing':'border-box',transform:'none'});
+    }
+  }
   let queued=false;
   function apply(){
     queued=false;
@@ -36,6 +64,7 @@
     if(route!=='suspensionTool')return;
     const page=document.querySelector('#screen .v425-suspension');
     if(!page)return;
+    layoutFields(page);
     const fields=page.querySelectorAll('.v425-panel .v64-form-grid select,.v425-panel .v64-form-grid input,.v425-panel .v64-form-grid textarea');
     for(const control of fields){
       const label=control.closest('label');
@@ -85,6 +114,7 @@
     if(screen)new MutationObserver(queue).observe(screen,{childList:true,subtree:true});
     window.addEventListener('hashchange',queue);
     window.addEventListener('pageshow',queue);
+    window.addEventListener('resize',queue);
     queue();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});

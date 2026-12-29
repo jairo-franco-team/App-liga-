@@ -95,7 +95,21 @@ function boot(){
   scheduled=false;
   if(route()!==ROUTE)return;
   const page=$('.v425-suspension',screen);
-  if(page&&window.LJR_MEDIA?.admin)draw(page);
+  if(page&&window.LJR_MEDIA?.admin){
+   // Reserve the native control's height even when an asynchronous
+   // enhancement wraps it outside normal flow after the initial render.
+   const reason=page.querySelector('[data-v64-susp-reason]');
+   const row=reason?.closest('label');
+   if(row){
+    row.style.setProperty('min-height','calc(1.5em + 60px)','important');
+    row.style.setProperty('box-sizing','border-box','important');
+    const wrapper=reason.parentElement;
+    if(wrapper!==row){
+     wrapper.style.setProperty('min-height','52px','important');
+    }
+   }
+   draw(page);
+  }
  };
  const queueMount=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(mount)};
  new MutationObserver(queueMount).observe(screen,{childList:true,subtree:true});
