@@ -378,6 +378,19 @@ function profileRegisterMarkup(){
     '<button class="v569-link" type="button" data-v569-profile-mode="login">Ya tengo cuenta · Iniciar sesión</button>'+
   '</section>';
 }
+async function openSecuritySettings(){
+  if(isNative()){
+    try{await nativeBiometric.openSecuritySettings();return true}catch{}
+  }
+  return false;
+}
+function fingerprintHelp(){
+  return '<details style="margin:12px 0;line-height:1.5;overflow-wrap:anywhere">'+
+    '<summary style="cursor:pointer;padding:12px 0;font-weight:700">Cambiar huella</summary>'+
+    '<p>En los ajustes de seguridad de tu dispositivo agrega la nueva huella y elimina la anterior si ya no la usas. El cambio afecta a todo el dispositivo. La Liga no guarda huellas.</p>'+
+    (isNative()?'<button type="button" class="v569-secondary" data-open-security>Abrir seguridad de Android</button>':'')+
+    '<p>Al regresar, prueba la biometría. Conserva tu contraseña por si necesitas volver a vincular el acceso.</p></details>';
+}
 function recoveryMarkup(){
   return '<details data-ljr-help style="margin:10px 0;line-height:1.45;overflow-wrap:anywhere">'+
     '<summary style="cursor:pointer;padding:12px 2px;font-weight:700">¿Olvidaste tu contraseña?</summary>'+
@@ -613,6 +626,7 @@ function authShell(kind){
         '<div class="v569-security-state '+(enabled?'on':'off')+'"><span>◉</span><div><b>'+(enabled?'Biometría vinculada':'Biometría no vinculada')+'</b><small>'+(enabled?esc(a.biometric.device||deviceName())+(lastVerified?' · última prueba '+esc(fmtDate(lastVerified)):' · todavía sin prueba confirmada'):'Después del escaneo visual puedes vincular la biometría segura del teléfono.')+'</small></div></div>'+
         '<div class="v803-face-state '+(lastVerified?'ready':faceRequested?'legacy':'pending')+'"><span>🙂</span><div><b>'+(lastVerified?'Biometría probada correctamente':faceRequested?'Acceso facial solicitado, falta probarlo':'Acceso biométrico no confirmado')+'</b><small>'+(lastVerified?'El teléfono aceptó una biometría. Android/Chrome no informa si fue cara o huella.':faceRequested?'El escaneo de cámara y Face ID son pasos distintos. Usa “Probar biometría ahora” para comprobar la seguridad del teléfono.':'El escaneo de cámara sólo comprueba que detecta un rostro; la autenticación real la controla Android/iPhone.')+'</small></div></div>'+
         (!enabled?'<button class="v569-primary" type="button" data-v569-enable-face>🙂 Configurar acceso biométrico</button>':'')+
+        fingerprintHelp()+
         (enabled?'<button class="v569-primary v803-test-bio" type="button" data-v569-test-bio>✓ Probar biometría ahora</button>':'')+
         (enabled?'<button class="v569-danger" type="button" data-v569-disable-bio>Desactivar biometría</button>':'<button class="v569-secondary bio" type="button" data-v569-enable-bio>◉ Activar huella / biometría</button>')+
         '<div class="v803-face-steps"><b>Cómo comprobarlo</b><span>1. Toca “Escanear rostro con cámara” y centra tu cara.</span><span>2. Cuando marque “Rostro detectado”, la cámara y el detector ya funcionan.</span><span>3. Después configura y prueba la biometría del teléfono para el acceso seguro.</span></div>'+
@@ -927,6 +941,11 @@ document.addEventListener('click',async e=>{
   }return}
   if(e.target.closest('[data-v569-enable-face]')){e.preventDefault();try{await configureFaceAccess(currentAccount());schedule()}catch(err){closeOverlay();toast(err?.name==='NotAllowedError'?'Activación facial cancelada':(err?.message||'No se pudo activar el acceso facial'))}return}
   if(e.target.closest('[data-v569-enable-bio]')){e.preventDefault();try{await enrollBiometric(currentAccount(),'biometric');schedule()}catch(err){closeOverlay();toast(err?.name==='NotAllowedError'?'Activación cancelada':(err?.message||'No se pudo activar'))}return}
+  if(e.target.closest('[data-open-security]')){
+    e.preventDefault();
+    if(!await openSecuritySettings())toast('Abre Ajustes y busca Huella digital en Seguridad.');
+    return;
+  }
   if(e.target.closest('[data-v569-test-bio]')){e.preventDefault();try{await verifyBiometric(currentAccount());schedule()}catch(err){closeOverlay();toast(err?.name==='NotAllowedError'?'Prueba biométrica cancelada':(err?.message||'No se pudo completar la prueba'))}return}
   if(e.target.closest('[data-v569-verify-bio]')){e.preventDefault();try{await verifyBiometric(currentAccount());schedule()}catch(err){closeOverlay();toast(err?.name==='NotAllowedError'?'Verificación cancelada':(err?.message||'No se pudo verificar'))}return}
   if(e.target.closest('[data-v569-disable-bio]')){e.preventDefault();const a=currentAccount(),auth=authState(),idx=auth.accounts.findIndex(x=>x.id===a?.id);if(idx>=0){auth.accounts[idx].biometric=null;auth.accounts[idx].devices=(auth.accounts[idx].devices||[]).map(d=>({...d,verified:false}));saveAuth(auth);updateMainStoreAccount(auth.accounts[idx]);toast('Biometría desactivada');schedule()}return}
@@ -945,6 +964,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(schedule,800);
 
 window.LJR_V569_AUTH={
+  openSecuritySettings,
   openRegister,
   openLogin,
   openProfileRegister:()=>openProfileMode('register'),
