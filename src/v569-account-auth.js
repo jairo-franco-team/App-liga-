@@ -516,10 +516,24 @@ function cloudOptions(a){
    field('Contraseña de la cuenta por correo',input('password','data-mail-pass','Mínimo 8 caracteres','','autocomplete="off"'))+
    (!a.cloud?'<button type="button" class="v569-primary" data-mail="create">Activar acceso por correo</button>':'')+
    '<button type="button" class="v569-secondary" data-mail="upload">'+(a.cloud?'Actualizar nombre y alias en la nube':'Vincular cuenta verificada y subir mis datos')+'</button>'+
+   (a.cloud?'<details style="margin:12px 0"><summary style="cursor:pointer;padding:10px 0">Cambiar correo de acceso</summary>'+
+    '<p>Escribe arriba tus dos contraseñas. Confirma el enlace en la nueva dirección y vuelve a entrar con el correo nuevo. Si usas otro correo de contacto, se conservará.</p>'+
+    field('Correo nuevo',input('email','data-new-cloud-email','nombre@correo.com','','autocomplete="off" autocapitalize="off"'))+
+    '<button type="button" class="v569-secondary" data-mail="change-email">Verificar correo nuevo</button></details>':'')+
    '<p>Para cambiar la contraseña de la nube usa el enlace de recuperación. El cambio local solo aplica aquí.</p>'+
    '<button type="button" class="v569-link" data-mail="reset">Enviar enlace para cambiar contraseña</button>'+
    '<p role="status" data-mail-status></p>':
    '<button class="v569-secondary" type="button" data-v569-route="accountEdit">Agrega un correo en Editar perfil</button>')+'</section>';
+}
+function refreshCloudAddress(a,user){
+ if(!user.uid||a.cloud?.uid!==user.uid)throw Error();
+ if(a.email===a.cloud.email&&!contactExists(user.email,'',a.id))a.email=user.email;
+ a.cloud.email=user.email;
+}
+function recoveryAddress(value){
+ const input=String(value||'').trim();
+ if(input.includes('@')&&!input.startsWith('@'))return normalizeEmail(input);
+ return normalizeEmail(findAccount(input)?.cloud?.email);
 }
 async function cloudLogin(root,user,password){
  const auth=authState();
@@ -531,6 +545,7 @@ async function cloudLogin(root,user,password){
   a={id:randomId(),email:user.email,phone:'',biometric:null,devices:[],createdAt:nowIso(),cloud:{uid:user.uid,email:user.email}};
   auth.accounts.push(a);
  }
+ refreshCloudAddress(a,user);
  a.name=safeName;
  a.alias=uniqueAlias(alias||safeName,a.id);
  const before=JSON.stringify(authState());
@@ -549,7 +564,9 @@ async function mailAction(btn){
  const security=['security','accountCloud'].includes(root.dataset.v569Page);
  const a=security?currentAccount():null;
  const out=$(security?'[data-mail-status]':action==='reset'?'[data-mail-reset-status]':'[data-login-feedback]',root);
- const email=normalizeEmail(security?a?.cloud?.email||a?.email:$('[data-v569-login-id]',root)?.value);
+ const identifier=$('[data-v569-login-id]',root)?.value;
+ const email=security?normalizeEmail(a?.cloud?.email||a?.email):
+   action==='reset'?recoveryAddress(identifier):normalizeEmail(identifier);
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return out.textContent='Escribe tu correo completo en el campo de usuario.';
  if(root.dataset.sending)return;
  root.dataset.sending='1';btn.disabled=true;out.textContent='Un momento…';
@@ -562,9 +579,22 @@ async function mailAction(btn){
   const pass=$(security?'[data-mail-pass]':'[data-v569-login-password]',root).value;
   if(pass.length<8)return out.textContent='Escribe tu contraseña de al menos 8 caracteres.';
   if(security){
+   const newEmail=normalizeEmail($('[data-new-cloud-email]',root)?.value);
+   if(action==='change-email'){
+    if(!a?.cloud||!/^([^\s@]+)@[^\s@]+\.[^\s@]+$/.test(newEmail)||newEmail===email)
+     return out.textContent='Escribe una dirección nueva y válida.';
+    if(contactExists(newEmail,'',a.id)||allAccounts().some(x=>x.id!==a.id&&x.cloud?.email===newEmail))
+     return out.textContent='Ese correo ya pertenece a otro perfil de este equipo.';
+   }
    const device=$('[data-device-pass]',root);
    if(!a||!await passwordOk(a,device.value))return out.textContent='Revisa la contraseña local.';
+   if(!root.isConnected||JSON.stringify(currentAccount())!==JSON.stringify(a))return out.textContent='El perfil cambió. Vuelve a entrar.';
    device.value='';$('[data-mail-pass]',root).value='';
+   if(action==='change-email'){
+    await emailAuth.access(email,pass,action,a,newEmail);
+    out.textContent='Revisa el enlace en '+newEmail+'. Después de confirmar, cierra sesión y usa Entrar con correo con la nueva dirección.';
+    return;
+   }
    const result=action==='create'?await emailAuth.create(email,pass,a):await emailAuth.access(email,pass,'upload',a);
    const auth=authState(),saved=auth.accounts.find(x=>x.id===a.id);
    if(auth.currentId!==a.id||!root.isConnected||JSON.stringify(saved)!==JSON.stringify(a))return out.textContent='El perfil cambió. Vuelve a entrar.';
@@ -585,7 +615,7 @@ async function mailAction(btn){
 function recoveryMarkup(){
   return '<details data-ljr-help style="margin:10px 0;line-height:1.45;overflow-wrap:anywhere">'+
     '<summary style="cursor:pointer;padding:12px 2px;font-weight:700">¿Olvidaste tu contraseña?</summary>'+
-    '<p>Para cuentas vinculadas, escribe tu correo en el campo de usuario.</p><button type="button" class="v569-secondary" data-mail="reset">Enviar enlace a mi correo</button><p role="status" data-mail-reset-status></p>'+
+    '<p>Escribe tu correo de acceso arriba. En este dispositivo también puedes usar el alias o teléfono de un perfil vinculado.</p><button type="button" class="v569-secondary" data-mail="reset">Enviar enlace a mi correo</button><p role="status" data-mail-reset-status></p>'+
     '<p>Escribe arriba tu usuario, correo o teléfono. Recupera el perfil con tu biometría o con el código que guardaste en Seguridad.</p>'+
     '<div class="v569-form">'+
     field('Nueva contraseña · mínimo 8 caracteres',input('password','data-reset-first','Nueva contraseña','','autocomplete="new-password"'))+

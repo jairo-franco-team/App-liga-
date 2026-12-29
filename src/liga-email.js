@@ -31,7 +31,7 @@ export function emailClient(request=globalThis.fetch){
   const [save,mail]=await Promise.allSettled([upload(idToken,profile),verify(idToken)]);
   return {uid:localId,email,uploaded:save.status==='fulfilled',sent:mail.status==='fulfilled'};
  }
- async function access(email,password,action='login',profile){
+ async function access(email,password,action='login',profile,newEmail){
   const {idToken,localId}=await post('signInWithPassword',{email,password,returnSecureToken:true});
   if(!idToken||!localId)throw Error();
   const {users}=await post('lookup',{idToken}),user=users?.[0];
@@ -42,6 +42,11 @@ export function emailClient(request=globalThis.fetch){
    throw Object.assign(Error(),{code:'UNVERIFIED'});
   }
   if(action==='resend')return {sent:false};
+  if(action==='change-email'){
+   if(profile?.cloud?.uid!==localId||!newEmail||newEmail===email)throw Error();
+   await post('sendOobCode',{requestType:'VERIFY_AND_CHANGE_EMAIL',idToken,newEmail});
+   return {sent:true};
+  }
   if(action==='upload')await upload(idToken,profile);
   let name='',alias='';
   try{

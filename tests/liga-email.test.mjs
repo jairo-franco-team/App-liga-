@@ -51,3 +51,28 @@ test('Cambio de formulario sin recargar y conservación del texto en la misma ru
  path='accountRegister';run();assert.equal(page.dataset.v569Page,'register');
  assert.equal(paints,3);
 });
+test('Cambio de correo requiere la identidad vinculada y confirmación del destinatario',async()=>{
+ const next='otro@example.org',a={cloud:{uid:'uid',email}};
+ const {client,calls}=mock();
+ await assert.rejects(client.access(email,password,'change-email',{cloud:{uid:'otro'}},next));
+ await assert.rejects(client.access(email,password,'change-email',a,email));
+ assert.ok(!calls.some(([op])=>op==='sendOobCode'));
+ const unverified=mock(false);
+ await assert.rejects(unverified.client.access(email,password,'change-email',a,next),{code:'UNVERIFIED'});
+ assert.ok(!unverified.calls.some(([op])=>op==='sendOobCode'));
+ await client.access(email,password,'change-email',a,next);
+ assert.deepEqual(calls.at(-1),['sendOobCode',{requestType:'VERIFY_AND_CHANGE_EMAIL',idToken:'token',newEmail:next}]);
+ assert.equal(a.cloud.email,email);
+});
+test('Actualización por UID conserva contacto independiente y la recuperación admite alias vinculado',()=>{
+ const src=readFileSync('src/v569-account-auth.js','utf8');
+ const code=src.slice(src.indexOf('function refreshCloudAddress'),src.indexOf('async function cloudLogin'));
+ const a={id:'local',email,cloud:{uid:'uid',email}},u={uid:'uid',email:'nuevo@example.org'};
+ const {refreshCloudAddress:refresh,recoveryAddress:resolve}=Function('contactExists','findAccount','normalizeEmail',code+';return {refreshCloudAddress,recoveryAddress}')(s=>s==='ocupado@example.org',id=>['@liga','5512345678'].includes(id)?a:null,v=>(v||'').toLowerCase());
+ assert.throws(()=>refresh(a,{...u,uid:'otro'}));
+ refresh(a,u);assert.equal(a.email,u.email);
+ assert.equal(resolve('@liga'),u.email);assert.equal(resolve('5512345678'),u.email);
+ assert.equal(resolve('desconocido'),'');assert.equal(resolve('Liga@Example.org'),email);
+ refresh(a,{...u,email:'ocupado@example.org'});assert.equal(a.email,u.email);
+ a.email='contacto@example.org';refresh(a,u);assert.equal(a.email,'contacto@example.org');
+});
