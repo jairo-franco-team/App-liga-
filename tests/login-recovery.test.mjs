@@ -42,3 +42,16 @@ test('Solo la biometría ya registrada permite cambiar la contraseña local',asy
   assert.equal(profile.password.hash,'changed');
   assert.equal(button.disabled,false);
 });
+test('Cambiar huella usa los ajustes del sistema y conserva el acceso al cancelar',async()=>{
+  const body=source.slice(source.indexOf('async function openSecuritySettings'),source.indexOf('function fingerprintHelp'));
+  const make=Function('isNative','nativeBiometric',body+';return openSecuritySettings');
+  let calls=0;
+  const plugin={openSecuritySettings:async()=>{calls++}};
+  assert.equal(await make(()=>false,plugin)(),false);
+  assert.equal(calls,0);
+  assert.equal(await make(()=>true,plugin)(),true);
+  assert.equal(calls,1);
+  assert.equal(await make(()=>true,{openSecuritySettings:async()=>{throw Error('cancelled')}})(),false);
+  assert.match(media,/deviceFingerprintControls\(n\);try/);
+  assert.match(media,/admin-setup" target="_blank" rel="noopener noreferrer">Recuperar acceso del presidente/);
+});
