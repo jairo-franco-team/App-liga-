@@ -49,7 +49,11 @@ test('el diagnóstico es de solo lectura y admite IA integrada opcional',()=>{
  assert.match(code,/API\.availability\(options\)/);
  assert.match(code,/availability!=='available'/);
  assert.match(code,/aiOutput\.textContent=/);
- assert.match(code,/await verified\(\);remember\(\)/);
+ const guard=code.slice(code.indexOf('async function checkEditorOwner'),code.indexOf('async function openPages'));
+ assert.match(guard,/await verified\(\)/);
+ assert.match(guard,/user\.owner!==true\|\|user\.id!==account\.id/);
+ const action=code.slice(code.indexOf('async function execute(mode)'),code.indexOf("if(mode==='ads'||mode==='design'"));
+ assert.match(action,/await checkEditorOwner\(account\);[\s\S]*if\(!modal\.isConnected\|\|!sameOwner\(account\)\)return;[\s\S]*if\(item\)remember\(\)/);
 });
 test('la vista renovada mantiene controles accesibles en móvil',()=>{
  const css=src('src/v1075-admin-editor-center.css');
