@@ -239,7 +239,54 @@ async function exportLeagueArchive(button,status){
  finally{button.disabled=false}
 }
 
-async function manage(){if(!admin){await ensureAdmin();if(!admin)return login()}const n=modal('Administración de la Liga','<p>'+e(admin.name)+'</p><div class="liga-media-actions"><button data-edit>Publicar historia, foto o video</button><button data-live>Transmitir desde el teléfono</button></div><div class="liga-media-actions"><button data-password>Cambiar contraseña</button><button data-devices>Mis dispositivos</button><button data-posts>Mis publicaciones</button><button data-invites>Invitaciones de hospitalidad</button><button data-logout>Cerrar sesión</button></div>'+(admin.owner===true?'<h3>Personas y permisos</h3><p>Registra una cuenta independiente. En Permisos puedes elegir un cargo limitado y en Administrador adicional puedes delegar la gestión de avisos, juntas y cédulas. La propiedad del sitio se conserva.</p><div data-principals role="status" aria-live="polite">Comprobando cuentas autorizadas…</div><h3>Otros accesos autorizados · máximo seis</h3><div data-users></div><form><label>Nombre<input name="name" required maxlength="80"></label><label>Usuario<input name="username" required pattern="[a-z0-9._-]{3,40}"></label><label>Teléfono con código de país<input name="phone" type="tel" autocomplete="tel"></label><label>Contraseña inicial<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button>Crear cuenta con acceso limitado</button></form>':''));n.querySelector('[data-devices]').onclick=devices;n.querySelector('[data-posts]').onclick=publications;n.querySelector('[data-invites]').onclick=invitations;n.querySelector('[data-edit]').onclick=edit;const content=document.createElement('button');content.textContent='Contenido y datos de la Liga';content.onclick=()=>window.LJR_CMS?.open?.();n.querySelector('section').prepend(content);n.querySelector('[data-live]').onclick=broadcast;const status=n.querySelector('[data-status]');n.querySelector('[data-logout]').onclick=async()=>{try{await api('logout',{method:'POST'})}finally{clearSession(true);setAdmin(null);n.querySelector('[data-close]').click()}};n.querySelector('[data-password]').onclick=()=>{const d=modal('Cambiar contraseña','<form><label>Nueva contraseña<input type="password" name="password" required minlength="12" autocomplete="new-password"></label><button>Guardar y volver a entrar</button></form>');d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await api('password',{method:'POST',body:Object.fromEntries(new FormData(ev.target))});token='';localStorage.removeItem(key);sessionStorage.removeItem(key);window.LJR_ADMIN_BIOMETRIC?.clearSession().catch(()=>{});setAdmin(null);d.querySelector('[data-close]').click();n.querySelector('[data-close]').click();login()}catch(err){d.querySelector('[data-status]').textContent=err.message}}};if(admin.owner===true){
+function changeAdminPassword(panel){
+ if(!admin||!token||!panel.isConnected||document.querySelector('[data-password-change]'))return;
+ const previousToken=token;
+ const username=String(admin.username||'').trim();
+ const d=modal('Cambiar contraseña',
+   '<form data-password-change><p>Elige una contraseña de al menos 12 caracteres. Al guardarla volverás a iniciar sesión aquí mismo.</p>'+
+   '<label>Nueva contraseña<input type="password" name="password" required minlength="12" autocomplete="new-password"></label>'+
+   '<label>Confirmar contraseña<input type="password" name="confirmation" required minlength="12" autocomplete="new-password"></label>'+
+   '<button type="submit">Guardar y volver a entrar</button></form>');
+ const form=d.querySelector('form'),submit=form.querySelector('button'),status=d.querySelector('[data-status]');
+ const first=form.elements.namedItem('password'),again=form.elements.namedItem('confirmation');
+ const clear=()=>{first.value='';again.value=''};
+ d.addEventListener('media-close',clear,{once:true});
+ form.onsubmit=async ev=>{
+   ev.preventDefault();
+   if(submit.disabled)return;
+   if(token!==previousToken||!admin){clear();status.textContent='La sesión cambió. Abre de nuevo Administración.';return}
+   if(first.value.length<12||first.value!==again.value){
+     status.textContent='Usa al menos 12 caracteres y escribe la misma contraseña en ambos campos.';
+     again.focus();again.select();return;
+   }
+   submit.disabled=true;first.readOnly=again.readOnly=true;
+   status.textContent='Guardando…';
+   try{
+     await api('password',{method:'POST',body:{password:first.value}});
+   }catch(err){
+     submit.disabled=false;first.readOnly=again.readOnly=false;
+     status.textContent=err.status===401?'La sesión venció. Vuelve a entrar en Administración.':
+       err.status?err.message:'No se pudo confirmar el cambio. Revisa tu conexión antes de volver a intentarlo.';
+     return;
+   }
+   clear();
+   if(token!==previousToken)return;
+   clearSession(true);setAdmin(null);
+   for(const layer of [d,panel])if(layer.isConnected)layer.querySelector('[data-close]')?.click();
+   await login();
+   const box=document.querySelector('.liga-media-modal section[aria-label="Administración"]');
+   if(!box)return;
+   const user=box.querySelector('[name=username]'),pass=box.querySelector('[name=password]');
+   user.value=username;pass.value='';
+   const msg=username?'Contraseña guardada. Entra con tu usuario y la contraseña nueva.':'Contraseña guardada. Elige tu cuenta y escribe la contraseña nueva.';
+   box.querySelector('[data-login-hint]').textContent=msg;
+   box.querySelector('[data-status]').textContent=msg;
+   (username?pass:user).focus();
+ };
+}
+
+async function manage(){if(!admin){await ensureAdmin();if(!admin)return login()}const n=modal('Administración de la Liga','<p>'+e(admin.name)+'</p><div class="liga-media-actions"><button data-edit>Publicar historia, foto o video</button><button data-live>Transmitir desde el teléfono</button></div><div class="liga-media-actions"><button data-password>Cambiar contraseña</button><button data-devices>Mis dispositivos</button><button data-posts>Mis publicaciones</button><button data-invites>Invitaciones de hospitalidad</button><button data-logout>Cerrar sesión</button></div>'+(admin.owner===true?'<h3>Personas y permisos</h3><p>Registra una cuenta independiente. En Permisos puedes elegir un cargo limitado y en Administrador adicional puedes delegar la gestión de avisos, juntas y cédulas. La propiedad del sitio se conserva.</p><div data-principals role="status" aria-live="polite">Comprobando cuentas autorizadas…</div><h3>Otros accesos autorizados · máximo seis</h3><div data-users></div><form><label>Nombre<input name="name" required maxlength="80"></label><label>Usuario<input name="username" required pattern="[a-z0-9._-]{3,40}"></label><label>Teléfono con código de país<input name="phone" type="tel" autocomplete="tel"></label><label>Contraseña inicial<input name="password" type="password" required minlength="12" autocomplete="new-password"></label><button>Crear cuenta con acceso limitado</button></form>':''));n.querySelector('[data-devices]').onclick=devices;n.querySelector('[data-posts]').onclick=publications;n.querySelector('[data-invites]').onclick=invitations;n.querySelector('[data-edit]').onclick=edit;const content=document.createElement('button');content.textContent='Contenido y datos de la Liga';content.onclick=()=>window.LJR_CMS?.open?.();n.querySelector('section').prepend(content);n.querySelector('[data-live]').onclick=broadcast;const status=n.querySelector('[data-status]');n.querySelector('[data-logout]').onclick=async()=>{try{await api('logout',{method:'POST'})}finally{clearSession(true);setAdmin(null);n.querySelector('[data-close]').click()}};n.querySelector('[data-password]').onclick=()=>changeAdminPassword(n);if(admin.owner===true){
  const backup=document.createElement('button');
  backup.textContent='Descargar respaldo privado de la Liga';
  backup.type='button';backup.onclick=()=>exportLeagueArchive(backup,status);
