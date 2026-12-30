@@ -107,11 +107,14 @@ async function bioUnlock(){
   if(button && !button.hidden)button.click();
 }
 function prefillPhone(root){
-  const {identifier}=fields(root);if(!identifier)return;
+  const {identifier,password}=fields(root);if(!identifier)return;
+  if(password)password.value='';
+  const hint=root.querySelector('[data-login-hint]');
+  if(hint)hint.textContent='Introduce el teléfono autorizado y la contraseña de la Liga.';
   const account=currentLigaAccount(),phone=normalizePhone(account?.phone||'');
   identifier.type='tel';identifier.inputMode='tel';identifier.autocomplete='tel';
   identifier.placeholder='Número de teléfono autorizado';
-  if(phone){identifier.value=phone;toast('Teléfono de tu cuenta colocado')}
+  if(phone){identifier.value=phone;identifier.focus();toast('Teléfono de tu cuenta colocado')}
   else{identifier.value='';identifier.focus();toast('Escribe el número autorizado por el presidente')}
 }
 async function setupBiometric(root, remember, option){
@@ -132,7 +135,7 @@ function enhance(root){
   if(identifier){
     identifier.autocomplete='username';
     identifier.inputMode='text';
-    identifier.placeholder='Usuario o número de teléfono';
+    identifier.placeholder='Usuario, correo o teléfono';
     identifier.addEventListener('blur',()=>{
       const d=normalizePhone(identifier.value);
       if(/^\+?[\d\s()-]{8,}$/.test(identifier.value||'')&&d.length>=10)identifier.value=d;
