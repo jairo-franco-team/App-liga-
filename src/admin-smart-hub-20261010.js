@@ -4,13 +4,13 @@
 if(window.__LJR_ADMIN_SMART_1010__)return;
 window.__LJR_ADMIN_SMART_1010__=true;
 const DATA={
- content:['Contenido y datos','equipo jugador registrar inscribir altas tabla jornada resultado calendario goles sanciones cancha posiciones documentos cedula cédula'],
+ content:['Contenido y datos','equipo equipos jugador jugadores registrar inscribir altas tabla jornada resultado calendario goles sanciones cancha posiciones documentos cedula cédula'],
  publish:['Publicar','historia foto video noticia aviso publicar anuncio comunicado'],
  live:['Transmisiones','transmitir directo vivo tiktok facebook youtube streaming'],
  password:['Contraseña','seguridad clave contraseña cambiar recuperar'],
  devices:['Dispositivos','celular dispositivo sesiones teléfono huella biometria'],
  posts:['Mis publicaciones','mis publicaciones post publicados historial contenido'],
- invites:['Invitaciones','invitacion invitar administradores usuarios'],
+ invites:['Invitaciones','invitacion invitar hospitalidad'],
  logout:['Cerrar sesión','salir desconectar cerrar sesión']
 };
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -96,6 +96,34 @@ function activate(section){
  countTasks();area.before(hub);
  function search(){
   const q=normalize(input.value);
+  // Solo orientar hacia controles ya creados por la sesión autorizada.
+  const backup=/\b(respaldo[s]?|copia[s]?|backup|exportar|exportacion)\b/.test(q);
+  const access=!/\b(contrasena|clave|recuperar)\b/.test(q)&&/\b(administrador(?:es)?|permisos|propietario|usuarios|cuentas|acceso principal)\b/.test(q);
+  if(backup||access){
+    const target=backup
+      ? section.querySelector('[data-principals]')?.previousElementSibling
+      : section.querySelector('.ljr-admin-access')||section.querySelector('[data-principals]');
+    const available=!!target&&(backup
+      ? target.matches('button')&&target.textContent.trim()==='Descargar respaldo privado de la Liga'
+      : true);
+    for(const b of Object.values(map))b.hidden=true;
+    match.hidden=false;
+    go.hidden=!available;
+    go.onclick=null;
+    if(available){
+      msg.textContent=backup?'Revisa el destino antes de descargar. El archivo contiene datos privados.':'Consulta las cuentas autorizadas. Añadir una cuenta limitada no transfiere la propiedad.';
+      go.textContent=backup?'Ver respaldo privado':'Ver personas y permisos';
+      go.onclick=()=>{
+        if(!section.contains(target))return search();
+        target.scrollIntoView({block:'center'});
+        if(backup)target.focus({preventScroll:true});
+      };
+    }else{
+      msg.textContent=backup?'Esta sesión no muestra el respaldo privado. Se necesita una cuenta principal autorizada por el servidor.':'Esta sesión no muestra la gestión de cuentas. Solicita acceso al propietario de la Liga.';
+    }
+    count.textContent=available?'1 herramienta relacionada':'Herramienta no disponible en esta sesión';
+    return;
+  }
   let best=null;
   for(const [k,data] of Object.entries(DATA)){
     if(!map[k])continue;
