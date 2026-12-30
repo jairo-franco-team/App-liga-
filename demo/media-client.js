@@ -65,10 +65,27 @@ async function login(after){
  const bio=window.LJR_ADMIN_BIOMETRIC;
  let localAccount=null;try{localAccount=window.LJR_V569_AUTH?.currentAccount?.()||null}catch{}
  const phone=String(localAccount?.phone||'').replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');
- const preferredUser=phone||'';
- const n=modal('Administración','<p>Entra con tu usuario, correo o teléfono autorizado de la administración.</p><form><label>Usuario, correo o teléfono<input name="username" required autocomplete="username" value="'+e(preferredUser)+'"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><label class="liga-remember"><input type="checkbox" name="remember" checked> Recordar este dispositivo · 30 días</label><button type="submit">Entrar</button></form><button type="button" data-bio hidden style="display:none!important">Entrar con huella</button><p><a href="'+e(base)+'/admin-setup" target="_blank" rel="noopener">Configurar acceso del presidente</a></p><small data-login-hint>'+(phone?'Teléfono local sugerido; el servidor verificará la identidad.':'Introduce el usuario, correo o teléfono registrado en el CMS oficial.')+'</small>');
+ const presidentRoute=new URLSearchParams(location.search).get('acceso')==='presidente';
+ const preferredUser=presidentRoute?'presidente':phone||'';
+ const n=modal('Administración','<p>Entra con tu usuario, correo o teléfono autorizado de la administración.</p><form><label>Usuario, correo o teléfono<input name="username" required autocomplete="username" value="'+e(preferredUser)+'"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><label class="liga-remember"><input type="checkbox" name="remember" checked> Recordar este dispositivo · 30 días</label><button type="submit">Entrar</button></form><button type="button" data-bio hidden style="display:none!important">Entrar con huella</button><p><a href="'+e(base)+'/admin-setup" target="_blank" rel="noopener">Configurar acceso del presidente</a></p><small data-login-hint>'+(presidentRoute?'Usa la contraseña de la Liga para presidente.':phone?'Teléfono local sugerido; el servidor verificará la identidad.':'Introduce el usuario, correo o teléfono registrado en el CMS oficial.')+'</small>');
  n.pendingAction=after;const finish=()=>n.pendingAction?n.pendingAction():manage();
  const status=n.querySelector('[data-status]'),user=n.querySelector('input[name="username"]');
+ const hint=n.querySelector('[data-login-hint]');
+ const shortcut=document.createElement('button');
+ shortcut.type='button';
+ shortcut.dataset.presidentLogin='';
+ shortcut.textContent='Usar cuenta de presidente';
+ shortcut.style.cssText='width:100%;min-height:44px;margin:6px 0;white-space:normal';
+ const password=n.querySelector('input[name=password]');
+ function selectPresident(){
+   if(user.value!=='presidente')password.value='';
+   user.type='text';user.inputMode='text';user.autocomplete='username';
+   user.value='presidente';
+   hint.textContent='Usa la contraseña de la Liga para presidente. El correo de ChatGPT sirve para configurar el acceso.';
+ }
+ shortcut.onclick=()=>{selectPresident();password.focus()};
+ user.closest('label').before(shortcut);
+ user.autocapitalize='none';user.spellcheck=false;
  const bioButton=n.querySelector('[data-bio]');
  const help=document.createElement('details');
  help.dataset.adminRecovery='';
@@ -80,6 +97,19 @@ async function login(after){
    '<p>Si ya activaste la huella para administración, usa Entrar con huella en ese dispositivo. Después podrás cambiar tu contraseña.</p>'+
    '<p>Sin una sesión válida, solicita al responsable del servidor que verifique tu identidad. Este panel no ofrece restablecimiento por correo.</p>';
  bioButton.after(help);
+ const returnLink=document.createElement('a');
+ returnLink.href='https://jairo-franco-team.github.io/App-liga-/?panel=liga&acceso=presidente';
+ returnLink.textContent='Abrir el acceso vigente de presidente';
+ returnLink.target='_blank';returnLink.rel='noopener noreferrer';
+ const back=document.createElement('p');
+ back.textContent='Después de guardar, cierra la pestaña de configuración y regresa aquí. Si ves un 404, evita el enlace antiguo. ';
+ back.append(returnLink);help.prepend(back);help.prepend(help.querySelector('summary'));
+ n.querySelectorAll('a[href$="/admin-setup"]').forEach(link=>link.addEventListener('click',()=>{
+   selectPresident();
+   hint.textContent='Esta ventana queda lista para entrar. Al terminar, cierra la otra pestaña aunque aparezca 404.';
+   hint.scrollIntoView({block:'nearest'});
+ }));
+ if(presidentRoute)selectPresident();
  status.setAttribute('role','status');
  if(bio)bio.hasSession().then(r=>{
    if(r?.saved){bioButton.hidden=false;bioButton.style.removeProperty('display')}
@@ -122,7 +152,7 @@ async function login(after){
    const raw=String(b.username||'').trim();
    // La identidad local NO concede privilegios ni se convierte en «presidente».
    // El servidor valida cada identificador con su propia contraseña.
-   if(/^\+?[\d\s()-]{8,}$/.test(raw)){const p=raw.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');b.username=p||raw}
+   if(/^\+?[\d\s()-]{8,}$/.test(raw)){const p=raw.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');b.username=p||raw}else b.username=raw.toLowerCase()==='presidente'?'presidente':raw;
    Object.assign(b,deviceInfo());try{
  const r=await api('login',{method:'POST',body:b});
  saveSession(r.token,b.remember);
@@ -139,8 +169,9 @@ async function login(after){
    if(delay && (err.status===429||/demasiados intentos/i.test(err.message))){showDelay(delay);return}
    if(err.status===401||err.message==='Usuario o contraseña incorrectos.')help.open=true;
    status.textContent=err.message==='Usuario o contraseña incorrectos.'
-     ?'Usuario o contraseña incorrectos. Introduce las credenciales oficiales de tu propia cuenta administrativa.'
-     :err.message
+     ?'Usuario o contraseña incorrectos. Revisa el usuario y usa la clave de administración de la Liga.'
+     :err.message;
+   status.scrollIntoView({block:'nearest'});
  }}
 }
 
@@ -374,7 +405,7 @@ window.LJR_MEDIA={api,notifyAPI,get admin(){return admin},get authReady(){return
 if(new URLSearchParams(location.search).get('panel')==='liga'){
  const enter=async()=>{
   const url=new URL(location.href);
-  url.searchParams.delete('panel');
+  if(url.searchParams.get('acceso')!=='presidente')url.searchParams.delete('panel');
   history.replaceState(history.state,'',url);
   const account=await ensureAdmin();
   if(account)manage();else login(manage);
