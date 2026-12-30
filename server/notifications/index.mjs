@@ -11,7 +11,7 @@ import {ROLE_PERMS,roleFor,can,safeSubject} from './authorization.mjs';
 import {registerMeetingRoutes} from './meeting-store.mjs';
 import {registerCedulaRoutes} from './cedula-store.mjs';
 const app=express();app.disable('x-powered-by');app.set('trust proxy',1);
-const E=process.env, origin=E.WEB_ORIGIN||'https://jairofrancog7-star.github.io';
+const E=process.env, origin=E.WEB_ORIGIN||'https://jairo-franco-team.github.io';
 const publicUrl=(E.PUBLIC_API_ORIGIN||'').replace(/\/$/,'');
 const pool=new pg.Pool({connectionString:E.DATABASE_URL,max:8,connectionTimeoutMillis:7000,ssl:E.DATABASE_URL?.includes('sslmode=require')?{rejectUnauthorized:true}:undefined});
 if(!E.DATABASE_URL)throw new Error('Falta DATABASE_URL. Despliega PostgreSQL primero.');

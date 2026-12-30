@@ -241,7 +241,7 @@ jobs:
           with zipfile.ZipFile(sys.argv[1]) as apk:
               assert apk.testzip() is None, "Integridad APK incorrecta"
               config = json.loads(apk.read("assets/public/data/notifications-client.json"))
-              assert config["apiBaseUrl"] == "https://liga-avisos-api-production.up.railway.app", "API original incorrecta"
+              assert config["apiBaseUrl"] == "https://liga-avisos-api-production-dc421c8a.up.railway.app", "API original incorrecta"
           PY
           mv "$temp/signed.apk" "$apk"
           if [ "$SIGN_CANDIDATE" = true ]; then
