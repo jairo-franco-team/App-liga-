@@ -143,7 +143,12 @@ try {
    return {w:innerWidth,width:r.width,height:r.height,screen:s.width,left:r.left,right:r.right,columns:getComputedStyle(f).gridTemplateColumns.split(' ').length,fields:fields.length,checks:el.querySelectorAll('.v569-check').length,fit:[...fields,...btns].every(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.left>=r.left-1&&b.right<=r.right+1&&b.height>=40})};
   });
   assert.ok(m.width>=Math.min(920,m.screen)*.87&&m.width<=922&&m.left>=-1&&m.right<=m.screen+2&&m.fit,JSON.stringify(m));
-  assert.equal(m.fields,6);assert.equal(m.checks,4);
+  assert.equal(m.fields,6);assert.equal(m.checks,5);
+  // The register form now includes a separate Remember this device control.
+  // Check all five distinct options, rather than accepting an arbitrary extra checkbox.
+  for(const name of ['data-v569-face','data-v569-bio','data-v569-remember-device','data-cloud-signup','data-v569-terms']){
+   assert.equal(await form.locator('.v569-check input[type="checkbox"]['+name+']').count(),1,name);
+  }
   assert.equal(m.columns,m.w>=640?2:1);
   await form.locator('[data-v569-method="email"]').click();
   assert.equal(await form.getAttribute('data-method'),'email');

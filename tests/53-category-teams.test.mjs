@@ -7,6 +7,7 @@ const root=new URL('../',import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const season=JSON.parse(read('public/data/temporada-actual-2026.json'));
 const official=JSON.parse(read('data/official-live.json'));
+const audit=JSON.parse(read('data/adminfut-public-audit.json'));
 const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const keys={'3':'Primera Fuerza','5':'Intermedia','4':'Segunda Fuerza','2':'Veteranos 35+','1':'Veteranos 50+'};
 const count=Object.values(season.categories).reduce((sum,c)=>sum+c.teams.length,0);
@@ -35,7 +36,15 @@ test('el registro historico y el reporte oficial vigente conservan sus propios p
  assert.equal(ids.length,3);
  assert.ok(ids.every(r=>r[1]==='AMISTOSO'&&r[3]==='-'&&r[5]==='-'&&r[8].startsWith('20/12/2026 ')));
  assert.equal(official.categories['2'].counts.Equipos,10);
- assert.equal(official.categories['2'].public_sync_fields.standings.retrieved_on,'2026-12-14');
+ const verified=official.categories['2'].public_sync_fields.standings;
+ const report=audit.directReports['2'].standings;
+ assert.match(verified.retrieved_on,/^\d{4}-\d{2}-\d{2}$/);
+ assert.ok(verified.retrieved_on>='2026-12-30','no retroceder al corte anterior de la tabla');
+ assert.ok(verified.retrieved_on<=report.lastVerifiedOn,'la tabla no puede ser más reciente que su verificación');
+ assert.equal(report.status,'verified-table');
+ assert.equal(report.rows,official.categories['2'].standings[0].rows.length);
+ assert.equal(new URL(verified.source).pathname,new URL(report.source).pathname);
+ assert.equal(new URL(verified.source).searchParams.get('categoria'),'2');
 });
 
 
