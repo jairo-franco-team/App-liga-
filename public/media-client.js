@@ -2,7 +2,7 @@
 (()=>{
 const base=window.LJR_MEDIA_BASE||location.origin,key='liga-media-session',e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token='';try{token=localStorage.getItem(key)||sessionStorage.getItem(key)||''}catch{}let admin=null,items=[],busy=false,authReady=false,authRestore=null;const rememberKey='liga-media-remembered-until',THIRTY_DAYS=30*24*60*60*1000;
-async function api(path,options={}){const headers=new Headers(options.headers);if(token&&!headers.has('Authorization'))headers.set('Authorization','Bearer '+token);if(options.body&&typeof options.body==='object'&&!(options.body instanceof Blob)&&!(options.body instanceof ArrayBuffer)){options.body=JSON.stringify(options.body);headers.set('Content-Type','application/json')}const r=await fetch(base+'/api/'+path,{...options,headers});const result=await r.json();if(!r.ok)throw Object.assign(Error(result.error||'No se pudo conectar'),{status:r.status,retryAfter:r.headers.get('Retry-After'),retrySeconds:result.retryAfterSeconds});return result}
+async function api(path,options={}){const headers=new Headers(options.headers);if(token&&!headers.has('Authorization'))headers.set('Authorization','Bearer '+token);if(options.body&&typeof options.body==='object'&&!(options.body instanceof Blob)&&!(options.body instanceof ArrayBuffer)){options.body=JSON.stringify(options.body);headers.set('Content-Type','application/json')}const r=await fetch(base+'/api/'+path,{...options,headers});const result=await r.json().catch(()=>null);if(!result||typeof result!=='object')throw Object.assign(Error(r.status===401?'Usuario o contraseña incorrectos.':r.status===429?'Demasiados intentos.':'El servicio de la Liga no respondió correctamente. Inténtalo más tarde.'),{status:r.status,retryAfter:r.headers.get('Retry-After')});if(!r.ok)throw Object.assign(Error(result.error||'No se pudo conectar'),{status:r.status,retryAfter:r.headers.get('Retry-After'),retrySeconds:result.retryAfterSeconds});return result}
 function setAdmin(value){admin=value;document.documentElement.classList.toggle('ljr-owner-session',value?.owner===true);document.body.classList.toggle('liga-editor',!!admin);window.dispatchEvent(new CustomEvent('liga:admin',{detail:{admin}}));mount()}
 function message(text){const n=document.createElement('div');n.className='liga-media-toast';n.textContent=text;document.body.append(n);setTimeout(()=>n.remove(),4500)}
 function modal(title,body){const n=document.createElement('div');n.className='liga-media-modal';n.innerHTML='<section role="dialog" aria-modal="true" aria-label="'+e(title)+'"><header><h2>'+e(title)+'</h2><button data-close aria-label="Cerrar">×</button></header>'+body+'<p role="status" data-status></p></section>';document.body.append(n);let closed=false;const close=()=>{if(closed)return;closed=true;n.dispatchEvent(new Event('media-close'));n.remove()};n.querySelector('[data-close]').onclick=close;n.addEventListener('click',ev=>{if(ev.target===n)close()});const esc=ev=>{if(ev.key==='Escape')close()};document.addEventListener('keydown',esc);n.addEventListener('media-close',()=>document.removeEventListener('keydown',esc),{once:true});return n}
@@ -80,11 +80,35 @@ async function login(after){
  function selectPresident(){
    if(user.value!=='presidente')password.value='';
    user.type='text';user.inputMode='text';user.autocomplete='username';
+   user.placeholder='Usuario, correo o teléfono';
    user.value='presidente';
    hint.textContent='Usa la contraseña de la Liga para presidente. El correo de ChatGPT sirve para configurar el acceso.';
  }
  shortcut.onclick=()=>{selectPresident();password.focus()};
- user.closest('label').before(shortcut);
+ const byEmail=document.createElement('button');
+ byEmail.type='button';byEmail.dataset.adminEmail='';
+ byEmail.textContent='Entrar con correo';
+ byEmail.style.cssText=shortcut.style.cssText;
+ byEmail.onclick=()=>{
+   password.value='';
+   user.value=user.value.includes('@')?user.value.trim():'';
+   user.type='email';user.inputMode='email';user.autocomplete='username';
+   user.placeholder='Correo registrado en la administración';
+   hint.textContent='Usa el correo ya vinculado a tu cuenta de administración y la contraseña de la Liga.';
+   user.focus();
+ };
+ const byUser=document.createElement('button');
+ byUser.type='button';byUser.textContent='Entrar con usuario';
+ byUser.style.cssText=shortcut.style.cssText;
+ byUser.onclick=()=>{
+   password.value='';user.value='';user.type='text';user.inputMode='text';
+   user.placeholder='Usuario de administración';user.autocomplete='username';
+   hint.textContent='Escribe el usuario de administración de la Liga.';user.focus();
+ };
+ const methods=document.createElement('div');
+ methods.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px';
+ methods.append(byEmail,byUser);
+ user.closest('label').before(shortcut,methods);
  user.autocapitalize='none';user.spellcheck=false;
  const bioButton=n.querySelector('[data-bio]');
  const help=document.createElement('details');
@@ -155,6 +179,7 @@ async function login(after){
    if(/^\+?[\d\s()-]{8,}$/.test(raw)){const p=raw.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');b.username=p||raw}else b.username=raw;
    Object.assign(b,deviceInfo());try{
  const r=await api('login',{method:'POST',body:b});
+ if(!r?.admin||typeof r.token!=='string'||!r.token.trim())throw Error('No se pudo confirmar la sesión de administración.');
  saveSession(r.token,b.remember);
  const register=b.remember&&n.querySelector('[data-v620-register-bio]')?.checked;
  if(register&&bio){try{await bio.storeSession({token});status.textContent='Dispositivo recordado · huella activa.'}catch(err){message('Dispositivo recordado. No se pudo activar la huella: '+err.message)}}
@@ -167,9 +192,9 @@ async function login(after){
    submit.disabled=false;submit.textContent='Entrar';
    const delay=loginRetrySeconds(err);
    if(delay && (err.status===429||/demasiados intentos/i.test(err.message))){showDelay(delay);return}
-   if(err.status===401||err.message==='Usuario o contraseña incorrectos.')help.open=true;
-   status.textContent=err.message==='Usuario o contraseña incorrectos.'
-     ?'Usuario o contraseña incorrectos. Revisa el usuario y usa la clave de administración de la Liga.'
+   if(err.status===401||err.message==='Usuario o contraseña incorrectos.'){help.open=true;password.value='';}
+   status.textContent=(err.status===401||err.message==='Usuario o contraseña incorrectos.')
+     ?(raw.includes('@')?'Correo o contraseña incorrectos. Si configuraste el acceso del presidente, pulsa «Usar cuenta de presidente» y escribe la contraseña de la Liga.':'Usuario o contraseña incorrectos. Revisa el usuario y usa la clave de administración de la Liga.')
      :err.message;
    status.scrollIntoView({block:'nearest'});
  }}
