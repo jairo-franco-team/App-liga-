@@ -1,0 +1,51 @@
+name: Publicar marcador de la Liga
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: Código LJR1 del editor local (solo marcador, nunca el JSON privado)
+        required: true
+        type: string
+      publicar:
+        description: Confirmo el resultado y quiero publicar en la web
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: liga-marcador
+  cancel-in-progress: false
+jobs:
+  marcador:
+    if: github.ref == 'refs/heads/main' && github.repository == 'jairo-franco-team/App-liga-'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Revisar partido y comparar el marcador anterior
+        env:
+          SCORE_CODE: ${{ inputs.codigo }}
+          APPLY_SCORE: ${{ inputs.publicar }}
+        run: node scripts/marcador-local.mjs
+      - name: Guardar solo las dos copias deportivas y solicitar publicación
+        if: inputs.publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- data/official-live.json public/data/official-live.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Actualizar marcador confirmado por la administración local'
+            git push origin HEAD:main
+          fi
+          gh workflow run pages.yml --ref main
+          echo 'Comprueba el resultado del flujo Deploy Web to GitHub Pages.' >> "$GITHUB_STEP_SUMMARY"
