@@ -1,0 +1,25 @@
+name: Respaldo semanal de la Liga
+on:
+  schedule:
+    - cron: '23 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  conservar:
+    if: github.repository == 'jairo-franco-team/App-liga-' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Crear etiqueta sin sobrescribir versiones anteriores
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="liga-respaldo-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
+          endpoint="repos/$GITHUB_REPOSITORY/git"
+          if ! gh api "$endpoint/ref/tags/$tag" --silent 2>/dev/null; then
+            gh api --method POST "$endpoint/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
+          fi
+          test "$(gh api "$endpoint/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+          echo "Versión guardada: $tag ($GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
