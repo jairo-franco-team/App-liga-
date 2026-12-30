@@ -66,7 +66,7 @@ async function login(after){
  let localAccount=null;try{localAccount=window.LJR_V569_AUTH?.currentAccount?.()||null}catch{}
  const phone=String(localAccount?.phone||'').replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');
  const presidentRoute=new URLSearchParams(location.search).get('acceso')==='presidente';
- const preferredUser=presidentRoute?'presidente':phone||'';
+ const preferredUser=phone||'';
  const n=modal('Administración','<p>Entra con tu usuario, correo o teléfono autorizado de la administración.</p><form><label>Usuario, correo o teléfono<input name="username" required autocomplete="username" value="'+e(preferredUser)+'"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><label class="liga-remember"><input type="checkbox" name="remember" checked> Recordar este dispositivo · 30 días</label><button type="submit">Entrar</button></form><button type="button" data-bio hidden style="display:none!important">Entrar con huella</button><p><a href="'+e(base)+'/admin-setup" target="_blank" rel="noopener">Configurar acceso del presidente</a></p><small data-login-hint>'+(presidentRoute?'Usa la contraseña de la Liga para presidente.':phone?'Teléfono local sugerido; el servidor verificará la identidad.':'Introduce el usuario, correo o teléfono registrado en el CMS oficial.')+'</small>');
  n.pendingAction=after;const finish=()=>n.pendingAction?n.pendingAction():manage();
  const status=n.querySelector('[data-status]'),user=n.querySelector('input[name="username"]');
@@ -152,7 +152,7 @@ async function login(after){
    const raw=String(b.username||'').trim();
    // La identidad local NO concede privilegios ni se convierte en «presidente».
    // El servidor valida cada identificador con su propia contraseña.
-   if(/^\+?[\d\s()-]{8,}$/.test(raw)){const p=raw.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');b.username=p||raw}else b.username=raw.toLowerCase()==='presidente'?'presidente':raw;
+   if(/^\+?[\d\s()-]{8,}$/.test(raw)){const p=raw.replace(/\D/g,'').replace(/^52(?=\d{10}$)/,'');b.username=p||raw}else b.username=raw;
    Object.assign(b,deviceInfo());try{
  const r=await api('login',{method:'POST',body:b});
  saveSession(r.token,b.remember);
