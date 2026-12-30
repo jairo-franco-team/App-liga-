@@ -277,6 +277,52 @@ try{
    console.log('PASS forced PC responsive '+width+'px: original navigation, match rail, stories, banner, hero, lower cards and ads fit the real viewport (desktop screen report '+screenWidth+'px)');
   }finally{await page.close()}
  }
+ // Cambio de contraseña con API simulada y sin cuentas reales.
+ for(const width of [360,412,1366]){
+  const page=await browser.newPage({viewport:{width,height:760}});
+  try{
+   const requests=[];
+   const username=width===360?'presidente':width===412?'editor-test':'';
+   await page.route('**/*',route=>{
+    const req=route.request(),u=new URL(req.url());
+    if(u.origin!=='https://local.test')return route.abort();
+    if(u.pathname==='/api/login')return route.fulfill({json:{token:'mock-session',admin:{username,name:'Prueba',owner:false}}});
+    if(u.pathname==='/api/password'){
+     requests.push(req.postDataJSON());
+     return requests.length===1?route.fulfill({status:422,json:{error:'Revisa la clave'}}):route.fulfill({json:{ok:true}});
+    }
+    if(u.pathname.startsWith('/api/'))return route.fulfill({json:{items:[]}});
+    return route.fulfill({contentType:'text/html',body:'<main id="screen"></main>'});
+   });
+   await page.goto('https://local.test/');
+   await page.evaluate(()=>{window.LJR_V569_AUTH={currentAccount:()=>({phone:'5551234567'})}});
+   await page.addStyleTag({path:path.join(root,'public/media-ui.css')});
+   await page.addScriptTag({path:path.join(root,'public/media-client.js')});
+   await page.addScriptTag({path:path.join(root,'src/v620-admin-access-biometric.js')});
+   await page.evaluate(()=>window.LJR_MEDIA.login());
+   await page.fill('[name=username]',username||'otra-cuenta');
+   await page.fill('[name=password]','clave-simulada-1');
+   await page.click('form [type=submit]');
+   await page.click('[data-password]');
+   const form=page.locator('[data-password-change]');
+   await form.locator('[name=password]').fill('clave-simulada-2');
+   await form.locator('[name=confirmation]').fill('clave-simulada-3');
+   await form.locator('button').click();
+   assert.equal(requests.length,0);
+   await form.locator('[name=confirmation]').fill('clave-simulada-2');
+   await form.locator('button').click();
+   await page.waitForSelector('[data-status]:has-text("Revisa la clave")');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('liga-media-session')),'mock-session');
+   await form.locator('button').click();
+   await page.waitForSelector('[data-status]:has-text("Contraseña guardada")');
+   assert.deepEqual(requests,[{password:'clave-simulada-2'},{password:'clave-simulada-2'}]);
+   assert.equal(await page.inputValue('[name=username]'),username);
+   assert.equal(await page.inputValue('[name=password]'),'');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('liga-media-session')),null);
+   assert.equal(page.url(),'https://local.test/');
+   console.log('PASS cambio de contraseña dentro de la app',width);
+  }finally{await page.close()}
+ }
  // Isolated admin login with simulated authenticators. No external requests.
  for(const mode of ['unsupported','native','denied','web','cancel']){
   const page=await browser.newPage({viewport:{width:360,height:740}});
