@@ -1,9 +1,9 @@
 {
   "source": "https://www.juventinorosasliga.com",
-  "auditDateUtc": "2026-12-27",
+  "auditDateUtc": "2026-12-30",
   "dailyRequestBudget": {
-    "date": "2026-12-27",
-    "count": 17,
+    "date": "2026-12-30",
+    "count": 40,
     "blocked": null,
     "limit": 40
   },
@@ -558,7 +558,7 @@
             "46",
             "16",
             "LA ESPERANZA",
-            "-",
+            "2",
             "vs",
             "-",
             "DYNAMO",
@@ -615,6 +615,10 @@
           "card",
           "card-header",
           "card-body",
+          "player-card-small",
+          "player-avatar-placeholder",
+          "badge",
+          "player-avatar",
           "card-footer"
         ],
         "links": [
@@ -638,9 +642,13 @@
         ],
         "classes": [
           "bi-person-vcard",
+          "player-card-small",
+          "player-avatar",
+          "badge",
+          "player-avatar-placeholder",
           "card",
-          "card-body",
           "card-header",
+          "card-body",
           "card-footer"
         ],
         "links": [
@@ -1203,14 +1211,12 @@
             "02/01/2027 17:00",
             "---"
           ]
-        ],
-        "lastVerifiedOn": "2026-12-30"
+        ]
       },
       "standings": {
         "status": "verified-table",
         "rows": 10,
-        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=2&temporada=6",
-        "lastVerifiedOn": "2026-12-30"
+        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=2&temporada=6"
       },
       "scorers": {
         "status": "unverified-format-or-empty",
@@ -1241,9 +1247,7 @@
           "/reportes/jornadas/completo/",
           "/reportes/goleo/pdf/",
           "/reportes/goleo/xlsx/"
-        ],
-        "lastVerifiedOn": "2026-12-30",
-        "publicCardRows": 107
+        ]
       },
       "cards": {
         "status": "unverified-format-or-empty",
@@ -1256,10 +1260,6 @@
           "card",
           "card-header",
           "card-body",
-          "player-card-small",
-          "player-avatar-placeholder",
-          "badge",
-          "player-avatar",
           "card-footer"
         ],
         "links": [
@@ -2009,7 +2009,11 @@
       "standings": {
         "status": "verified-table",
         "rows": 11,
-        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=3&temporada=3"
+        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=3&temporada=3",
+        "lastAttempt": {
+          "status": "unverified-category-or-schema",
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=3&temporada=3"
+        }
       },
       "scorers": {
         "status": "unverified-format-or-empty",
@@ -4002,7 +4006,7 @@
             "ALDAMA FC",
             "-",
             "vs",
-            "-",
+            "3",
             "LA CANCHITA DEPORTES",
             "Campo 1 (Empastado)",
             "20/12/2026 10:00",
@@ -4013,7 +4017,11 @@
       "standings": {
         "status": "verified-table",
         "rows": 13,
-        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=5&temporada=4"
+        "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=5&temporada=4",
+        "lastAttempt": {
+          "status": "unverified-category-or-schema",
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=5&temporada=4"
+        }
       },
       "scorers": {
         "status": "unverified-format-or-empty",
@@ -4057,9 +4065,6 @@
           "card",
           "card-header",
           "card-body",
-          "player-card-small",
-          "player-avatar",
-          "badge",
           "card-footer"
         ],
         "links": [
@@ -4107,7 +4112,16 @@
       }
     }
   },
-  "categories": {},
+  "categories": {
+    "3": {
+      "teams": 2,
+      "players": 56
+    },
+    "5": {
+      "teams": 2,
+      "players": 58
+    }
+  },
   "registrationCoverage": {
     "1": {
       "status": "complete-recent-window",
@@ -4118,32 +4132,33 @@
       "emptyConfirmed": 1
     },
     "2": {
-      "status": "complete-recent-window",
-      "listed": 10,
+      "status": "deferred",
+      "listed": 0,
       "verified": 0,
-      "reused": 10,
+      "reused": 0,
       "failed": 0
     },
     "3": {
       "status": "complete-recent-window",
-      "listed": 11,
-      "verified": 1,
+      "listed": 13,
+      "verified": 3,
       "reused": 10,
       "failed": 0,
       "emptyConfirmed": 1
     },
     "4": {
-      "status": "complete-recent-window",
+      "status": "partial",
       "listed": 12,
-      "verified": 0,
-      "reused": 12,
-      "failed": 0
+      "verified": 1,
+      "reused": 10,
+      "failed": 1,
+      "emptyConfirmed": 1
     },
     "5": {
       "status": "complete-recent-window",
       "listed": 13,
-      "verified": 0,
-      "reused": 13,
+      "verified": 2,
+      "reused": 11,
       "failed": 0
     }
   },
@@ -4153,13 +4168,13 @@
       "listed": 6,
       "verified": 6,
       "players": 128,
-      "listCheckedOn": "2026-12-27",
+      "listCheckedOn": "2026-12-30",
       "oldestObservation": "2026-12-26",
       "confirmedEmptyTeams": [
         {
           "team": "BOCA JRS",
           "source": "https://www.juventinorosasliga.com/equipo/12/",
-          "checkedOn": "2026-12-27"
+          "checkedOn": "2026-12-30"
         }
       ]
     },
@@ -4168,53 +4183,60 @@
       "listed": 10,
       "verified": 10,
       "players": 288,
-      "listCheckedOn": "2026-12-27",
+      "listCheckedOn": "2026-12-29",
       "oldestObservation": "2026-12-26"
     },
     "3": {
       "status": "complete-recent-window",
-      "listed": 11,
-      "verified": 11,
-      "players": 292,
-      "listCheckedOn": "2026-12-27",
+      "listed": 13,
+      "verified": 13,
+      "players": 348,
+      "listCheckedOn": "2026-12-30",
       "oldestObservation": "2026-12-26",
       "confirmedEmptyTeams": [
         {
           "team": "GALACTICOS",
           "source": "https://www.juventinorosasliga.com/equipo/18/",
-          "checkedOn": "2026-12-27"
+          "checkedOn": "2026-12-30"
         }
       ]
     },
     "4": {
-      "status": "complete-recent-window",
+      "status": "partial-recent-window",
       "listed": 12,
-      "verified": 12,
-      "players": 330,
-      "listCheckedOn": "2026-12-27",
-      "oldestObservation": "2026-12-26"
+      "verified": 11,
+      "players": 272,
+      "listCheckedOn": "2026-12-30",
+      "oldestObservation": "2026-12-26",
+      "confirmedEmptyTeams": [
+        {
+          "team": "PIRATAS F C",
+          "source": "https://www.juventinorosasliga.com/equipo/57/",
+          "checkedOn": "2026-12-30"
+        }
+      ]
     },
     "5": {
       "status": "complete-recent-window",
       "listed": 13,
       "verified": 13,
-      "players": 340,
-      "listCheckedOn": "2026-12-27",
+      "players": 342,
+      "listCheckedOn": "2026-12-30",
       "oldestObservation": "2026-12-25"
     }
   },
   "registrationPriority": [
     "1",
     "3",
-    "2",
     "5",
-    "4"
+    "4",
+    "2"
   ],
-  "auditPriority": "players",
+  "auditPriority": "scheduled",
   "requestBudget": {
-    "requests": 4,
-    "limit": 24,
-    "stoppedReason": null
+    "requests": 40,
+    "limit": 40,
+    "stoppedReason": "Presupuesto de consultas alcanzado"
   },
   "cedulasChecked": 158,
   "cedulaScoreDifferences": [],
@@ -4224,21 +4246,5 @@
     "verified": 0,
     "status": "deferred",
     "newDifferences": []
-  },
-  "pendingRegistrationTeams": [],
-  "registrationReconciliation": {
-    "checkedOn": "2026-12-27",
-    "reviewRunId": 52075758265,
-    "verifiedTeams": 52,
-    "listedTeams": 52,
-    "teamsWithPublicPlayers": 50,
-    "confirmedEmptyTeams": [
-      "BOCA JRS",
-      "GALACTICOS"
-    ],
-    "addedPlayers": 0,
-    "addedPortraits": 0,
-    "observedPlayers": 1378,
-    "note": "Se verificaron las dos plantillas vacías en sus propias fichas deportivas oficiales; no se crean fichas ni se eliminan registros históricos. Las observaciones de las 50 plantillas con jugadores corresponden a la ventana de revisión del 25 al 27 de diciembre."
   }
 }
