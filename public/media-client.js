@@ -180,18 +180,36 @@ async function exportLeagueArchive(button,status){
  button.disabled=true;
  try{
   status.textContent='Preparando respaldo privado…';
-  const who=await api('me');
-  if(who.admin?.owner!==true)throw Error();
-  const [content,media,feedback,people]=await Promise.all([api('content?admin=1'),api('media'),api('feedback'),api('admins')]);
-  if(![content.items,media.items,feedback.items,people.admins].every(Array.isArray))throw Error();
-  const data={format:'liga-central-v1',date:new Date().toISOString(),content:content.items,media:media.items,feedback:feedback.items,
-   directory:people.admins.map(({name,username,phone,email,active,owner})=>({name,username,phone,email,active,owner}))};
+  const identity=token;
+  const who=await api('me',{cache:'no-store'});
+  if(!identity||identity!==token||who.admin?.owner!==true){
+   status.textContent='El servidor no confirmó acceso de propietario. No se exportaron datos.';return;
+  }
+  const sections=[['content?admin=1','items','Contenido'],['media','items','Multimedia'],['feedback','items','Buzón'],['admins','admins','Directorio']];
+  const missing=[];
+  const [content,media,feedback,people]=await Promise.all(sections.map(async ([path,key,label])=>{
+   try{
+    const result=await api(path,{cache:'no-store'});
+    if(Array.isArray(result[key]))return result[key];
+    missing.push(label+' (formato inesperado)');
+   }catch(err){
+    if(err.status===401)throw err;
+    missing.push(label+' ('+(err.status||'sin respuesta válida')+')');
+   }
+   return [];
+  }));
+  if(token!==identity||admin?.owner!==true)throw Error();
+  if(![content,media,feedback,people].some(rows=>rows.length)){
+   status.textContent='No se encontraron registros para exportar.'+(missing.length?' Sin consultar: '+missing.join(', '):'');return;
+  }
+  const data={format:'liga-central-v1',date:new Date().toISOString(),content,media,feedback,missing,
+   directory:people.map(({name,username,phone,email,active,owner})=>({name,username,phone,email,active,owner}))};
   const body=JSON.stringify(data,(key,value)=>/password|passwd|secret|token|cookie|session|credential|authorization|biometric|passwordhash|privatekey|recovery|^salt$|^hash$|^__proto__$|^constructor$|^prototype$/i.test(key)?undefined:value);
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));
-  link.download='Liga-respaldo-'+data.date.slice(0,10)+'.json';
+  link.download=(missing.length?'Liga-respaldo-parcial-':'Liga-respaldo-')+data.date.slice(0,10)+'.json';
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-  status.textContent='Respaldo preparado. Contiene datos personales y referencias a archivos. Guárdalo en privado e impórtalo únicamente en tu panel de confianza.';
+  status.textContent=(missing.length?'Respaldo parcial. Faltan: '+missing.join(', ')+'. ':'Respaldo preparado. ')+'Contiene datos personales y referencias a archivos. Guárdalo en privado e impórtalo únicamente en tu panel de confianza.';
  }catch{status.textContent='Respaldo incompleto. Comprueba tu sesión de propietario y la conexión. No se descargó ninguna copia parcial.'}
  finally{button.disabled=false}
 }
