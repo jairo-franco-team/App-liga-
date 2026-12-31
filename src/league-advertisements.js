@@ -8,6 +8,7 @@ const PREFIX='content:ad-', CATALOG='data/advertisements.json';
 // An override is a published CMS record, even when its payload is paused.
 // Keeping the tombstone prevents a retired catalog example from reappearing.
 const CATALOG_PREFIX=PREFIX+'catalog-';
+const CATALOG_CACHE='ljr-public-ad-catalog-overrides-v1';
 function catalogRecordId(id){
  return typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,69}$/i.test(id)?CATALOG_PREFIX+id:'';
 }
@@ -203,6 +204,23 @@ function catalogOverrides(items){
  for(const x of Array.isArray(items)?items:[]){const id=catalogId(x);if(id&&isAdRecord(x))map.set(id,x)}
  return map;
 }
+function cachedCatalogOverrides(){
+ try{
+  const rows=JSON.parse(localStorage.getItem(CATALOG_CACHE)||'[]');
+  return Array.isArray(rows)?rows.filter(x=>isAdRecord(x)&&catalogId(x)&&x.published===true).slice(0,100):[];
+ }catch{return []}
+}
+function rememberCatalogOverrides(){
+ if(cms()?.loaded!==true)return;
+ const rows=[];
+ for(const x of catalogOverrides((cms()?.advertisements||[]).filter(r=>r.published===true)).values()){
+  const p=normalize({...x.payload,id:catalogId(x),enabled:true});
+  // Invalid overrides still suppress the original rather than restoring it.
+  rows.push({id:x.id,kind:'news',published:true,payload:p?{...p,enabled:x.payload?.enabled===true}:{enabled:false}});
+  if(rows.length>=100)break;
+ }
+ try{localStorage.setItem(CATALOG_CACHE,JSON.stringify(rows))}catch{}
+}
 function mergeAdSources(records,entries){
  const overrides=catalogOverrides((Array.isArray(records)?records:[]).filter(x=>x.published===true));
  const listed=(Array.isArray(entries)?entries:[]).map(a=>{
@@ -282,8 +300,9 @@ function render(){
  const boot=document.documentElement.classList.contains('ljr-preboot')||!screen.firstElementChild;
  const currentRoute=route();
  const slots=boot?[]:currentRoute==='home'?['main','secondary']:showSlot(currentRoute,[])?['main']:[];
- // Do not briefly resurrect a paused example while the public CMS is loading.
- const items=slots.length&&cms()?.loaded!==false?mergeAdSources(cms()?.advertisements,catalog).map(normalize).filter(Boolean):[];
+ // Offline, use only the last public overrides seen on this device.
+ const records=cms()?.loaded===false?cachedCatalogOverrides():cms()?.advertisements;
+ const items=slots.length?mergeAdSources(records,catalog).map(normalize).filter(Boolean):[];
  const today=slots.length?leagueDay():'';
  for(const name of ['main','secondary']){
   const id=name==='secondary'?'ljr-public-advertisements-secondary':'ljr-public-advertisements';
@@ -436,11 +455,12 @@ function start(){
  modeObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  const bootObs=new MutationObserver(()=>{if(!document.documentElement.classList.contains('ljr-preboot')){bootObs.disconnect();queue()}});
  if(document.documentElement.classList.contains('ljr-preboot'))bootObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('liga:content',rememberCatalogOverrides);
  for(const event of ['hashchange','liga:content','liga:admin'])window.addEventListener(event,queue);
  window.addEventListener('online',()=>{refreshCatalog();cms()?.refresh?.()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshCatalog();cms()?.refresh?.();queue()}});
  setInterval(()=>{if(!document.hidden){refreshCatalog();queue()}},5*60*1000);
- refreshCatalog();queue();
+ rememberCatalogOverrides();refreshCatalog();queue();
 }
 window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,catalogRecordId,catalogId,mergeAdSources,adminAdRows,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,card,showSlot,emptySlot,positionSlot,contactFieldsMarkup,placementFieldsMarkup,canonicalRoute,businessWhatsApp,ROUTE_NAMES,MEDIA_NAMES};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();

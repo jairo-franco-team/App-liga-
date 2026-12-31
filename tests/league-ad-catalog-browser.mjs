@@ -81,6 +81,21 @@ try{
   await page.waitForFunction(()=>!document.querySelector('#ljr-public-advertisements')?.textContent.includes('Anuncio de prueba actualizado'),null,{timeout:15000});
   assert.equal(await page.evaluate(()=>window.__adHarness.records[0].published),true,'Tombstone stays published');
   assert.equal(await page.evaluate(()=>window.__adHarness.records[0].payload.enabled),false);
+  // A disconnected device retains public overrides instead of resurrecting
+  // the catalog image. No administrative credentials are cached.
+  const cached=await page.evaluate(()=>{
+   const saved=JSON.parse(localStorage.getItem('ljr-public-ad-catalog-overrides-v1')||'[]');
+   const cms=window.LJR_CMS;window.__adHarness.cms=cms;
+   window.LJR_CMS={...cms,loaded:false,advertisements:[]};
+   return saved;
+  });
+  assert.equal(cached.length,1);assert.equal(cached[0].payload.enabled,false);
+  await page.evaluate(()=>window.dispatchEvent(new Event('liga:admin')));
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('#ljr-public-advertisements').getByText('Anuncio de prueba actualizado',{exact:true}).count(),0);
+  assert.equal(await page.locator('#ljr-public-advertisements').getByText('TuPedidoJR · Ejemplo',{exact:true}).count(),0);
+  // Restore the actual CMS object and its public response before editing.
+  await page.evaluate(()=>{window.LJR_CMS=window.__adHarness.cms;delete window.__adHarness.cms;});
   await manager.locator('.ljr-ad-admin-row').filter({hasText:'Anuncio de prueba actualizado'}).getByRole('button',{name:'Editar'}).click();
   await editor.locator('[name=enabled]').check();
   await editor.getByRole('button',{name:'Guardar anuncio'}).click();
