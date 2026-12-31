@@ -9655,6 +9655,66 @@
           "Giovanni Lera Barbosa",
           "Victor Manuel Raul Muñoz Vasquez",
           "Pedro Gabriel Presa Guerrero"
+        ],
+        "CAPIBARAS": [
+          "Gael Almanza Arce",
+          "Jose Guadalupe Arce Ramirez",
+          "Marco Yael Arce Ramirez",
+          "Luis Martin Arce Rojas",
+          "Diego Eduardo Arce Sanchez",
+          "Jose Ignacio Arcia Martinez",
+          "Omar Avila Palacios",
+          "Luis Alejandro Cañada Gasca",
+          "Adolfo Celedon Galvan",
+          "JUAN PABLO DELGADO SALINAS",
+          "Ivan Franco Montoya",
+          "Zair Emmanuel Garcia Garcia",
+          "Juan Pablo Garcia Padron",
+          "Jose Francisco Garcia Ramirez",
+          "Marco Antonio Gonzalez Arriaga",
+          "Ernesto Gonzalez Salinas",
+          "Jonathan Gonzalez Salinas",
+          "Diego Armando Hurtado Grueso",
+          "Pedro Eduardo Lopez Arce",
+          "Santiago Mendoza Vazquez",
+          "Cesar Santiago Montoya Herrera",
+          "Eduardo Prieto Montes",
+          "Oscar Heriberto Serna Campos",
+          "Rogelio Serrano Castro",
+          "Carlos Daniel Tierrablanca Salinas",
+          "Felipe De Jesus Tierrablanca Salinas",
+          "Jorge Luis Vargas Cruz",
+          "Alex Yañez Chaires"
+        ],
+        "LA CANCHITA DEPORTES": [
+          "Alen Cuauhtemoc Almanza Garcia",
+          "Juan Pablo Almanza Rico",
+          "Luis Alvarado Garcia",
+          "Miguel Alejandro Alvarez Guerrero",
+          "Adolfo Angel Alvarez Olvera",
+          "Jose de Jesus Arellano Garcia",
+          "Jesus Aldair Ariza Ramirez",
+          "Jose Manuel Barrientos Perez",
+          "Antonio Calero Luna",
+          "Jorge Luis Cano Barron",
+          "Juan Paulo Cazares Servin",
+          "Oscar Cervantes Rodriguez",
+          "Andres Garcia Aguilera",
+          "Brandon Antwan Guerrero Lopez",
+          "Jose Joel Hernandez Muñoz",
+          "Josue Said Huerta Hernandez",
+          "Adolfo Linares Alvarez",
+          "Enrique Lopez Aguilar",
+          "Carmen Emanuel Luna Vasquez",
+          "Fernando Mata Morales",
+          "Juan Pablo Mendoza Noria",
+          "Pedro Mendoza Zarate",
+          "Alejandro Daniel Perez Landin",
+          "Luis Martin Pizano Garcia",
+          "Rodolfo Ramirez Hernandez",
+          "Armando Joaquin Ramos Costilla",
+          "Leonardo Sanchez Barajas",
+          "Sergio Arturo Sanchez Huizache"
         ]
       },
       "player_usage": {
@@ -12826,6 +12886,346 @@
             "position": "Portero",
             "dorsal": "—",
             "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797414643/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-07-27_at_9.54.31_AM_1_icnvfl.jpg"
+          }
+        ],
+        "CAPIBARAS": [
+          {
+            "name": "Gael Almanza Arce",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.55_PM_aiwloh"
+          },
+          {
+            "name": "Jose Guadalupe Arce Ramirez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416169/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.54_PM_1_kmhwec.jpg"
+          },
+          {
+            "name": "Marco Yael Arce Ramirez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415682/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.54_PM_2_w7vxkq.jpg"
+          },
+          {
+            "name": "Luis Martin Arce Rojas",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.52_PM_2_o99ppr"
+          },
+          {
+            "name": "Diego Eduardo Arce Sanchez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415868/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.55_PM_stoaqz.jpg"
+          },
+          {
+            "name": "Jose Ignacio Arcia Martinez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.55_PM_5_ydm8oc"
+          },
+          {
+            "name": "Omar Avila Palacios",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.53_PM_4_safdxb"
+          },
+          {
+            "name": "Luis Alejandro Cañada Gasca",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-15_at_10.30.42_PM_tpkbgb"
+          },
+          {
+            "name": "Adolfo Celedon Galvan",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416142/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.53_PM_8_bcqovr.jpg"
+          },
+          {
+            "name": "JUAN PABLO DELGADO SALINAS",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-18_at_1.18.16_PM_dzaqvr"
+          },
+          {
+            "name": "Ivan Franco Montoya",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415655/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.52_PM_4_hjwjkw.jpg"
+          },
+          {
+            "name": "Zair Emmanuel Garcia Garcia",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415693/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.53_PM_5_ksab3t.jpg"
+          },
+          {
+            "name": "Juan Pablo Garcia Padron",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.56_PM_3_ljqo5s"
+          },
+          {
+            "name": "Jose Francisco Garcia Ramirez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.53_PM_6_jvt6vv"
+          },
+          {
+            "name": "Marco Antonio Gonzalez Arriaga",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415716/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.55_PM_1_bycw3e.jpg"
+          },
+          {
+            "name": "Ernesto Gonzalez Salinas",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.56_PM_zawsyo"
+          },
+          {
+            "name": "Jonathan Gonzalez Salinas",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.52_PM_d7xofr"
+          },
+          {
+            "name": "Diego Armando Hurtado Grueso",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416056/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.54_PM_x9yelz.jpg"
+          },
+          {
+            "name": "Pedro Eduardo Lopez Arce",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.53_PM_1_e0dyzs"
+          },
+          {
+            "name": "Santiago Mendoza Vazquez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415789/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-12_at_12.15.46_PM_ifyrar.jpg"
+          },
+          {
+            "name": "Cesar Santiago Montoya Herrera",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415633/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.55_PM_3_rrfi3v.jpg"
+          },
+          {
+            "name": "Eduardo Prieto Montes",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416103/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.54_PM_3_jbbd8g.jpg"
+          },
+          {
+            "name": "Oscar Heriberto Serna Campos",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416201/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.53_PM_2_z2jonv.jpg"
+          },
+          {
+            "name": "Rogelio Serrano Castro",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.56_PM_5_nuhh5f"
+          },
+          {
+            "name": "Carlos Daniel Tierrablanca Salinas",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415898/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.20.56_PM_6_h0denq.jpg"
+          },
+          {
+            "name": "Felipe De Jesus Tierrablanca Salinas",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.56_PM_2_zjchux"
+          },
+          {
+            "name": "Jorge Luis Vargas Cruz",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-04_at_6.20.55_PM_2_suubg8"
+          },
+          {
+            "name": "Alex Yañez Chaires",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416049/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-04_at_6.23.44_PM_uwkagj.jpg"
+          }
+        ],
+        "LA CANCHITA DEPORTES": [
+          {
+            "name": "Alen Cuauhtemoc Almanza Garcia",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415845/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.09_PM_2_kppaxd.jpg"
+          },
+          {
+            "name": "Juan Pablo Almanza Rico",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-01_at_12.59.09_PM_3_nmz1or"
+          },
+          {
+            "name": "Luis Alvarado Garcia",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-10_at_3.54.15_PM_jpzadp"
+          },
+          {
+            "name": "Miguel Alejandro Alvarez Guerrero",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415678/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.08_PM_1_tmoh9v.jpg"
+          },
+          {
+            "name": "Adolfo Angel Alvarez Olvera",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415696/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-11_at_2.27.15_PM_gq1gsf.jpg"
+          },
+          {
+            "name": "Jose de Jesus Arellano Garcia",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415637/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.07_PM_ktznon.jpg"
+          },
+          {
+            "name": "Jesus Aldair Ariza Ramirez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-01_at_12.59.10_PM_2_vbumdp"
+          },
+          {
+            "name": "Jose Manuel Barrientos Perez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-01_at_2.10.05_PM_tn0tag"
+          },
+          {
+            "name": "Antonio Calero Luna",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415623/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.09_PM_6_bzy2ea.jpg"
+          },
+          {
+            "name": "Jorge Luis Cano Barron",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-01_at_12.59.08_PM_4_b37dkm"
+          },
+          {
+            "name": "Juan Paulo Cazares Servin",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416162/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-11_at_2.23.02_PM_knvtzc.jpg"
+          },
+          {
+            "name": "Oscar Cervantes Rodriguez",
+            "position": "Portero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-01_at_12.59.10_PM_1_yfsbnx"
+          },
+          {
+            "name": "Andres Garcia Aguilera",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415925/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.08_PM_xapzdm.jpg"
+          },
+          {
+            "name": "Brandon Antwan Guerrero Lopez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415629/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.08_PM_5_yiysnv.jpg"
+          },
+          {
+            "name": "Jose Joel Hernandez Muñoz",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415956/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.10_PM_1_su1dv5.jpg"
+          },
+          {
+            "name": "Josue Said Huerta Hernandez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-11_at_2.23.02_PM_2_py8jmn"
+          },
+          {
+            "name": "Adolfo Linares Alvarez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416124/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.09_PM_5_v6ln6i.jpg"
+          },
+          {
+            "name": "Enrique Lopez Aguilar",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416068/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.09_PM_nhytrp.jpg"
+          },
+          {
+            "name": "Carmen Emanuel Luna Vasquez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-01_at_12.59.10_PM_d8n7uy"
+          },
+          {
+            "name": "Fernando Mata Morales",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415643/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-11_at_2.23.32_PM_k311g5.jpg"
+          },
+          {
+            "name": "Juan Pablo Mendoza Noria",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416040/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.09_PM_4_dahsl6.jpg"
+          },
+          {
+            "name": "Pedro Mendoza Zarate",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416239/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-11_at_2.22.38_PM_bm5apg.jpg"
+          },
+          {
+            "name": "Alejandro Daniel Perez Landin",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-02_at_11.34.09_AM_zspmik"
+          },
+          {
+            "name": "Luis Martin Pizano Garcia",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797416231/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.09_PM_1_f53eyl.jpg"
+          },
+          {
+            "name": "Rodolfo Ramirez Hernandez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415804/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-01_at_12.59.08_PM_2_s4ovsf.jpg"
+          },
+          {
+            "name": "Armando Joaquin Ramos Costilla",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-11_at_2.23.02_PM_1_l2fxwl"
+          },
+          {
+            "name": "Leonardo Sanchez Barajas",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-01_at_12.59.10_PM_3_jbpy0z"
+          },
+          {
+            "name": "Sergio Arturo Sanchez Huizache",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415085/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-11_at_2.22.26_PM_hixv5a.jpg"
           }
         ]
       },
@@ -23742,6 +24142,68 @@
           "Jose Luis Zuñiga Gonzalez",
           "Gabriel Cano Gonzalez",
           "Giovanni Adrian Lopez Romero"
+        ],
+        "CELTICOS": [
+          "Eduardo Aguilar Sanchez",
+          "Santiago Alfaro Ramirez",
+          "Jesus Leonardo Aparicio Rodriguez",
+          "Emmanuel Ariza Balderas",
+          "Gilberto Barrientos Yañez",
+          "Jonathan David Calderon Lopez",
+          "Juan Carlos Calderon Lopez",
+          "Jose Angel Cervantes Gasca",
+          "Jose Guadalupe Flores Peñaloza",
+          "Gustavo Adolfo Garibay Vera",
+          "Jose Gomez Perez",
+          "Ismael Juarez Aldavera",
+          "Josue Uriel Lopez Apaseo",
+          "Javier Lopez Armenta",
+          "Jose Guadalupe Lopez Cano",
+          "Arturo Lopez Sierra",
+          "Hector Lopez Sierra",
+          "Alan Eduardo Meji Damian",
+          "Antonio de Jesus Mendoza Castañeda",
+          "Juan Martin Mendoza Olivares",
+          "Sergio Ojeda Campos",
+          "Juan Jesus Ojeda Ortega",
+          "Kevin Gustavo Ojeda Ortega",
+          "Guadalupe Misael Presa Rodriguez",
+          "Fernando Ramirez Guzman",
+          "Luis Humberto Ramirez Guzman",
+          "Juan Jesus Rangel Ojodeagua",
+          "Giovanni Sanchez Delgado",
+          "Angel Daniel Torres Perez"
+        ],
+        "TAVERA FC": [
+          "Jesus Alejandro Aguilar Ramirez",
+          "Jose Luis Aguilar Solorzano",
+          "Moises Gudalupe Arce Gutierrez",
+          "Juan Yunuen Arellano Juarez",
+          "Francisco Javier Avila Huerta",
+          "JOB CRUZ CENTENO GONZALEZ",
+          "Edwin Osvaldo Centeno Gonzalez",
+          "Israel Hernandez Almanza",
+          "Rafael Hernandez Almanza",
+          "Roberto Hernandez Almanza",
+          "Israel Hernandez Ariza",
+          "Jose Lara Flores",
+          "Miguel Angel Lara Flores",
+          "JOSE EMMANUEL MARTINEZ MENDOZA",
+          "Josue Martinez Castillo",
+          "Juan Diego Mendoza Gamez",
+          "Edgar Mendoza Mora",
+          "Luis David Mendoza Noria",
+          "Jose Fidel Mondragon Espinoza",
+          "Carlos Eduardo Nolasco Ramirez",
+          "Honorio Ochoa Aguilar",
+          "Omar Olivares Paz",
+          "Miguel Angel Paramo Santa Rosa",
+          "EDGARDO RIVERA BELMAN",
+          "Jose Ernesto Ramirez Agostadero",
+          "Oscar Ruiz Ramirez",
+          "Jesus Alberto Segura Rodriguez",
+          "Juan Antonio Vidal Chayre",
+          "Jose Antonio Zarate Aguilera"
         ]
       },
       "player_usage": {
@@ -27467,6 +27929,357 @@
             "dorsal": "—",
             "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/WhatsApp_Image_2026-09-01_at_12.27.52_PM_ayk1h6"
           }
+        ],
+        "CELTICOS": [
+          {
+            "name": "Eduardo Aguilar Sanchez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415214/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_7.43.34_PM_ta14wz.jpg"
+          },
+          {
+            "name": "Santiago Alfaro Ramirez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-18_at_12.46.32_PM_1_wwfeny"
+          },
+          {
+            "name": "Jesus Leonardo Aparicio Rodriguez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415603/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_7.44.01_PM_rmfzkh.jpg"
+          },
+          {
+            "name": "Emmanuel Ariza Balderas",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-18_at_2.00.51_PM_vika99"
+          },
+          {
+            "name": "Gilberto Barrientos Yañez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-11_at_3.32.40_PM_1_cey5vx"
+          },
+          {
+            "name": "Jonathan David Calderon Lopez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-10-29_at_2.14.04_PM_weqclm"
+          },
+          {
+            "name": "Juan Carlos Calderon Lopez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415566/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-31_at_4.31.21_PM_1_khobmm.jpg"
+          },
+          {
+            "name": "Jose Angel Cervantes Gasca",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415271/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_3.32.03_PM_mamfux.jpg"
+          },
+          {
+            "name": "Jose Guadalupe Flores Peñaloza",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415423/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_4.11.34_PM_1_sd6h0c.jpg"
+          },
+          {
+            "name": "Gustavo Adolfo Garibay Vera",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415274/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-18_at_12.45.11_PM_z22he1.jpg"
+          },
+          {
+            "name": "Jose Gomez Perez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415556/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-18_at_2.26.54_PM_ij8vxx.jpg"
+          },
+          {
+            "name": "Ismael Juarez Aldavera",
+            "position": "Delantero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-11_at_3.31.52_PM_ccqhhs"
+          },
+          {
+            "name": "Josue Uriel Lopez Apaseo",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-31_at_6.37.01_PM_ukjq3m"
+          },
+          {
+            "name": "Javier Lopez Armenta",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-11_at_3.30.38_PM_nfrefn"
+          },
+          {
+            "name": "Jose Guadalupe Lopez Cano",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415406/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-12_at_1.25.50_PM_dqmg57.jpg"
+          },
+          {
+            "name": "Arturo Lopez Sierra",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-31_at_6.37.47_PM_akvjtk"
+          },
+          {
+            "name": "Hector Lopez Sierra",
+            "position": "Portero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-19_at_11.17.17_AM_it8k2r"
+          },
+          {
+            "name": "Alan Eduardo Meji Damian",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415381/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_5.15.49_PM_nrdses.jpg"
+          },
+          {
+            "name": "Antonio de Jesus Mendoza Castañeda",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-03_at_7.33.14_PM_txwyux"
+          },
+          {
+            "name": "Juan Martin Mendoza Olivares",
+            "position": "Defensa",
+            "dorsal": "—"
+          },
+          {
+            "name": "Sergio Ojeda Campos",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-11_at_7.44.12_PM_tclgts"
+          },
+          {
+            "name": "Juan Jesus Ojeda Ortega",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415546/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_3.30.48_PM_abqvtj.jpg"
+          },
+          {
+            "name": "Kevin Gustavo Ojeda Ortega",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415310/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-12_at_11.11.06_AM_xneph8.jpg"
+          },
+          {
+            "name": "Guadalupe Misael Presa Rodriguez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-12_at_9.12.37_AM_extiac"
+          },
+          {
+            "name": "Fernando Ramirez Guzman",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415530/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_3.30.15_PM_u2usls.jpg"
+          },
+          {
+            "name": "Luis Humberto Ramirez Guzman",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415267/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_3.30.29_PM_xhdtcp.jpg"
+          },
+          {
+            "name": "Juan Jesus Rangel Ojodeagua",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415316/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-12_at_3.49.48_PM_ry4dcs.jpg"
+          },
+          {
+            "name": "Giovanni Sanchez Delgado",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415346/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-11_at_7.42.51_PM_1_pkmixb.jpg"
+          },
+          {
+            "name": "Angel Daniel Torres Perez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-18_at_12.44.47_PM_yzfwui"
+          }
+        ],
+        "TAVERA FC": [
+          {
+            "name": "Jesus Alejandro Aguilar Ramirez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415454/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.44.30_PM_wksgkr.jpg"
+          },
+          {
+            "name": "Jose Luis Aguilar Solorzano",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797414914/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-19_at_1.35.45_PM_n7bhih.jpg"
+          },
+          {
+            "name": "Moises Gudalupe Arce Gutierrez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415187/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-19_at_1.42.05_PM_1_qtlgen.jpg"
+          },
+          {
+            "name": "Juan Yunuen Arellano Juarez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415329/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_9.07.36_PM_fybjex.jpg"
+          },
+          {
+            "name": "Francisco Javier Avila Huerta",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415296/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-19_at_1.41.55_PM_bbcm36.jpg"
+          },
+          {
+            "name": "JOB CRUZ CENTENO GONZALEZ",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797414917/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-08_at_8.39.40_AM_duda10.jpg"
+          },
+          {
+            "name": "Edwin Osvaldo Centeno Gonzalez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415523/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.30.39_PM_l6fvh4.jpg"
+          },
+          {
+            "name": "Israel Hernandez Almanza",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415149/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.58.56_PM_ivdnxm.jpg"
+          },
+          {
+            "name": "Rafael Hernandez Almanza",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415194/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.08.23_PM_sjl9ik.jpg"
+          },
+          {
+            "name": "Roberto Hernandez Almanza",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415595/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.31.06_PM_iilvy6.jpg"
+          },
+          {
+            "name": "Israel Hernandez Ariza",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-13_at_8.16.47_PM_poj128"
+          },
+          {
+            "name": "Jose Lara Flores",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-09_at_12.01.52_PM_pmrdkm"
+          },
+          {
+            "name": "Miguel Angel Lara Flores",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415285/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.17.29_PM_iukoml.jpg"
+          },
+          {
+            "name": "JOSE EMMANUEL MARTINEZ MENDOZA",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415211/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-09-19_at_1.36.07_PM_digmqr.jpg"
+          },
+          {
+            "name": "Josue Martinez Castillo",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-13_at_8.29.51_PM_ykkhgx"
+          },
+          {
+            "name": "Juan Diego Mendoza Gamez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415167/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.10.01_PM_bxzlfh.jpg"
+          },
+          {
+            "name": "Edgar Mendoza Mora",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415234/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.10.38_PM_sjq1yc.jpg"
+          },
+          {
+            "name": "Luis David Mendoza Noria",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415369/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-20_at_5.40.18_PM_1_dgijsa.jpg"
+          },
+          {
+            "name": "Jose Fidel Mondragon Espinoza",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-13_at_8.38.12_PM_xr5zwj"
+          },
+          {
+            "name": "Carlos Eduardo Nolasco Ramirez",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-13_at_8.45.06_PM_nibov0"
+          },
+          {
+            "name": "Honorio Ochoa Aguilar",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415152/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.18.37_PM_x8b3gr.jpg"
+          },
+          {
+            "name": "Omar Olivares Paz",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415076/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.20.39_PM_m8av6i.jpg"
+          },
+          {
+            "name": "Miguel Angel Paramo Santa Rosa",
+            "position": "Portero",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415409/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.07.02_PM_grtpgv.jpg"
+          },
+          {
+            "name": "EDGARDO RIVERA BELMAN",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-09-07_at_8.50.44_PM_kgpj7h"
+          },
+          {
+            "name": "Jose Ernesto Ramirez Agostadero",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-20_at_5.38.01_PM_fyecs9"
+          },
+          {
+            "name": "Oscar Ruiz Ramirez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415197/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-14_at_12.09.15_PM_dvlyfs.jpg"
+          },
+          {
+            "name": "Jesus Alberto Segura Rodriguez",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/lnuaqdst/image/upload/v1797415615/liga-juventino-rosas/jugadores/WhatsApp_Image_2026-08-13_at_8.20.02_PM_lpsy59.jpg"
+          },
+          {
+            "name": "Juan Antonio Vidal Chayre",
+            "position": "Mediocampista",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-13_at_8.15.11_PM_yoecvi"
+          },
+          {
+            "name": "Jose Antonio Zarate Aguilera",
+            "position": "Defensa",
+            "dorsal": "—",
+            "photo": "https://res.cloudinary.com/rdk7ndhb/image/upload/w_120,c_limit,f_auto,q_auto/v1/jugadores/WhatsApp_Image_2026-08-13_at_8.37.37_PM_q2qdtu"
+          }
         ]
       },
       "cedulas": [
@@ -29226,7 +30039,7 @@
     }
   ],
   "player_registry_revision": {
-    "verified_at": "2026-12-26T16:49:41.192Z",
+    "verified_at": "2026-12-31T19:49:43.746Z",
     "source": "https://www.juventinorosasliga.com",
     "scope": "sports-registrations-only"
   },
