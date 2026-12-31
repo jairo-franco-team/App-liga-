@@ -48,7 +48,7 @@ test('native app reads the same GitHub Pages public catalog',()=>{
  window.Capacitor={isNativePlatform:()=>true};
  document.baseURI='https://localhost/';
  assert.equal(catalogUrl(),'https://jairo-franco-team.github.io/App-liga-/data/advertisements.json');
- assert.match(source,/media\(\)\.api\('content\/'\+encodeURIComponent\(id\),\{method:'PUT'/);
+ assert.match(source,/api\('content\/'\+encodeURIComponent\(id\),\{method:'PUT'/);assert.match(source,/await putAd\(id,payload/);
  assert.match(source,/if\(!media\(\)\?\.admin\)/);
 });
 

@@ -81,7 +81,9 @@ try{
  }
  // Render actual compiled app. Only the test browser sees the test advertisement.
  for(const [width,mode] of [[360,'mobile'],[412,'mobile'],[412,'desktop'],[691,'desktop'],[980,'desktop'],[1440,'desktop']]){
-  const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
+ const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
+  // Keep the CMS deterministic; the catalogue and rendering still use the built app.
+  await page.route('**/api/content*',r=>r.fulfill({json:{items:[]},headers:{'access-control-allow-origin':'*'}}));
   await page.route('https://media.invalid/**',fulfillMedia);
   await page.route('https://www.juventinorosasliga.com/**',r=>r.abort());
   let activeCatalog=[];
@@ -247,6 +249,7 @@ try{
  }
  // The actual published catalogue (not intercepted) exposes multiple examples on PC.
  const pcExamples=await browser.newPage({viewport:{width:1440,height:900},serviceWorkers:'block'});
+ await pcExamples.route('**/api/content*',r=>r.fulfill({json:{items:[]},headers:{'access-control-allow-origin':'*'}}));
  await pcExamples.route('https://www.juventinorosasliga.com/**',r=>r.abort());
  await pcExamples.goto(base+'?mode=desktop#/home',{waitUntil:'domcontentloaded'});
  const pcMain=pcExamples.locator('#ljr-pc-public-extras > #ljr-public-advertisements .ljr-ad-example');

@@ -11,6 +11,8 @@ on:
       - 'public/sw.js'
       - 'tests/pc-editorial-browser-20261213.mjs'
       - 'tests/league-advertisements-browser.mjs'
+      - 'tests/league-ad-catalog-browser.mjs'
+      - 'tests/league-ad-catalog-management.test.mjs'
       - 'src/league-advertisements.js'
       - 'src/league-advertisements.css'
       - 'public/anuncios.html'
@@ -72,6 +74,7 @@ jobs:
           node tests/pc-history-data-v25.mjs || status=1
           node tests/pc-more-menu-browser-20261214.mjs || status=1
           node tests/league-advertisements-browser.mjs || status=1
+          node tests/league-ad-catalog-browser.mjs || status=1
           node tests/player-directory-browser.cjs || status=1
           node tests/pc-editorial-browser-20261213.mjs || status=1
           node tests/pc-simulator-browser-20261213.mjs || status=1

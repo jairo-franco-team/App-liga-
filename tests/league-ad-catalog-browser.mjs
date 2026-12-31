@@ -1,0 +1,98 @@
+// Browser acceptance test: all CMS writes and media are intercepted locally.
+import {chromium} from 'playwright';
+import {spawn} from 'node:child_process';
+import assert from 'node:assert/strict';
+const base='http://127.0.0.1:4187/App-liga-/';
+const origin='https://liga-juventino-media.ruchiz27mb0698.chatgpt.site';
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aV0AAAAASUVORK5CYII=','base64');
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4187','--strictPort','--base=/App-liga-/'],{stdio:'inherit'});
+let browser;
+try{
+ let ready=false;
+ for(let i=0;i<100;i++){try{if((await fetch(base)).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,200))}
+ assert.ok(ready,'Preview did not start');
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:['--no-sandbox']}: {})});
+ for(const [width,mode] of [[390,'mobile'],[980,'desktop'],[1440,'desktop'],[390,'apk']]){
+  const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
+  await page.route('**/*',async route=>{
+   const u=new URL(route.request().url());
+   if(u.origin===new URL(base).origin){await route.continue();return}
+   if(u.origin===origin&&u.pathname.startsWith('/api/file/test-')){
+    await route.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:route.request().method()==='HEAD'?'':png});return;
+   }
+   if(u.origin===origin&&u.pathname==='/api/content'){
+    await route.fulfill({json:{items:[]},headers:{'access-control-allow-origin':'*'}});return;
+   }
+   await route.abort();
+  });
+  await page.goto(base+'?mode='+mode+'#/home',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.LJR_CMS&&window.LJR_MEDIA&&window.LJR_ADVERTISEMENTS,null,{timeout:40000});
+  await page.evaluate(async()=>{
+   const original=window.LJR_MEDIA;
+   const state=window.__adHarness={records:[],writes:0,uploads:0,login:0,failReadback:false};
+   const fake=async(path,options={})=>{
+    const method=options.method||'GET';
+    if(path==='content')return {items:structuredClone(state.records.filter(x=>x.published))};
+    if(path==='content?admin=1'){
+     if(!window.LJR_MEDIA.admin)throw Error('Sin permiso');
+     if(state.failReadback&&state.writes){state.failReadback=false;throw Error('Lectura de prueba fallida')}
+     return {items:structuredClone(state.records)};
+    }
+    if(!window.LJR_MEDIA.admin)throw Error('Sin permiso');
+    if(path==='media'&&method==='POST'){state.uploads++;return {id:'test-'+state.uploads}}
+    if(path.startsWith('media/')&&method==='PUT')return {ok:true};
+    if(path.startsWith('content/')&&method==='PUT'){
+     const id=decodeURIComponent(path.slice(8)),i=state.records.findIndex(x=>x.id===id),old=state.records[i],b=options.body;
+     if((old?.revision||0)!==b.revision)throw Error('Conflicto de revisión');
+     const rec={id,kind:b.kind,payload:structuredClone(b.payload),published:b.published,revision:(old?.revision||0)+1};
+     if(i<0)state.records.push(rec);else state.records[i]=rec;
+     state.writes++;return rec;
+    }
+    throw Error('Ruta de prueba no prevista: '+path);
+   };
+   window.LJR_MEDIA={...original,admin:{owner:true},api:fake,login:()=>{state.login++}};
+   await window.LJR_CMS.refresh();
+  });
+  await page.evaluate(()=>window.LJR_ADVERTISEMENTS.open());
+  const manager=page.getByRole('dialog',{name:'Anuncios y publicidad'});
+  await manager.locator('.ljr-ad-admin-row').first().waitFor({timeout:15000});
+  assert.equal(await manager.locator('.ljr-ad-admin-row').count(),9);
+  const row=manager.locator('.ljr-ad-admin-row').filter({hasText:'TuPedidoJR'});
+  await row.getByRole('button',{name:'Editar'}).click();
+  const editor=page.getByRole('dialog',{name:'Editar anuncio'});
+  await editor.locator('[name=title]').fill('Anuncio de prueba actualizado');
+  await editor.locator('[name=body]').fill('Texto de prueba actualizado');
+  await editor.locator('[data-ad-file]').setInputFiles({name:'anuncio.png',mimeType:'image/png',buffer:png});
+  assert.equal(await editor.locator('[data-ad-file-server]').isVisible(),true);
+  await editor.locator('[data-ad-file-server]').click();
+  await page.waitForFunction(()=>document.querySelector('.ljr-ad-form')?.parentElement?.querySelector('[data-ad-file-status]')?.textContent.includes('subido y comprobado'),null,{timeout:15000}).catch(async()=>{
+   await editor.locator('[data-ad-file-status]').getByText('Archivo subido y comprobado.',{exact:false}).waitFor({timeout:2000});
+  });
+  await editor.getByRole('button',{name:'Guardar anuncio'}).click();
+  await editor.getByRole('button',{name:'Guardado'}).waitFor({timeout:15000});
+  await editor.getByRole('button',{name:'Cerrar'}).click();
+  await page.locator('#ljr-public-advertisements').getByText('Anuncio de prueba actualizado',{exact:true}).waitFor({timeout:15000});
+  const updated=page.locator('#ljr-public-advertisements .ljr-ad-card').filter({hasText:'Anuncio de prueba actualizado'});
+  assert.equal(await updated.count(),1);assert.equal(await updated.locator('img').count(),1);
+  assert.match(await updated.locator('img').getAttribute('src'),/\/api\/file\/test-1$/);
+  page.once('dialog',d=>d.accept());
+  await manager.locator('.ljr-ad-admin-row').filter({hasText:'Anuncio de prueba actualizado'}).getByRole('button',{name:'Retirar'}).click();
+  await page.waitForFunction(()=>window.__adHarness.writes===2,null,{timeout:15000});
+  await page.waitForFunction(()=>!document.querySelector('#ljr-public-advertisements')?.textContent.includes('Anuncio de prueba actualizado'),null,{timeout:15000});
+  assert.equal(await page.evaluate(()=>window.__adHarness.records[0].published),true,'Tombstone stays published');
+  assert.equal(await page.evaluate(()=>window.__adHarness.records[0].payload.enabled),false);
+  await manager.locator('.ljr-ad-admin-row').filter({hasText:'Anuncio de prueba actualizado'}).getByRole('button',{name:'Editar'}).click();
+  await editor.locator('[name=enabled]').check();
+  await editor.getByRole('button',{name:'Guardar anuncio'}).click();
+  await editor.getByRole('button',{name:'Guardado'}).waitFor();
+  await editor.getByRole('button',{name:'Cerrar'}).click();
+  await page.locator('#ljr-public-advertisements').getByText('Anuncio de prueba actualizado',{exact:true}).waitFor();
+  await manager.getByRole('button',{name:'Cerrar'}).click();
+  await page.evaluate(()=>{window.LJR_MEDIA.admin=null;window.dispatchEvent(new Event('liga:admin'));window.LJR_ADVERTISEMENTS.open()});
+  assert.equal(await page.evaluate(()=>window.__adHarness.login),1);
+  assert.equal(await page.getByRole('dialog',{name:'Anuncios y publicidad'}).count(),0);
+  assert.equal(await page.evaluate(()=>window.__adHarness.uploads),1);
+  console.log('PASS '+mode+' '+width+'px: catalog edit, upload, read-back, retire, restore and read-only');
+  await page.close();
+ }
+}finally{await browser?.close();server.kill('SIGTERM')}
