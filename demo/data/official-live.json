@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "https://juventinorosasliga.com/",
-  "captured_at_utc": "2026-12-31T00:16:31Z",
+  "captured_at_utc": "2026-12-31T10:00:29Z",
   "mode": "full",
   "categories": {
     "1": {
@@ -1175,7 +1175,7 @@
               "LA ESPERANZA",
               "2",
               "vs",
-              "-",
+              "0",
               "DYNAMO",
               "Campo 1 (Empastado)",
               "19/12/2026 15:30",
@@ -3030,9 +3030,9 @@
           "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         },
         "fixtures": {
-          "retrieved_on": "2026-12-30",
-          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=2",
-          "note": "Final publicada con marcador parcial; los campos conocidos se conservan, guiones no se convierten a cero."
+          "source": "https://www.juventinorosasliga.com/?categoria=1",
+          "retrieved_on": "2026-12-31",
+          "note": "Marcador mostrado en Resultados recientes de la final."
         },
         "counts": {
           "retrieved_on": "2026-12-30",
@@ -3118,10 +3118,11 @@
         "fixture_id": "copa-2026-veteranos50-final",
         "score": [
           2,
-          null
+          0
         ],
-        "score_complete": false,
-        "source": "https://www.juventinorosasliga.com/s/campeon/2/"
+        "score_complete": true,
+        "source": "https://www.juventinorosasliga.com/s/campeon/2/",
+        "score_source": "https://www.juventinorosasliga.com/?categoria=1"
       }
     },
     "2": {
@@ -3333,9 +3334,9 @@
               "5",
               "0",
               "3",
-              "32",
+              "33",
               "15",
-              "+17",
+              "+18",
               "15"
             ],
             [
@@ -3406,8 +3407,8 @@
               "2",
               "6",
               "9",
-              "27",
-              "-18",
+              "28",
+              "-19",
               "2"
             ],
             [
@@ -4584,7 +4585,7 @@
               "v35-j8-20261212-2",
               "8",
               "AMERICA",
-              "-",
+              "0",
               "vs",
               "1",
               "CUENDA",
@@ -4632,7 +4633,7 @@
               "v35-j8-20261212-4",
               "8",
               "FRANCO-TAVERA-JR",
-              "-",
+              "0",
               "vs",
               "1",
               "AGUILARES",
@@ -4648,8 +4649,8 @@
               "vs",
               "-",
               "BOAVISTA",
-              "Cuenda",
-              "02/01/2027 15:30",
+              "Fraccionamiento",
+              "02/01/2027 14:30",
               "---"
             ],
             [
@@ -4660,8 +4661,8 @@
               "vs",
               "-",
               "LEYENDAS FC",
-              "Campo 1 (Empastado)",
-              "02/01/2027 12:30",
+              "Campo 4",
+              "02/01/2027 14:30",
               "---"
             ],
             [
@@ -4672,8 +4673,8 @@
               "vs",
               "-",
               "AGUILARES",
-              "Pozos",
-              "02/01/2027 15:30",
+              "Campo 4",
+              "02/01/2027 16:00",
               "---"
             ],
             [
@@ -4684,8 +4685,8 @@
               "vs",
               "-",
               "HURACAN",
-              "Campo 4",
-              "02/01/2027 17:00",
+              "Romerillo",
+              "02/01/2027 16:00",
               "---"
             ],
             [
@@ -4696,8 +4697,8 @@
               "vs",
               "-",
               "JUVENTUS",
-              "Campo 3",
-              "02/01/2027 17:00",
+              "Fraccionamiento",
+              "02/01/2027 16:00",
               "---"
             ],
             [
@@ -7640,14 +7641,14 @@
       ],
       "public_sync_fields": {
         "fixtures": {
-          "retrieved_on": "2026-12-30",
-          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=6",
-          "note": "Verificado con reportes públicos; guiones ambiguos y campos previamente confirmados se conservan. Jornada 9 corroborada en reporte semanal."
+          "retrieved_on": "2026-12-31",
+          "source": "https://www.facebook.com/share/1HCfZVXS4u/",
+          "note": "Capturas compartidas de la Liga. J9 35+ conserva fecha del calendario de AdminFut y usa sedes y horas del rol, interpretadas por la tarde. Amistosos bajo Segunda sin fecha. Tabla con 33 GF de Pozos y 28 GC de Leyendas. Se conserva el 3-1 publicado en J8 sin atribuir el ajuste a un partido."
         },
         "standings": {
-          "retrieved_on": "2026-12-30",
-          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=2",
-          "note": "Verificado con reportes públicos; guiones ambiguos y campos previamente confirmados se conservan. Jornada 9 corroborada en reporte semanal."
+          "retrieved_on": "2026-12-31",
+          "source": "https://www.facebook.com/share/1HCfZVXS4u/",
+          "note": "Capturas compartidas de la Liga. J9 35+ conserva fecha del calendario de AdminFut y usa sedes y horas del rol, interpretadas por la tarde. Amistosos bajo Segunda sin fecha. Tabla con 33 GF de Pozos y 28 GC de Leyendas. Se conserva el 3-1 publicado en J8 sin atribuir el ajuste a un partido."
         },
         "scorers": {
           "retrieved_on": "2026-12-30",
@@ -7660,7 +7661,32 @@
           "note": "Verificado con reportes públicos; guiones ambiguos y campos previamente confirmados se conservan. Jornada 9 corroborada en reporte semanal."
         }
       },
-      "fixture_decisions": {},
+      "fixture_decisions": {
+        "v35-j8-20261212-2": {
+          "winner": "CUENDA",
+          "label": "GANA CUENDA POR DEFAULT",
+          "type": "administrative",
+          "default": true,
+          "score": [
+            0,
+            1
+          ],
+          "source": "https://www.juventinorosasliga.com/?categoria=2",
+          "round": "8"
+        },
+        "v35-j8-20261212-4": {
+          "winner": "AGUILARES",
+          "label": "GANA AGUILARES POR DEFAULT",
+          "type": "administrative",
+          "default": true,
+          "score": [
+            0,
+            1
+          ],
+          "source": "https://www.juventinorosasliga.com/?categoria=2",
+          "round": "8"
+        }
+      },
       "official_fixture_source_ids": {
         "1": "5",
         "2": "3",
@@ -15796,6 +15822,30 @@
               "Campo 1 (Empastado)",
               "06/12/2026 12:00",
               "---"
+            ],
+            [
+              "amistoso-rol-j9-promesas-malvina",
+              "AMISTOSO",
+              "PROMESAS FC",
+              "-",
+              "vs",
+              "-",
+              "MALVINA",
+              "Fraccionamiento",
+              "Fecha por confirmar 12:00",
+              "---"
+            ],
+            [
+              "amistoso-rol-j9-populares-dep-la-luz",
+              "AMISTOSO",
+              "POPULARES",
+              "-",
+              "vs",
+              "-",
+              "DEP. LA LUZ",
+              "Fraccionamiento",
+              "Fecha por confirmar 10:00",
+              "---"
             ]
           ]
         }
@@ -20631,7 +20681,18 @@
         }
       ],
       "fixture_decisions": {},
-      "fixture_annotations": {},
+      "fixture_annotations": {
+        "amistoso-rol-j9-promesas-malvina": {
+          "date_confirmed": false,
+          "source": "https://www.facebook.com/share/1HCfZVXS4u/",
+          "label": "Fecha por confirmar"
+        },
+        "amistoso-rol-j9-populares-dep-la-luz": {
+          "date_confirmed": false,
+          "source": "https://www.facebook.com/share/1HCfZVXS4u/",
+          "label": "Fecha por confirmar"
+        }
+      },
       "official_fixture_source_ids": {
         "1": "2",
         "2": "1",
@@ -23303,7 +23364,7 @@
               "copa-2026-intermedia-final",
               "Final",
               "ALDAMA FC",
-              "-",
+              "0",
               "vs",
               "3",
               "LA CANCHITA DEPORTES",
@@ -27874,9 +27935,9 @@
       "public_player_count_scraped": 340,
       "public_sync_fields": {
         "fixtures": {
-          "retrieved_on": "2026-12-30",
-          "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=4",
-          "note": "Final publicada con marcador parcial; los campos conocidos se conservan, guiones no se convierten a cero."
+          "source": "https://www.juventinorosasliga.com/?categoria=5",
+          "retrieved_on": "2026-12-31",
+          "note": "Marcador mostrado en Resultados recientes de la final."
         },
         "standings": {
           "retrieved_on": "2026-12-14",
@@ -28444,11 +28505,12 @@
         "runner_up": "ALDAMA FC",
         "fixture_id": "copa-2026-intermedia-final",
         "score": [
-          null,
+          0,
           3
         ],
-        "score_complete": false,
-        "source": "https://www.juventinorosasliga.com/s/campeon/4/"
+        "score_complete": true,
+        "source": "https://www.juventinorosasliga.com/s/campeon/4/",
+        "score_source": "https://www.juventinorosasliga.com/?categoria=5"
       }
     }
   },
@@ -29178,5 +29240,71 @@
   "public_sync_20261230": {
     "verifiedOn": "2026-12-30",
     "scope": "Marcadores parciales de finales, campeones publicados, tablas de goleo, tarjetas, sanciones y conteos oficiales. No se inventan goles ni se borran fichas."
+  },
+  "rol_liga_20261231": {
+    "source": "https://www.facebook.com/share/1HCfZVXS4u/",
+    "note": "Capturas compartidas de la Liga. J9 35+ conserva fecha del calendario de AdminFut y usa sedes y horas del rol, interpretadas por la tarde. Amistosos bajo Segunda sin fecha. Tabla con 33 GF de Pozos y 28 GC de Leyendas. Se conserva el 3-1 publicado en J8 sin atribuir el ajuste a un partido.",
+    "previous_j9": [
+      [
+        "adminfut-2-41",
+        "9",
+        "CUENDA",
+        "-",
+        "vs",
+        "-",
+        "BOAVISTA",
+        "Cuenda",
+        "02/01/2027 15:30",
+        "---"
+      ],
+      [
+        "adminfut-2-42",
+        "9",
+        "PSV",
+        "-",
+        "vs",
+        "-",
+        "LEYENDAS FC",
+        "Campo 1 (Empastado)",
+        "02/01/2027 12:30",
+        "---"
+      ],
+      [
+        "adminfut-2-43",
+        "9",
+        "POZOS FC",
+        "-",
+        "vs",
+        "-",
+        "AGUILARES",
+        "Pozos",
+        "02/01/2027 15:30",
+        "---"
+      ],
+      [
+        "adminfut-2-44",
+        "9",
+        "FRANCO-TAVERA-JR",
+        "-",
+        "vs",
+        "-",
+        "HURACAN",
+        "Campo 4",
+        "02/01/2027 17:00",
+        "---"
+      ],
+      [
+        "adminfut-2-45",
+        "9",
+        "AMERICA",
+        "-",
+        "vs",
+        "-",
+        "JUVENTUS",
+        "Campo 3",
+        "02/01/2027 17:00",
+        "---"
+      ]
+    ]
   }
 }

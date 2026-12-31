@@ -1,8 +1,243 @@
 {
   "version": 1,
-  "verifiedOn": "2026-12-30",
+  "verifiedOn": "2026-12-31",
   "source": "https://www.juventinorosasliga.com/",
   "categories": {
+    "1": {
+      "counts": [
+        6,
+        46,
+        0,
+        125
+      ],
+      "goals": [
+        [
+          "DYNAMO",
+          27
+        ],
+        [
+          "LA ESPERANZA",
+          27
+        ],
+        [
+          "MANCHESTER",
+          24
+        ],
+        [
+          "TOROS DE CUENDA",
+          16
+        ],
+        [
+          "BOAVISTA",
+          13
+        ]
+      ],
+      "regular": [
+        [
+          "Hugo Armenta Buenavista",
+          "DYNAMO",
+          9
+        ],
+        [
+          "Julio Cesar Ruvalcaba Almanza",
+          "DYNAMO",
+          6
+        ],
+        [
+          "J. MARCOS ARCE SANCHEZ",
+          "LA ESPERANZA",
+          4
+        ],
+        [
+          "J. Carmen Subias Miranda",
+          "MANCHESTER",
+          4
+        ],
+        [
+          "Gabriel Estrada Vilchis",
+          "LA ESPERANZA",
+          4
+        ]
+      ],
+      "finals": [
+        [
+          "J. MARCOS ARCE SANCHEZ",
+          "LA ESPERANZA",
+          2
+        ]
+      ],
+      "recent": [
+        [
+          "LA ESPERANZA",
+          "DYNAMO",
+          "2 - 0",
+          "Final",
+          626
+        ],
+        [
+          "MANCHESTER",
+          "DYNAMO",
+          "0 - 3",
+          "Jornada 15",
+          74
+        ],
+        [
+          "TOROS DE CUENDA",
+          "BOAVISTA",
+          "2 - 0",
+          "Jornada 15",
+          73
+        ],
+        [
+          "BOCA JRS",
+          "LA ESPERANZA",
+          "0 - 1",
+          "Gana LA ESPERANZA por DEFAULT",
+          75
+        ]
+      ],
+      "yellow": [
+        [
+          "Antonio Guerrero Rico",
+          "LA ESPERANZA",
+          2
+        ]
+      ],
+      "red": [
+        [
+          "Bernardo Zarazua Agostadero",
+          "LA ESPERANZA",
+          1
+        ],
+        [
+          "Antonio Guerrero Rico",
+          "LA ESPERANZA",
+          1
+        ]
+      ],
+      "suspensionsPublished": true,
+      "disciplinePhase": "Final",
+      "phaseSources": {
+        "scorers": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=1",
+        "cards": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=1",
+        "note": "Regular = todas menos semifinales/final; liguilla publicada por fase. Guiones de resultados no son ceros."
+      }
+    },
+    "2": {
+      "counts": [
+        10,
+        40,
+        5,
+        176
+      ],
+      "goals": [
+        [
+          "JUVENTUS",
+          35
+        ],
+        [
+          "POZOS FC",
+          33
+        ],
+        [
+          "PSV",
+          20
+        ],
+        [
+          "AGUILARES",
+          20
+        ],
+        [
+          "HURACAN",
+          19
+        ]
+      ],
+      "regular": [
+        [
+          "Mario Razo Miranda",
+          "JUVENTUS",
+          8
+        ],
+        [
+          "Edgar Manuel Landin Ibarra",
+          "PSV",
+          6
+        ],
+        [
+          "Jorge Ramirez Huerta",
+          "POZOS FC",
+          5
+        ],
+        [
+          "ARTURO CONTRERAS GAMUCERO",
+          "HURACAN",
+          5
+        ],
+        [
+          "RAMIRO CALDERON LOPEZ",
+          "POZOS FC",
+          4
+        ]
+      ],
+      "finals": [],
+      "recent": [
+        [
+          "POZOS FC",
+          "LEYENDAS FC",
+          "3 - 1",
+          "Jornada 8",
+          611
+        ],
+        [
+          "BOAVISTA",
+          "PSV",
+          "2 - 1",
+          "Jornada 8",
+          609
+        ],
+        [
+          "HURACAN",
+          "JUVENTUS",
+          "1 - 8",
+          "Jornada 8",
+          610
+        ],
+        [
+          "FRANCO-TAVERA-JR",
+          "AGUILARES",
+          "0 - 1 · por default",
+          "Jornada 8",
+          608
+        ],
+        [
+          "AMERICA",
+          "CUENDA",
+          "0 - 1 · por default",
+          "Jornada 8",
+          607
+        ]
+      ],
+      "yellow": [
+        [
+          "Martin Hortelano Luna",
+          "HURACAN",
+          1
+        ],
+        [
+          "JULIO CESAR SILLERO RODRIGUEZ",
+          "HURACAN",
+          1
+        ]
+      ],
+      "red": [],
+      "suspensionsPublished": true,
+      "disciplinePhase": "Jornada 7",
+      "phaseSources": {
+        "scorers": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=2",
+        "cards": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=2",
+        "note": "Regular = todas menos semifinales/final; liguilla publicada por fase. Guiones de resultados no son ceros."
+      }
+    },
     "3": {
       "counts": [
         13,
@@ -322,7 +557,7 @@
         [
           "ALDAMA FC",
           "LA CANCHITA DEPORTES",
-          "— - 3 · sin confirmar",
+          "0 - 3",
           "Final",
           625
         ],
@@ -359,241 +594,6 @@
       "phaseSources": {
         "scorers": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=5",
         "cards": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=5",
-        "note": "Regular = todas menos semifinales/final; liguilla publicada por fase. Guiones de resultados no son ceros."
-      }
-    },
-    "2": {
-      "counts": [
-        10,
-        40,
-        5,
-        176
-      ],
-      "goals": [
-        [
-          "JUVENTUS",
-          35
-        ],
-        [
-          "POZOS FC",
-          32
-        ],
-        [
-          "PSV",
-          20
-        ],
-        [
-          "AGUILARES",
-          20
-        ],
-        [
-          "HURACAN",
-          19
-        ]
-      ],
-      "regular": [
-        [
-          "Mario Razo Miranda",
-          "JUVENTUS",
-          8
-        ],
-        [
-          "Edgar Manuel Landin Ibarra",
-          "PSV",
-          6
-        ],
-        [
-          "Jorge Ramirez Huerta",
-          "POZOS FC",
-          5
-        ],
-        [
-          "ARTURO CONTRERAS GAMUCERO",
-          "HURACAN",
-          5
-        ],
-        [
-          "RAMIRO CALDERON LOPEZ",
-          "POZOS FC",
-          4
-        ]
-      ],
-      "finals": [],
-      "recent": [
-        [
-          "POZOS FC",
-          "LEYENDAS FC",
-          "3 - 1",
-          "Jornada 8",
-          611
-        ],
-        [
-          "BOAVISTA",
-          "PSV",
-          "2 - 1",
-          "Jornada 8",
-          609
-        ],
-        [
-          "HURACAN",
-          "JUVENTUS",
-          "1 - 8",
-          "Jornada 8",
-          610
-        ],
-        [
-          "FRANCO-TAVERA-JR",
-          "AGUILARES",
-          "— - 1 · sin confirmar",
-          "Jornada 8",
-          608
-        ],
-        [
-          "AMERICA",
-          "CUENDA",
-          "— - 1 · sin confirmar",
-          "Jornada 8",
-          607
-        ]
-      ],
-      "yellow": [
-        [
-          "Martin Hortelano Luna",
-          "HURACAN",
-          1
-        ],
-        [
-          "JULIO CESAR SILLERO RODRIGUEZ",
-          "HURACAN",
-          1
-        ]
-      ],
-      "red": [],
-      "suspensionsPublished": true,
-      "disciplinePhase": "Jornada 7",
-      "phaseSources": {
-        "scorers": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=2",
-        "cards": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=2",
-        "note": "Regular = todas menos semifinales/final; liguilla publicada por fase. Guiones de resultados no son ceros."
-      }
-    },
-    "1": {
-      "counts": [
-        6,
-        46,
-        0,
-        125
-      ],
-      "goals": [
-        [
-          "DYNAMO",
-          27
-        ],
-        [
-          "LA ESPERANZA",
-          27
-        ],
-        [
-          "MANCHESTER",
-          24
-        ],
-        [
-          "TOROS DE CUENDA",
-          16
-        ],
-        [
-          "BOAVISTA",
-          13
-        ]
-      ],
-      "regular": [
-        [
-          "Hugo Armenta Buenavista",
-          "DYNAMO",
-          9
-        ],
-        [
-          "Julio Cesar Ruvalcaba Almanza",
-          "DYNAMO",
-          6
-        ],
-        [
-          "J. MARCOS ARCE SANCHEZ",
-          "LA ESPERANZA",
-          4
-        ],
-        [
-          "J. Carmen Subias Miranda",
-          "MANCHESTER",
-          4
-        ],
-        [
-          "Gabriel Estrada Vilchis",
-          "LA ESPERANZA",
-          4
-        ]
-      ],
-      "finals": [
-        [
-          "J. MARCOS ARCE SANCHEZ",
-          "LA ESPERANZA",
-          2
-        ]
-      ],
-      "recent": [
-        [
-          "LA ESPERANZA",
-          "DYNAMO",
-          "2 - — · sin confirmar",
-          "Final",
-          626
-        ],
-        [
-          "MANCHESTER",
-          "DYNAMO",
-          "0 - 3",
-          "Jornada 15",
-          74
-        ],
-        [
-          "TOROS DE CUENDA",
-          "BOAVISTA",
-          "2 - 0",
-          "Jornada 15",
-          73
-        ],
-        [
-          "BOCA JRS",
-          "LA ESPERANZA",
-          "0 - 1",
-          "Gana LA ESPERANZA por DEFAULT",
-          75
-        ]
-      ],
-      "yellow": [
-        [
-          "Antonio Guerrero Rico",
-          "LA ESPERANZA",
-          2
-        ]
-      ],
-      "red": [
-        [
-          "Bernardo Zarazua Agostadero",
-          "LA ESPERANZA",
-          1
-        ],
-        [
-          "Antonio Guerrero Rico",
-          "LA ESPERANZA",
-          1
-        ]
-      ],
-      "suspensionsPublished": true,
-      "disciplinePhase": "Final",
-      "phaseSources": {
-        "scorers": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=1",
-        "cards": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=1",
         "note": "Regular = todas menos semifinales/final; liguilla publicada por fase. Guiones de resultados no son ceros."
       }
     }
