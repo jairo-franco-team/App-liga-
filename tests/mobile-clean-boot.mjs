@@ -292,13 +292,25 @@ try{
  for(const width of [320,360,390,412,430]){
   await page.setViewportSize({width,height:915});
   await page.evaluate(()=>document.fonts.ready);
-  await page.waitForFunction(()=>{
-   for(let el=document.querySelector('[data-v64-susp-priority]');el;el=el.parentElement){
-    if(el.getAnimations().some(a=>a.playState==='running'&&Number.isFinite(a.effect?.getComputedTiming().endTime)))return false;
-   }
+  // Resize can replace the form and start a slide after the first frame.
+  // Wait for stable geometry, even if offscreen. Bounds are asserted below.
+  await page.waitForFunction(async expected=>{
+   const selector='#screen[data-captured-design] [data-v64-susp-priority]';
+   const field=document.querySelector(selector);
+   if(!field||window.innerWidth!==expected)return false;
+   const start=performance.now();
+   const first=field.getBoundingClientRect();
+   do{
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    if(document.querySelector(selector)!==field||window.innerWidth!==expected)return false;
+    const rect=field.getBoundingClientRect();
+    if(['x','y','width','height'].some(k=>Math.abs(rect[k]-first[k])>0.5))return false;
+    for(let el=field;el;el=el.parentElement){
+     if(el.getAnimations().some(a=>(a.pending||a.playState==='running')&&Number.isFinite(a.effect?.getComputedTiming().endTime)))return false;
+    }
+   }while(performance.now()-start<180);
    return true;
-  },null,{timeout:6000});
-  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  },width,{timeout:6000});
   const boxes=await page.evaluate(()=>['match','venue','reason','priority'].map(key=>{
    const field=document.querySelector('#screen [data-v64-susp-'+key+']');
    const label=field.closest('label').querySelector('b');
