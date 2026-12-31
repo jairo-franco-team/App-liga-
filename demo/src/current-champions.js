@@ -12,6 +12,12 @@ const get=(area,key)=>{try{return window[area].getItem(key)||''}catch{return ''}
 const put=(area,key,value)=>{try{window[area].setItem(key,value)}catch{}};
 const valid=id=>order.includes(String(id));
 const localUrl=path=>new URL(path,document.baseURI).href;
+const native=()=>window.Capacitor?.isNativePlatform?.()||['capacitor:','file:'].includes(location.protocol);
+const blueAsset=path=>new URL(path,'https://jairo-franco-team.github.io/App-liga-/').href;
+function imageFallback(img,path,failed){
+ let retried=false;
+ img.addEventListener('error',()=>{if(native()&&!retried){retried=true;img.src=blueAsset(path);return}failed()});
+}
 function categoryFor(r,isPC){
  if(r==='home'){const own=get('localStorage','ljr-champion-category');return valid(own)?own:'3'}
  const stored=isPC?get('sessionStorage','ljpc-selected-category'):
@@ -44,10 +50,10 @@ function buildContent(id){
  // Original poster kept as a bundled image; source and original URL are provenance only.
  const visual=element('div','ljr-champion-poster-frame');
  const poster=element('img','ljr-champion-poster');poster.src=localUrl(item.posterLocal);poster.alt='Cartel de campeón: '+item.team+' · '+item.tournament;poster.loading='lazy';poster.decoding='async';
- poster.addEventListener('error',()=>{visual.replaceChildren(element('span','ljr-champion-status','Cartel no disponible.'))},{once:true});
+ imageFallback(poster,item.posterLocal,()=>visual.replaceChildren(element('span','ljr-champion-status','Cartel no disponible.')));
  visual.append(poster);
  const details=element('div','ljr-champion-info');const lockup=element('div','ljr-champion-lockup');
- const logo=element('img','ljr-champion-logo');logo.src=localUrl(item.logo);logo.alt='Escudo '+item.team;logo.loading='lazy';logo.addEventListener('error',()=>logo.remove(),{once:true});
+ const logo=element('img','ljr-champion-logo');logo.src=localUrl(item.logo);logo.alt='Escudo '+item.team;logo.loading='lazy';imageFallback(logo,item.logo,()=>logo.remove());
  const text=element('div','ljr-champion-text');text.append(element('p','ljr-champion-label','CAMPEÓN · '+categories[id]),element('h3','ljr-champion-name',item.team),element('p','ljr-champion-tournament',item.tournament));
  lockup.append(logo,text);
  details.append(lockup,element('p','ljr-champion-desc',item.description));
