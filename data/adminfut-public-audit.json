@@ -1217,7 +1217,9 @@
         "status": "verified-table",
         "rows": 10,
         "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=2&temporada=6",
-        "lastVerifiedOn": "2026-12-30"
+        "lastVerifiedOn": "2026-12-31",
+        "supplementalSource": "https://www.facebook.com/share/1HCfZVXS4u/",
+        "reconciliation": "La tabla pública coincide en los diez lugares y puntos. Las capturas de la Liga ajustan Pozos FC de 32 a 33 GF y Leyendas FC de 27 a 28 GC. Se conservan los resultados individuales publicados."
       },
       "scorers": {
         "status": "unverified-format-or-empty",
