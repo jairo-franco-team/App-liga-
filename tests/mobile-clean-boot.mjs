@@ -293,42 +293,32 @@ try{
  for(const width of [320,360,390,412,430]){
   await page.setViewportSize({width,height:915});
   await page.evaluate(()=>document.fonts.ready);
-  // Resize can replace the form and start a slide after the first frame.
-  // A mounted panel can be parked one screen to the right before activation.
-  await page.waitForFunction(async expected=>{
-   const selector='#screen[data-captured-design] [data-v64-susp-priority]';
-   const field=document.querySelector(selector);
-   if(!field||window.innerWidth!==expected)return false;
-   const start=performance.now();
-   const first=field.getBoundingClientRect();
-   if(first.left>=expected||first.right<=0)return false;
-   do{
-    await new Promise(resolve=>requestAnimationFrame(resolve));
-    if(document.querySelector(selector)!==field||window.innerWidth!==expected)return false;
-    const rect=field.getBoundingClientRect();
-    if(['x','y','width','height'].some(k=>Math.abs(rect[k]-first[k])>0.5))return false;
-    for(let el=field;el;el=el.parentElement){
-     if(el.getAnimations().some(a=>(a.pending||a.playState==='running')&&Number.isFinite(a.effect?.getComputedTiming().endTime)))return false;
-    }
-   }while(performance.now()-start<180);
-   return true;
-  },width,{timeout:6000}).catch(async error=>{
-   console.error('Suspension layout',width,await page.evaluate(()=>{
-    const path=[];
-    for(let el=document.querySelector('#screen [data-v64-susp-priority]');el;el=el.parentElement){
-     const s=getComputedStyle(el);
-     path.push([el.tagName,el.id,el.className,el.getBoundingClientRect().left,s.transform,s.translate,s.position,s.left,el.scrollLeft]);
-    }
-    return [innerWidth,window.LJR_MAIN_ROUTE.state.route,path];
-   }));
-   throw error;
-  });
-  const boxes=await page.evaluate(()=>['match','venue','reason','priority'].map(key=>{
-   const field=document.querySelector('#screen [data-v64-susp-'+key+']');
-   const label=field.closest('label').querySelector('b');
-   const r=field.getBoundingClientRect(),t=label.getBoundingClientRect();
-   return {key,label:t.top,labelBottom:t.bottom,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height};
-  }));
+  // A route slide may start after a resize has initially settled. Capture
+  // the actual boxes only once the screen and all four fields are in bounds
+  // and stable together; measuring again in a separate call races the slide.
+  const stable=await page.waitForFunction(expected=>{
+   if(window.innerWidth!==expected)return false;
+   const screen=document.querySelector('#screen[data-captured-design]');
+   const fields=['match','venue','reason','priority'].map(key=>[key,screen?.querySelector('[data-v64-susp-'+key+']')]);
+   if(!screen||fields.some(([,f])=>!f||!f.closest('label')?.querySelector('b')))return false;
+   const sr=screen.getBoundingClientRect();
+   const boxes=fields.map(([key,field])=>{
+    const r=field.getBoundingClientRect(),t=field.closest('label').querySelector('b').getBoundingClientRect();
+    return {key,label:t.top,labelBottom:t.bottom,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height};
+   });
+   let moving=false;
+   for(let el=screen;el;el=el.parentElement)if(el.getAnimations().some(a=>(a.pending||a.playState==='running')&&Number.isFinite(a.effect?.getComputedTiming().endTime)))moving=true;
+   if(moving||Math.abs(sr.left)>1||sr.right>expected+1||boxes.some(r=>r.left< -1||r.right>expected+1||r.height<44)){
+    window.__suspensionStable=null;return false;
+   }
+   const signature=JSON.stringify(boxes.map(r=>[r.left,r.right,r.top,r.bottom,r.label,r.labelBottom].map(v=>Math.round(v*2)/2)));
+   const old=window.__suspensionStable;
+   if(!old||old.width!==expected||old.screen!==screen||old.signature!==signature){
+    window.__suspensionStable={width:expected,screen,signature,since:performance.now()};return false;
+   }
+   return performance.now()-old.since>=500?boxes:false;
+  },width,{timeout:10000});
+  const boxes=await stable.jsonValue();await stable.dispose();
   for(const [i,r] of boxes.entries()){
    const info=width+'px '+JSON.stringify(boxes);
    assert.ok(r.height>=44&&r.right-r.left>0&&r.left>=-1&&r.right<=width+1,'Select fits viewport '+info);
