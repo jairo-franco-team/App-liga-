@@ -68,15 +68,25 @@ document.addEventListener('error',e=>{
  }
  const span=document.createElement('span');span.className='u18-crest u18-empty';span.title=img.dataset.u18CrestName||'';span.textContent=(img.dataset.u18CrestName||'?').slice(0,1);img.replaceWith(span);
 },true);
+// Some public friendlies have a time but no confirmed date. Never format
+// placeholders such as "unknown" or silently roll invalid calendar dates.
+function parseFixtureDay(value){
+ const m=String(value??'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(!m)return null;
+ const d=new Date(m[0]+'T12:00:00');
+ return Number.isFinite(d.getTime())&&d.getFullYear()===+m[1]&&d.getMonth()+1===+m[2]&&d.getDate()===+m[3]?d:null;
+}
 function fixtures(){
  const cat=category(),out=[];
  for(const group of cat.fixtures||[])for(const row of group.rows||[]){
   if(!Array.isArray(row)||!row[2]||!row[6])continue;
   const raw=String(row[8]||'').trim(),m=raw.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/);
-  const dt=m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5]):null;
+  const day=m?m[3]+'-'+m[2]+'-'+m[1]:'',validDay=parseFixtureDay(day);
+  const validTime=!!m&&+m[4]<24&&+m[5]<60;
+  const dt=validDay&&validTime?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5]):null;
   const hs=num(row[3]),as=num(row[5]),played=hs!==null&&as!==null;
   const decision=cat.fixture_decisions?.[String(row[0])];
-  out.push({id:String(row[0]||out.length),date:dt,day:m?m[3]+'-'+m[2]+'-'+m[1]:'',time:m?m[4]+':'+m[5]:'',
+  out.push({id:String(row[0]||out.length),date:dt,day:validDay?day:'',time:validTime?m[4]+':'+m[5]:'',
     home:String(row[2]),away:String(row[6]),hs,as,played,decision,round:String(row[1]||''),venue:String(row[7]||'')});
  }
  return out.sort((a,b)=>(a.date?.getTime()||0)-(b.date?.getTime()||0));
@@ -99,8 +109,8 @@ function shell(title,sub,body,blue=true){
  '<p>Los controles originales siguen disponibles debajo de la nueva presentación.</p></details></div></section>';
 }
 function dateLabel(k){
- if(!k)return 'Fecha por confirmar';
- const d=new Date(k+'T12:00:00');
+ const d=parseFixtureDay(k);
+ if(!d)return 'Fecha por confirmar';
  return new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
 }
 function fixtureIcon(k){
@@ -110,7 +120,7 @@ function fixtureIcon(k){
 function dateNav(list){
  const dates=[...new Set(list.filter(x=>x.day).map(x=>x.day))].sort();
  const active=state.chosenDays[0]||'';
- const label=d=>new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short'}).format(new Date(d+'T12:00:00'));
+ const label=d=>{const day=parseFixtureDay(d);return day?new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short'}).format(day):'Fecha por confirmar'};
  return '<nav class="u18fx-dates" aria-label="Fechas de partido"><button type="button" class="u18fx-arrow" data-u18-date-shift="-1" aria-label="Anterior">'+fixtureIcon('prev')+'</button>'+
  '<div class="u18fx-date-scroll"><button type="button" data-u18-day="" class="u18fx-date'+(!active?' selected':'')+'" aria-pressed="'+(!active)+'">Todas las fechas</button>'+
  dates.map(k=>'<button type="button" data-u18-day="'+k+'" class="u18fx-date'+(active===k?' selected':'')+'" aria-pressed="'+(active===k)+'">'+escape(label(k))+'</button>').join('')+'</div>'+
