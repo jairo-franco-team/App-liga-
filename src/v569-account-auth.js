@@ -577,7 +577,10 @@ async function mailAction(btn){
    return;
   }
   const pass=$(security?'[data-mail-pass]':'[data-v569-login-password]',root).value;
-  if(pass.length<8)return out.textContent='Escribe tu contraseña de al menos 8 caracteres.';
+  if(pass.length<8){
+   if(!security&&action==='login')return loginHelp(root,'Escribe al menos 8 caracteres o solicita un enlace en «¿Olvidaste tu contraseña?».');
+   return out.textContent='Escribe tu contraseña de al menos 8 caracteres.';
+  }
   if(security){
    const newEmail=normalizeEmail($('[data-new-cloud-email]',root)?.value);
    if(action==='change-email'){
@@ -609,7 +612,11 @@ async function mailAction(btn){
   const result=await emailAuth.access(email,pass,action);
   if(action==='resend')out.textContent=result.sent?'Revisa tu bandeja de entrada y spam.':'El correo ya está confirmado.';
   else out.textContent=await cloudLogin(root,result,pass);
- }catch(e){out.textContent=cloudMessage(e)}
+ }catch(e){
+  if(!security&&action==='login'&&['INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_PASSWORD'].includes(e.code)){
+   loginHelp(root,cloudMessage(e)+' Si olvidaste tu contraseña, pulsa «Enviar enlace a mi correo».');
+  }else out.textContent=cloudMessage(e);
+ }
  finally{delete root.dataset.sending;btn.disabled=false}
 }
 function recoveryMarkup(){
