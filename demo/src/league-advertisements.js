@@ -5,6 +5,16 @@
 'use strict';
 if(window.LJR_ADVERTISEMENTS)return;
 const PREFIX='content:ad-', CATALOG='data/advertisements.json';
+// An override is a published CMS record, even when its payload is paused.
+// Keeping the tombstone prevents a retired catalog example from reappearing.
+const CATALOG_PREFIX=PREFIX+'catalog-';
+function catalogRecordId(id){
+ return typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,69}$/i.test(id)?CATALOG_PREFIX+id:'';
+}
+function catalogId(record){
+ const id=typeof record?.id==='string'&&record.id.startsWith(CATALOG_PREFIX)?record.id.slice(CATALOG_PREFIX.length):'';
+ return catalogRecordId(id)?id:'';
+}
 const PUBLIC_CATALOG='https://jairo-franco-team.github.io/App-liga-/'+CATALOG;
 const EDIT_CATALOG='https://github.com/jairo-franco-team/App-liga-/edit/main/public/'+CATALOG;
 const FREE_EDITOR='https://jairo-franco-team.github.io/App-liga-/anuncios.html';
@@ -82,12 +92,13 @@ function mediaFieldsMarkup(){
  return '<label>Formato del anuncio<select name="mediaType"><option value="image">Imagen</option><option value="gif">GIF animado</option><option value="video">Video MP4 / WebM</option></select></label>'+
  '<label>Enlace HTTPS del archivo propio (opcional)<input name="mediaUrl" type="url" maxlength="1000" placeholder="https://..."></label>'+
  '<label>Elegir archivo de tu dispositivo (hasta 20 MB)<input type="file" data-ad-file accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm"></label>'+
- '<div class="ljr-ad-file-tools" data-ad-file-tools hidden><p data-ad-file-status role="status" aria-live="polite"></p><p>Guarda el archivo preparado, súbelo a tu carpeta de GitHub y confirma el cambio. Cuando Pages lo publique, comprueba el archivo.</p>'+
- '<button type="button" data-ad-file-download>Guardar archivo preparado</button> <a data-ad-file-upload target="_blank" rel="noopener noreferrer">Subir archivo a GitHub</a> <button type="button" data-ad-file-verify>Comprobar archivo publicado</button> <button type="button" data-ad-file-clear>Quitar archivo seleccionado</button></div>';
+ '<div class="ljr-ad-file-tools" data-ad-file-tools hidden><p data-ad-file-status role="status" aria-live="polite"></p><p data-ad-file-help>Guarda el archivo y súbelo a GitHub para comprobarlo después.</p>'+
+ '<button type="button" data-ad-file-server hidden>Subir al servidor de la Liga</button> <button type="button" data-ad-file-download>Guardar archivo preparado</button> <a data-ad-file-upload target="_blank" rel="noopener noreferrer">Subir archivo a GitHub</a> <button type="button" data-ad-file-verify>Comprobar archivo publicado</button> <button type="button" data-ad-file-clear>Quitar archivo seleccionado</button></div>';
 }
-function bindMediaFields(form,onChange=()=>{}){
+function bindMediaFields(form,onChange=()=>{},options={}){
  const picker=$('[data-ad-file]',form),tools=$('[data-ad-file-tools]',form),status=$('[data-ad-file-status]',form),verify=$('[data-ad-file-verify]',form);
  const url=form.elements.mediaUrl,type=form.elements.mediaType,download=$('[data-ad-file-download]',form);
+ const server=$('[data-ad-file-server]',form);
  let pending=null,objectUrl='',verified=false;
  const clear=(clearUrl=false)=>{
   if(objectUrl)URL.revokeObjectURL(objectUrl);
@@ -95,6 +106,26 @@ function bindMediaFields(form,onChange=()=>{}){
   objectUrl='';pending=null;verified=false;picker.value='';tools.hidden=true;status.textContent='';download.disabled=true;verify.disabled=true;
  };
  $('[data-ad-file-upload]',form).href=ASSET_UPLOAD;
+ if(server){
+  server.hidden=!options.serverUpload||!media()?.admin||typeof cms()?.upload!=='function';
+  if(!server.hidden)$('[data-ad-file-help]',form).textContent='Sube el archivo al servidor de la Liga o usa GitHub como alternativa.';
+  server.onclick=async()=>{
+   if(!pending||!media()?.admin||typeof cms()?.upload!=='function')return;
+   const current=pending;server.disabled=true;verify.disabled=true;status.textContent='Subiendo al servidor de la Liga…';
+   try{
+    const address=current.remoteUrl||safeUrl(await cms().upload(current.file,form.elements.title?.value||'Publicidad Liga'));
+    if(!address)throw Error('El servidor no devolvió un enlace HTTPS válido');
+    current.remoteUrl=address;
+    if(pending!==current)return;
+    current.url=address;url.value=address;verified=false;
+    const r=await fetch(address,{method:'HEAD',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
+    if(!r.ok||(r.headers.get('content-type')||'').split(';')[0].trim().toLowerCase()!==current.mime)throw Error('No se pudo comprobar el archivo publicado');
+    if(pending!==current)return;
+    verified=true;status.textContent='Archivo subido y comprobado. Guarda el anuncio para aplicar el cambio.';onChange();
+   }catch(e){if(pending===current)status.textContent='No se pudo completar la subida: '+e.message+'. Puedes reintentar o usar GitHub.'}
+   finally{server.disabled=false;if(pending===current)verify.disabled=false}
+  };
+ }
  picker.onchange=()=>{
   const file=picker.files?.[0];clear(true);
   if(!file){onChange();return}
@@ -165,9 +196,31 @@ function eligibleNormalized(items,route,day,slot){
 }
 const isAdRecord=x=>typeof x?.id==='string'&&x.id.startsWith(PREFIX)&&x.kind==='news';
 function sharedRecords(items){
- return (Array.isArray(items)?items:[]).filter(x=>isAdRecord(x)&&x.published===true).map(x=>({...x.payload,id:x.id,enabled:x.payload?.enabled===true}));
+ return (Array.isArray(items)?items:[]).filter(x=>isAdRecord(x)&&!catalogId(x)&&x.published===true).map(x=>({...x.payload,id:x.id,enabled:x.payload?.enabled===true}));
 }
-let catalog=[],scheduled=false,fetching=false;
+function catalogOverrides(items){
+ const map=new Map();
+ for(const x of Array.isArray(items)?items:[]){const id=catalogId(x);if(id&&isAdRecord(x))map.set(id,x)}
+ return map;
+}
+function mergeAdSources(records,entries){
+ const overrides=catalogOverrides((Array.isArray(records)?records:[]).filter(x=>x.published===true));
+ const listed=(Array.isArray(entries)?entries:[]).map(a=>{
+  const override=overrides.get(a?.id);
+  return override?{...override.payload,id:a.id,enabled:override.payload?.enabled===true}:a;
+ });
+ return [...sharedRecords(records),...listed];
+}
+function adminAdRows(records,entries){
+ const ads=(Array.isArray(records)?records:[]).filter(isAdRecord),overrides=catalogOverrides(ads);
+ const catalogRows=(Array.isArray(entries)?entries:[]).flatMap(a=>{
+  const id=catalogRecordId(a?.id);if(!id)return [];
+  const old=overrides.get(a.id);
+  return [{...(old||{id,kind:'news',payload:a,published:true,revision:0}),catalogId:a.id}];
+ });
+ return [...ads.filter(x=>!catalogId(x)),...catalogRows];
+}
+let catalog=[],scheduled=false,catalogRequest=null,catalogAvailable=false;
 const route=()=>{const [name,query='']=String(location.hash||'').replace(/^#\/?/,'').split('?');return name==='pc-standings'&&new URLSearchParams(query).get('simulator')==='1'?'pc-simulator':canonicalRoute(name||'home')};
 function element(tag,cls,text){
  const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;
@@ -229,7 +282,8 @@ function render(){
  const boot=document.documentElement.classList.contains('ljr-preboot')||!screen.firstElementChild;
  const currentRoute=route();
  const slots=boot?[]:currentRoute==='home'?['main','secondary']:showSlot(currentRoute,[])?['main']:[];
- const items=slots.length?[...sharedRecords(cms()?.advertisements),...catalog].map(normalize).filter(Boolean):[];
+ // Do not briefly resurrect a paused example while the public CMS is loading.
+ const items=slots.length&&cms()?.loaded!==false?mergeAdSources(cms()?.advertisements,catalog).map(normalize).filter(Boolean):[];
  const today=slots.length?leagueDay():'';
  for(const name of ['main','secondary']){
   const id=name==='secondary'?'ljr-public-advertisements-secondary':'ljr-public-advertisements';
@@ -246,15 +300,16 @@ function catalogUrl(){
  const native=window.Capacitor?.isNativePlatform?.()||['capacitor:','file:'].includes(location.protocol);
  return native?PUBLIC_CATALOG:new URL(CATALOG,document.baseURI).href;
 }
-async function refreshCatalog(){
- if(fetching)return;fetching=true;
- try{
+function refreshCatalog(){
+ if(catalogRequest)return catalogRequest;
+ catalogRequest=(async()=>{try{
   const r=await fetch(catalogUrl(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
   if(!r.ok)throw Error('Catálogo no disponible');
   const x=await r.json();
   if(x.version!==1||!Array.isArray(x.items)||x.items.length>100)throw Error('Catálogo inválido');
-  catalog=x.items;queue();
- }catch{catalog=[];queue()}finally{fetching=false}
+  catalog=x.items;catalogAvailable=true;queue();return true;
+ }catch{catalogAvailable=false;queue();return false}finally{catalogRequest=null}})();
+ return catalogRequest;
 }
 function queue(){
  if(scheduled)return;scheduled=true;
@@ -267,6 +322,21 @@ function formPayload(form,validateFile){
  if(validateFile)validateFile();
  const {id,...payload}=n;
  return {...payload,enabled:p.enabled};
+}
+async function putAd(id,payload,revision,published){
+ const api=media().api;
+ await api('content/'+encodeURIComponent(id),{method:'PUT',body:{kind:'news',payload,revision,published}});
+ // The write may have succeeded even if the read-back fails. Never retry it
+ // automatically: the next save must use the server's current revision.
+ try{
+  const result=await api('content?admin=1');
+  const saved=Array.isArray(result?.items)&&result.items.find(x=>x.id===id);
+  const p=saved?.payload;
+  if(!saved||saved.published!==published||!p||
+    ['title','body','mediaType','mediaUrl','placement','enabled','example'].some(k=>p[k]!==payload[k]))
+   throw Error('La respuesta no coincide con el anuncio guardado');
+  return saved;
+ }catch(e){throw Object.assign(Error('El servidor recibió el cambio, pero no se pudo verificar: '+e.message),{submitted:true})}
 }
 function editor(record,onSaved){
  if(!media()?.admin)return;
@@ -286,7 +356,7 @@ function editor(record,onSaved){
  if(!form.elements.mediaUrl.value&&p.image)form.elements.mediaUrl.value=p.image;
  form.elements.enabled.checked=Boolean(record?.published&&p.enabled);form.elements.example.checked=p.example===true;
  const preview=()=>{try{const ad=normalize({...formPayload(form),id:'preview',enabled:true});$('[data-ad-preview-box]',m).replaceChildren(card(ad,files.localUrl(ad.mediaUrl)));status.textContent='Vista previa; todavía no se ha publicado.'}catch(e){status.textContent=e.message}};
- const files=bindMediaFields(form,preview);
+ const files=bindMediaFields(form,preview,{serverUpload:true});
  $('[data-ad-preview]',m).onclick=preview;
  m.addEventListener('media-close',()=>files.reset(),{once:true});
  form.onsubmit=async ev=>{
@@ -294,36 +364,49 @@ function editor(record,onSaved){
   b.disabled=true;status.textContent='Guardando…';
   try{
    const payload=formPayload(form,files.ensureReady),id=record?.id||PREFIX+crypto.randomUUID();
-   await media().api('content/'+encodeURIComponent(id),{method:'PUT',body:{kind:'news',payload,revision:record?.revision||0,published:payload.enabled}});
+   // A catalog override must stay public as a tombstone when paused.
+   await putAd(id,payload,record?.revision||0,record?.catalogId?true:payload.enabled);
    await cms()?.refresh?.();queue();status.textContent='Guardado en el servidor. '+(payload.enabled?'Se mostrará según la vigencia elegida.':'Anuncio desactivado.');
    b.textContent='Guardado';onSaved?.();
-  }catch(e){status.textContent='No se guardó: '+e.message+'. Puedes usar el catálogo de GitHub sin contratar otro servicio.';b.disabled=false}
+  }catch(e){
+   if(e.submitted){status.textContent=e.message+'. Recarga la lista antes de volver a guardar.';onSaved?.();await cms()?.refresh?.();queue()}
+   else{status.textContent='No se guardó: '+e.message+'. Puedes usar el catálogo de GitHub sin contratar otro servicio.';b.disabled=false}
+  }
  };
 }
 function manager(){
  if(!media()?.admin)return media()?.login?.(manager);
  const m=media().modal('Anuncios y publicidad','<div class="ljr-ad-admin">'+
  '<p>Coloca tus propias imágenes, GIF animados y videos en la app y en la web. No se contrata ninguna red de anuncios. Los anuncios aparecen solo durante su vigencia.</p>'+
- '<button type="button" data-ad-new>Crear anuncio</button><div data-ad-list aria-live="polite"></div>'+
+ '<button type="button" data-ad-new>Crear anuncio</button> <button type="button" data-ad-reload>Recargar anuncios</button><div data-ad-list aria-live="polite"></div>'+
  '<p>Alternativa gratuita: <a data-ad-free-editor target="_blank" rel="noopener noreferrer">Editor de publicidad sin código</a>. Prepara y copia tu catálogo; solo la cuenta autorizada en GitHub puede publicarlo.</p><p><a data-ad-github target="_blank" rel="noopener noreferrer">Abrir archivo en GitHub</a></p></div>');
  $('[data-ad-github]',m).href=EDIT_CATALOG;
  $('[data-ad-free-editor]',m).href=FREE_EDITOR;
  const list=$('[data-ad-list]',m),status=$('[data-status]',m);
  $('[data-ad-new]',m).onclick=()=>editor(null,load);
+ $('[data-ad-reload]',m).onclick=load;
  async function load(){
   list.textContent='Consultando anuncios…';
   try{
    const result=await media().api('content?admin=1');if(!m.isConnected||!media()?.admin)return;
    if(!Array.isArray(result?.items))throw Error('Respuesta inválida');
-   const records=result.items.filter(isAdRecord);list.replaceChildren();
-   if(!records.length)list.textContent='Aún no hay anuncios registrados en el CMS.';
+   await refreshCatalog();if(!m.isConnected||!media()?.admin)return;
+   const records=adminAdRows(result.items,catalogAvailable?catalog:[]);list.replaceChildren();
+   if(!catalogAvailable)list.append(element('p','','No se pudo cargar el catálogo de ejemplos. Reintenta antes de editarlos.'));
+   if(!records.length&&catalogAvailable)list.append(element('p','','Aún no hay anuncios registrados.'));
    for(const x of records){
     const row=element('div','ljr-ad-admin-row'),edit=element('button','','Editar'),del=element('button','','Retirar');
-    edit.type=del.type='button';row.append(element('strong','',clean(x.payload?.title,100)||'Anuncio'),element('small','',x.published&&x.payload?.enabled?'Publicado (sujeto a vigencia)':'Desactivado'),edit,del);
+    edit.type=del.type='button';row.append(element('strong','',clean(x.payload?.title,100)||'Anuncio'),element('small','',(x.catalogId?'Catálogo · ':'')+(x.published&&x.payload?.enabled?'Publicado (sujeto a vigencia)':'Desactivado')),edit,del);
     edit.onclick=()=>editor(x,load);
     del.onclick=async()=>{if(!media()?.admin||!confirm('¿Retirar este anuncio para todos?'))return;del.disabled=true;
-     try{await media().api('content/'+encodeURIComponent(x.id),{method:'DELETE',body:{revision:x.revision}});await cms()?.refresh?.();queue();await load()}
-     catch(e){status.textContent='No se pudo retirar: '+e.message;del.disabled=false}
+     try{
+      if(x.catalogId){
+       const payload={...x.payload,enabled:false};delete payload.id;
+       await putAd(x.id,payload,x.revision||0,true);
+      }else await media().api('content/'+encodeURIComponent(x.id),{method:'DELETE',body:{revision:x.revision}});
+      await cms()?.refresh?.();queue();await load()
+     }
+     catch(e){status.textContent=e.submitted?e.message:'No se pudo retirar: '+e.message;del.disabled=false;if(e.submitted){await cms()?.refresh?.();queue();await load()}}
     };
     list.append(row);
    }
@@ -359,6 +442,6 @@ function start(){
  setInterval(()=>{if(!document.hidden){refreshCatalog();queue()}},5*60*1000);
  refreshCatalog();queue();
 }
-window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,card,showSlot,emptySlot,positionSlot,contactFieldsMarkup,placementFieldsMarkup,canonicalRoute,businessWhatsApp,ROUTE_NAMES,MEDIA_NAMES};
+window.LJR_ADVERTISEMENTS={open:manager,refresh:refreshCatalog,normalize,eligible,sharedRecords,catalogRecordId,catalogId,mergeAdSources,adminAdRows,leagueDay,catalogUrl,describeFile,mediaFieldsMarkup,bindMediaFields,createMediaNode,card,showSlot,emptySlot,positionSlot,contactFieldsMarkup,placementFieldsMarkup,canonicalRoute,businessWhatsApp,ROUTE_NAMES,MEDIA_NAMES};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
