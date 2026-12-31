@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "https://juventinorosasliga.com/",
-  "captured_at_utc": "2026-10-08T00:23:45Z",
+  "captured_at_utc": "2026-12-31T00:16:31Z",
   "mode": "full",
   "categories": {
     "1": {
@@ -11,13 +11,12 @@
       "dashboard": {
         "counts": {
           "Equipos": 6,
-          "Partidos Jugados": 45,
-          "Partidos Pendientes": 1,
+          "Partidos Jugados": 46,
+          "Partidos Pendientes": 0,
           "Jugadores": 125
         },
         "current_cedulas": [
-          58,
-          59
+          626
         ],
         "logo_candidates": [
           {
@@ -140,8 +139,8 @@
       },
       "counts": {
         "Equipos": 6,
-        "Partidos Jugados": 45,
-        "Partidos Pendientes": 1,
+        "Partidos Jugados": 46,
+        "Partidos Pendientes": 0,
         "Jugadores": 125
       },
       "standings": [
@@ -251,19 +250,19 @@
             ],
             [
               "2",
+              "J. MARCOS ARCE SANCHEZ",
+              "LA ESPERANZA",
+              "6"
+            ],
+            [
+              "3",
               "Julio Cesar Ruvalcaba Almanza",
               "DYNAMO",
               "6"
             ],
             [
-              "3",
-              "Gabriel Estrada Vilchis",
-              "LA ESPERANZA",
-              "4"
-            ],
-            [
               "4",
-              "J. MARCOS ARCE SANCHEZ",
+              "Gabriel Estrada Vilchis",
               "LA ESPERANZA",
               "4"
             ],
@@ -527,6 +526,12 @@
           "rows": [
             [
               "Amarilla",
+              "Antonio Guerrero Rico",
+              "LA ESPERANZA",
+              "4"
+            ],
+            [
+              "Amarilla",
               "Feliciano Palacios Lopez",
               "LA ESPERANZA",
               "2"
@@ -539,21 +544,15 @@
             ],
             [
               "Amarilla",
-              "Antonio Guerrero Rico",
-              "LA ESPERANZA",
-              "2"
-            ],
-            [
-              "Amarilla",
               "ANTONIO GRANGENO RODRIGUEZ",
               "MANCHESTER",
               "1"
             ],
             [
               "Roja",
-              "Feliciano Palacios Lopez",
+              "Antonio Guerrero Rico",
               "LA ESPERANZA",
-              "1"
+              "2"
             ],
             [
               "Roja",
@@ -569,7 +568,7 @@
             ],
             [
               "Roja",
-              "Roberto Martinez Silva",
+              "Feliciano Palacios Lopez",
               "LA ESPERANZA",
               "1"
             ],
@@ -581,7 +580,13 @@
             ],
             [
               "Roja",
-              "Antonio Guerrero Rico",
+              "Bernardo Zarazua Agostadero",
+              "LA ESPERANZA",
+              "1"
+            ],
+            [
+              "Roja",
+              "Roberto Martinez Silva",
               "LA ESPERANZA",
               "1"
             ]
@@ -595,7 +600,16 @@
           ],
           "rows": [
             [
-              "No hay jugadores castigados."
+              "Bernardo Zarazua Agostadero",
+              "LA ESPERANZA",
+              "3 Jornadas",
+              "3"
+            ],
+            [
+              "Antonio Guerrero Rico",
+              "LA ESPERANZA",
+              "1 Jornada",
+              "1"
             ]
           ]
         }
@@ -1159,7 +1173,7 @@
               "copa-2026-veteranos50-final",
               "Final",
               "LA ESPERANZA",
-              "-",
+              "2",
               "vs",
               "-",
               "DYNAMO",
@@ -3016,9 +3030,36 @@
           "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         },
         "fixtures": {
-          "retrieved_on": "2026-12-14",
+          "retrieved_on": "2026-12-30",
           "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=2",
-          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+          "note": "Final publicada con marcador parcial; los campos conocidos se conservan, guiones no se convierten a cero."
+        },
+        "counts": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/?categoria=1",
+          "note": "Conteos publicados por la liga; no representan fichas adicionales recuperadas."
+        },
+        "dashboard": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/?categoria=1",
+          "note": "Conteos publicados por la liga; no representan fichas adicionales recuperadas."
+        },
+        "champion": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/s/campeon/2/"
+        },
+        "scorers": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=1"
+        },
+        "suspensions": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/tabla-castigados/?categoria=1",
+          "note": "Se incorporan solo sanciones y pendientes publicados; no se eliminan registros por ausencia."
+        },
+        "cards": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/tabla-tarjetas/?categoria=1&jornada=todas"
         }
       },
       "superseded_schedule": [],
@@ -3070,6 +3111,17 @@
         "44": "43",
         "45": "44",
         "copa-2026-veteranos50-final": "46"
+      },
+      "champion": {
+        "team": "LA ESPERANZA",
+        "runner_up": "DYNAMO",
+        "fixture_id": "copa-2026-veteranos50-final",
+        "score": [
+          2,
+          null
+        ],
+        "score_complete": false,
+        "source": "https://www.juventinorosasliga.com/s/campeon/2/"
       }
     },
     "2": {
@@ -7663,13 +7715,13 @@
       "season_id": 3,
       "dashboard": {
         "counts": {
-          "Equipos": 11,
+          "Equipos": 13,
           "Partidos Jugados": 58,
           "Partidos Pendientes": 0,
-          "Jugadores": 292
+          "Jugadores": 348
         },
         "current_cedulas": [
-          179
+          621
         ],
         "logo_candidates": [
           {
@@ -7747,10 +7799,10 @@
         ]
       },
       "counts": {
-        "Equipos": 11,
+        "Equipos": 13,
         "Partidos Jugados": 58,
         "Partidos Pendientes": 0,
-        "Jugadores": 292
+        "Jugadores": 348
       },
       "standings": [
         {
@@ -13215,14 +13267,14 @@
           "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
         },
         "counts": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/?categoria=3",
+          "note": "Conteos publicados por la liga; no representan fichas adicionales recuperadas."
         },
         "dashboard": {
-          "retrieved_on": "2026-12-14",
-          "source": "https://www.juventinorosasliga.com/",
-          "note": "Inicio oficial indexado cuatro días antes del 14/12: semifinales y final programada; el resultado de la final no consta. Los goleadores de liguilla quedan separados de los de fase regular."
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/?categoria=3",
+          "note": "Conteos publicados por la liga; no representan fichas adicionales recuperadas."
         },
         "scorers": {
           "retrieved_on": "2026-12-14",
@@ -13664,10 +13716,10 @@
           "Equipos": 12,
           "Partidos Jugados": 69,
           "Partidos Pendientes": 0,
-          "Jugadores": 330
+          "Jugadores": 272
         },
         "current_cedulas": [
-          418
+          622
         ],
         "logo_candidates": [
           {
@@ -13784,7 +13836,7 @@
         "Equipos": 12,
         "Partidos Jugados": 69,
         "Partidos Pendientes": 0,
-        "Jugadores": 330
+        "Jugadores": 272
       },
       "standings": [
         {
@@ -20219,6 +20271,16 @@
           "retrieved_on": "2026-12-14",
           "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=5",
           "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "counts": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/?categoria=4",
+          "note": "Conteos publicados por la liga; no representan fichas adicionales recuperadas."
+        },
+        "dashboard": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/?categoria=4",
+          "note": "Conteos publicados por la liga; no representan fichas adicionales recuperadas."
         }
       },
       "superseded_schedule": [
@@ -20678,17 +20740,12 @@
       "dashboard": {
         "counts": {
           "Equipos": 13,
-          "Partidos Jugados": 80,
-          "Partidos Pendientes": 1,
-          "Jugadores": 340
+          "Partidos Jugados": 81,
+          "Partidos Pendientes": 0,
+          "Jugadores": 342
         },
         "current_cedulas": [
-          323,
-          324,
-          325,
-          326,
-          327,
-          328
+          625
         ],
         "logo_candidates": [
           {
@@ -20859,9 +20916,9 @@
       },
       "counts": {
         "Equipos": 13,
-        "Partidos Jugados": 80,
-        "Partidos Pendientes": 1,
-        "Jugadores": 340
+        "Partidos Jugados": 81,
+        "Partidos Pendientes": 0,
+        "Jugadores": 342
       },
       "standings": [
         {
@@ -21078,128 +21135,128 @@
             ],
             [
               "6",
-              "Miguel Alejandro Alvarez Guerrero",
-              "LA CANCHITA DEPORTES",
-              "4"
-            ],
-            [
-              "7",
-              "Jose Luis Zuñiga Gonzalez",
-              "ALDAMA FC",
-              "4"
-            ],
-            [
-              "8",
-              "Pedro Emanuel Figueroa Galvan",
-              "LA CUADRILLA",
-              "4"
-            ],
-            [
-              "9",
               "Marco Yael Arce Ramirez",
               "CAPIBARAS",
               "4"
             ],
             [
-              "10",
-              "Andriv Giovanni Galindo Martinez",
-              "MAZACOTES FC",
-              "4"
-            ],
-            [
-              "11",
+              "7",
               "Jose Guadalupe Valencia Luna",
               "ATL. GALEANA",
               "4"
             ],
             [
-              "12",
+              "8",
               "Ivan Franco Montoya",
               "CAPIBARAS",
               "4"
             ],
             [
-              "13",
-              "Zair Emmanuel Garcia Garcia",
-              "CAPIBARAS",
-              "3"
-            ],
-            [
-              "14",
-              "Serafin Galindo De La Cruz",
+              "9",
+              "Andriv Giovanni Galindo Martinez",
               "MAZACOTES FC",
-              "3"
+              "4"
             ],
             [
-              "15",
-              "Marco Antonio Gonzalez Arriaga",
-              "CAPIBARAS",
-              "3"
-            ],
-            [
-              "16",
-              "Ricardo Hernandez Hernandez",
+              "10",
+              "Pedro Emanuel Figueroa Galvan",
               "LA CUADRILLA",
-              "3"
+              "4"
             ],
             [
-              "17",
-              "Jose Alfredo Lopez Perez",
-              "ALDAMA FC",
-              "3"
-            ],
-            [
-              "18",
-              "Edgar Manuel Landin Ibarra",
-              "ALDAMA FC",
-              "3"
-            ],
-            [
-              "19",
-              "Martin Ramirez Subias",
-              "LA CUADRILLA",
-              "3"
-            ],
-            [
-              "20",
-              "Alen Cuauhtemoc Almanza Garcia",
+              "11",
+              "Miguel Alejandro Alvarez Guerrero",
               "LA CANCHITA DEPORTES",
-              "3"
+              "4"
             ],
             [
-              "21",
-              "Eric Antonio Medina Lopez",
-              "MALVINAS",
-              "3"
+              "12",
+              "Jose Luis Zuñiga Gonzalez",
+              "ALDAMA FC",
+              "4"
             ],
             [
-              "22",
-              "Marco Antonio Sillero Zarate",
-              "ATL. GALEANA",
-              "3"
-            ],
-            [
-              "23",
+              "13",
               "Juan Pablo Rangel Toledo",
               "ATL. GALEANA",
               "3"
             ],
             [
-              "24",
+              "14",
+              "Edgar Manuel Landin Ibarra",
+              "ALDAMA FC",
+              "3"
+            ],
+            [
+              "15",
+              "Javier Ivan Guerrero Jimenez",
+              "ALDAMA FC",
+              "3"
+            ],
+            [
+              "16",
+              "Martin Ramirez Subias",
+              "LA CUADRILLA",
+              "3"
+            ],
+            [
+              "17",
               "Edgar Ulises Prieto Montoya",
               "LA HUERTA",
               "3"
             ],
             [
+              "18",
+              "Marco Antonio Sillero Zarate",
+              "ATL. GALEANA",
+              "3"
+            ],
+            [
+              "19",
+              "MAURICIO IGNACIO ROSALES OCHOA",
+              "DEP. MARAVILLAS",
+              "3"
+            ],
+            [
+              "20",
+              "Serafin Galindo De La Cruz",
+              "MAZACOTES FC",
+              "3"
+            ],
+            [
+              "21",
+              "Marco Antonio Gonzalez Arriaga",
+              "CAPIBARAS",
+              "3"
+            ],
+            [
+              "22",
+              "Alejandro Montecino Ramos",
+              "ATL. GALEANA",
+              "3"
+            ],
+            [
+              "23",
+              "David Montoya Martinez",
+              "LA HUERTA",
+              "3"
+            ],
+            [
+              "24",
+              "Jose Alfredo Lopez Perez",
+              "ALDAMA FC",
+              "3"
+            ],
+            [
               "25",
-              "Martin Vazquez Tierrablanca",
-              "POPULARES",
+              "Ricardo Hernandez Hernandez",
+              "LA CUADRILLA",
               "3"
             ],
             [
               "26",
-              "Alejandro Montecino Ramos",
-              "ATL. GALEANA",
+              "Alen Cuauhtemoc Almanza Garcia",
+              "LA CANCHITA DEPORTES",
               "3"
             ],
             [
@@ -21210,224 +21267,224 @@
             ],
             [
               "28",
-              "Javier Ivan Guerrero Jimenez",
-              "ALDAMA FC",
+              "Eric Antonio Medina Lopez",
+              "MALVINAS",
               "3"
             ],
             [
               "29",
+              "Martin Vazquez Tierrablanca",
+              "POPULARES",
+              "3"
+            ],
+            [
+              "30",
+              "Zair Emmanuel Garcia Garcia",
+              "CAPIBARAS",
+              "3"
+            ],
+            [
+              "31",
               "Adolfo Angel Alvarez Olvera",
               "LA CANCHITA DEPORTES",
               "3"
             ],
             [
-              "30",
-              "MAURICIO IGNACIO ROSALES OCHOA",
-              "DEP. MARAVILLAS",
-              "3"
-            ],
-            [
-              "31",
-              "David Montoya Martinez",
-              "LA HUERTA",
-              "3"
-            ],
-            [
               "32",
-              "Diego Eduardo Arce Sanchez",
-              "CAPIBARAS",
-              "2"
-            ],
-            [
-              "33",
-              "Santiago Mendoza Vazquez",
-              "CAPIBARAS",
-              "2"
-            ],
-            [
-              "34",
-              "Fernando Merino Rodriguez",
-              "POPULARES",
-              "2"
-            ],
-            [
-              "35",
-              "Eric Fernando Dongu Guerrero",
-              "MALVINAS",
-              "2"
-            ],
-            [
-              "36",
-              "CRISTOPHER TONATIOH VILLAGOMEZ CUEVAS",
-              "DEP. MARAVILLAS",
-              "2"
-            ],
-            [
-              "37",
-              "Salvador Ramirez Martinez",
-              "OSASUNA",
-              "2"
-            ],
-            [
-              "38",
-              "Oscar Ivan Ochoa Torres",
-              "LA CUADRILLA",
-              "2"
-            ],
-            [
-              "39",
-              "Juan Jose Pizano Escalante",
-              "LA CUADRILLA",
-              "2"
-            ],
-            [
-              "40",
-              "Nestor Huitzache Alvarado",
-              "PROMESAS FC",
-              "2"
-            ],
-            [
-              "41",
-              "Sergio Alexis Flores Guerrero",
-              "OSASUNA",
-              "2"
-            ],
-            [
-              "42",
-              "Luis Manuel Medina Lopez",
-              "MALVINAS",
-              "2"
-            ],
-            [
-              "43",
               "Cristian Armenta Rico",
               "PROMESAS FC",
               "2"
             ],
             [
-              "44",
-              "Eric Lopez Solorzano",
-              "ATL. GALEANA",
+              "33",
+              "Juan Jose Pizano Escalante",
+              "LA CUADRILLA",
               "2"
             ],
             [
-              "45",
-              "ANGEL GABRIEL CERVANTES OJEDA",
-              "ALDAMA FC",
+              "34",
+              "ISRAEL HORTELANO CERRITO",
+              "SAN ANTONIO JRS",
               "2"
             ],
             [
-              "46",
-              "Edgar Roque Flores",
-              "ATL. GALEANA",
-              "2"
-            ],
-            [
-              "47",
+              "35",
               "JUAN ROBLES ROMERO",
               "DEP. MARAVILLAS",
               "2"
             ],
             [
-              "48",
+              "36",
               "Rodolfo Ramirez Hernandez",
               "LA CANCHITA DEPORTES",
               "2"
             ],
             [
-              "49",
-              "Dylan Guadalupe Aguilar Zarate",
-              "MALVINAS",
+              "37",
+              "Omar Hernandez Vazquez",
+              "POPULARES",
               "2"
             ],
             [
-              "50",
+              "38",
               "Jesus Alexis Melendez Noria",
               "LA HUERTA",
               "2"
             ],
             [
-              "51",
+              "39",
+              "Santiago Mendoza Vazquez",
+              "CAPIBARAS",
+              "2"
+            ],
+            [
+              "40",
+              "ANGEL GABRIEL CERVANTES OJEDA",
+              "ALDAMA FC",
+              "2"
+            ],
+            [
+              "41",
+              "Dylan Guadalupe Aguilar Zarate",
+              "MALVINAS",
+              "2"
+            ],
+            [
+              "42",
+              "Juan Paulo Cazares Servin",
+              "LA CANCHITA DEPORTES",
+              "2"
+            ],
+            [
+              "43",
               "Manuel Perez Rodriguez",
               "MAZACOTES FC",
               "2"
             ],
             [
-              "52",
-              "Ivan Fernando Avecilla Zapatero",
-              "MAZACOTES FC",
-              "2"
-            ],
-            [
-              "53",
-              "Emiliano Centeno Gamez",
-              "PROMESAS FC",
-              "2"
-            ],
-            [
-              "54",
-              "Diego Tadeo Ramirez Coyote",
-              "PROMESAS FC",
-              "2"
-            ],
-            [
-              "55",
-              "Alan Jesus Ramirez Vega",
-              "OSASUNA",
-              "2"
-            ],
-            [
-              "56",
-              "Giovanni Emanuel Flores Guerrero",
-              "OSASUNA",
-              "2"
-            ],
-            [
-              "57",
-              "Iker Rodrigo Avecilla Lopez",
-              "MAZACOTES FC",
-              "2"
-            ],
-            [
-              "58",
-              "Luis Gerardo Gonzalez Ruiz",
-              "ATL. GALEANA",
-              "2"
-            ],
-            [
-              "59",
-              "Jesus Abraham Gamez Rivera",
-              "PROMESAS FC",
-              "2"
-            ],
-            [
-              "60",
-              "Edilberto Gomez Buenavista",
-              "LA CUADRILLA",
-              "2"
-            ],
-            [
-              "61",
-              "JOSE OMAR BUENRROSTRO ROMERO",
-              "DEP. MARAVILLAS",
-              "2"
-            ],
-            [
-              "62",
+              "44",
               "Luis Angel Pizano Escalante",
               "LA CUADRILLA",
               "2"
             ],
             [
-              "63",
+              "45",
+              "Ivan Fernando Avecilla Zapatero",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "46",
+              "Diego Tadeo Ramirez Coyote",
+              "PROMESAS FC",
+              "2"
+            ],
+            [
+              "47",
+              "Emiliano Centeno Gamez",
+              "PROMESAS FC",
+              "2"
+            ],
+            [
+              "48",
+              "Jesus Abraham Gamez Rivera",
+              "PROMESAS FC",
+              "2"
+            ],
+            [
+              "49",
+              "Salvador Ramirez Martinez",
+              "OSASUNA",
+              "2"
+            ],
+            [
+              "50",
+              "Giovanni Emanuel Flores Guerrero",
+              "OSASUNA",
+              "2"
+            ],
+            [
+              "51",
+              "JOSE OMAR BUENRROSTRO ROMERO",
+              "DEP. MARAVILLAS",
+              "2"
+            ],
+            [
+              "52",
+              "Edilberto Gomez Buenavista",
+              "LA CUADRILLA",
+              "2"
+            ],
+            [
+              "53",
+              "Luis Gerardo Gonzalez Ruiz",
+              "ATL. GALEANA",
+              "2"
+            ],
+            [
+              "54",
+              "Luis Manuel Medina Lopez",
+              "MALVINAS",
+              "2"
+            ],
+            [
+              "55",
+              "Gustavo Ramirez Nuñez",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "56",
               "VICTOR MANUEL SILVA NORIA",
               "SAN ANTONIO JRS",
               "2"
             ],
             [
+              "57",
+              "Edgar Roque Flores",
+              "ATL. GALEANA",
+              "2"
+            ],
+            [
+              "58",
+              "Alan Jesus Ramirez Vega",
+              "OSASUNA",
+              "2"
+            ],
+            [
+              "59",
+              "Juan Carlos Lerma Cerritos",
+              "ALDAMA FC",
+              "2"
+            ],
+            [
+              "60",
+              "Diego Eduardo Arce Sanchez",
+              "CAPIBARAS",
+              "2"
+            ],
+            [
+              "61",
+              "Juan Pablo Vasquez Pizano",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "62",
+              "Oscar Ivan Ochoa Torres",
+              "LA CUADRILLA",
+              "2"
+            ],
+            [
+              "63",
+              "Alessandro Ortega Belman",
+              "ALDAMA FC",
+              "2"
+            ],
+            [
               "64",
-              "Jose Manuel Ramirez Armenta",
-              "PROMESAS FC",
+              "Victor Manuel Paramo Dongu",
+              "SAN ANTONIO JRS",
               "2"
             ],
             [
@@ -21438,602 +21495,614 @@
             ],
             [
               "66",
-              "Juan Carlos Lerma Cerritos",
-              "ALDAMA FC",
+              "CRISTOPHER TONATIOH VILLAGOMEZ CUEVAS",
+              "DEP. MARAVILLAS",
               "2"
             ],
             [
               "67",
-              "ISRAEL HORTELANO CERRITO",
-              "SAN ANTONIO JRS",
+              "Jose Manuel Ramirez Armenta",
+              "PROMESAS FC",
               "2"
             ],
             [
               "68",
-              "Omar Hernandez Vazquez",
-              "POPULARES",
-              "2"
-            ],
-            [
-              "69",
-              "Gustavo Ramirez Nuñez",
-              "MAZACOTES FC",
-              "2"
-            ],
-            [
-              "70",
-              "Victor Manuel Paramo Dongu",
-              "SAN ANTONIO JRS",
-              "2"
-            ],
-            [
-              "71",
-              "Enrique Lopez Aguilar",
-              "LA CANCHITA DEPORTES",
-              "2"
-            ],
-            [
-              "72",
-              "Juan Pablo Vasquez Pizano",
-              "MAZACOTES FC",
-              "2"
-            ],
-            [
-              "73",
               "Juan Jose Obrajero Rodriguez",
               "OSASUNA",
               "2"
             ],
             [
-              "74",
-              "Alessandro Ortega Belman",
-              "ALDAMA FC",
+              "69",
+              "Eric Fernando Dongu Guerrero",
+              "MALVINAS",
               "2"
             ],
             [
-              "75",
+              "70",
+              "Enrique Lopez Aguilar",
+              "LA CANCHITA DEPORTES",
+              "2"
+            ],
+            [
+              "71",
+              "Fernando Merino Rodriguez",
+              "POPULARES",
+              "2"
+            ],
+            [
+              "72",
               "Jesus Manuel Hortelano Cerritos",
               "LA HUERTA",
               "2"
             ],
             [
+              "73",
+              "Iker Rodrigo Avecilla Lopez",
+              "MAZACOTES FC",
+              "2"
+            ],
+            [
+              "74",
+              "Nestor Huitzache Alvarado",
+              "PROMESAS FC",
+              "2"
+            ],
+            [
+              "75",
+              "Eric Lopez Solorzano",
+              "ATL. GALEANA",
+              "2"
+            ],
+            [
               "76",
-              "JUAN CARLOS SANCHEZ CENTENO",
-              "LA CUADRILLA",
-              "1"
+              "Sergio Alexis Flores Guerrero",
+              "OSASUNA",
+              "2"
             ],
             [
               "77",
-              "VICTOR MANUEL ARGUELLO ALBERTO",
-              "DEP. MARAVILLAS",
-              "1"
-            ],
-            [
-              "78",
-              "Antonio Grangeno Paramo",
-              "OSASUNA",
-              "1"
-            ],
-            [
-              "79",
-              "Andres Garcia Aguilera",
-              "LA CANCHITA DEPORTES",
-              "1"
-            ],
-            [
-              "80",
-              "Abraham Armenta Gamez",
-              "PROMESAS FC",
-              "1"
-            ],
-            [
-              "81",
-              "Ismael Hortelano Cerrito",
-              "SAN ANTONIO JRS",
-              "1"
-            ],
-            [
-              "82",
-              "Jesus Gomez Valadez",
-              "ALDAMA FC",
-              "1"
-            ],
-            [
-              "83",
-              "Alvaro Alberto Mata Garcia",
-              "LA HUERTA",
-              "1"
-            ],
-            [
-              "84",
-              "Jorge Eduardo Martinez Moreno",
-              "LA HUERTA",
-              "1"
-            ],
-            [
-              "85",
-              "Jesus Martin Hortelano Noria",
-              "LA HUERTA",
-              "1"
-            ],
-            [
-              "86",
-              "Jesus Alejandro Gutierrez Reyes",
-              "SAN ANTONIO JRS",
-              "1"
-            ],
-            [
-              "87",
-              "JOSE ARMANDO ARGUELLO ALBERTO",
-              "DEP. MARAVILLAS",
-              "1"
-            ],
-            [
-              "88",
-              "Adrian Gonzalez Garcia",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "89",
-              "Jose Joel Hernandez Muñoz",
-              "LA CANCHITA DEPORTES",
-              "1"
-            ],
-            [
-              "90",
-              "Adrian Arzate Guerrero",
-              "OSASUNA",
-              "1"
-            ],
-            [
-              "91",
-              "JUAN DIEGO MENDOZA GASCA",
-              "DEP. MARAVILLAS",
-              "1"
-            ],
-            [
-              "92",
-              "Pedro Buenavista Sandoval",
-              "LA CUADRILLA",
-              "1"
-            ],
-            [
-              "93",
-              "IGNACIO FRANCISCO GUTIERREZ TORRES",
-              "MAZACOTES FC",
-              "1"
-            ],
-            [
-              "94",
-              "Christopher Cano Vadillo",
-              "MAZACOTES FC",
-              "1"
-            ],
-            [
-              "95",
-              "Juan Manuel Arcia Calero",
-              "SAN ANTONIO JRS",
-              "1"
-            ],
-            [
-              "96",
-              "Uriel Emmanuel Morales Ramirez",
-              "MAZACOTES FC",
-              "1"
-            ],
-            [
-              "97",
-              "JOSE GERARDO GARCIA PEREZ",
-              "DEP. MARAVILLAS",
-              "1"
-            ],
-            [
-              "98",
-              "Cristian Eduardo Mares Ramirez",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "99",
-              "Daniel Yañez Rangel",
-              "ALDAMA FC",
-              "1"
-            ],
-            [
-              "100",
-              "Aaron Aguilar Gutierrez",
-              "SAN ANTONIO JRS",
-              "1"
-            ],
-            [
-              "101",
-              "Jose Manuel Lopez Diaz",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "102",
-              "Luis Jimenez Zarate",
-              "MALVINAS",
-              "1"
-            ],
-            [
-              "103",
-              "Jesus Alfonso Calero Cerrito",
-              "SAN ANTONIO JRS",
-              "1"
-            ],
-            [
-              "104",
-              "Cristian Martin Rodriguez Godinez",
-              "ATL. GALEANA",
-              "1"
-            ],
-            [
-              "105",
-              "Jose Daniel Garcia Cano",
-              "ATL. GALEANA",
-              "1"
-            ],
-            [
-              "106",
-              "Jose Emiliano Berdin Guerrero",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "107",
-              "Juan Pablo Mendoza Noria",
-              "LA CANCHITA DEPORTES",
-              "1"
-            ],
-            [
-              "108",
-              "Jose Guadalupe Delgado Lemus",
-              "MALVINAS",
-              "1"
-            ],
-            [
-              "109",
-              "Juan Leonardo Rico Ramos",
-              "LA CUADRILLA",
-              "1"
-            ],
-            [
-              "110",
-              "Alex Yañez Chaires",
-              "CAPIBARAS",
-              "1"
-            ],
-            [
-              "111",
-              "Moises Alvarez Rodriguez",
-              "MAZACOTES FC",
-              "1"
-            ],
-            [
-              "112",
-              "Diego Armando Hurtado Grueso",
-              "CAPIBARAS",
-              "1"
-            ],
-            [
-              "113",
-              "Juan Carlos Barron Cano",
-              "ALDAMA FC",
-              "1"
-            ],
-            [
-              "114",
-              "Matias Armenta Lara",
-              "PROMESAS FC",
-              "1"
-            ],
-            [
-              "115",
-              "Luis Angel Lera Morales",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "116",
-              "Jesus Alexander Garcia Centeno",
-              "PROMESAS FC",
-              "1"
-            ],
-            [
-              "117",
-              "JOSUE FRANCO GARDUÑO",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "118",
-              "Vladimir Hernandez Luna",
-              "OSASUNA",
-              "1"
-            ],
-            [
-              "119",
-              "JUAN DIEGO CASTILLO CUEVAS",
-              "SAN ANTONIO JRS",
-              "1"
-            ],
-            [
-              "120",
-              "CESAR EDUARDO SALAZAR RODRIGUEZ",
-              "DEP. MARAVILLAS",
-              "1"
-            ],
-            [
-              "121",
-              "Eduardo Prieto Montes",
-              "CAPIBARAS",
-              "1"
-            ],
-            [
-              "122",
-              "Christian Sanchez Huerta",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "123",
-              "ALEJANDRO VILLAGOMEZ GUERRERO",
-              "MAZACOTES FC",
-              "1"
-            ],
-            [
-              "124",
-              "Jairo Juan Luna Belman",
-              "ALDAMA FC",
-              "1"
-            ],
-            [
-              "125",
-              "Gabriel Cano Gonzalez",
-              "ALDAMA FC",
-              "1"
-            ],
-            [
-              "126",
-              "Adolfo Linares Alvarez",
-              "LA CANCHITA DEPORTES",
-              "1"
-            ],
-            [
-              "127",
-              "Christian Omar Cano Lopez",
-              "MALVINAS",
-              "1"
-            ],
-            [
-              "128",
-              "Erik Antonio Gonzalez Mesita",
-              "ATL. GALEANA",
-              "1"
-            ],
-            [
-              "129",
-              "Luis Fernando Cedeño Cuellar",
-              "LA HUERTA",
-              "1"
-            ],
-            [
-              "130",
-              "Adolfo Celedon Galvan",
-              "CAPIBARAS",
-              "1"
-            ],
-            [
-              "131",
-              "Juan Pablo Almanza Rico",
-              "LA CANCHITA DEPORTES",
-              "1"
-            ],
-            [
-              "132",
-              "Salvador Cortes Flores",
-              "MALVINAS",
-              "1"
-            ],
-            [
-              "133",
-              "Jose Manuel Calero Cerrito",
-              "OSASUNA",
-              "1"
-            ],
-            [
-              "134",
-              "Josue Valentin Alvarez Rodriguez",
-              "MAZACOTES FC",
-              "1"
-            ],
-            [
-              "135",
-              "Pedro Cesar Olvera Calero",
-              "ATL. GALEANA",
-              "1"
-            ],
-            [
-              "136",
-              "Melchor Montoya Cerrito",
-              "SAN ANTONIO JRS",
-              "1"
-            ],
-            [
-              "137",
-              "Alexis Obrajero Vargas",
-              "LA HUERTA",
-              "1"
-            ],
-            [
-              "138",
-              "Juan Paulo Cazares Servin",
-              "LA CANCHITA DEPORTES",
-              "1"
-            ],
-            [
-              "139",
-              "Jose Guadalupe Arce Ramirez",
-              "CAPIBARAS",
-              "1"
-            ],
-            [
-              "140",
-              "Jonathan Brian Rico Gamez",
-              "PROMESAS FC",
-              "1"
-            ],
-            [
-              "141",
-              "Alexis Garcia Centeno",
-              "PROMESAS FC",
-              "1"
-            ],
-            [
-              "142",
               "Jesus Vera Cervantes",
               "LA CUADRILLA",
               "1"
             ],
             [
-              "143",
+              "78",
               "Francisco Javier Vasquez Cacique",
               "OSASUNA",
               "1"
             ],
             [
-              "144",
-              "Oscar Heriberto Serna Campos",
-              "CAPIBARAS",
-              "1"
-            ],
-            [
-              "145",
+              "79",
               "Oscar Arellano Mancera",
               "ALDAMA FC",
               "1"
             ],
             [
-              "146",
-              "Juan Ignacio Servin Linaldi",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "147",
-              "LUIS JONATHAN AGUILAR GERVACIO",
-              "DEP. MARAVILLAS",
-              "1"
-            ],
-            [
-              "148",
-              "DIEGO ARMANDO SEBASTIAN DELGADO",
-              "DEP. MARAVILLAS",
-              "1"
-            ],
-            [
-              "149",
-              "Giovanni Adrian Lopez Romero",
-              "ALDAMA FC",
-              "1"
-            ],
-            [
-              "150",
+              "80",
               "Miguel Angel Herrera Rico",
               "LA CUADRILLA",
               "1"
             ],
             [
-              "151",
-              "Oswaldo Gabriel Torres Solorzano",
-              "OSASUNA",
-              "1"
-            ],
-            [
-              "152",
+              "81",
               "CRISTIAN JESUS MONTENEGRO GASCA",
               "MAZACOTES FC",
               "1"
             ],
             [
-              "153",
-              "Juan Pablo Rico Martinez",
-              "PROMESAS FC",
-              "1"
-            ],
-            [
-              "154",
-              "Luis Martin Pizano Garcia",
-              "LA CANCHITA DEPORTES",
-              "1"
-            ],
-            [
-              "155",
-              "Daniel Franco Lerma",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "156",
-              "Cristian Luna Perez",
-              "PROMESAS FC",
-              "1"
-            ],
-            [
-              "157",
-              "Cristian Peralta Ariza",
-              "ATL. GALEANA",
-              "1"
-            ],
-            [
-              "158",
-              "Juan Jose Ojodeagua Granados",
-              "LA HUERTA",
-              "1"
-            ],
-            [
-              "159",
+              "82",
               "Pedro Mendoza Zarate",
               "LA CANCHITA DEPORTES",
               "1"
             ],
             [
-              "160",
-              "Cristian Mateo Gonzalez Jimenez",
-              "POPULARES",
-              "1"
-            ],
-            [
-              "161",
-              "Gustavo Angel Hortelano Cerritos",
-              "LA HUERTA",
-              "1"
-            ],
-            [
-              "162",
+              "83",
               "EDGAR SEBASTIAN CORIA ARROYO",
               "DEP. MARAVILLAS",
               "1"
             ],
             [
-              "163",
+              "84",
+              "JUAN CARLOS SANCHEZ CENTENO",
+              "LA CUADRILLA",
+              "1"
+            ],
+            [
+              "85",
+              "VICTOR MANUEL ARGUELLO ALBERTO",
+              "DEP. MARAVILLAS",
+              "1"
+            ],
+            [
+              "86",
+              "Antonio Grangeno Paramo",
+              "OSASUNA",
+              "1"
+            ],
+            [
+              "87",
+              "Andres Garcia Aguilera",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "88",
+              "Abraham Armenta Gamez",
+              "PROMESAS FC",
+              "1"
+            ],
+            [
+              "89",
+              "Jorge Eduardo Martinez Moreno",
+              "LA HUERTA",
+              "1"
+            ],
+            [
+              "90",
+              "Jesus Martin Hortelano Noria",
+              "LA HUERTA",
+              "1"
+            ],
+            [
+              "91",
+              "Jesus Alejandro Gutierrez Reyes",
+              "SAN ANTONIO JRS",
+              "1"
+            ],
+            [
+              "92",
+              "JOSE ARMANDO ARGUELLO ALBERTO",
+              "DEP. MARAVILLAS",
+              "1"
+            ],
+            [
+              "93",
+              "Christopher Cano Vadillo",
+              "MAZACOTES FC",
+              "1"
+            ],
+            [
+              "94",
+              "Uriel Emmanuel Morales Ramirez",
+              "MAZACOTES FC",
+              "1"
+            ],
+            [
+              "95",
+              "JOSE GERARDO GARCIA PEREZ",
+              "DEP. MARAVILLAS",
+              "1"
+            ],
+            [
+              "96",
+              "Cristian Eduardo Mares Ramirez",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "97",
+              "Jose Manuel Lopez Diaz",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "98",
+              "Cristian Martin Rodriguez Godinez",
+              "ATL. GALEANA",
+              "1"
+            ],
+            [
+              "99",
+              "Juan Pablo Mendoza Noria",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "100",
+              "Juan Leonardo Rico Ramos",
+              "LA CUADRILLA",
+              "1"
+            ],
+            [
+              "101",
+              "Alex Yañez Chaires",
+              "CAPIBARAS",
+              "1"
+            ],
+            [
+              "102",
+              "Diego Armando Hurtado Grueso",
+              "CAPIBARAS",
+              "1"
+            ],
+            [
+              "103",
+              "JOSUE FRANCO GARDUÑO",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "104",
+              "JUAN DIEGO CASTILLO CUEVAS",
+              "SAN ANTONIO JRS",
+              "1"
+            ],
+            [
+              "105",
+              "CESAR EDUARDO SALAZAR RODRIGUEZ",
+              "DEP. MARAVILLAS",
+              "1"
+            ],
+            [
+              "106",
+              "Eduardo Prieto Montes",
+              "CAPIBARAS",
+              "1"
+            ],
+            [
+              "107",
+              "Jairo Juan Luna Belman",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "108",
+              "Gabriel Cano Gonzalez",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "109",
+              "Erik Antonio Gonzalez Mesita",
+              "ATL. GALEANA",
+              "1"
+            ],
+            [
+              "110",
+              "Adolfo Celedon Galvan",
+              "CAPIBARAS",
+              "1"
+            ],
+            [
+              "111",
+              "Juan Pablo Almanza Rico",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "112",
+              "Salvador Cortes Flores",
+              "MALVINAS",
+              "1"
+            ],
+            [
+              "113",
+              "Jose Manuel Calero Cerrito",
+              "OSASUNA",
+              "1"
+            ],
+            [
+              "114",
+              "Pedro Cesar Olvera Calero",
+              "ATL. GALEANA",
+              "1"
+            ],
+            [
+              "115",
+              "Melchor Montoya Cerrito",
+              "SAN ANTONIO JRS",
+              "1"
+            ],
+            [
+              "116",
+              "Alexis Obrajero Vargas",
+              "LA HUERTA",
+              "1"
+            ],
+            [
+              "117",
+              "Jose Guadalupe Arce Ramirez",
+              "CAPIBARAS",
+              "1"
+            ],
+            [
+              "118",
+              "Alexis Garcia Centeno",
+              "PROMESAS FC",
+              "1"
+            ],
+            [
+              "119",
+              "Oscar Heriberto Serna Campos",
+              "CAPIBARAS",
+              "1"
+            ],
+            [
+              "120",
+              "Juan Ignacio Servin Linaldi",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "121",
+              "LUIS JONATHAN AGUILAR GERVACIO",
+              "DEP. MARAVILLAS",
+              "1"
+            ],
+            [
+              "122",
+              "DIEGO ARMANDO SEBASTIAN DELGADO",
+              "DEP. MARAVILLAS",
+              "1"
+            ],
+            [
+              "123",
+              "Giovanni Adrian Lopez Romero",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "124",
+              "Oswaldo Gabriel Torres Solorzano",
+              "OSASUNA",
+              "1"
+            ],
+            [
+              "125",
+              "Juan Pablo Rico Martinez",
+              "PROMESAS FC",
+              "1"
+            ],
+            [
+              "126",
+              "Luis Martin Pizano Garcia",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "127",
+              "Daniel Franco Lerma",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "128",
+              "Cristian Luna Perez",
+              "PROMESAS FC",
+              "1"
+            ],
+            [
+              "129",
+              "Cristian Peralta Ariza",
+              "ATL. GALEANA",
+              "1"
+            ],
+            [
+              "130",
+              "Juan Jose Ojodeagua Granados",
+              "LA HUERTA",
+              "1"
+            ],
+            [
+              "131",
+              "Sergio Arturo Sanchez Huizache",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "132",
+              "Luis Alvarado Garcia",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "133",
+              "Cristian Mateo Gonzalez Jimenez",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "134",
+              "Gustavo Angel Hortelano Cerritos",
+              "LA HUERTA",
+              "1"
+            ],
+            [
+              "135",
               "Oscar Uriel Paramo Guerrero",
               "OSASUNA",
               "1"
             ],
             [
-              "164",
+              "136",
               "Jonathan Mares Olivares",
               "ATL. GALEANA",
               "1"
             ],
             [
-              "165",
+              "137",
               "Carlos Daniel Tierrablanca Salinas",
               "CAPIBARAS",
+              "1"
+            ],
+            [
+              "138",
+              "Ismael Hortelano Cerrito",
+              "SAN ANTONIO JRS",
+              "1"
+            ],
+            [
+              "139",
+              "Jesus Gomez Valadez",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "140",
+              "Alvaro Alberto Mata Garcia",
+              "LA HUERTA",
+              "1"
+            ],
+            [
+              "141",
+              "Adrian Gonzalez Garcia",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "142",
+              "Jose Joel Hernandez Muñoz",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "143",
+              "Adrian Arzate Guerrero",
+              "OSASUNA",
+              "1"
+            ],
+            [
+              "144",
+              "JUAN DIEGO MENDOZA GASCA",
+              "DEP. MARAVILLAS",
+              "1"
+            ],
+            [
+              "145",
+              "Pedro Buenavista Sandoval",
+              "LA CUADRILLA",
+              "1"
+            ],
+            [
+              "146",
+              "IGNACIO FRANCISCO GUTIERREZ TORRES",
+              "MAZACOTES FC",
+              "1"
+            ],
+            [
+              "147",
+              "Juan Manuel Arcia Calero",
+              "SAN ANTONIO JRS",
+              "1"
+            ],
+            [
+              "148",
+              "Daniel Yañez Rangel",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "149",
+              "Aaron Aguilar Gutierrez",
+              "SAN ANTONIO JRS",
+              "1"
+            ],
+            [
+              "150",
+              "Luis Jimenez Zarate",
+              "MALVINAS",
+              "1"
+            ],
+            [
+              "151",
+              "Jesus Alfonso Calero Cerrito",
+              "SAN ANTONIO JRS",
+              "1"
+            ],
+            [
+              "152",
+              "Jose Daniel Garcia Cano",
+              "ATL. GALEANA",
+              "1"
+            ],
+            [
+              "153",
+              "Jose Emiliano Berdin Guerrero",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "154",
+              "Jose Guadalupe Delgado Lemus",
+              "MALVINAS",
+              "1"
+            ],
+            [
+              "155",
+              "Moises Alvarez Rodriguez",
+              "MAZACOTES FC",
+              "1"
+            ],
+            [
+              "156",
+              "Juan Carlos Barron Cano",
+              "ALDAMA FC",
+              "1"
+            ],
+            [
+              "157",
+              "Matias Armenta Lara",
+              "PROMESAS FC",
+              "1"
+            ],
+            [
+              "158",
+              "Luis Angel Lera Morales",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "159",
+              "Jesus Alexander Garcia Centeno",
+              "PROMESAS FC",
+              "1"
+            ],
+            [
+              "160",
+              "Vladimir Hernandez Luna",
+              "OSASUNA",
+              "1"
+            ],
+            [
+              "161",
+              "Christian Sanchez Huerta",
+              "POPULARES",
+              "1"
+            ],
+            [
+              "162",
+              "ALEJANDRO VILLAGOMEZ GUERRERO",
+              "MAZACOTES FC",
+              "1"
+            ],
+            [
+              "163",
+              "Adolfo Linares Alvarez",
+              "LA CANCHITA DEPORTES",
+              "1"
+            ],
+            [
+              "164",
+              "Christian Omar Cano Lopez",
+              "MALVINAS",
+              "1"
+            ],
+            [
+              "165",
+              "Luis Fernando Cedeño Cuellar",
+              "LA HUERTA",
+              "1"
+            ],
+            [
+              "166",
+              "Josue Valentin Alvarez Rodriguez",
+              "MAZACOTES FC",
+              "1"
+            ],
+            [
+              "167",
+              "Jonathan Brian Rico Gamez",
+              "PROMESAS FC",
               "1"
             ]
           ]
@@ -22214,7 +22283,7 @@
               "Armando Muñoz Badillo",
               "Expulsado de la liga",
               "26 Jornadas",
-              "16"
+              "15"
             ],
             [
               "Gabriel Buenavista Sandoval",
@@ -23236,7 +23305,7 @@
               "ALDAMA FC",
               "-",
               "vs",
-              "-",
+              "3",
               "LA CANCHITA DEPORTES",
               "Campo 1 (Empastado)",
               "20/12/2026 10:00",
@@ -27805,14 +27874,37 @@
       "public_player_count_scraped": 340,
       "public_sync_fields": {
         "fixtures": {
-          "retrieved_on": "2026-12-14",
+          "retrieved_on": "2026-12-30",
           "source": "https://www.juventinorosasliga.com/reportes/jornadas/completo/?temporada=4",
-          "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+          "note": "Final publicada con marcador parcial; los campos conocidos se conservan, guiones no se convierten a cero."
         },
         "standings": {
           "retrieved_on": "2026-12-14",
           "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=5&temporada=4",
           "note": "Direct complete source report; prior confirmed complete scores and administrative decisions preserved. Ambiguous dash not converted to zero."
+        },
+        "counts": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/?categoria=5",
+          "note": "Conteos publicados por la liga; no representan fichas adicionales recuperadas."
+        },
+        "dashboard": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/?categoria=5",
+          "note": "Conteos publicados por la liga; no representan fichas adicionales recuperadas."
+        },
+        "champion": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/s/campeon/4/"
+        },
+        "scorers": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/tabla-goleo/?categoria=5"
+        },
+        "suspensions": {
+          "retrieved_on": "2026-12-30",
+          "source": "https://www.juventinorosasliga.com/tabla-castigados/?categoria=5",
+          "note": "Se incorporan solo sanciones y pendientes publicados; no se eliminan registros por ausencia."
         }
       },
       "superseded_schedule": [
@@ -28346,6 +28438,17 @@
         "copa-2026-intermedia-sf1": "79",
         "copa-2026-intermedia-sf2": "80",
         "copa-2026-intermedia-final": "81"
+      },
+      "champion": {
+        "team": "LA CANCHITA DEPORTES",
+        "runner_up": "ALDAMA FC",
+        "fixture_id": "copa-2026-intermedia-final",
+        "score": [
+          null,
+          3
+        ],
+        "score_complete": false,
+        "source": "https://www.juventinorosasliga.com/s/campeon/4/"
       }
     }
   },
@@ -29071,5 +29174,9 @@
     "rescheduled": 5,
     "scorer_rows": 107,
     "scope": "Veteranos 35+; las demás categorías y los amistosos se conservan."
+  },
+  "public_sync_20261230": {
+    "verifiedOn": "2026-12-30",
+    "scope": "Marcadores parciales de finales, campeones publicados, tablas de goleo, tarjetas, sanciones y conteos oficiales. No se inventan goles ni se borran fichas."
   }
 }

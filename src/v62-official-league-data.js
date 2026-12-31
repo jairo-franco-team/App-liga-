@@ -566,7 +566,7 @@ function preserveBlueRegistrations(base){
     const protectedFields={};
     const sourceMarks=own.public_sync_fields||{};
     for(const [key,mark] of Object.entries(sourceMarks)){
-      if(['standings','counts','dashboard','scorers','knockout_scorers','cards','knockout_cards','suspensions','fixtures'].includes(key)&&own[key]!==undefined&&String(base.captured_at_utc||'').slice(0,10)<String(mark.retrieved_on||''))protectedFields[key]=own[key];
+      if(['standings','counts','dashboard','scorers','knockout_scorers','cards','knockout_cards','suspensions','fixtures','champion'].includes(key)&&own[key]!==undefined&&String(base.captured_at_utc||'').slice(0,10)<String(mark.retrieved_on||''))protectedFields[key]=own[key];
     }
     if(protectedFields.fixtures){protectedFields.fixture_decisions=own.fixture_decisions||{};protectedFields.fixture_annotations=own.fixture_annotations||{};}
     const merged={...older,rosters,player_profiles:profiles,fixture_decisions:fixtureDecisions,fixtures,...protectedFields,public_sync_fields:{...(older.public_sync_fields||{}),...sourceMarks}};

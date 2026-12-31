@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "verifiedOn": "2026-12-27",
+  "verifiedOn": "2026-12-30",
   "items": [
     {
       "categoryId": "3",
@@ -21,6 +21,26 @@
       "source": "https://www.juventinorosasliga.com/s/campeon/5/",
       "description": "Tavera FC, campeón del Torneo de Copa 2026 de Segunda Fuerza.",
       "posterLocal": "assets/season-2026/champions/tavera-copa-2026.png"
+    },
+    {
+      "categoryId": "1",
+      "team": "LA ESPERANZA",
+      "tournament": "TORNEO DE COPA 2026 50+",
+      "poster": "https://www.juventinorosasliga.com/s/campeon/2/imagen.png",
+      "logo": "assets/season-2026/la-esperanza.webp",
+      "source": "https://www.juventinorosasliga.com/s/campeon/2/",
+      "description": "La Esperanza, campeón del Torneo De Copa 2026 50+.",
+      "posterLocal": "assets/season-2026/champions/la-esperanza-copa-2026.png"
+    },
+    {
+      "categoryId": "5",
+      "team": "LA CANCHITA DEPORTES",
+      "tournament": "TORNEO DE COPA 2026 INTERMEDIA",
+      "poster": "https://www.juventinorosasliga.com/s/campeon/4/imagen.png",
+      "logo": "assets/season-2026/la-canchita.webp",
+      "source": "https://www.juventinorosasliga.com/s/campeon/4/",
+      "description": "La Canchita Deportes, campeón del Torneo De Copa 2026 Intermedia.",
+      "posterLocal": "assets/season-2026/champions/la-canchita-copa-2026.png"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "source": "https://www.juventinorosasliga.com",
-  "auditDateUtc": "2026-12-27",
+  "auditDateUtc": "2026-12-31",
   "dailyRequestBudget": {
-    "date": "2026-12-27",
-    "count": 17,
+    "date": "2026-12-31",
+    "count": 40,
     "blocked": null,
     "limit": 40
   },
@@ -558,7 +558,7 @@
             "46",
             "16",
             "LA ESPERANZA",
-            "-",
+            "2",
             "vs",
             "-",
             "DYNAMO",
@@ -566,7 +566,8 @@
             "19/12/2026 15:30",
             "---"
           ]
-        ]
+        ],
+        "lastVerifiedOn": "2026-12-30"
       },
       "standings": {
         "status": "verified-table",
@@ -602,7 +603,9 @@
           "/reportes/jornadas/completo/",
           "/reportes/goleo/pdf/",
           "/reportes/goleo/xlsx/"
-        ]
+        ],
+        "publicCardRows": 45,
+        "lastVerifiedOn": "2026-12-30"
       },
       "cards": {
         "status": "unverified-format-or-empty",
@@ -628,7 +631,9 @@
           "/reportes/jornadas/completo/",
           "/reportes/tarjetas/pdf/",
           "/reportes/tarjetas/xlsx/"
-        ]
+        ],
+        "publicCardRows": 11,
+        "lastVerifiedOn": "2026-12-30"
       },
       "suspensions": {
         "status": "unverified-format-or-empty",
@@ -654,7 +659,9 @@
           "/reportes/jornadas/completo/",
           "/reportes/castigados/pdf/",
           "/reportes/castigados/xlsx/"
-        ]
+        ],
+        "publicCardRows": 2,
+        "lastVerifiedOn": "2026-12-30"
       }
     },
     "2": {
@@ -2095,7 +2102,9 @@
           "/reportes/jornadas/completo/",
           "/reportes/castigados/pdf/",
           "/reportes/castigados/xlsx/"
-        ]
+        ],
+        "publicCardRows": 1,
+        "lastVerifiedOn": "2026-12-30"
       }
     },
     "4": {
@@ -3027,7 +3036,9 @@
           "/reportes/jornadas/completo/",
           "/reportes/castigados/pdf/",
           "/reportes/castigados/xlsx/"
-        ]
+        ],
+        "publicCardRows": 25,
+        "lastVerifiedOn": "2026-12-30"
       }
     },
     "5": {
@@ -3711,18 +3722,6 @@
           [
             "57",
             "10",
-            "OSASUNA",
-            "1",
-            "vs",
-            "8",
-            "CAPIBARAS",
-            "Fraccionamiento",
-            "08/11/2026 10:00",
-            "---"
-          ],
-          [
-            "58",
-            "10",
             "LA CANCHITA DEPORTES",
             "5",
             "vs",
@@ -3733,19 +3732,19 @@
             "---"
           ],
           [
-            "59",
+            "58",
             "10",
-            "LA HUERTA",
+            "OSASUNA",
             "1",
             "vs",
-            "1",
-            "ATL. GALEANA",
-            "Campo 1 (Empastado)",
-            "08/11/2026 12:00",
+            "8",
+            "CAPIBARAS",
+            "Fraccionamiento",
+            "08/11/2026 10:00",
             "---"
           ],
           [
-            "60",
+            "59",
             "10",
             "MALVINAS",
             "-",
@@ -3757,19 +3756,19 @@
             "---"
           ],
           [
-            "61",
-            "11",
-            "ALDAMA FC",
-            "3",
+            "60",
+            "10",
+            "LA HUERTA",
+            "1",
             "vs",
             "1",
-            "OSASUNA",
-            "",
-            "15/11/2026 08:00",
+            "ATL. GALEANA",
+            "Campo 1 (Empastado)",
+            "08/11/2026 12:00",
             "---"
           ],
           [
-            "62",
+            "61",
             "11",
             "MAZACOTES FC",
             "3",
@@ -3781,14 +3780,26 @@
             "---"
           ],
           [
+            "62",
+            "11",
+            "ALDAMA FC",
+            "3",
+            "vs",
+            "1",
+            "OSASUNA",
+            "",
+            "15/11/2026 08:00",
+            "---"
+          ],
+          [
             "63",
             "11",
-            "LA HUERTA",
-            "-",
+            "LA CUADRILLA",
+            "1",
             "vs",
-            "3",
-            "CAPIBARAS",
-            "Tavera",
+            "2",
+            "ATL. GALEANA",
+            "Campo 3",
             "15/11/2026 10:00",
             "---"
           ],
@@ -3819,12 +3830,12 @@
           [
             "66",
             "11",
-            "LA CUADRILLA",
-            "1",
+            "LA HUERTA",
+            "-",
             "vs",
-            "2",
-            "ATL. GALEANA",
-            "Campo 3",
+            "3",
+            "CAPIBARAS",
+            "Tavera",
             "15/11/2026 10:00",
             "---"
           ],
@@ -3867,24 +3878,24 @@
           [
             "70",
             "12",
-            "PROMESAS FC",
-            "-",
-            "vs",
-            "1",
-            "DEP. MARAVILLAS",
-            "",
-            "22/11/2026 10:00",
-            "---"
-          ],
-          [
-            "71",
-            "12",
             "ATL. GALEANA",
             "1",
             "vs",
             "3",
             "CAPIBARAS",
             "Tavera",
+            "22/11/2026 10:00",
+            "---"
+          ],
+          [
+            "71",
+            "12",
+            "PROMESAS FC",
+            "-",
+            "vs",
+            "1",
+            "DEP. MARAVILLAS",
+            "",
             "22/11/2026 10:00",
             "---"
           ],
@@ -3903,12 +3914,12 @@
           [
             "73",
             "13",
-            "OSASUNA",
-            "-",
+            "CAPIBARAS",
+            "1",
             "vs",
-            "11",
-            "LA CANCHITA DEPORTES",
-            "Campo 2",
+            "-",
+            "ALDAMA FC",
+            "",
             "06/12/2026 08:00",
             "---"
           ],
@@ -3927,17 +3938,29 @@
           [
             "75",
             "13",
-            "CAPIBARAS",
-            "1",
-            "vs",
+            "OSASUNA",
             "-",
-            "ALDAMA FC",
-            "",
+            "vs",
+            "11",
+            "LA CANCHITA DEPORTES",
+            "Campo 2",
             "06/12/2026 08:00",
             "---"
           ],
           [
             "76",
+            "13",
+            "MAZACOTES FC",
+            "4",
+            "vs",
+            "4",
+            "LA HUERTA",
+            "Fraccionamiento",
+            "06/12/2026 10:00",
+            "---"
+          ],
+          [
+            "77",
             "13",
             "PROMESAS FC",
             "5",
@@ -3949,7 +3972,7 @@
             "---"
           ],
           [
-            "77",
+            "78",
             "13",
             "LA CUADRILLA",
             "2",
@@ -3957,18 +3980,6 @@
             "-",
             "SAN ANTONIO JRS",
             "Romerillo",
-            "06/12/2026 10:00",
-            "---"
-          ],
-          [
-            "78",
-            "13",
-            "MAZACOTES FC",
-            "4",
-            "vs",
-            "4",
-            "LA HUERTA",
-            "Fraccionamiento",
             "06/12/2026 10:00",
             "---"
           ],
@@ -4002,13 +4013,14 @@
             "ALDAMA FC",
             "-",
             "vs",
-            "-",
+            "3",
             "LA CANCHITA DEPORTES",
             "Campo 1 (Empastado)",
             "20/12/2026 10:00",
             "---"
           ]
-        ]
+        ],
+        "lastVerifiedOn": "2026-12-30"
       },
       "standings": {
         "status": "verified-table",
@@ -4044,7 +4056,9 @@
           "/reportes/jornadas/completo/",
           "/reportes/goleo/pdf/",
           "/reportes/goleo/xlsx/"
-        ]
+        ],
+        "publicCardRows": 167,
+        "lastVerifiedOn": "2026-12-30"
       },
       "cards": {
         "status": "unverified-format-or-empty",
@@ -4103,7 +4117,9 @@
           "/reportes/jornadas/completo/",
           "/reportes/castigados/pdf/",
           "/reportes/castigados/xlsx/"
-        ]
+        ],
+        "publicCardRows": 2,
+        "lastVerifiedOn": "2026-12-30"
       }
     }
   },
@@ -4240,5 +4256,13 @@
     "addedPortraits": 0,
     "observedPlayers": 1378,
     "note": "Se verificaron las dos plantillas vacías en sus propias fichas deportivas oficiales; no se crean fichas ni se eliminan registros históricos. Las observaciones de las 50 plantillas con jugadores corresponden a la ventana de revisión del 25 al 27 de diciembre."
+  },
+  "recentPublicRegistrationCheck": {
+    "checkedOn": "2026-12-30",
+    "from": "2026-12-27",
+    "through": "2026-12-31",
+    "teamsChecked": 30,
+    "newRows": 0,
+    "note": "29 consultas de equipos y una adicional; resto pendiente de revisión rotativa, sin borrar fichas."
   }
 }

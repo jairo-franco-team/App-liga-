@@ -24,7 +24,13 @@ test('cinco categorías usan los mismos registros oficiales publicables, sin per
  }
  assert.equal(historic.season.categories['Segunda Fuerza'].rounds.J7.length,6);
  assert.ok(historic.season.categories['Segunda Fuerza'].rounds.J7.every(m=>m.date==='2026-10-11'));
- assert.equal(official.categories['3'].dashboard.counts.Jugadores,292);
+ // Public dashboard counts are separate from the locally recovered profile inventory.
+ for(const [id,players,profiles] of [['3',348,292],['4',272,330]]){
+  const c=official.categories[id];
+  assert.equal(c.dashboard.counts.Jugadores,players);assert.equal(c.counts.Jugadores,players);
+  assert.equal(Object.values(c.player_profiles).reduce((n,rows)=>n+rows.length,0),profiles);
+  assert.equal(c.public_sync_fields.counts.source,'https://www.juventinorosasliga.com/?categoria='+id);
+ }
 });
 
 test('una resolución por default conserva ganador sin crear marcador en PC y móvil',()=>{
