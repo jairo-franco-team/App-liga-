@@ -281,6 +281,7 @@ try{
  // separately with a local owner fixture, with external traffic blocked.
  await page.evaluate(()=>window.LJR_MAIN_ROUTE.go('suspensionTool'));
  await page.waitForFunction(()=>window.LJR_MAIN_ROUTE.state.route==='leagueTools',null,{timeout:5000});
+ await page.waitForTimeout(1100);
  assert.equal(await page.locator('#screen [data-v64-susp-reason]').count(),0);
  await page.evaluate(()=>{
   const media=window.LJR_MEDIA;
@@ -293,13 +294,14 @@ try{
   await page.setViewportSize({width,height:915});
   await page.evaluate(()=>document.fonts.ready);
   // Resize can replace the form and start a slide after the first frame.
-  // Wait for stable geometry, even if offscreen. Bounds are asserted below.
+  // A mounted panel can be parked one screen to the right before activation.
   await page.waitForFunction(async expected=>{
    const selector='#screen[data-captured-design] [data-v64-susp-priority]';
    const field=document.querySelector(selector);
    if(!field||window.innerWidth!==expected)return false;
    const start=performance.now();
    const first=field.getBoundingClientRect();
+   if(first.left>=expected||first.right<=0)return false;
    do{
     await new Promise(resolve=>requestAnimationFrame(resolve));
     if(document.querySelector(selector)!==field||window.innerWidth!==expected)return false;
@@ -310,7 +312,17 @@ try{
     }
    }while(performance.now()-start<180);
    return true;
-  },width,{timeout:6000});
+  },width,{timeout:6000}).catch(async error=>{
+   console.error('Suspension layout',width,await page.evaluate(()=>{
+    const path=[];
+    for(let el=document.querySelector('#screen [data-v64-susp-priority]');el;el=el.parentElement){
+     const s=getComputedStyle(el);
+     path.push([el.tagName,el.id,el.className,el.getBoundingClientRect().left,s.transform,s.translate,s.position,s.left,el.scrollLeft]);
+    }
+    return [innerWidth,window.LJR_MAIN_ROUTE.state.route,path];
+   }));
+   throw error;
+  });
   const boxes=await page.evaluate(()=>['match','venue','reason','priority'].map(key=>{
    const field=document.querySelector('#screen [data-v64-susp-'+key+']');
    const label=field.closest('label').querySelector('b');
