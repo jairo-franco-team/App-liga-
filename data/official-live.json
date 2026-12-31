@@ -7647,8 +7647,9 @@
         },
         "standings": {
           "retrieved_on": "2026-12-31",
-          "source": "https://www.facebook.com/share/1HCfZVXS4u/",
-          "note": "Capturas compartidas de la Liga. J9 35+ conserva fecha del calendario de AdminFut y usa sedes y horas del rol, interpretadas por la tarde. Amistosos bajo Segunda sin fecha. Tabla con 33 GF de Pozos y 28 GC de Leyendas. Se conserva el 3-1 publicado en J8 sin atribuir el ajuste a un partido."
+          "source": "https://www.juventinorosasliga.com/tabla-posiciones/?categoria=2&temporada=6",
+          "note": "La tabla pública coincide en los diez lugares y puntos. Las capturas de la Liga ajustan Pozos FC de 32 a 33 GF y Leyendas FC de 27 a 28 GC. Se conservan los resultados individuales publicados.",
+          "supplementalSource": "https://www.facebook.com/share/1HCfZVXS4u/"
         },
         "scorers": {
           "retrieved_on": "2026-12-30",
