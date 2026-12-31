@@ -55,3 +55,31 @@ test('Cambiar huella usa los ajustes del sistema y conserva el acceso al cancela
   assert.match(media,/deviceFingerprintControls\(n\);try/);
   assert.match(media,/admin-setup" target="_blank" rel="noopener noreferrer">Recuperar acceso del presidente/);
 });
+
+test('El acceso por correo abre la ayuda sin enviar enlaces automáticamente',async()=>{
+ const part=(from,to)=>source.slice(source.indexOf(from),source.indexOf(to,source.indexOf(from)));
+ let error,requests=0;
+ const fields={},get=k=>fields[k]??={};
+ const root={dataset:{v569Page:'accountLogin'},isConnected:true};
+ const btn={dataset:{mail:'login'},closest:()=>root};
+ const mail=Function('$','normalizeEmail','emailAuth',
+   part('function cloudMessage','function cloudNotice')+
+   part('function recoveryAddress','async function cloudLogin')+
+   part('async function mailAction','function recoveryMarkup')+
+   part('function loginHelp','async function recoverLocal')+';return mailAction'
+ )(get,x=>x,{access:async()=>{throw {code:error}},reset:async()=>{requests++}});
+ get('[data-v569-login-id]').value='perfil@example.org';
+ const help=get('[data-ljr-help]');
+ for(error of ['INVALID_PASSWORD','EMAIL_NOT_FOUND','INVALID_LOGIN_CREDENTIALS','SHORT','NETWORK']){
+  help.open=false;
+  get('[data-v569-login-password]').value=error==='SHORT'?'':'example-pass';
+  await mail(btn);
+  assert.equal(help.open,error!=='NETWORK');
+  assert.equal(btn.disabled,false);
+  assert.equal(requests,0);
+ }
+ btn.dataset.mail='reset';
+ await mail(btn);
+ assert.equal(requests,1);
+ assert.match(get('[data-mail-reset-status]').textContent,/Si la cuenta/);
+});
