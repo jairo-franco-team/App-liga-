@@ -38,7 +38,7 @@ jobs:
           const candidates=[];
           for(const [id,c] of Object.entries(d.categories||{})){
             if(stopped)break;
-            const s=report.categories[id]={name:c.name,teams:0,matched:0,missingCandidates:0,changedCandidates:0};
+            const s=report.categories[id]={name:c.name,teams:0,empty:[],unmatched:0,ambiguous:0,matched:0,missingCandidates:0,changedCandidates:0};
             const params={categoria:id,temporada:String(c.season_id)};
             try{
               const options=teamOptions(await read(params));
@@ -46,14 +46,16 @@ jobs:
               for(const t of options){
                 if(stopped)break;
                 const entries=Object.entries(c.player_profiles||{}).filter(([team])=>key(team)===key(t.team));
-                if(entries.length!==1)continue;
+                if(entries.length>1){s.ambiguous++;continue;}
                 await pause(1000);
                 try{
                   const players=parsePlayers(await read({...params,equipo:t.id}));
                   s.teams++;
+                  if(!players.length)s.empty.push(t.team);
                   for(const p of players){
-                    const matched=entries[0][1].filter(q=>key(q.name)===key(p.name));
-                    if(matched.length!==1)continue;
+                    const matched=(entries[0]?.[1]||[]).filter(q=>key(q.name)===key(p.name));
+                    if(!matched.length){s.unmatched++;continue;}
+                    if(matched.length>1){s.ambiguous++;continue;}
                     s.matched++;
                     if(!p.photo||p.photo===matched[0].photo)continue;
                     const url=new URL(p.photo);
@@ -66,6 +68,7 @@ jobs:
             }catch(e){report.unavailable.push({category:id,error:e.message});}
           }
           report.candidateCount=candidates.length;
+          report.checkedAt=new Date().toISOString();
           const statuses={};
           if(!stopped){
             for(const url of [...new Set(candidates)]){
