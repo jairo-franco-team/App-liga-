@@ -13,6 +13,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+      - name: Leer el último registro disponible en revisiones de código
+        if: github.event_name == 'push'
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/audit/adminfut-registration-checkpoint
+          git show FETCH_HEAD:registration-checkpoint.json > "$RUNNER_TEMP/registro.json"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -21,7 +26,7 @@ jobs:
           mkdir -p pc-audit/photos
           node --input-type=module <<'JS'
           import {readFile,writeFile} from 'node:fs/promises';
-          import {teamOptions,parsePlayers} from './scripts/sync-adminfut-public-players.mjs';
+          import {teamOptions,parsePlayers,portraitAsset} from './scripts/sync-adminfut-public-players.mjs';
           const d=JSON.parse(await readFile('public/data/official-live.json','utf8'));
           const origin='https://www.juventinorosasliga.com';
           const key=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -35,21 +40,35 @@ jobs:
             if(!r.ok)throw Error('HTTP '+r.status);
             return r.text();
           }
+          const cache=process.env.GITHUB_EVENT_NAME==='push'?JSON.parse(await readFile(process.env.RUNNER_TEMP+'/registro.json','utf8')):null;
+          const replacements=JSON.parse(await readFile('public/data/pc-player-photos.json','utf8')).replacements;
+          const asset=url=>replacements[url]||replacements[portraitAsset(url)]||portraitAsset(url);
+          report.mode=cache?'saved observations, not a live refresh':'live';
+          report.savedReadDate=cache?.dailyReads?.date;
+          if(cache)report.observationDates=[...new Set(Object.values(cache.categories).flatMap(c=>Object.values(c.observations).map(o=>o.checkedOn)))].sort();
+          const teams=Object.values(d.categories).flatMap(c=>Object.entries(c.player_profiles||{}));
           const candidates=[];
           for(const [id,c] of Object.entries(d.categories||{})){
             if(stopped)break;
             const s=report.categories[id]={name:c.name,teams:0,empty:[],unmatched:0,ambiguous:0,matched:0,missingCandidates:0,changedCandidates:0};
             const params={categoria:id,temporada:String(c.season_id)};
             try{
-              const options=teamOptions(await read(params));
+              const saved=cache?.categories[id];
+              if(cache&&String(saved?.season)!==params.temporada)throw Error('Season mismatch');
+              const options=cache?saved.options:teamOptions(await read(params));
               if(!options.length)throw Error('No public team options');
               for(const t of options){
                 if(stopped)break;
-                const entries=Object.entries(c.player_profiles||{}).filter(([team])=>key(team)===key(t.team));
+                let entries=Object.entries(c.player_profiles||{}).filter(([team])=>key(team)===key(t.team));
+                if(!entries.length&&cache){
+                  entries=teams.filter(([team])=>key(team)===key(t.team));
+                  if(entries.length===1)s.crossCategory=(s.crossCategory||0)+1;
+                }
+                if(cache&&!saved.observations[t.id]){s.notObserved=(s.notObserved||0)+1;continue;}
                 if(entries.length>1){s.ambiguous++;continue;}
-                await pause(1000);
+                if(!cache)await pause(1000);
                 try{
-                  const players=parsePlayers(await read({...params,equipo:t.id}));
+                  const players=cache?saved.observations[t.id].players:parsePlayers(await read({...params,equipo:t.id}));
                   s.teams++;
                   if(!players.length)s.empty.push(t.team);
                   for(const p of players){
@@ -57,7 +76,7 @@ jobs:
                     if(!matched.length){s.unmatched++;continue;}
                     if(matched.length>1){s.ambiguous++;continue;}
                     s.matched++;
-                    if(!p.photo||p.photo===matched[0].photo)continue;
+                    if(!p.photo||asset(p.photo)===asset(matched[0].photo))continue;
                     const url=new URL(p.photo);
                     if(url.protocol!=='https:'||url.hostname!=='res.cloudinary.com'||!url.pathname.includes('/jugadores/'))continue;
                     s[matched[0].photo?'changedCandidates':'missingCandidates']++;
@@ -70,7 +89,7 @@ jobs:
           report.candidateCount=candidates.length;
           report.checkedAt=new Date().toISOString();
           const statuses={};
-          if(!stopped){
+          if(!stopped&&!cache){
             for(const url of [...new Set(candidates)]){
               await pause(500);
               try{
