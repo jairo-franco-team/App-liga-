@@ -103,7 +103,7 @@ function render(id,r){
   if(!data.recent.length)panel.append(p('No hay resultados recientes publicados.'));
   panel.append(link(gamesRoute(),'Ver partidos en la Liga'));
  }else if(tab==='discipline'){
-  panel.append(p('Tarjetas de la fase o jornada más reciente disponible; no son los totales acumulados.'));
+  panel.append(p('Tarjetas de '+(data.disciplinePhase||'la fase o jornada más reciente disponible')+'; no son los totales acumulados.'));
   for(const [k,label] of [['yellow','Amarillas'],['red','Rojas']]){panel.append(el('h3','',label));if(!data[k].length)panel.append(p('Sin tarjetas '+label.toLowerCase()+' en el resumen publicado.'));else data[k].forEach(a=>panel.append(line(a[0],a[1],String(a[2]))))}
   if(data.suspensionsPublished)panel.append(p('Hay sanciones registradas en esta categoría. Los detalles completos no están incluidos en este resumen.'));
  }else{

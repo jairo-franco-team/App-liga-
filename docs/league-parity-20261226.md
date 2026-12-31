@@ -15,3 +15,5 @@ Se observaron las cinco categorías del dashboard público de https://www.juvent
 - En vista móvil forzada ancha se comprobó también la reserva de 1302 px de altura de los botones de categoría por escudos originales de 1254 px y el menú Más oculto mediante una regla de escritorio. Los escudos se limitan a 42 px y Más se muestra solo en modo móvil/APK, sin alterar el menú de PC.
 
 - Reporte semanal interno: intervalo de fechas inclusivo, lunes a domingo por defecto, categoría actual o las cinco, CSV y aquí impresión en web. El registro oficial local no tiene partidos futuros fechados al 26/12/2026. Inicio muestra un estado vacío verdadero, y el calendario distingue fallos de carga de un intervalo sin partidos; el filtro de calendario no restringe los próximos partidos de Inicio.
+
+- Revisión del 30/12/2026: contadores, goles por fase y equipo, resultados recientes y tarjetas cotejados con los filtros públicos. Los resultados incompletos conservan el guion y no se convierten en cero. Las tarjetas indican la fase publicada más reciente con datos disponibles.

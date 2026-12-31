@@ -116,16 +116,19 @@ try{
   assert.equal(await champions.locator('.ljr-champion-logo').count(),1);
   await champions.getByLabel('Categoría del campeón').selectOption('4');
   await champions.getByRole('heading',{name:'TAVERA FC',exact:true}).waitFor({state:'visible'});
-  for(const id of ['5','2','1']){
+  for(const [id,name] of [['5','LA CANCHITA DEPORTES'],['1','LA ESPERANZA']]){
    await champions.getByLabel('Categoría del campeón').selectOption(id);
-   await champions.getByRole('heading',{name:'Campeón pendiente de publicación'}).waitFor({state:'visible'});
-   assert.equal(await champions.locator('.ljr-champion-poster').count(),0);
+   await champions.getByRole('heading',{name,exact:true}).waitFor({state:'visible'});
+   assert.equal(await champions.locator('.ljr-champion-poster').count(),1);
   }
+  await champions.getByLabel('Categoría del campeón').selectOption('2');
+  await champions.getByRole('heading',{name:'Campeón pendiente de publicación'}).waitFor({state:'visible'});
+  assert.equal(await champions.locator('.ljr-champion-poster').count(),0);
   await champions.getByLabel('Categoría del campeón').selectOption('3');
   const summary=page.locator('#ljr-league-summary');
   await summary.locator('.ljr-summary-stat').first().waitFor({state:'visible',timeout:20000});
   await summary.locator('select[aria-label="Categoría del resumen oficial"]').selectOption('3');
-  assert.deepEqual(await summary.locator('.ljr-summary-stat strong').allTextContents(),['11','58','0','292']);
+  assert.deepEqual(await summary.locator('.ljr-summary-stat strong').allTextContents(),['13','58','0','348']);
   // Keep the summary palette aligned with the blue app, in mobile and desktop.
   const summaryPalette=await summary.evaluate(node=>{
    const css=(selector,prop)=>getComputedStyle(node.querySelector(selector))[prop];
@@ -146,7 +149,7 @@ try{
   await summary.getByRole('button',{name:'Temporada regular',exact:true}).click();
   assert.match(await summary.locator('.ljr-summary-row').filter({hasText:'ERNESTO BALTAZAR SOSA ARREDONDO'}).innerText(),/4 goles/);
   await summary.locator('select[aria-label="Categoría del resumen oficial"]').selectOption('4');
-  assert.deepEqual(await summary.locator('.ljr-summary-stat strong').allTextContents(),['12','69','0','330']);
+  assert.deepEqual(await summary.locator('.ljr-summary-stat strong').allTextContents(),['12','69','0','272']);
   await champions.getByRole('heading',{name:'TAVERA FC',exact:true}).waitFor({state:'visible'});
   await summary.getByRole('button',{name:'Resultados',exact:true}).click();
   assert.equal(await summary.getByRole('button',{name:'Resultados',exact:true}).evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(23, 70, 200)');
