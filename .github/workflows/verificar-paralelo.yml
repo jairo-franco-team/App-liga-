@@ -47,7 +47,7 @@ jobs:
             cp "$file" "$ANDROID_AVD_HOME/"
           fi
           emulator -list-avds | grep liga
-          emulator -avd liga -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -no-metrics -cores 2 > emulator.log 2>&1 &
+          emulator -avd liga -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -no-metrics -cores 2 -memory 4096 > emulator.log 2>&1 &
           trap 'tail -15 emulator.log; adb emu kill || true' EXIT
           sleep 5
           kill -0 $!
@@ -56,26 +56,32 @@ jobs:
           adb shell cmd connectivity airplane-mode enable
           adb shell svc wifi disable
           adb shell input keyevent 82
+          adb shell wm size 720x1560
+          adb shell wm density 300
+          sleep 8
           adb logcat -c
           old=mx.ligajuventino.app
           new=mx.ligajuventino.app.prueba20270101
           open_app(){
             adb shell am start -W -n "$1/mx.ligajuventino.app.MainActivity" | tee launch.txt
-            grep 'Status: ok' launch.txt
+            grep 'Status: ok' launch.txt || return 1
             sleep 14
-            adb shell pidof "$1"
-            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|ResumedActivity:' | grep -F "$1/"
             adb exec-out screencap -p > "$2.png"
+            adb logcat -b crash -d | tail -60
+            adb shell pidof "$1" || { echo "No process $1"; adb logcat -d | grep -F "$1" | tail -15; return 1; }
+            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|ResumedActivity:' | grep -F "$1/"
           }
           adb install anterior.apk
-          open_app "$old" inicial
+          failed=0
+          open_app "$old" inicial || failed=1
           before=$(adb shell pm path "$old")
           adb install prueba.apk
           test "$before" = "$(adb shell pm path "$old")"
           adb shell pm list packages -U | grep mx.ligajuventino
           test "$(adb shell pm list packages -U | grep -E '^package:mx.ligajuventino.app(\.prueba20270101)? uid:' | cut -d: -f3 | sort -u | wc -l)" -eq 2
-          open_app "$new" prueba
-          open_app "$old" regreso
+          open_app "$new" prueba || failed=1
+          open_app "$old" regreso || failed=1
+          test "$failed" = 0
           if adb logcat -b crash -d | grep 'Process: mx.ligajuventino'; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
