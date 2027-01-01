@@ -6,7 +6,7 @@ const ads=window.LJR_ADVERTISEMENTS;
 const $=id=>document.getElementById(id),form=$('form'),list=$('list'),status=$('status');
 const names=ads.ROUTE_NAMES;
 const CMS_PUBLIC='https://liga-juventino-media.ruchiz27mb0698.chatgpt.site/api/content';
-let checking=false,formChanged=false;
+let revision='',checking=false,formChanged=false;
 let entries=[],loaded=false,dirty=false,editing=null,baseline=null,overrides=new Map(),cmsKnown=false;
  $('media-fields').innerHTML=ads.mediaFieldsMarkup();
  $('contact-fields').innerHTML=ads.contactFieldsMarkup();
@@ -91,7 +91,7 @@ async function load(){
  try{
   const [r]=await Promise.all([fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit'}),loadOverrides()]);
   if(!r.ok)throw Error('No se pudo leer el catálogo publicado.');
-  entries=checkCatalog(await r.json());baseline=new Map(entries.map(x=>[x.id,JSON.stringify(x)]));loaded=true;dirty=false;$('upload').hidden=true;$('publish-status').textContent='';reset();render();status.textContent='Catálogo cargado. '+entries.length+' anuncio(s).';
+  entries=checkCatalog(await r.json());revision=r.headers.get('X-Catalog-Revision')||'';baseline=new Map(entries.map(x=>[x.id,JSON.stringify(x)]));loaded=true;dirty=false;$('upload').hidden=true;$('publish-status').textContent='';reset();render();status.textContent='Catálogo cargado. '+entries.length+' anuncio(s).';
  }catch(e){status.textContent=e.message+' Puedes importar un respaldo válido. No se sobrescribirá el borrador.'}
  finally{$('reload').disabled=false}
 }
@@ -125,7 +125,9 @@ async function reconcilePublished(snapshot,original){
  const response=await fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});
  if(!response.ok)throw Error('No se pudo comprobar el catálogo publicado.');
  const remote=checkCatalog(await response.json());
+ const latestRevision=response.headers.get('X-Catalog-Revision')||'';
  if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('El borrador cambió. Revísalo y vuelve a copiar.');
+ revision=latestRevision;
  const map=items=>new Map(items.map(x=>[x.id,JSON.stringify(x)]));
  const latest=map(remote),local=map(entries);
  if(JSON.stringify([...latest])===JSON.stringify([...baseline]))return true;
@@ -151,7 +153,7 @@ async function prepare(mode){
  msg.textContent='Comprobando el catálogo publicado…';
  try{
   if(mode==='verify'){
-   const r=await fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});
+   const r=await fetch(window.ligaPC?.published||ads.catalogUrl(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});
    if(!r.ok)throw Error('No se pudo leer el catálogo público.');
    const published=checkCatalog(await r.json());
    if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('Cambió el borrador. Vuelve a comprobarlo.');
@@ -171,6 +173,17 @@ async function prepare(mode){
    msg.textContent='Se incorporaron cambios publicados. Revisa el borrador y repite la operación.';return;
   }
   if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('El borrador cambió. Revísalo y vuelve a copiar.');
+  if(mode==='direct'){
+   if(!revision||!window.ligaPC)throw Error('Actualiza el catálogo de GitHub.');
+   if(!confirm('¿Publicar el catálogo completo en la app azul? Se guardará en GitHub y se actualizará la web.')){msg.textContent='Publicación cancelada.';return}
+   const result=await window.ligaPC.publish(snapshot,revision);
+   if(snapshot!==serialize()||original!==baseline||formChanged){
+    msg.textContent='GitHub recibió la versión anterior. Conserva tus nuevos cambios y revisa el catálogo.';return;
+   }
+   baseline=new Map(entries.map(x=>[x.id,JSON.stringify(x)]));revision=result.sha;
+   msg.textContent='Guardado en GitHub. Cuando termine el despliegue, pulsa Comprobar publicación.';
+   return;
+  }
   if(mode==='file'){
    download(snapshot);$('upload').hidden=false;
    msg.textContent='Archivo preparado. En GitHub selecciona advertisements.json y confirma el cambio. Si el teléfono agregó un número al nombre, quítalo antes de subirlo.';
@@ -178,7 +191,7 @@ async function prepare(mode){
   }
   try{await navigator.clipboard.writeText(snapshot);msg.textContent='Catálogo copiado. Ahora abre GitHub y pega el contenido.'}
   catch{$('output').focus();$('output').select();msg.textContent='Seleccioné el texto. Cópialo manualmente antes de abrir GitHub.'}
- }catch(e){msg.textContent=(mode==='verify'?'No se pudo verificar. ':mode==='file'?'No se preparó el archivo. ':'No se copió. ')+e.message+' Tu borrador se conserva.'}
+ }catch(e){msg.textContent=(mode==='verify'?'No se pudo verificar. ':mode==='direct'?'No se publicó. ':mode==='file'?'No se preparó el archivo. ':'No se copió. ')+e.message+' Tu borrador se conserva.'}
  finally{checking=false;$('prepare').disabled=$('verify').disabled=$('copy').disabled=!loaded}
 };
 $('copy').onclick=()=>prepare('copy');
@@ -189,5 +202,11 @@ function download(snapshot){
  const url=URL.createObjectURL(new Blob([snapshot],{type:'application/json'}));const a=el('a');a.href=url;a.download='advertisements.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 window.addEventListener('beforeunload',event=>{if(dirty||formChanged){event.preventDefault();event.returnValue=''}});
+if(window.ligaPC){
+ const button=el('button','Publicar directamente en GitHub','primary');
+ button.type='button';button.id='direct';
+ button.onclick=async()=>{button.disabled=true;try{await prepare('direct')}finally{button.disabled=false}};
+ $('prepare').before(button);
+}
 render();load();
 })();
