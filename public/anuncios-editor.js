@@ -49,7 +49,7 @@ function protect(items){
  if(id)throw Error('El anuncio '+id+' se administra en la Liga. Usa Restaurar filas protegidas antes de copiar.');
 }
 function render(){
- $('save').disabled=!loaded;$('copy').disabled=!loaded||checking;$('download').disabled=!loaded;
+ $('save').disabled=!loaded;$('prepare').disabled=$('verify').disabled=$('copy').disabled=!loaded||checking;$('download').disabled=!loaded;
  $('restore-protected').hidden=!loaded||!protectedConflicts(entries).length;
  $('output').value=loaded?serialize():'';
  list.replaceChildren();
@@ -73,7 +73,7 @@ function render(){
   controls.append(edit,pause,remove);row.append(controls);list.append(row);
  }
 }
-function changed(){dirty=true;$('publish-status').textContent='';status.textContent='Cambios en borrador; todavía no se publicaron.';render()}
+function changed(){dirty=true;$('upload').hidden=true;$('publish-status').textContent='';status.textContent='Cambios en borrador; todavía no se publicaron.';render()}
 function reset(){formChanged=false;editing=null;form.reset();form.elements.enabled.checked=true;$('form-heading').textContent='Nuevo anuncio';$('save').textContent='Agregar al catálogo';preview()}
 function fields(){
  const f=new FormData(form);
@@ -91,11 +91,11 @@ async function load(){
  try{
   const [r]=await Promise.all([fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit'}),loadOverrides()]);
   if(!r.ok)throw Error('No se pudo leer el catálogo publicado.');
-  entries=checkCatalog(await r.json());baseline=new Map(entries.map(x=>[x.id,JSON.stringify(x)]));loaded=true;dirty=false;reset();render();status.textContent='Catálogo cargado. '+entries.length+' anuncio(s).';
+  entries=checkCatalog(await r.json());baseline=new Map(entries.map(x=>[x.id,JSON.stringify(x)]));loaded=true;dirty=false;$('upload').hidden=true;$('publish-status').textContent='';reset();render();status.textContent='Catálogo cargado. '+entries.length+' anuncio(s).';
  }catch(e){status.textContent=e.message+' Puedes importar un respaldo válido. No se sobrescribirá el borrador.'}
  finally{$('reload').disabled=false}
 }
-form.addEventListener('input',()=>{formChanged=true;preview()});
+form.addEventListener('input',()=>{formChanged=true;$('upload').hidden=true;$('publish-status').textContent='';preview()});
 form.onsubmit=e=>{
  e.preventDefault();if(!loaded)return;
  try{files.ensureReady();const raw=fields(),x=ads.normalize({...raw,enabled:true});if(!x)throw Error('Revisa título, texto o archivo, formato, enlaces HTTPS, vigencia y WhatsApp comercial.');
@@ -142,29 +142,51 @@ async function reconcilePublished(snapshot,original){
  entries=merged;baseline=latest;changed();
  return false;
 }
-$('copy').onclick=async()=>{
+async function prepare(mode){
  if(!loaded||checking)return;
  const msg=$('publish-status');
- if(formChanged){msg.textContent='Guarda el anuncio en el borrador antes de copiar el catálogo.';return}
- checking=true;$('copy').disabled=true;
+ if(formChanged){msg.textContent='Guarda el anuncio en el borrador antes de continuar.';return}
+ checking=true;$('copy').disabled=$('verify').disabled=$('prepare').disabled=true;$('upload').hidden=true;
  const snapshot=serialize(),original=baseline;
  msg.textContent='Comprobando el catálogo publicado…';
  try{
+  if(mode==='verify'){
+   const r=await fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});
+   if(!r.ok)throw Error('No se pudo leer el catálogo público.');
+   const published=checkCatalog(await r.json());
+   if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('Cambió el borrador. Vuelve a comprobarlo.');
+   if(JSON.stringify(published)!==JSON.stringify(entries)){
+    msg.textContent='La versión pública aún no coincide. Si ya confirmaste en GitHub, espera a que termine la publicación y vuelve a comprobar. Se conserva el borrador.';
+    return;
+   }
+   baseline=new Map(published.map(x=>[x.id,JSON.stringify(x)]));dirty=false;
+   status.textContent='El catálogo público coincide con el borrador.';
+   msg.textContent='Catálogo verificado en la web. La vigencia, las pausas y los anuncios administrados por la Liga determinan qué se muestra.';
+   return;
+  }
   await loadOverrides();render();protect(entries);
-  if(!cmsKnown&&!confirm('No se pudo comprobar el CMS. Sus cambios podrían tener prioridad. ¿Quieres copiar de todos modos?')){msg.textContent='Copia cancelada.';return}
+  if(!cmsKnown&&!confirm('No se pudo comprobar el CMS. Sus cambios podrían tener prioridad. ¿Quieres continuar de todos modos?')){msg.textContent='Copia cancelada.';return}
   if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('El borrador cambió. Revísalo y vuelve a copiar.');
   if(!await reconcilePublished(snapshot,original)){
-   msg.textContent='Se incorporaron cambios publicados. Revisa el borrador y vuelve a pulsar Copiar catálogo.';return;
+   msg.textContent='Se incorporaron cambios publicados. Revisa el borrador y repite la operación.';return;
   }
   if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('El borrador cambió. Revísalo y vuelve a copiar.');
+  if(mode==='file'){
+   download(snapshot);$('upload').hidden=false;
+   msg.textContent='Archivo preparado. En GitHub selecciona advertisements.json y confirma el cambio. Si el teléfono agregó un número al nombre, quítalo antes de subirlo.';
+   return;
+  }
   try{await navigator.clipboard.writeText(snapshot);msg.textContent='Catálogo copiado. Ahora abre GitHub y pega el contenido.'}
   catch{$('output').focus();$('output').select();msg.textContent='Seleccioné el texto. Cópialo manualmente antes de abrir GitHub.'}
- }catch(e){msg.textContent='No se copió. '+e.message+' Tu borrador se conserva.'}
- finally{checking=false;$('copy').disabled=!loaded}
+ }catch(e){msg.textContent=(mode==='verify'?'No se pudo verificar. ':mode==='file'?'No se preparó el archivo. ':'No se copió. ')+e.message+' Tu borrador se conserva.'}
+ finally{checking=false;$('prepare').disabled=$('verify').disabled=$('copy').disabled=!loaded}
 };
-$('download').onclick=()=>{
- if(!loaded)return;
- const url=URL.createObjectURL(new Blob([serialize()],{type:'application/json'}));const a=el('a');a.href=url;a.download='advertisements.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+$('copy').onclick=()=>prepare('copy');
+$('prepare').onclick=()=>prepare('file');
+$('verify').onclick=()=>prepare('verify');
+$('download').onclick=()=>{if(loaded)download(serialize())};
+function download(snapshot){
+ const url=URL.createObjectURL(new Blob([snapshot],{type:'application/json'}));const a=el('a');a.href=url;a.download='advertisements.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 window.addEventListener('beforeunload',event=>{if(dirty||formChanged){event.preventDefault();event.returnValue=''}});
 render();load();
