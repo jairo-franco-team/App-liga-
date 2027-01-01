@@ -8,7 +8,7 @@
 <title>Editar publicidad · Liga Juventino</title>
 <link rel="stylesheet" href="./anuncios-editor.css?v=5">
 <script defer src="./src/league-advertisements.js?v=20261231-admin-catalog-v7"></script>
-<script defer src="./anuncios-editor.js?v=6"></script>
+<script defer src="./anuncios-editor.js?v=7"></script>
 </head>
 <body>
 <main class="ads-editor">
@@ -33,7 +33,7 @@
  </form>
  <div id="preview" class="preview" hidden></div>
  </section>
- <section class="panel"><h2>Publicar en GitHub</h2><p>Los cambios todavía son un borrador local. Si elegiste un archivo, primero súbelo a GitHub y comprueba que esté publicado. Después copia el catálogo completo, abre GitHub, sustituye su contenido y confirma el cambio. Revisa que nadie haya hecho otra edición desde que cargaste el catálogo.</p>
+ <section class="panel"><h2>Publicar en GitHub</h2><p>Los cambios todavía son un borrador local. Si elegiste un archivo, primero súbelo a GitHub y comprueba que esté publicado. Después copia el catálogo completo, abre GitHub, sustituye su contenido y confirma el cambio. Antes de copiar, el editor revisa los cambios ya publicados. Si hay un conflicto, descarga tu respaldo. Comprueba también la última versión en GitHub antes de confirmar.</p>
  <div class="buttons"><button id="copy" type="button" disabled>Copiar catálogo</button><button id="download" type="button" disabled>Descargar respaldo</button><a class="primary" id="github" href="https://github.com/jairo-franco-team/App-liga-/edit/main/public/data/advertisements.json" target="_blank" rel="noopener noreferrer">Abrir GitHub</a></div>
  <label>Catálogo listo para copiar<textarea id="output" rows="8" readonly spellcheck="false" aria-label="Catálogo JSON listo para copiar"></textarea></label>
  <p id="publish-status" role="status" aria-live="polite"></p></section>
