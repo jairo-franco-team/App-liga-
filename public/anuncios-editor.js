@@ -5,7 +5,8 @@
 const ads=window.LJR_ADVERTISEMENTS;
 const $=id=>document.getElementById(id),form=$('form'),list=$('list'),status=$('status');
 const names=ads.ROUTE_NAMES;
-let entries=[],loaded=false,dirty=false,editing=null;
+const CMS_PUBLIC='https://liga-juventino-media.ruchiz27mb0698.chatgpt.site/api/content';
+let entries=[],loaded=false,dirty=false,editing=null,baseline=null,overrides=new Map(),cmsKnown=false;
  $('media-fields').innerHTML=ads.mediaFieldsMarkup();
  $('contact-fields').innerHTML=ads.contactFieldsMarkup();
  $('placement-fields').innerHTML=ads.placementFieldsMarkup();
@@ -22,14 +23,46 @@ function checkCatalog(value){
  });
 }
 function serialize(){return JSON.stringify({version:1,items:entries},null,2)+'\n'}
+async function loadOverrides(){
+ try{
+  const r=await fetch(CMS_PUBLIC,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Error('CMS no disponible');
+  const data=await r.json();if(!Array.isArray(data.items))throw Error('Respuesta inválida');
+  overrides=new Map(data.items.filter(x=>x?.published===true&&x.kind==='news'&&ads.catalogId(x)).map(x=>[ads.catalogId(x),x]));
+  cmsKnown=true;
+ }catch{cmsKnown=false} // Keep previously detected overrides protected.
+ const n=overrides.size;
+ $('cms-status').textContent=cmsKnown
+  ?(n?n+' anuncio(s) tienen prioridad en la administración de la Liga. Edítalos allí, no en GitHub.':'No se detectaron anuncios del catálogo administrados por el CMS.')
+  :'No se pudo comprobar el CMS. Sus cambios tienen prioridad sobre GitHub; las filas ya identificadas siguen protegidas.';
+}
+function protectedConflicts(items){
+ if(!baseline)return [];
+ const current=new Map(items.map(x=>[x.id,JSON.stringify(x)]));
+ return [...overrides.keys()].filter(id=>(baseline.get(id)||null)!==(current.get(id)||null));
+}
+function protect(items){
+ if(!overrides.size)return;
+ if(!baseline)throw Error('Carga primero el catálogo publicado para proteger los anuncios administrados.');
+ const id=protectedConflicts(items)[0];
+ if(id)throw Error('El anuncio '+id+' se administra en la Liga. Usa Restaurar filas protegidas antes de copiar.');
+}
 function render(){
  $('save').disabled=!loaded;$('copy').disabled=$('download').disabled=!loaded;
+ $('restore-protected').hidden=!loaded||!protectedConflicts(entries).length;
  $('output').value=loaded?serialize():'';
  list.replaceChildren();
  if(!loaded)return;
  if(!entries.length)list.append(el('p','No hay anuncios en este catálogo.'));
  for(const x of entries){
   const row=el('article','','ad-row');
+  const override=overrides.get(x.id);
+  if(override){
+   const p=override.payload||{},link=el('a','Administrar en la Liga','primary');
+   link.href=$('cms-link').href;link.target='_blank';link.rel='noopener noreferrer';
+   row.append(el('strong',p.title||x.title),el('small','Administrado en el CMS · '+(p.enabled?'Activo':'Pausado')+' · Los cambios aquí no se publican sobre esta fila.'),link);
+   list.append(row);continue;
+  }
   row.append(el('strong',x.title),el('small',names[x.placement]+' · '+(x.mediaUrl?ads.MEDIA_NAMES[x.mediaType]+' · ':'')+(x.example?'Ejemplo · ':'')+(x.enabled?'Activo':'Pausado')+(x.from?' · Desde '+x.from:'')+(x.to?' · Hasta '+x.to:'')));
   const controls=el('div','','buttons'),edit=el('button','Editar'),pause=el('button',x.enabled?'Pausar':'Activar'),remove=el('button','Retirar');
   for(const b of [edit,pause,remove])b.type='button';
@@ -55,9 +88,9 @@ async function load(){
  if(dirty&&!confirm('Descartar los cambios sin publicar y cargar el catálogo remoto?'))return;
  $('reload').disabled=true;
  try{
-  const r=await fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit'});
+  const [r]=await Promise.all([fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit'}),loadOverrides()]);
   if(!r.ok)throw Error('No se pudo leer el catálogo publicado.');
-  entries=checkCatalog(await r.json());loaded=true;dirty=false;reset();render();status.textContent='Catálogo cargado. '+entries.length+' anuncio(s).';
+  entries=checkCatalog(await r.json());baseline=new Map(entries.map(x=>[x.id,JSON.stringify(x)]));loaded=true;dirty=false;reset();render();status.textContent='Catálogo cargado. '+entries.length+' anuncio(s).';
  }catch(e){status.textContent=e.message+' Puedes importar un respaldo válido. No se sobrescribirá el borrador.'}
  finally{$('reload').disabled=false}
 }
@@ -65,18 +98,34 @@ form.addEventListener('input',preview);
 form.onsubmit=e=>{
  e.preventDefault();if(!loaded)return;
  try{files.ensureReady();const raw=fields(),x=ads.normalize({...raw,enabled:true});if(!x)throw Error('Revisa título, texto o archivo, formato, enlaces HTTPS, vigencia y WhatsApp comercial.');
+  if(overrides.has(x.id))throw Error('Este anuncio se administra en la Liga, no en el catálogo de GitHub.');
   if(!editing&&entries.length>=100)throw Error('Se alcanzó el límite de 100 anuncios.');
   const a={...x,enabled:raw.enabled};entries=editing?entries.map(old=>old.id===editing?a:old):[...entries,a];reset();changed();
  }catch(e){status.textContent=e.message}
 };
 $('cancel').onclick=reset;$('reload').onclick=load;
+$('restore-protected').onclick=()=>{
+ if(!baseline)return;
+ const ids=new Set(protectedConflicts(entries));if(!ids.size)return;
+ if(!confirm('¿Restaurar solo las filas protegidas? Los demás cambios se conservarán.'))return;
+ entries=entries.filter(x=>!ids.has(x.id));
+ for(const id of ids)if(baseline.has(id))entries.push(JSON.parse(baseline.get(id)));
+ if(editing&&ids.has(editing))reset();
+ changed();status.textContent='Filas protegidas restauradas. Los demás cambios siguen en el borrador.';
+};
 $('import').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
- try{if(file.size>300000)throw Error('Archivo demasiado grande.');const result=checkCatalog(JSON.parse(await file.text()));if(dirty&&!confirm('¿Reemplazar el borrador con este respaldo?'))return;entries=result;loaded=true;reset();changed()}
+ try{if(file.size>300000)throw Error('Archivo demasiado grande.');const result=checkCatalog(JSON.parse(await file.text()));protect(result);if(dirty&&!confirm('¿Reemplazar el borrador con este respaldo?'))return;entries=result;loaded=true;reset();changed()}
  catch(err){status.textContent='No se importó: '+err.message}finally{e.target.value=''}
 };
 $('copy').onclick=async()=>{
  if(!loaded)return;
+ $('copy').disabled=true;
+ try{
+  await loadOverrides();render();protect(entries);
+  if(!cmsKnown&&!confirm('No se pudo comprobar el CMS. Sus cambios podrían tener prioridad. ¿Quieres copiar de todos modos?'))return;
+ }catch(e){$('publish-status').textContent=e.message;return}
+ finally{$('copy').disabled=false}
  try{await navigator.clipboard.writeText(serialize());$('publish-status').textContent='Catálogo copiado. Ahora abre GitHub y pega el contenido.'}
  catch{$('output').focus();$('output').select();$('publish-status').textContent='Seleccioné el texto. Cópialo manualmente antes de abrir GitHub.'}
 };

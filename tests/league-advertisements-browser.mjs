@@ -29,6 +29,7 @@ try{
  // The public editor needs no CMS session; all catalog data is intercepted.
  for(const width of [360,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
+  await page.route('**/api/content*',r=>r.fulfill({json:{items:[]},headers:{'access-control-allow-origin':'*'}}));
   await page.route('**/data/advertisements.json*',r=>r.fulfill({json:{version:1,items:[ad]}}));
   await page.route('https://jairo-franco-team.github.io/App-liga-/ads-media/**',fulfillMedia);
   await page.goto(base+'anuncios.html',{waitUntil:'domcontentloaded'});

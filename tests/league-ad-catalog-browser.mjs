@@ -12,6 +12,40 @@ try{
  for(let i=0;i<100;i++){try{if((await fetch(base)).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,200))}
  assert.ok(ready,'Preview did not start');
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:['--no-sandbox']}: {})});
+ // The GitHub-only editor must not offer edits for CMS-owned IDs, even
+ // when the CMS override is paused or appears after a local draft was made.
+ {
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  let mode='first';
+  await page.route('**/api/content*',r=>{
+   if(mode==='offline')return r.abort();
+   const ids=mode==='first'?['referencia-tupedidopr-80']:['referencia-tupedidopr-80','ejemplo-tacos'];
+   return r.fulfill({headers:{'access-control-allow-origin':'*'},json:{items:ids.map(id=>({
+    id:'content:ad-catalog-'+id,kind:'news',published:true,payload:{title:'Control CMS '+id,enabled:false}
+   }))}});
+  });
+  await page.goto(base+'anuncios.html');
+  await page.locator('#cms-status').getByText('1 anuncio(s)',{exact:false}).waitFor();
+  const protectedRow=page.locator('#list .ad-row').filter({hasText:'Control CMS referencia-tupedidopr-80'});
+  assert.equal(await protectedRow.getByRole('button',{name:'Editar'}).count(),0);
+  assert.equal(await protectedRow.getByRole('link',{name:'Administrar en la Liga'}).count(),1);
+  const tacos=page.locator('#list .ad-row').filter({hasText:'Tacos al pastor'});
+  await tacos.getByRole('button',{name:'Editar'}).click();
+  await page.locator('[name=title]').fill('Tacos modificados localmente');
+  await page.locator('#save').click();
+  mode='both';
+  await page.locator('#copy').click();
+  await page.locator('#publish-status').getByText('se administra en la Liga',{exact:false}).waitFor();
+  page.once('dialog',d=>d.accept());await page.locator('#restore-protected').click();
+  assert.equal(await page.locator('#restore-protected').isVisible(),false);
+  assert.match(await page.locator('#status').innerText(),/Filas protegidas restauradas/);
+  mode='offline';
+  page.once('dialog',d=>d.accept());await page.locator('#reload').click();
+  await page.locator('#cms-status').getByText('No se pudo comprobar el CMS',{exact:false}).waitFor();
+  assert.equal(await page.locator('#list .ad-row').filter({hasText:'Control CMS'}).count(),2,'Known overrides remain protected offline');
+  await page.close();
+  console.log('PASS editor GitHub: overrides, paused rows, changed draft and offline warning');
+ }
  for(const [width,mode] of [[390,'mobile'],[980,'desktop'],[1440,'desktop'],[390,'apk']]){
   const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
   await page.route('**/*',async route=>{

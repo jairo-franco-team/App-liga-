@@ -6,6 +6,8 @@ La publicación directa usa únicamente el CMS existente y su control de permiso
 
 En **Anuncios y publicidad** también aparecen los anuncios del catálogo inicial. El administrador puede cambiar su título, texto, imagen, GIF o video, moverlos, pausarlos y reactivarlos. Las modificaciones se guardan como anulaciones del catálogo en el CMS; retirar uno lo desactiva sin hacer reaparecer el ejemplo original. Los visitantes no reciben controles de edición. La aplicación necesita conexión con el CMS para conocer las últimas anulaciones. Sin conexión conserva las últimas anulaciones públicas consultadas en ese dispositivo; un dispositivo nuevo puede mostrar los ejemplos originales hasta conectarse.
 
+El editor independiente de GitHub identifica las filas administradas por el CMS y enlaza al panel de la Liga. Una anulación publicada, incluso pausada, tiene prioridad sobre el mismo ID del catálogo: edítala en la administración, no cambies el ID para evitar la pausa. Si el CMS no responde, el editor advierte que no pudo comprobar esa prioridad. Antes de copiar el catálogo vuelve a consultar el CMS y protege las filas administradas que hayan aparecido desde la carga.
+
 Al elegir un archivo en el editor autenticado, pulsa **Subir al servidor de la Liga** y espera la comprobación del enlace antes de guardar. El editor vuelve a consultar el registro guardado. Si la sesión o el servidor no permiten guardar o verificar, conserva el mensaje de error y recarga la lista antes de repetir la operación. No se publica ningún archivo por el solo hecho de seleccionarlo.
 
 ## Alternativa con GitHub Pages
