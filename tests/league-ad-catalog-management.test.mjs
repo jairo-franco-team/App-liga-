@@ -6,7 +6,7 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const source=read('src/league-advertisements.js'),window={},document={readyState:'loading',addEventListener(){},baseURI:'https://example.test/'};
 vm.runInNewContext(source,{window,document,location:{protocol:'https:'},URL,Date,Intl});
 const ads=window.LJR_ADVERTISEMENTS;
-const catalog=JSON.parse(read('public/data/advertisements.json')).items;
+const catalog=JSON.parse(read('tests/fixtures/league-ads-examples.json')).items;
 const copy=x=>JSON.parse(JSON.stringify(x));
 function override(ad,changes={}){
  const {id,...payload}=ad;
