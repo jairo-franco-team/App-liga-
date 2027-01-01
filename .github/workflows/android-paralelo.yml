@@ -1,0 +1,100 @@
+name: Liga Azul Prueba en paralelo
+on:
+  push:
+    branches: [prueba-android-paralela-20270101]
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm install --prefer-offline --no-audit --no-fund
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Optimize APK media copies without changing artwork or URLs
+        run: node scripts/optimize-apk-media.mjs dist
+
+      - name: Compact eligible Android PNG artwork with bounded pixel changes
+        run: node scripts/compact-apk-pngs.mjs dist
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Apply corrected full-blue Liga Juventino app icon
+        run: |
+          mkdir -p assets
+          test -s assets/icon.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#02065F' --iconBackgroundColorDark '#02065F'
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Preparar variante independiente
+        run: |
+          set -euo pipefail
+          LJR_VERSION_CODE=20270101 LJR_VERSION_NAME=2027.01.01-prueba node native/android/configure.mjs
+          python - <<'PY'
+          import re, pathlib
+          app=pathlib.Path("android/app")
+          g=app/"build.gradle"
+          raw=g.read_text()
+          raw,n=re.subn(r'applicationId\s+"mx\.ligajuventino\.app"', 'applicationId "mx.ligajuventino.app.prueba20270101"',raw)
+          assert n==1
+          g.write_text(raw)
+          res=app/"src/main/res/values/strings.xml"
+          s=res.read_text().replace('>Liga Juventino<','>Liga Azul Prueba<').replace('>mx.ligajuventino.app<','>mx.ligajuventino.app.prueba20270101<')
+          assert '>Liga Azul Prueba<' in s
+          res.write_text(s)
+          PY
+          chmod +x android/gradlew
+          node native/android/prepare-assets.mjs
+          node native/android/prepare-assets.mjs --verify-only
+          (cd android && ./gradlew assembleDebug)
+      - name: Comprobar paquete, firma, proveedores y contenido local
+        run: |
+          set -euo pipefail
+          apk=Liga-Azul-Prueba-20270101.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs "$apk"
+          "$tools/aapt" dump badging "$apk" > info.txt
+          grep "^package: name='mx.ligajuventino.app.prueba20270101'" info.txt
+          grep "^application-label:'Liga Azul Prueba'" info.txt
+          grep "launchable-activity: name='mx.ligajuventino.app.MainActivity'" info.txt
+          "$tools/aapt" dump xmltree "$apk" AndroidManifest.xml | grep 'android:authorities' > providers.txt
+          cat providers.txt
+          if grep 'android:authorities' providers.txt | grep -v 'mx.ligajuventino.app.prueba20270101'; then exit 1; fi
+          python - <<'PY'
+          import zipfile,json
+          z=zipfile.ZipFile("Liga-Azul-Prueba-20270101.apk")
+          assert z.testzip() is None
+          assert b'editVisibleAd' in z.read('assets/public/src/league-advertisements.js')
+          assert len(json.loads(z.read('assets/public/data/advertisements.json'))['items'])==9
+          assert b'Otra persona modific' in z.read('assets/public/anuncios-editor.js')
+          PY
+          sha256sum "$apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Liga-Azul-Prueba-20270101
+          path: Liga-Azul-Prueba-20270101.apk
+          if-no-files-found: error
