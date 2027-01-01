@@ -6,6 +6,7 @@ const ads=window.LJR_ADVERTISEMENTS;
 const $=id=>document.getElementById(id),form=$('form'),list=$('list'),status=$('status');
 const names=ads.ROUTE_NAMES;
 const CMS_PUBLIC='https://liga-juventino-media.ruchiz27mb0698.chatgpt.site/api/content';
+let checking=false,formChanged=false;
 let entries=[],loaded=false,dirty=false,editing=null,baseline=null,overrides=new Map(),cmsKnown=false;
  $('media-fields').innerHTML=ads.mediaFieldsMarkup();
  $('contact-fields').innerHTML=ads.contactFieldsMarkup();
@@ -48,7 +49,7 @@ function protect(items){
  if(id)throw Error('El anuncio '+id+' se administra en la Liga. Usa Restaurar filas protegidas antes de copiar.');
 }
 function render(){
- $('save').disabled=!loaded;$('copy').disabled=$('download').disabled=!loaded;
+ $('save').disabled=!loaded;$('copy').disabled=!loaded||checking;$('download').disabled=!loaded;
  $('restore-protected').hidden=!loaded||!protectedConflicts(entries).length;
  $('output').value=loaded?serialize():'';
  list.replaceChildren();
@@ -66,14 +67,14 @@ function render(){
   row.append(el('strong',x.title),el('small',names[x.placement]+' · '+(x.mediaUrl?ads.MEDIA_NAMES[x.mediaType]+' · ':'')+(x.example?'Ejemplo · ':'')+(x.enabled?'Activo':'Pausado')+(x.from?' · Desde '+x.from:'')+(x.to?' · Hasta '+x.to:'')));
   const controls=el('div','','buttons'),edit=el('button','Editar'),pause=el('button',x.enabled?'Pausar':'Activar'),remove=el('button','Retirar');
   for(const b of [edit,pause,remove])b.type='button';
-  edit.onclick=()=>{files.reset();editing=x.id;for(const [key,value] of Object.entries(x)){if(key!=='id'&&form.elements[key]){if(key==='enabled'||key==='example')form.elements[key].checked=value;else form.elements[key].value=value}}$('form-heading').textContent='Editar anuncio';$('save').textContent='Guardar cambio en borrador';preview();form.scrollIntoView({behavior:'smooth'})};
+  edit.onclick=()=>{if(formChanged&&!confirm('¿Descartar los cambios del formulario y editar otro anuncio?'))return;formChanged=false;files.reset();editing=x.id;for(const [key,value] of Object.entries(x)){if(key!=='id'&&form.elements[key]){if(key==='enabled'||key==='example')form.elements[key].checked=value;else form.elements[key].value=value}}$('form-heading').textContent='Editar anuncio';$('save').textContent='Guardar cambio en borrador';preview();form.scrollIntoView({behavior:'smooth'})};
   pause.onclick=()=>{entries=entries.map(a=>a.id===x.id?{...a,enabled:!a.enabled}:a);if(editing===x.id)form.elements.enabled.checked=!x.enabled;changed()};
   remove.onclick=()=>{if(!confirm('¿Retirar este anuncio del borrador?'))return;entries=entries.filter(a=>a.id!==x.id);if(editing===x.id)reset();changed()};
   controls.append(edit,pause,remove);row.append(controls);list.append(row);
  }
 }
-function changed(){dirty=true;status.textContent='Cambios en borrador; todavía no se publicaron.';render()}
-function reset(){editing=null;form.reset();form.elements.enabled.checked=true;$('form-heading').textContent='Nuevo anuncio';$('save').textContent='Agregar al catálogo';preview()}
+function changed(){dirty=true;$('publish-status').textContent='';status.textContent='Cambios en borrador; todavía no se publicaron.';render()}
+function reset(){formChanged=false;editing=null;form.reset();form.elements.enabled.checked=true;$('form-heading').textContent='Nuevo anuncio';$('save').textContent='Agregar al catálogo';preview()}
 function fields(){
  const f=new FormData(form);
  return {id:editing||'ad-'+crypto.randomUUID(),title:f.get('title'),body:f.get('body'),mediaType:f.get('mediaType'),mediaUrl:f.get('mediaUrl'),url:f.get('url'),locality:f.get('locality'),whatsapp:f.get('whatsapp'),placement:f.get('placement'),example:f.get('example')==='on',from:f.get('from'),to:f.get('to'),priority:Number(f.get('priority')),enabled:f.get('enabled')==='on'};
@@ -85,7 +86,7 @@ function preview(){
  box.append(el('h3',a.title));if(a.body)box.append(el('p',a.body));if(a.locality)box.append(el('p',a.locality));if(a.url)box.append(el('p','Enlace: '+a.url));if(a.whatsapp)box.append(el('p','WhatsApp comercial: +'+a.whatsapp));
 }
 async function load(){
- if(dirty&&!confirm('Descartar los cambios sin publicar y cargar el catálogo remoto?'))return;
+ if((dirty||formChanged)&&!confirm('Descartar los cambios sin publicar y cargar el catálogo remoto?'))return;
  $('reload').disabled=true;
  try{
   const [r]=await Promise.all([fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit'}),loadOverrides()]);
@@ -94,7 +95,7 @@ async function load(){
  }catch(e){status.textContent=e.message+' Puedes importar un respaldo válido. No se sobrescribirá el borrador.'}
  finally{$('reload').disabled=false}
 }
-form.addEventListener('input',preview);
+form.addEventListener('input',()=>{formChanged=true;preview()});
 form.onsubmit=e=>{
  e.preventDefault();if(!loaded)return;
  try{files.ensureReady();const raw=fields(),x=ads.normalize({...raw,enabled:true});if(!x)throw Error('Revisa título, texto o archivo, formato, enlaces HTTPS, vigencia y WhatsApp comercial.');
@@ -115,24 +116,56 @@ $('restore-protected').onclick=()=>{
 };
 $('import').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
- try{if(file.size>300000)throw Error('Archivo demasiado grande.');const result=checkCatalog(JSON.parse(await file.text()));protect(result);if(dirty&&!confirm('¿Reemplazar el borrador con este respaldo?'))return;entries=result;loaded=true;reset();changed()}
+ try{if(file.size>300000)throw Error('Archivo demasiado grande.');const result=checkCatalog(JSON.parse(await file.text()));protect(result);if((dirty||formChanged)&&!confirm('¿Reemplazar el borrador con este respaldo?'))return;entries=result;loaded=true;reset();changed()}
  catch(err){status.textContent='No se importó: '+err.message}finally{e.target.value=''}
 };
+// Compare normalized records by stable ID. Never publish a stale full catalog.
+async function reconcilePublished(snapshot,original){
+ if(!baseline)throw Error('Descarga tu borrador y carga el catálogo publicado antes de copiar.');
+ const response=await fetch(ads.catalogUrl(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw Error('No se pudo comprobar el catálogo publicado.');
+ const remote=checkCatalog(await response.json());
+ if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('El borrador cambió. Revísalo y vuelve a copiar.');
+ const map=items=>new Map(items.map(x=>[x.id,JSON.stringify(x)]));
+ const latest=map(remote),local=map(entries);
+ if(JSON.stringify([...latest])===JSON.stringify([...baseline]))return true;
+ const value=id=>local.get(id)===baseline.get(id)?latest.get(id):local.get(id);
+ const ids=new Set([...baseline.keys(),...latest.keys(),...local.keys()]);
+ for(const id of ids){
+  if(latest.get(id)!==baseline.get(id)&&local.get(id)!==baseline.get(id)&&local.get(id)!==latest.get(id)){
+   const row=JSON.parse(local.get(id)||latest.get(id)||baseline.get(id));
+   throw Error('Otra persona modificó «'+row.title+'». Descarga tu respaldo, actualiza el catálogo y revisa ese anuncio antes de copiar.');
+  }
+ }
+ const order=new Set([...latest.keys(),...local.keys()]);
+ const merged=checkCatalog({version:1,items:[...order].map(value).filter(Boolean).map(x=>JSON.parse(x))});
+ entries=merged;baseline=latest;changed();
+ return false;
+}
 $('copy').onclick=async()=>{
- if(!loaded)return;
- $('copy').disabled=true;
+ if(!loaded||checking)return;
+ const msg=$('publish-status');
+ if(formChanged){msg.textContent='Guarda el anuncio en el borrador antes de copiar el catálogo.';return}
+ checking=true;$('copy').disabled=true;
+ const snapshot=serialize(),original=baseline;
+ msg.textContent='Comprobando el catálogo publicado…';
  try{
   await loadOverrides();render();protect(entries);
-  if(!cmsKnown&&!confirm('No se pudo comprobar el CMS. Sus cambios podrían tener prioridad. ¿Quieres copiar de todos modos?'))return;
- }catch(e){$('publish-status').textContent=e.message;return}
- finally{$('copy').disabled=false}
- try{await navigator.clipboard.writeText(serialize());$('publish-status').textContent='Catálogo copiado. Ahora abre GitHub y pega el contenido.'}
- catch{$('output').focus();$('output').select();$('publish-status').textContent='Seleccioné el texto. Cópialo manualmente antes de abrir GitHub.'}
+  if(!cmsKnown&&!confirm('No se pudo comprobar el CMS. Sus cambios podrían tener prioridad. ¿Quieres copiar de todos modos?')){msg.textContent='Copia cancelada.';return}
+  if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('El borrador cambió. Revísalo y vuelve a copiar.');
+  if(!await reconcilePublished(snapshot,original)){
+   msg.textContent='Se incorporaron cambios publicados. Revisa el borrador y vuelve a pulsar Copiar catálogo.';return;
+  }
+  if(snapshot!==serialize()||original!==baseline||formChanged)throw Error('El borrador cambió. Revísalo y vuelve a copiar.');
+  try{await navigator.clipboard.writeText(snapshot);msg.textContent='Catálogo copiado. Ahora abre GitHub y pega el contenido.'}
+  catch{$('output').focus();$('output').select();msg.textContent='Seleccioné el texto. Cópialo manualmente antes de abrir GitHub.'}
+ }catch(e){msg.textContent='No se copió. '+e.message+' Tu borrador se conserva.'}
+ finally{checking=false;$('copy').disabled=!loaded}
 };
 $('download').onclick=()=>{
  if(!loaded)return;
  const url=URL.createObjectURL(new Blob([serialize()],{type:'application/json'}));const a=el('a');a.href=url;a.download='advertisements.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
-window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+window.addEventListener('beforeunload',event=>{if(dirty||formChanged){event.preventDefault();event.returnValue=''}});
 render();load();
 })();
