@@ -8,7 +8,7 @@
 <title>Editar publicidad · Liga Juventino</title>
 <link rel="stylesheet" href="./anuncios-editor.css?v=5">
 <script defer src="./src/league-advertisements.js?v=20261231-admin-catalog-v7"></script>
-<script defer src="./anuncios-editor.js?v=7"></script>
+<script defer src="./anuncios-editor.js?v=8"></script>
 </head>
 <body>
 <main class="ads-editor">
@@ -33,10 +33,16 @@
  </form>
  <div id="preview" class="preview" hidden></div>
  </section>
- <section class="panel"><h2>Publicar en GitHub</h2><p>Los cambios todavía son un borrador local. Si elegiste un archivo, primero súbelo a GitHub y comprueba que esté publicado. Después copia el catálogo completo, abre GitHub, sustituye su contenido y confirma el cambio. Antes de copiar, el editor revisa los cambios ya publicados. Si hay un conflicto, descarga tu respaldo. Comprueba también la última versión en GitHub antes de confirmar.</p>
+ <section class="panel"><h2>Publicar en GitHub</h2>
+ <ol><li>Guarda el anuncio en el borrador. Si usas una imagen o un video propio, sube y verifica primero ese archivo.</li>
+ <li>Prepara el catálogo y súbelo con el nombre exacto <strong>advertisements.json</strong>. Revisa los cambios en GitHub antes de confirmarlos.</li>
+ <li>Vuelve aquí y comprueba la publicación. Si aún no aparece, conserva el borrador.</li></ol>
+ <div class="buttons"><button id="prepare" type="button" disabled>Preparar archivo</button><a hidden class="primary" id="upload" href="https://github.com/jairo-franco-team/App-liga-/upload/main/public/data" target="_blank" rel="noopener noreferrer">Subir archivo en GitHub</a><button id="verify" type="button" disabled>Comprobar publicación</button></div>
+ <p id="publish-status" role="status" aria-live="polite"></p>
+ <p>También puedes copiar el catálogo y pegarlo en GitHub. El respaldo guarda el borrador sin comprobar su publicación.</p>
  <div class="buttons"><button id="copy" type="button" disabled>Copiar catálogo</button><button id="download" type="button" disabled>Descargar respaldo</button><a class="primary" id="github" href="https://github.com/jairo-franco-team/App-liga-/edit/main/public/data/advertisements.json" target="_blank" rel="noopener noreferrer">Abrir GitHub</a></div>
  <label>Catálogo listo para copiar<textarea id="output" rows="8" readonly spellcheck="false" aria-label="Catálogo JSON listo para copiar"></textarea></label>
- <p id="publish-status" role="status" aria-live="polite"></p></section>
+ </section>
 </main>
 </body>
 </html>
