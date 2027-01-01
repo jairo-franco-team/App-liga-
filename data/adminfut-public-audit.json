@@ -4128,111 +4128,95 @@
   "categories": {},
   "registrationCoverage": {
     "1": {
-      "status": "complete-recent-window",
-      "listed": 6,
-      "verified": 1,
-      "reused": 5,
-      "failed": 0,
-      "emptyConfirmed": 1
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "reused": 0,
+      "failed": 0
     },
     "2": {
-      "status": "complete-recent-window",
-      "listed": 10,
+      "status": "deferred",
+      "listed": 0,
       "verified": 0,
-      "reused": 10,
+      "reused": 0,
       "failed": 0
     },
     "3": {
-      "status": "complete-recent-window",
-      "listed": 11,
-      "verified": 1,
-      "reused": 10,
-      "failed": 0,
-      "emptyConfirmed": 1
+      "status": "deferred",
+      "listed": 0,
+      "verified": 0,
+      "reused": 0,
+      "failed": 0
     },
     "4": {
-      "status": "complete-recent-window",
-      "listed": 12,
+      "status": "deferred",
+      "listed": 0,
       "verified": 0,
-      "reused": 12,
+      "reused": 0,
       "failed": 0
     },
     "5": {
-      "status": "complete-recent-window",
-      "listed": 13,
+      "status": "deferred",
+      "listed": 0,
       "verified": 0,
-      "reused": 13,
+      "reused": 0,
       "failed": 0
     }
   },
   "cumulativeRegistrationCoverage": {
     "1": {
-      "status": "complete-recent-window",
+      "status": "partial-recent-window",
       "listed": 6,
-      "verified": 6,
+      "verified": 5,
       "players": 128,
-      "listCheckedOn": "2026-12-27",
-      "oldestObservation": "2026-12-26",
-      "confirmedEmptyTeams": [
-        {
-          "team": "BOCA JRS",
-          "source": "https://www.juventinorosasliga.com/equipo/12/",
-          "checkedOn": "2026-12-27"
-        }
-      ]
+      "listCheckedOn": "2026-12-30",
+      "oldestObservation": "2026-12-26"
     },
     "2": {
       "status": "complete-recent-window",
       "listed": 10,
       "verified": 10,
       "players": 288,
-      "listCheckedOn": "2026-12-27",
+      "listCheckedOn": "2026-12-29",
       "oldestObservation": "2026-12-26"
     },
     "3": {
-      "status": "complete-recent-window",
-      "listed": 11,
-      "verified": 11,
-      "players": 292,
-      "listCheckedOn": "2026-12-27",
-      "oldestObservation": "2026-12-26",
-      "confirmedEmptyTeams": [
-        {
-          "team": "GALACTICOS",
-          "source": "https://www.juventinorosasliga.com/equipo/18/",
-          "checkedOn": "2026-12-27"
-        }
-      ]
+      "status": "partial-recent-window",
+      "listed": 13,
+      "verified": 12,
+      "players": 348,
+      "listCheckedOn": "2026-12-30",
+      "oldestObservation": "2026-12-26"
     },
     "4": {
-      "status": "complete-recent-window",
+      "status": "partial-recent-window",
       "listed": 12,
-      "verified": 12,
-      "players": 330,
-      "listCheckedOn": "2026-12-27",
+      "verified": 10,
+      "players": 272,
+      "listCheckedOn": "2026-12-30",
       "oldestObservation": "2026-12-26"
     },
     "5": {
       "status": "complete-recent-window",
       "listed": 13,
       "verified": 13,
-      "players": 340,
-      "listCheckedOn": "2026-12-27",
+      "players": 342,
+      "listCheckedOn": "2026-12-30",
       "oldestObservation": "2026-12-25"
     }
   },
   "registrationPriority": [
+    "4",
     "1",
     "3",
     "2",
-    "5",
-    "4"
+    "5"
   ],
-  "auditPriority": "players",
+  "auditPriority": "scheduled",
   "requestBudget": {
-    "requests": 16,
-    "limit": 16,
-    "stoppedReason": null
+    "requests": 0,
+    "limit": 0,
+    "stoppedReason": "Presupuesto de consultas alcanzado"
   },
   "cedulasChecked": 158,
   "cedulaScoreDifferences": [],
@@ -4242,105 +4226,5 @@
     "verified": 0,
     "status": "deferred",
     "newDifferences": []
-  },
-  "pendingRegistrationTeams": [],
-  "registrationReconciliation": {
-    "checkedOn": "2026-12-27",
-    "reviewRunId": 52075758265,
-    "verifiedTeams": 52,
-    "listedTeams": 52,
-    "teamsWithPublicPlayers": 50,
-    "confirmedEmptyTeams": [
-      "BOCA JRS",
-      "GALACTICOS"
-    ],
-    "addedPlayers": 0,
-    "addedPortraits": 0,
-    "observedPlayers": 1378,
-    "note": "Se verificaron las dos plantillas vacías en sus propias fichas deportivas oficiales; no se crean fichas ni se eliminan registros históricos. Las observaciones de las 50 plantillas con jugadores corresponden a la ventana de revisión del 25 al 27 de diciembre."
-  },
-  "recentPublicRegistrationCheck": {
-    "checkedOn": "2026-12-30",
-    "from": "2026-12-27",
-    "through": "2026-12-31",
-    "teamsChecked": 30,
-    "newRows": 0,
-    "note": "29 consultas de equipos y una adicional; resto pendiente de revisión rotativa, sin borrar fichas."
-  },
-  "registrationFollowup20270101": {
-    "checkedAtUtc": "2027-01-01T01:42:37.245589+00:00",
-    "from": "2026-12-27",
-    "through": "2026-12-31",
-    "source": "https://www.juventinorosasliga.com/reportes/altas/",
-    "scope": "24 equipos diferidos de la revisión del 30 de diciembre; categoría y equipo confirmados en el filtro público.",
-    "teamsChecked": 24,
-    "newRows": 0,
-    "byCategory": {
-      "2": [
-        "1",
-        "10",
-        "8",
-        "55",
-        "4"
-      ],
-      "3": [
-        "17",
-        "27",
-        "19",
-        "21",
-        "24",
-        "22",
-        "20"
-      ],
-      "4": [
-        "52",
-        "44",
-        "41",
-        "51",
-        "45",
-        "47"
-      ],
-      "5": [
-        "34",
-        "30",
-        "31",
-        "38",
-        "40",
-        "35"
-      ]
-    },
-    "note": "Sin altas en el intervalo revisado. No se modificaron plantillas, fotos ni datos deportivos."
-  },
-  "dailyPublicReview20270101": {
-    "checkedAtUtc": "2027-01-01T13:39:15.682204+00:00",
-    "scope": "Revisión parcial: inicio de Primera, jornadas completas, posiciones y goleo de las cinco categorías.",
-    "fixtures": 299,
-    "standingsRows": 52,
-    "scorerRows": 518,
-    "confirmedNewChanges": 0,
-    "knownDifferencesPreserved": [
-      "Horarios y sedes de J9 Veteranos 35+ según rol aportado",
-      "GF de Pozos y GC de Leyendas según captura de la Liga"
-    ],
-    "deferred": [
-      "Tarjetas y suspensiones de cinco categorías",
-      "Inicio de cuatro categorías, avisos y reporte semanal"
-    ],
-    "budgetNote": "24 consultas de altas del seguimiento + 16 de esta revisión. Se agotaron las 40 consultas del 1 de enero UTC. No se modificaron datos de la app."
-  },
-  "registrationWindow20270101": {
-    "source": "https://www.juventinorosasliga.com/reportes/altas/",
-    "from": "2026-12-25",
-    "through": "2027-01-01",
-    "teamsChecked": 54,
-    "newRows": 0,
-    "byCategory": {
-      "Veteranos 35+": 10,
-      "Veteranos 50+": 6,
-      "Primera Fuerza": 13,
-      "Segunda Fuerza": 12,
-      "Intermedia": 13
-    },
-    "note": "Consulta manual del informe público por categoría y equipo. Los 54 filtros de altas no equivalen al número de clubes de la clasificación. Este informe no detecta cambios de retrato en fichas existentes."
   }
 }
