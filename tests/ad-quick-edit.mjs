@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const catalog=JSON.parse(readFileSync('public/data/advertisements.json'));
+const catalog=JSON.parse(readFileSync('tests/fixtures/league-ads-examples.json'));
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});
 try{
  for(const width of [360,1366]){
