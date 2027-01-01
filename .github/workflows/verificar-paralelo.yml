@@ -69,14 +69,12 @@ jobs:
           old=mx.ligajuventino.app
           new=mx.ligajuventino.app.prueba20270101
           open_app(){
-            adb shell am start -W -n "$1/mx.ligajuventino.app.MainActivity" | tee launch.txt
-            grep 'Status: ok' launch.txt || return 1
-            sleep 5
+            adb shell am start -W -n "$1/mx.ligajuventino.app.MainActivity" | tee "$2.txt"
+            grep 'Status: ok' "$2.txt" || return 1
+            sleep 3
             adb get-state || return 1
-            adb shell screencap -p /sdcard/$2.png && adb pull /sdcard/$2.png . || return 1
-            adb logcat -b crash -d | tail -25
             adb shell pidof "$1" || { echo "No process $1"; adb logcat -d | grep -F "$1" | tail -15; return 1; }
-            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|ResumedActivity:' | grep -F "$1/"
+            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|ResumedActivity:' | grep -F "$1/" | tee -a "$2.txt"
           }
           adb install anterior.apk
           failed=0
@@ -86,6 +84,7 @@ jobs:
           adb shell pm list packages -U | grep mx.ligajuventino
           test "$(adb shell pm list packages -U | grep -E '^package:mx.ligajuventino.app(\.prueba20270101)? uid:' | cut -d: -f3 | sort -u | wc -l)" -eq 2
           open_app "$new" prueba || failed=1
+          adb shell am force-stop "$new"
           open_app "$old" regreso || failed=1
           test "$failed" = 0
 
@@ -93,5 +92,5 @@ jobs:
         if: always()
         with:
           name: Android14-verificacion
-          path: '*.png'
+          path: '*.txt'
           retention-days: 7
