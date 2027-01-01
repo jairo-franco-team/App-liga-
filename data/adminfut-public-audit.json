@@ -1,8 +1,8 @@
 {
   "source": "https://www.juventinorosasliga.com",
-  "auditDateUtc": "2026-12-31",
+  "auditDateUtc": "2027-01-01",
   "dailyRequestBudget": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "count": 40,
     "blocked": null,
     "limit": 40
@@ -4230,8 +4230,8 @@
   ],
   "auditPriority": "players",
   "requestBudget": {
-    "requests": 4,
-    "limit": 24,
+    "requests": 16,
+    "limit": 16,
     "stoppedReason": null
   },
   "cedulasChecked": 158,
@@ -4310,5 +4310,22 @@
       ]
     },
     "note": "Sin altas en el intervalo revisado. No se modificaron plantillas, fotos ni datos deportivos."
+  },
+  "dailyPublicReview20270101": {
+    "checkedAtUtc": "2027-01-01T13:39:15.682204+00:00",
+    "scope": "Revisión parcial: inicio de Primera, jornadas completas, posiciones y goleo de las cinco categorías.",
+    "fixtures": 299,
+    "standingsRows": 52,
+    "scorerRows": 518,
+    "confirmedNewChanges": 0,
+    "knownDifferencesPreserved": [
+      "Horarios y sedes de J9 Veteranos 35+ según rol aportado",
+      "GF de Pozos y GC de Leyendas según captura de la Liga"
+    ],
+    "deferred": [
+      "Tarjetas y suspensiones de cinco categorías",
+      "Inicio de cuatro categorías, avisos y reporte semanal"
+    ],
+    "budgetNote": "24 consultas de altas del seguimiento + 16 de esta revisión. Se agotaron las 40 consultas del 1 de enero UTC. No se modificaron datos de la app."
   }
 }
