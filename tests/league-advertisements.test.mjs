@@ -15,7 +15,7 @@ const ids=items=>Array.from(items,x=>x.id);
 test('original advertisement is enabled with bundled banner and no reference links',()=>{
  assert.equal((index.match(/src\/league-advertisements\.js\?/g)||[]).length,1);
  assert.equal((index.match(/src\/league-advertisements\.css\?/g)||[]).length,1);
- const data=JSON.parse(read('public/data/advertisements.json'));assert.equal(data.version,1);assert.equal(data.items.length,9);const ref=data.items.find(x=>x.id==='referencia-tupedidopr-80');assert.equal(ref.example,true);assert.equal(ref.enabled,true);assert.equal(ref.placement,'home');assert.equal(ref.url,'');assert.equal(ref.whatsapp,'');assert.equal(ref.mediaUrl,'https://jairo-franco-team.github.io/App-liga-/ads-media/tupedidojr-20261227.jpg');assert.equal(ref.image,ref.mediaUrl);assert.match(ref.body,/No implica un patrocinio/);const banner=readFileSync(new URL('public/ads-media/tupedidojr-20261227.jpg',root));assert.equal(banner.subarray(0,2).toString('hex'),'ffd8');assert.equal(createHash('sha256').update(banner).digest('hex'),'8426937afe75648b5c3430cece2e08fd15b10b6628561227f733cebf98d7cec0');assert.equal(normalize(ref).mediaUrl,ref.mediaUrl);assert.equal(eligible(data.items,'home').length,2);assert.match(source,/BUNDLED_AD_MEDIA\.get\(address\)/);
+ const data=JSON.parse(read('tests/fixtures/league-ads-examples.json'));assert.equal(data.version,1);assert.equal(data.items.length,9);const ref=data.items.find(x=>x.id==='referencia-tupedidopr-80');assert.equal(ref.example,true);assert.equal(ref.enabled,true);assert.equal(ref.placement,'home');assert.equal(ref.url,'');assert.equal(ref.whatsapp,'');assert.equal(ref.mediaUrl,'https://jairo-franco-team.github.io/App-liga-/ads-media/tupedidojr-20261227.jpg');assert.equal(ref.image,ref.mediaUrl);assert.match(ref.body,/No implica un patrocinio/);const banner=readFileSync(new URL('public/ads-media/tupedidojr-20261227.jpg',root));assert.equal(banner.subarray(0,2).toString('hex'),'ffd8');assert.equal(createHash('sha256').update(banner).digest('hex'),'8426937afe75648b5c3430cece2e08fd15b10b6628561227f733cebf98d7cec0');assert.equal(normalize(ref).mediaUrl,ref.mediaUrl);assert.equal(eligible(data.items,'home').length,2);assert.match(source,/BUNDLED_AD_MEDIA\.get\(address\)/);
  assert.match(source,/screen\.append\(section\)/);
  assert.doesNotMatch(read('src/league-advertisements.css'),/position\s*:\s*(?:fixed|sticky)/);
 });
@@ -149,7 +149,7 @@ test('route aliases, secondary position, and example suppression',()=>{
 });
 
 test('nine independent example ads occupy the supported slots, with own static, animated and video assets',()=>{
- const data=JSON.parse(read('public/data/advertisements.json'));
+ const data=JSON.parse(read('tests/fixtures/league-ads-examples.json'));
  const prefix='https://jairo-franco-team.github.io/App-liga-/ads-media/';
  const routes=['home','home-end','competition','standings','scorers','news','video'];
  assert.deepEqual([...new Set(data.items.map(x=>x.placement))].sort(),routes.sort());
@@ -179,7 +179,7 @@ test('nine independent example ads occupy the supported slots, with own static, 
 
 
 test('local advertisements reserve intrinsic aspect ratios before lazy images load',()=>{
- const data=JSON.parse(read('public/data/advertisements.json'));
+ const data=JSON.parse(read('tests/fixtures/league-ads-examples.json'));
  const expected={"tupedidojr-20261227.jpg":[900,267],"ejemplo-tacos-cuadrado.jpg":[640,640],"ejemplo-deportes-banner.jpg":[720,480],"ejemplo-barberia-cuadrado.jpg":[640,640],"ejemplo-bebidas-animado.gif":[480,320],"ejemplo-comercio-banner.jpg":[720,328],"ejemplo-comercio-video.mp4":[640,360],"ejemplo-panaderia-banner.jpg":[900,300],"ejemplo-taller-banner.jpg":[900,300]};
  document.createElement=tag=>({tag,append(){},setAttribute(){},addEventListener(){},classList:{add(){}},style:{setProperty(name,value,priority){this[name]=value;this.priority=priority}}});
  for(const ad of data.items){
@@ -188,5 +188,19 @@ test('local advertisements reserve intrinsic aspect ratios before lazy images lo
   assert.equal(node.width,w);assert.equal(node.height,h);assert.equal(node.style['aspect-ratio'],'auto '+w+' / '+h);assert.equal(node.style.priority,'important');
   assert.ok(node.src.endsWith('/ads-media/'+file));
   if(ad.mediaType!=='video')assert.equal(node.loading,'lazy');
+ }
+});
+
+test('live catalog can change independently of the demo set',()=>{
+ const data=JSON.parse(read('public/data/advertisements.json'));
+ assert.equal(data.version,1);
+ assert.ok(Array.isArray(data.items)&&data.items.length<=100);
+ const ids=new Set();
+ for(const row of data.items){
+  assert.equal(typeof row.enabled,'boolean');
+  const item=normalize({...row,enabled:true});
+  assert.ok(item&&window.LJR_ADVERTISEMENTS.catalogRecordId(item.id),'Invalid advertisement');
+  assert.ok(!ids.has(item.id),'Duplicate ID');
+  ids.add(item.id);
  }
 });
