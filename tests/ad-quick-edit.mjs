@@ -16,7 +16,7 @@ try{
    window.LJR_MEDIA={admin:null,modal(title,content){
     const m=document.createElement('div');m.innerHTML=content+'<p data-status></p>';document.body.append(m);return m;
    },async api(path,opts){
-    if(!this.admin)throw Error('Sin permiso');
+    if(!window.LJR_MEDIA.admin)throw Error('Sin permiso');
     if(path==='content?admin=1')return {items:structuredClone(records)};
     if(opts.method!=='PUT')throw Error('Método inesperado');
     const id=decodeURIComponent(path.slice(8)),i=records.findIndex(x=>x.id===id);
@@ -39,6 +39,8 @@ try{
   assert.equal(await page.innerText('[data-ad-preview-box] h3'),'Liga local');
   await page.fill('input[name=mediaUrl]','https://liga.test/nueva.jpg');
   await page.click('[type=submit]');
+  await page.waitForFunction(()=>document.querySelector('[data-status]').textContent!=='Guardando…');
+  assert.match(await page.innerText('[data-status]'),/Guardado en el servidor/);
   await slot.getByText('Nuevo mensaje',{exact:true}).waitFor();
   assert.equal(await slot.locator('article').filter({hasText:'Nuevo mensaje'}).locator('img').getAttribute('src'),'https://liga.test/nueva.jpg');
   assert.equal(await slot.locator('h3').allTextContents().then(a=>a.includes(title)),false);

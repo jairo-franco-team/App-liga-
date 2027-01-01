@@ -1,0 +1,23 @@
+name: Edición directa de publicidad
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/ad-quick-edit.mjs'
+      - 'src/league-advertisements.js'
+      - 'src/league-advertisements.css'
+      - 'public/data/advertisements.json'
+permissions:
+  contents: read
+jobs:
+  anuncios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/ad-quick-edit.mjs
