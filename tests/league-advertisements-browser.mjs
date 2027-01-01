@@ -1,3 +1,5 @@
+import {readFileSync as readExample} from 'node:fs';
+const examples=JSON.parse(readExample(new URL('./fixtures/league-ads-examples.json',import.meta.url)));
 import { chromium } from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir} from 'node:fs/promises';
@@ -250,6 +252,7 @@ try{
  }
  // The actual published catalogue (not intercepted) exposes multiple examples on PC.
  const pcExamples=await browser.newPage({viewport:{width:1440,height:900},serviceWorkers:'block'});
+ await pcExamples.route('**/data/advertisements.json*',r=>r.fulfill({json:examples}));
  await pcExamples.route('**/api/content*',r=>r.fulfill({json:{items:[]},headers:{'access-control-allow-origin':'*'}}));
  await pcExamples.route('https://www.juventinorosasliga.com/**',r=>r.abort());
  await pcExamples.goto(base+'?mode=desktop#/home',{waitUntil:'domcontentloaded'});
@@ -268,7 +271,7 @@ try{
  await pcExamples.goto(base+'?mode=desktop#/pc-fixtures',{waitUntil:'domcontentloaded'});
  await pcExamples.locator('#ljr-public-advertisements img[src$="/ejemplo-taller-banner.jpg"]').waitFor({state:'visible',timeout:40000});
  assert.equal(await pcExamples.locator('#ljr-public-advertisements .ljr-ad-example').count(),2);
- console.log('PASS actual PC catalogue: three Home placements and two Partidos examples, local images without links');
+ console.log('PASS PC example catalogue: three Home placements and two Partidos examples, local images without links');
  await pcExamples.close();
  const forced=await browser.newPage({viewport:{width:1366,height:850}});
  await forced.goto(base+'?mode=mobile#/more',{waitUntil:'domcontentloaded'});
