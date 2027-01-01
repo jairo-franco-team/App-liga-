@@ -4266,5 +4266,49 @@
     "teamsChecked": 30,
     "newRows": 0,
     "note": "29 consultas de equipos y una adicional; resto pendiente de revisión rotativa, sin borrar fichas."
+  },
+  "registrationFollowup20270101": {
+    "checkedAtUtc": "2027-01-01T01:42:37.245589+00:00",
+    "from": "2026-12-27",
+    "through": "2026-12-31",
+    "source": "https://www.juventinorosasliga.com/reportes/altas/",
+    "scope": "24 equipos diferidos de la revisión del 30 de diciembre; categoría y equipo confirmados en el filtro público.",
+    "teamsChecked": 24,
+    "newRows": 0,
+    "byCategory": {
+      "2": [
+        "1",
+        "10",
+        "8",
+        "55",
+        "4"
+      ],
+      "3": [
+        "17",
+        "27",
+        "19",
+        "21",
+        "24",
+        "22",
+        "20"
+      ],
+      "4": [
+        "52",
+        "44",
+        "41",
+        "51",
+        "45",
+        "47"
+      ],
+      "5": [
+        "34",
+        "30",
+        "31",
+        "38",
+        "40",
+        "35"
+      ]
+    },
+    "note": "Sin altas en el intervalo revisado. No se modificaron plantillas, fotos ni datos deportivos."
   }
 }
