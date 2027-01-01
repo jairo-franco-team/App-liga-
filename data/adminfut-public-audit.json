@@ -4327,5 +4327,20 @@
       "Inicio de cuatro categorías, avisos y reporte semanal"
     ],
     "budgetNote": "24 consultas de altas del seguimiento + 16 de esta revisión. Se agotaron las 40 consultas del 1 de enero UTC. No se modificaron datos de la app."
+  },
+  "registrationWindow20270101": {
+    "source": "https://www.juventinorosasliga.com/reportes/altas/",
+    "from": "2026-12-25",
+    "through": "2027-01-01",
+    "teamsChecked": 54,
+    "newRows": 0,
+    "byCategory": {
+      "Veteranos 35+": 10,
+      "Veteranos 50+": 6,
+      "Primera Fuerza": 13,
+      "Segunda Fuerza": 12,
+      "Intermedia": 13
+    },
+    "note": "Consulta manual del informe público por categoría y equipo. Los 54 filtros de altas no equivalen al número de clubes de la clasificación. Este informe no detecta cambios de retrato en fichas existentes."
   }
 }
