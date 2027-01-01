@@ -14,7 +14,13 @@ Al elegir un archivo en el editor autenticado, pulsa **Subir al servidor de la L
 
 ## Alternativa con GitHub Pages
 
-Abre https://jairo-franco-team.github.io/App-liga-/anuncios.html para editar el catálogo sin programar. Carga la lista publicada, crea, edita, pausa o retira anuncios; copia el JSON, abre GitHub y pega el contenido. Solo tu cuenta con permiso de escritura puede confirmar el cambio. El editor no realiza escrituras remotas ni pide credenciales; revisa posibles cambios recientes en GitHub antes de confirmar. La pantalla nativa de Partidos PC y la de móvil comparten la misma ubicación publicitaria.
+Abre https://jairo-franco-team.github.io/App-liga-/anuncios.html para crear, editar, pausar o retirar anuncios. Guarda los cambios en el borrador.
+
+1. Pulsa **Preparar archivo**. Si se incorporaron cambios de otra persona, revisa el borrador y vuelve a preparar el archivo.
+2. Pulsa **Subir archivo en GitHub** y selecciona la descarga más reciente. Debe llamarse `advertisements.json` y quedar en `public/data` en la rama `main`. Revisa los cambios y confirma con una cuenta con permiso de escritura. También puedes copiar y pegar el catálogo en GitHub.
+3. Vuelve al editor y pulsa **Comprobar publicación**. Si todavía no coincide, espera a que termine el despliegue y comprueba de nuevo. La comprobación compara el catálogo público con el borrador. Los anuncios pueden estar pausados, fuera de vigencia o tener una versión prioritaria en el CMS.
+
+El editor no pide credenciales. La pantalla de Partidos en PC y móvil comparte la misma ubicación publicitaria.
 
 
 Si el CMS no está disponible, editar `public/data/advertisements.json` con la cuenta GitHub que tiene permiso en el repositorio. Publicar mediante el flujo habitual de Pages. El APK consulta ese mismo archivo público en línea sin tener que recompilar para cada anuncio; requiere instalar una versión del APK que incluya este módulo. Si no se puede descargar el catálogo, se muestran únicamente los espacios disponibles.
