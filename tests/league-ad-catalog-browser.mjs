@@ -1,3 +1,6 @@
+import {readFileSync as readExample} from 'node:fs';
+const examples=JSON.parse(readExample(new URL('./fixtures/league-ads-examples.json',import.meta.url)));
+import {launch} from '../public/publicar-liga.mjs';
 // Browser acceptance test: all CMS writes and media are intercepted locally.
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
@@ -60,11 +63,38 @@ try{
   await page.close();
   console.log('PASS editor GitHub: download, verification, drafts, remote changes, conflicts and offline checks');
  }
+ {
+  const files=Object.fromEntries(['public/anuncios.html','public/anuncios-editor.css','public/anuncios-editor.js','src/league-advertisements.js'].map(path=>['/'+path.replace(/^public\//,''),readExample(path,'utf8')]));
+  let saved=null;
+  const {server:local,url}=await launch(files,async body=>{
+   if(!body)return {sha:'a'.repeat(40),content:Buffer.from(JSON.stringify(examples)).toString('base64')};
+   saved=body;return {content:{sha:'b'.repeat(40)}};
+  });
+  const page=await browser.newPage();
+  try{
+   await page.route('https://**/*',r=>r.fulfill({headers:{'access-control-allow-origin':'*'},json:{items:[]}}));
+   await page.goto(url);
+   await page.locator('.ad-row').first().getByRole('button',{name:'Editar'}).click();
+   await page.locator('[name=title]').fill('Cambio desde PC');
+   await page.locator('#save').click();
+   page.once('dialog',d=>d.dismiss());
+   await page.locator('#direct').click();
+   await page.getByText('Publicación cancelada.').waitFor();
+   assert.equal(saved,null);
+   page.once('dialog',d=>d.accept());
+   await page.locator('#direct').click();
+   await page.getByText('Guardado en GitHub.',{exact:false}).waitFor();
+   assert.equal(saved.sha,'a'.repeat(40));assert.equal(saved.branch,'main');
+   assert.equal(JSON.parse(Buffer.from(saved.content,'base64').toString()).items[0].title,'Cambio desde PC');
+   console.log('PASS publicación PC con GitHub simulado y cancelación');
+  }finally{await page.close();local.close()}
+ }
  // The GitHub-only editor must not offer edits for CMS-owned IDs, even
  // when the CMS override is paused or appears after a local draft was made.
  {
   const page=await browser.newPage({viewport:{width:390,height:844}});
   let mode='first';
+  await page.route('**/data/advertisements.json*',r=>r.fulfill({json:examples}));
   await page.route('**/api/content*',r=>{
    if(mode==='offline')return r.abort();
    const ids=mode==='first'?['referencia-tupedidopr-80']:['referencia-tupedidopr-80','ejemplo-tacos'];
@@ -98,6 +128,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());
+   if(u.pathname.endsWith('/data/advertisements.json'))return route.fulfill({json:examples});
    if(u.origin===new URL(base).origin){await route.continue();return}
    if(u.origin===origin&&u.pathname.startsWith('/api/file/test-')){
     await route.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:route.request().method()==='HEAD'?'':png});return;
