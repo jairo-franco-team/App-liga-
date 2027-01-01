@@ -12,6 +12,40 @@ try{
  for(let i=0;i<100;i++){try{if((await fetch(base)).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,200))}
  assert.ok(ready,'Preview did not start');
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:['--no-sandbox']}: {})});
+ {
+  const page=await browser.newPage({viewport:{width:360,height:800}});
+  const published={version:1,items:['primero','segundo'].map(id=>({id,title:'Anuncio '+id,body:'Texto inicial',placement:'home',enabled:true}))};
+  let unavailable=false;
+  await page.route('**/api/content*',r=>r.fulfill({headers:{'access-control-allow-origin':'*'},json:{items:[]}}));
+  await page.route('**/advertisements.json*',r=>unavailable?r.abort():r.fulfill({json:published}));
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.lastCopy=text}}}));
+  await page.goto(base+'anuncios.html');
+  const row=page.locator('.ad-row').first(),copy=page.locator('#copy'),notice=page.locator('#publish-status');
+  const draft=async()=>JSON.parse(await page.locator('#output').inputValue()).items;
+  await row.getByRole('button',{name:'Editar'}).click();
+  await page.locator('[name=title]').fill('Título local');
+  await copy.click();
+  await notice.getByText('Guarda el anuncio',{exact:false}).waitFor();
+  await page.locator('#save').click();
+  published.items[1].title='Cambio remoto';
+  await copy.click();
+  await notice.getByText('Se incorporaron',{exact:false}).waitFor();
+  assert.equal((await draft())[0].title,'Título local');
+  assert.equal((await draft())[1].title,'Cambio remoto');
+  assert.equal(await page.evaluate(()=>window.lastCopy),undefined);
+  await copy.click();await notice.getByText('Catálogo copiado',{exact:false}).waitFor();
+  assert.deepEqual(JSON.parse(await page.evaluate(()=>window.lastCopy)).items,await draft());
+  published.items.shift();
+  await copy.click();await notice.getByText('Otra persona',{exact:false}).waitFor();
+  assert.equal((await draft())[0].title,'Título local');
+  await notice.evaluate(n=>n.textContent='');
+  unavailable=true;
+  await copy.click();await notice.getByText('Tu borrador se conserva',{exact:false}).waitFor();
+  assert.equal((await draft())[0].title,'Título local');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.close();
+  console.log('PASS editor GitHub: drafts, remote changes, conflicts and offline checks');
+ }
  // The GitHub-only editor must not offer edits for CMS-owned IDs, even
  // when the CMS override is paused or appears after a local draft was made.
  {
