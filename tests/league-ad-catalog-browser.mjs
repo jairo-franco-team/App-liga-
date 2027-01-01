@@ -35,7 +35,19 @@ try{
   assert.equal(await page.evaluate(()=>window.lastCopy),undefined);
   await copy.click();await notice.getByText('Catálogo copiado',{exact:false}).waitFor();
   assert.deepEqual(JSON.parse(await page.evaluate(()=>window.lastCopy)).items,await draft());
+  const prepare=page.locator('#prepare'),verify=page.locator('#verify'),upload=page.locator('#upload');
+  assert.equal(await upload.isVisible(),false);
+  const [download]=await Promise.all([page.waitForEvent('download'),prepare.click()]);
+  assert.equal(download.suggestedFilename(),'advertisements.json');
+  const prepared=JSON.parse((await import('node:fs')).readFileSync(await download.path(),'utf8'));
+  assert.deepEqual(prepared.items,await draft());
+  await upload.waitFor();assert.equal(await upload.getAttribute('href'),'https://github.com/jairo-franco-team/App-liga-/upload/main/public/data');
+  await verify.click();await notice.getByText('aún no coincide',{exact:false}).waitFor();
+  assert.equal((await draft())[0].title,'Título local');
   published.items.shift();
+  await prepare.click();await notice.getByText('No se preparó el archivo',{exact:false}).waitFor();
+  assert.equal(await upload.isVisible(),false);
+  await notice.evaluate(n=>n.textContent='');
   await copy.click();await notice.getByText('Otra persona',{exact:false}).waitFor();
   assert.equal((await draft())[0].title,'Título local');
   await notice.evaluate(n=>n.textContent='');
@@ -43,8 +55,10 @@ try{
   await copy.click();await notice.getByText('Tu borrador se conserva',{exact:false}).waitFor();
   assert.equal((await draft())[0].title,'Título local');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  unavailable=false;published.items=prepared.items;
+  await verify.click();await notice.getByText('Catálogo verificado',{exact:false}).waitFor();
   await page.close();
-  console.log('PASS editor GitHub: drafts, remote changes, conflicts and offline checks');
+  console.log('PASS editor GitHub: download, verification, drafts, remote changes, conflicts and offline checks');
  }
  // The GitHub-only editor must not offer edits for CMS-owned IDs, even
  // when the CMS override is paused or appears after a local draft was made.
