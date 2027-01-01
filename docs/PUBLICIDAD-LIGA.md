@@ -1,5 +1,7 @@
 # Publicidad propia de Liga Juventino
 
+Con una sesión de administración, pulsa **Editar anuncio** en el anuncio que quieras cambiar. El editor consulta la versión del servidor y muestra la vista previa. Cambia el título y el texto. Para sustituir la imagen, elige el archivo y pulsa **Subir al servidor de la Liga**. Al terminar, comprueba la vista previa y pulsa **Guardar anuncio**. Para convertir un ejemplo en publicidad real, desmarca **Mostrar como ejemplo de referencia**. Para los anuncios pausados o que no se muestran, abre **Anuncios y publicidad**.
+
 En la administración autenticada, abrir **Anuncios y publicidad** (también disponible desde Patrocinadores → Publicidad). Crear un anuncio, añadir título, texto o imagen/GIF/video HTTPS, enlace del comercio opcional, pantalla, fechas y prioridad. Activar **Publicar anuncio** para compartirlo. Desmarcarlo para pausarlo o pulsar **Retirar**. No se muestra durante la carga. Hay dos espacios en Inicio y uno en cada apartado público compatible: Partidos, Clasificación, Goleadores/rankings, Noticias y Liga TV. Los espacios disponibles no cubren el contenido. La vigencia se calcula con la zona horaria de Ciudad de México.
 
 La publicación directa usa únicamente el CMS existente y su control de permisos en el servidor. No incorpora AdMob, anuncios automáticos, analítica publicitaria, SMS, pagos o una cuenta adicional. No se publican datos de convenios, teléfonos internos o notas privadas de Patrocinadores.

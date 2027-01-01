@@ -295,6 +295,33 @@ function positionSlot(screen,section,currentRoute,slot='main'){
   if(section.parentElement!==screen||previous!=='end')screen.append(section);
  }
 }
+// Resolve the visible ID against a fresh authenticated list before editing.
+// Never use the public card as the write payload or assume revision zero.
+function editVisibleAd(button,id){
+ button.onclick=async event=>{
+  event.stopPropagation();
+  const admin=media()?.admin;
+  if(!admin||button.disabled)return;
+  button.disabled=true;
+  button.textContent='Abriendo…';
+  try{
+   const result=await media().api('content?admin=1');
+   if(!button.isConnected||!media()?.admin||media().admin.id!==admin.id)return;
+   if(!Array.isArray(result?.items))throw Error();
+   const row=adminAdRows(result.items,catalog).find(x=>(x.catalogId||x.id)===id);
+   if(!row)throw Error();
+   editor(row);
+  }catch{
+   if(button.isConnected&&media()?.admin&&media().admin.id===admin.id){
+    button.textContent='Reintentar edición';
+    button.disabled=false;
+    return;
+   }
+  }
+  button.disabled=false;
+  button.textContent='Editar anuncio';
+ };
+}
 function render(){
  const screen=$('#screen');if(!screen)return;
  const boot=document.documentElement.classList.contains('ljr-preboot')||!screen.firstElementChild;
@@ -311,6 +338,19 @@ function render(){
   const ads=eligibleNormalized(items,currentRoute,today,name),sig=JSON.stringify(ads);
   if(!section){section=element('section','ljr-advertisements');section.id=id;section.dataset.ljrAdvertisements='';section.setAttribute('aria-label',name==='secondary'?'Publicidad local adicional':'Publicidad local de patrocinadores')}
   if(section.dataset.signature!==sig){section.dataset.signature=sig;section.classList.toggle('ljr-ad-reserved',!ads.length);section.replaceChildren(...(ads.length?ads.map(ad=>card(ad)):[emptySlot(name)]))}
+  const admin=media()?.admin;
+  for(const [index,copy] of section.querySelectorAll('.ljr-ad-card .ljr-ad-copy').entries()){
+   const existing=$('[data-ad-quick-edit]',copy);
+   if(!admin){existing?.remove();continue}
+   const ad=ads[index];
+   if(existing||!ad)continue;
+   const edit=element('button','ljr-ad-link','Editar anuncio');
+   edit.type='button';
+   edit.dataset.adQuickEdit='';
+   edit.setAttribute('aria-label','Editar anuncio de '+ad.title);
+   editVisibleAd(edit,ad.id);
+   copy.append(edit);
+  }
   positionSlot(screen,section,currentRoute,name);
  }
  if(!slots.length||!desktopPublicArea())document.getElementById('ljr-pc-public-extras')?.remove();
@@ -374,9 +414,15 @@ function editor(record,onSaved){
  for(const k of ['title','body','mediaType','mediaUrl','url','locality','whatsapp','placement','from','to','priority'])if(existing[k]!=null)form.elements[k].value=existing[k];
  if(!form.elements.mediaUrl.value&&p.image)form.elements.mediaUrl.value=p.image;
  form.elements.enabled.checked=Boolean(record?.published&&p.enabled);form.elements.example.checked=p.example===true;
- const preview=()=>{try{const ad=normalize({...formPayload(form),id:'preview',enabled:true});$('[data-ad-preview-box]',m).replaceChildren(card(ad,files.localUrl(ad.mediaUrl)));status.textContent='Vista previa; todavía no se ha publicado.'}catch(e){status.textContent=e.message}};
+ const preview=()=>{try{const ad=normalize({...formPayload(form),id:'preview',enabled:true});$('[data-ad-preview-box]',m).replaceChildren(card(ad,files.localUrl(ad.mediaUrl)));status.textContent='Vista previa; todavía no se ha publicado.'}catch(e){$('[data-ad-preview-box]',m).replaceChildren();status.textContent=e.message}};
  const files=bindMediaFields(form,preview,{serverUpload:true});
  $('[data-ad-preview]',m).onclick=preview;
+ if(record)preview();
+ for(const field of ['title','body','locality','example']){
+  form.elements[field].addEventListener('input',()=>{
+   if(!$('[type=submit]',form).disabled)preview();
+  });
+ }
  m.addEventListener('media-close',()=>files.reset(),{once:true});
  form.onsubmit=async ev=>{
   ev.preventDefault();const b=$('[type=submit]',form);if(!media()?.admin){status.textContent='Inicia sesión de administración.';return}
