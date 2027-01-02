@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://identitytoolkit.googleapis.com https://liga-avisos-api-production-dc421c8a.up.railway.app; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Agenda privada · Liga Juventino Rosas</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{background:#071336;color:#f9fbff;margin:0 auto;max-width:680px;padding:24px 16px;font:17px/1.5 system-ui;overflow-wrap:anywhere}
+a,summary{color:#80eaff}h1,h2{line-height:1.2}h1{font-size:28px}h2{font-size:21px}section,details{border:1px solid #375798;border-radius:16px;background:#102457;margin:18px 0;padding:16px}
+label,input,textarea,button{display:block;width:100%;min-width:0}input,textarea,button{border:1px solid #87baff;border-radius:10px;font:inherit;padding:10px;margin:5px 0 14px}button{background:#83ecff;color:#081b46;font-weight:bold;cursor:pointer}button.secondary{background:transparent;color:white}button:disabled{opacity:.6}li{margin-bottom:12px}ul{padding-left:20px}#status{color:#fff2a9}summary{cursor:pointer}
+header{margin-top:22px;border-top:3px solid #79e6ff;padding:22px 18px;background:linear-gradient(125deg,#092471,#0644bc);border-radius:12px}
+h1{margin:8px 0}header p{margin:0}small{color:#b9eaff}article{padding:15px 0;border-top:1px solid #426096}article p{white-space:pre-wrap}h3{margin:6px 0}
+select{width:100%;padding:10px;font:inherit;border-radius:10px;margin-bottom:14px}input,textarea,select{background:#f5f9ff;color:#071336}button:focus-visible,a:focus-visible{outline:3px solid gold}#status:empty{margin:0}
+</style><script defer src="./agenda.js"></script></head>
+<body><main><a href="./presidencia.html">← Respaldo de presidencia</a>
+<header><small>LIGA JUVENTINO ROSAS</small><h1>Agenda privada</h1><p>Prepara avisos y juntas. Solo tú puedes ver estos borradores. Guardarlos no publica ni envía mensajes.</p></header>
+<p role="status" tabindex="-1" id="status"></p>
+<section id="signin"><h2>Entrar con tu perfil de la Liga</h2>
+<p>Usa el correo autorizado y verificado en Seguridad de tu perfil. Evita escribir la contraseña de Gmail o de Outlook.</p>
+<form id="access"><label>Correo verificado<input required type="email" id="email" autocomplete="username"></label>
+<label>Contraseña de la Liga<input required type="password" id="pass" autocomplete="current-password"></label>
+<button>Entrar a mi agenda</button></form><a href="./presidencia.html">Recuperar contraseña del perfil</a></section>
+<div id="workspace" hidden><button id="exit" class="secondary">Cerrar sesión</button>
+<section><h2 id="heading">Nuevo borrador</h2><form id="draft">
+<label>Tipo<select id="kind"><option value="aviso">Aviso</option><option value="junta">Junta</option></select></label>
+<label>Título<input id="title" required maxlength="120"></label>
+<label>Fecha y hora de tu dispositivo<input id="when" required type="datetime-local"></label>
+<label>Mensaje o detalles<textarea id="body" required maxlength="700" rows="4"></textarea></label>
+<button>Guardar en privado</button></form><button class="secondary" id="clear">Limpiar formulario</button></section>
+<section><h2>Mis borradores</h2><button class="secondary" id="refresh">Actualizar lista</button>
+<div id="items"></div><button class="secondary" id="export">Descargar copia privada (.json)</button></section></div></main></body></html>

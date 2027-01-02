@@ -1,3 +1,4 @@
+import {agendaSchema} from './private-agenda.mjs';
 /* Ejecutar migración inicial de avisos en el servidor privado. Nunca imprime secretos.
    PostgreSQL advisory lock protege la primera instalación simultánea de la Liga. */
 import {schema as backupSchema} from './backup-access.mjs';
@@ -14,6 +15,7 @@ try{
   await client.query(`CREATE TABLE IF NOT EXISTS ljr_schema_migrations (
     name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
   await client.query(backupSchema);
+  await client.query(agendaSchema);
   const v='notifications-schema-v1150'; // migración idempotente: roles, filtros y archivo privado de juntas
   const done=await client.query('SELECT name FROM ljr_schema_migrations WHERE name=$1',[v]);
   if(!done.rowCount){

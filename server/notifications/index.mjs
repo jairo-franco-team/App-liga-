@@ -1,3 +1,4 @@
+import {agenda} from './private-agenda.mjs';
 /* Liga Juventino Rosas · avisos server-side. GitHub Pages NO ejecuta este servidor.
  * Requiere PostgreSQL, variables de entorno en hosting privado, Twilio y Web Push.
  * Prohibido exponer credenciales al navegador. No hay endpoints públicos de envío.
@@ -116,7 +117,7 @@ app.delete('/admin/backup',admin,backup.link);
 app.get('/health',(_q,res)=>res.json({ok:true,service:'Liga Juventino Rosas · notificaciones',schedulerEnabled:internalDispatchEnabled}));
 app.get('/health/ready',async(_req,res)=>{
  try{await pool.query('SELECT 1');res.json({ready:true,database:'connected',schedulerEnabled:internalDispatchEnabled,
-  ownerBackup:Boolean(E.LJR_OWNER_EMAIL_DIGEST),pushEnabled:vapidReady,smsEnabled:smsReady,whatsappEnabled:whatsappReady,approvalRequired:true})}
+  agendaEnabled:Boolean(E.LJR_AGENDA_EMAIL_DIGEST),ownerBackup:Boolean(E.LJR_OWNER_EMAIL_DIGEST),pushEnabled:vapidReady,smsEnabled:smsReady,whatsappEnabled:whatsappReady,approvalRequired:true})}
  catch(_){res.status(503).json({ready:false,database:'unavailable',schedulerEnabled:internalDispatchEnabled})}
 });
 app.get('/api/push/public-key',(_q,res)=>vapidReady?res.json({publicKey:E.VAPID_PUBLIC_KEY}):res.status(503).json({error:'Push sin configurar'}));
@@ -126,6 +127,9 @@ const lastRequest=new Map();
 function throttle(req,res,next){const key=hash(req.ip||'unknown'),now=Date.now(),value=lastRequest.get(key)||[];
  const recent=value.filter(t=>now-t<60000);if(recent.length>=12)return res.status(429).json({error:'Demasiadas solicitudes; espera un minuto'});
  recent.push(now);lastRequest.set(key,recent);if(lastRequest.size>8000)lastRequest.clear();next();}
+const privateAgenda=agenda(pool,E.LJR_AGENDA_EMAIL_DIGEST);
+app.get('/private/agenda',throttle,privateAgenda);
+app.post('/private/agenda',throttle,privateAgenda);
 async function subscribe(req,res){
  if(!vapidReady)return res.status(503).json({error:'Push todavía no configurado'});
  const subscription=req.body?.subscription,pref=req.body?.preferences||{};
