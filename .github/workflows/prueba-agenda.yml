@@ -1,0 +1,49 @@
+name: Validar agenda privada móvil y PC
+on:
+  push:
+    branches: [prueba-agenda-privada-54932bf]
+    paths: ['.github/workflows/prueba-agenda.yml']
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test tests/owner-backup.test.mjs tests/private-agenda.test.mjs tests/admin-access-label.test.mjs
+      - run: |
+          python -m venv /tmp/prueba
+          /tmp/prueba/bin/pip install playwright
+          /tmp/prueba/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          with sync_playwright() as p:
+           b=p.chromium.launch(channel='chrome',args=['--no-sandbox'])
+           for width in [360,1440]:
+            page=b.new_page(viewport=dict(width=width,height=800))
+            errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+            records=[]
+            def handler(r):
+             req=r.request
+             headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,content-type','Access-Control-Allow-Methods':'POST,GET,OPTIONS'}
+             if req.method=='OPTIONS':return r.fulfill(status=204,headers=headers)
+             if req.url.startswith('https://test.local/'):return r.fulfill(path=Path('public')/req.url.split('/')[-1])
+             if 'identitytoolkit' in req.url:return r.fulfill(json={'idToken':'mock'},headers=headers)
+             assert req.url.endswith('/private/agenda') and req.headers.get('authorization')=='Bearer agenda.mock'
+             if req.method=='GET':return r.fulfill(json={'items':records},headers=headers)
+             d=req.post_data_json;d['revision']+=1;records[:]=[d];r.fulfill(json={'item':d},headers=headers)
+            page.route('**/*',handler);page.goto('https://test.local/agenda.html');page.set_default_timeout(3000)
+            page.fill('#email','test@example.org');page.fill('#pass','mock');page.click('#access button')
+            page.fill('#title','Junta');page.fill('#body','<b>Campo 1</b>');page.fill('#when','2027-01-03T14:00');page.click('#draft button')
+            page.click('article button');page.fill('#title','Junta nueva');page.click('#draft button');page.wait_for_selector('h3:text("Junta nueva")')
+            assert page.locator('article b').count()==0 and len(records)==1 and records[0]['revision']==2
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            with page.expect_download() as d:page.click('#export')
+            assert json.load(open(d.value.path()))==records
+            page.click('#exit');assert not page.locator('article').count() and not page.input_value('#pass') and not errors
+            print(width,'OK')
+          PY
