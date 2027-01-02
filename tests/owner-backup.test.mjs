@@ -74,3 +74,29 @@ test('independent panel uses Firebase and notices API only and clears private ro
  }finally{get('close').onclick()}
  assert.equal(get('notices').rows.length,0);assert.equal(get('panel').hidden,true);
 });
+
+test('president links open the administrative panel, including the legacy address',()=>{
+ const html=readFileSync('public/presidencia.html','utf8');
+ assert.equal(html.split('./?panel=liga&amp;acceso=presidente').length-1,2);
+ const media=readFileSync('public/media-client.js','utf8');
+ assert.ok(media.includes("get('panel')==='liga'||new URLSearchParams(location.search).get('acceso')==='presidente'"));
+});
+test('linking checks both lists with the backup identity before declaring success',async()=>{
+ for(const fail of [true,false]){
+  const nodes={},get=id=>nodes[id]??={hidden:true,value:'',focus(){},reset(){},replaceChildren(){},reportValidity(){return true}};
+  const document={getElementById:get,querySelectorAll:()=>[],createElement:()=>({})};
+  const calls=[];
+  const fetch=async(url,opts)=>{
+   calls.push([url.split('/').pop(),opts.headers.Authorization]);
+   return {ok:!(fail&&url.endsWith('/meetings')),json:async()=>({ownerBackup:true,idToken:'sample',items:[]})};
+  };
+  vm.runInNewContext(readFileSync('public/presidencia.js','utf8'),{document,window:{addEventListener(){}},fetch,AbortSignal,setTimeout,clearTimeout,confirm:()=>true,sessionStorage:{getItem:()=> 'owner-test'}});
+  const wait=()=>new Promise(resolve=>setImmediate(resolve));
+  await wait();get('link').onclick();await wait();
+  try{
+   assert.deepEqual(calls.slice(-3),[['backup','Bearer owner-test'],['notices','Bearer respaldo.sample'],['meetings','Bearer respaldo.sample']]);
+   assert.equal(get('panel').hidden,fail);
+   assert.match(get('status').textContent,fail?/No se pudieron comprobar/:/vinculado y comprobado/);
+  }finally{get('close').onclick()}
+ }
+});
