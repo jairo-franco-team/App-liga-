@@ -1,0 +1,27 @@
+name: Comprobar publicación de agenda
+on:
+  push:
+    branches: [prueba-agenda-privada-54932bf]
+    paths: ['.github/workflows/agenda-live.yml']
+permissions: {}
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import {createHash} from "node:crypto";
+          const origin="https://jairo-franco-team.github.io", api="https://liga-avisos-api-production-dc421c8a.up.railway.app";
+          const ready=await (await fetch(api+'/health/ready')).json();
+          assert.ok(ready.ready && ready.agendaEnabled && ready.ownerBackup);
+          console.log("Agenda y respaldo habilitados");
+          const r=await fetch(api+'/private/agenda',{headers:{Origin:origin}});
+          assert.equal(r.status,401);assert.equal(r.headers.get("access-control-allow-origin"),origin);
+          console.log("Sesión requerida");
+          for(const [path,hash] of Object.entries({"presidencia.html":"fb127795720cf57c9a059c0facdcbb13fd235e7810ee7a17a82db549190875cf","agenda.js":"e50977eab1c1b374489b12ec6495d1b93c1be29670e4d16b85f0f76a406fb316","agenda.html":"64cf29bae3c8c6548b02d9b9fcf35c3923ef06fcfef28ba630130a18c7e3a7d9"})){
+            const file=await fetch(origin+'/App-liga-/'+path+'?rev=54932bf64');assert.equal(file.status,200);
+            assert.equal(createHash('sha256').update(Buffer.from(await file.arrayBuffer())).digest('hex'),hash);console.log(path+' OK');
+          }
+          NODE
