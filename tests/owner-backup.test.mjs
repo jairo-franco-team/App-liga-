@@ -117,3 +117,34 @@ test('reader or secondary cannot link or revoke even with a president display na
   for(const [url,method] of calls.slice(1)){assert.ok(url.endsWith('/admin/me'));assert.equal(method,'GET')}
  }
 });
+
+test('temporary owner authorization checks server, keeps reader and closes only the separate session',async()=>{
+ for(const verified of [true,false]){
+  const nodes={},get=id=>nodes[id]??={hidden:true,open:true,focus(){},reset(){},replaceChildren(){},reportValidity(){return true}};
+  const document={getElementById:get,querySelectorAll:()=>[],createElement:()=>({})};
+  const calls=[];
+  const fetch=async(url,options)=>{
+   calls.push({url,options});
+   const data=url.endsWith('/login')?{token:'separate',admin:{owner:true}}:url.endsWith('/admin/me')?{actor:{owner:verified}}:{ownerBackup:true};
+   return {ok:true,json:async()=>data};
+  };
+  const sessionStorage={getItem:()=> 'saved-reader'};
+  vm.runInNewContext(readFileSync('public/presidencia.js','utf8'),{document,window:{addEventListener(){}},fetch,AbortSignal,setTimeout,clearTimeout,sessionStorage,crypto:{randomUUID:()=> 'test-device'}});
+  const wait=()=>new Promise(resolve=>setImmediate(resolve));
+  await wait();get('owner-user').value='mock';get('owner-pass').value='mock';
+  get('owner-form').onsubmit({preventDefault(){}});
+  await wait();
+  try{
+   assert.equal(get('owner-pass').value,'');
+   assert.equal(get('controls').hidden,!verified);
+   assert.equal(JSON.parse(calls[1].options.body).remember,false);
+   assert.equal(calls[2].options.headers.Authorization,'Bearer separate');
+   assert.equal(calls.length,verified?3:4);
+  }finally{get('disconnect').onclick()}
+  await wait();
+  assert.ok(calls[3].url.endsWith('/logout'));
+  assert.equal(calls[3].options.headers.Authorization,'Bearer separate');
+  assert.equal(get('controls').hidden,true);
+  assert.equal(sessionStorage.getItem(),'saved-reader');
+ }
+});
