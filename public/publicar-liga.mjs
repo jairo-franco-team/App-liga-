@@ -33,15 +33,16 @@ async function assets(){
  })));
 }
 export async function launch(files,request=github){
+ const prefix='/'+randomBytes(24).toString('hex');
  const key=randomBytes(32).toString('hex');
  const routes=new Map(Object.entries(files));
  const html=routes.get('/anuncios.html')
-  .replace('<head>','<head><script src="/equipo.js"></script>')
+  .replace('<head>','<head><script src="./equipo.js"></script>')
   .replace(/<p id="pc-guide">.*?<\/p>/,'<p>Guarda el borrador y pulsa <strong>Publicar directamente en GitHub</strong>. Los archivos de imagen y video se suben por separado. También puedes publicar manualmente siguiendo estos pasos.</p>')
-  .replace('Editor de publicidad local','Publicidad · PC con GitHub')
+  .replace('Editor de publicidad local','Publicidad · GitHub')
   .replaceAll('href="./?','href="'+pages+'?');
  routes.set('/anuncios.html',html);
- routes.set('/equipo.js','window.ligaPC={published:"'+pages+'data/advertisements.json",publish:async(snapshot,revision)=>{const r=await fetch("/guardar",{method:"POST",headers:{"Content-Type":"application/json","X-Editor":"'+key+'","If-Match":revision},body:snapshot});if(!r.ok)throw Error(r.status===409?"Otra persona cambió el catálogo. Revisa el borrador.":"Revisa la conexión y los permisos de GitHub antes de reintentar.");return r.json()}}');
+ routes.set('/equipo.js','window.ligaPC={published:"'+pages+'data/advertisements.json",publish:async(snapshot,revision)=>{const r=await fetch("./guardar",{method:"POST",headers:{"Content-Type":"application/json","X-Editor":"'+key+'","If-Match":revision},body:snapshot});if(!r.ok)throw Error(r.status===409?"Otra persona cambió el catálogo. Revisa el borrador.":"Revisa la conexión y los permisos de GitHub antes de reintentar.");return r.json()}}');
  let host;
  const server=createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
@@ -51,7 +52,8 @@ export async function launch(files,request=github){
   const send=(code,body='',type='application/json')=>{res.writeHead(code,{'Content-Type':type+'; charset=utf-8'});res.end(body)};
   try{
    if(req.headers.host!==host||req.headers.origin&&req.headers.origin!=='http://'+host)return send(403);
-   const path=req.url.split('?')[0];
+   if(!req.url.startsWith(prefix+'/'))return send(404);
+   const path=req.url.slice(prefix.length).split('?')[0];
    if(req.method==='GET'){
     if(routes.has(path))return send(200,routes.get(path),path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html');
     if(/^\/ads-media\/[a-z0-9_-]+\.(jpg|gif|webp|png|mp4)$/i.test(path)){
@@ -72,18 +74,25 @@ export async function launch(files,request=github){
    let doc;try{doc=JSON.parse(bytes.toString('utf8'))}catch{return send(400)}
    if(!valid(doc))return send(400);
    if((await request()).sha!==sha)return send(409);
-   const result=await request({message:'Actualizar publicidad de la Liga desde PC',branch:'main',sha,content:bytes.toString('base64')});
+   const result=await request({message:'Actualizar publicidad de la Liga desde el editor local',branch:'main',sha,content:bytes.toString('base64')});
    send(200,JSON.stringify({sha:result.content.sha}));
   }catch{send(502)}
  });
  await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
  host='127.0.0.1:'+server.address().port;
- return {server,url:'http://'+host+'/anuncios.html'};
+ return {server,url:'http://'+host+prefix+'/anuncios.html'};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
   await github();
   const {url}=await launch(await assets());
-  console.log('Abre en esta computadora',url,'\nCierra con Ctrl+C al terminar.');
+  const manual=()=>console.log('Abre este enlace privado en tu dispositivo. No lo compartas.\n'+url);
+  console.log('Cierra con Ctrl+C al terminar.');
+  if(process.env.TERMUX_VERSION||process.platform==='android'){
+   console.log('Abriendo el editor en el navegador de Android…');
+   const opener=spawn('termux-open-url',[url],{stdio:'ignore'});
+   opener.once('error',manual);
+   opener.once('exit',code=>{if(code)manual()});
+  }else manual();
  }catch{console.error('Comprueba la conexión, instala GitHub CLI y ejecuta gh auth login con una cuenta autorizada en la Liga.');process.exitCode=1}
 }
