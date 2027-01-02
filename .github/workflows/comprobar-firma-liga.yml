@@ -1,0 +1,114 @@
+name: Validar actualización de prueba firmada 10357 a 10364
+on:
+  push:
+    branches: [validar-liga-firmada-10364]
+    paths: ['.github/workflows/comprobar-firma-liga.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  firma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 53271068663
+          github-token: ${{ github.token }}
+          name: Liga-Juventino-Android-APK
+      - name: Firmar exclusivamente la compilación comprobada
+        env:
+          STORE: ${{ secrets.LJR_ANDROID_KEYSTORE_B64 }}
+          STORE_PASS: ${{ secrets.LJR_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.LJR_ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.LJR_ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          echo 'c6b287e266af620401945f8e6e2c6b8e5eb017b82d9049649ed8df1ed0d03694  app-debug.apk' | sha256sum -c -
+          umask 077
+          file=$(mktemp)
+          trap 'rm -f "$file"' EXIT
+          printf '%s' "$STORE" | base64 -d > "$file"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          out=Liga-Juventino-Prueba-Firmada-10364.apk
+          "$tools/apksigner" sign --ks "$file" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out "$out" app-debug.apk
+          "$tools/apksigner" verify --print-certs "$out" | grep -F 'certificate SHA-256 digest: 0d13724a63d7fac5709bea96ff50808d3f489eaafafef3cd9e16903ac95eeb29'
+          "$tools/aapt" dump badging "$out" > info.txt
+          grep -F "package: name='mx.ligajuventino.app' versionCode='10364'" info.txt
+          unzip -p "$out" assets/public/src/league-advertisements.js | grep -F 'for(const delay of [0,500,1500])'
+          sha256sum "$out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prueba-firmada-10364
+          path: Liga-Juventino-Prueba-Firmada-10364.apk
+          retention-days: 30
+  actualizar:
+    needs: firma
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Prueba-firmada-10364
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 53231649662
+          github-token: ${{ github.token }}
+          name: Prueba-firmada-10357
+          path: anterior
+      - run: |
+          mv "$(find anterior -name '*.apk' -print -quit)" anterior.apk
+          echo 'd95dabf18b3c285da936d13f1258cdb84b4f37f656a8c7b35af2c0bca157b52f  anterior.apk' | sha256sum -c -
+      - name: Probar en Android 14
+        run: |
+          set -eu
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sudo chown "$USER" /dev/kvm
+          image='system-images;android-34;google_apis;x86_64'
+          sdkmanager "$image" "emulator" > sdk.log
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n liga -k "$image" -d pixel_5 --force
+          if [ ! -f "$ANDROID_AVD_HOME/liga.ini" ]; then
+            file=$(find "$HOME" -name liga.ini -print -quit)
+            test -n "$file"
+            cp "$file" "$ANDROID_AVD_HOME/"
+          fi
+          emulator -list-avds | grep liga
+          nohup emulator -avd liga -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -feature -Vulkan -no-snapshot-save -no-metrics -cores 2 -memory 3072 > emulator.log 2>&1 </dev/null &
+          trap 'tail -15 emulator.log' EXIT
+          sleep 5
+          kill -0 $!
+          timeout 120 adb wait-for-device
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          function adb(){ timeout 15 "$ANDROID_HOME/platform-tools/adb" "$@"; }
+      - name: Instalar ambas versiones
+        run: |
+          set -eu
+          function adb(){ timeout 20 "$ANDROID_HOME/platform-tools/adb" "$@"; }
+          trap 'tail -25 emulator.log; adb emu kill || true' EXIT
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell input keyevent 82
+          adb shell wm size 540x1170
+          adb shell wm density 220
+          sleep 8
+          adb logcat -c
+
+          pkg=mx.ligajuventino.app
+          adb install anterior.apk
+          uid1=$(adb shell pm list packages -U "$pkg")
+          echo "$uid1"
+          adb shell dumpsys package "$pkg" | grep 'versionCode=10357'
+          adb shell run-as "$pkg" mkdir -p files
+          adb shell run-as "$pkg" touch files/test-10357
+          adb install -r Liga-Juventino-Prueba-Firmada-10364.apk
+          test "$uid1" = "$(adb shell pm list packages -U "$pkg")"
+          adb shell dumpsys package "$pkg" | grep 'versionCode=10364'
+          adb shell run-as "$pkg" ls files/test-10357
+          adb shell am start -W -n "$pkg/.MainActivity" | grep 'Status: ok'
+          sleep 3
+          adb shell pidof "$pkg"
+          adb shell dumpsys activity activities | grep topResumedActivity | grep -F "$pkg/"
