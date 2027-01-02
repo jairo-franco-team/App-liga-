@@ -3,7 +3,7 @@
   "auditDateUtc": "2027-01-02",
   "dailyRequestBudget": {
     "date": "2027-01-02",
-    "count": 20,
+    "count": 40,
     "blocked": null,
     "limit": 40
   },
@@ -4230,9 +4230,9 @@
   ],
   "auditPriority": "players",
   "requestBudget": {
-    "requests": 5,
-    "limit": 5,
-    "stoppedReason": null
+    "requests": 40,
+    "limit": 40,
+    "stoppedReason": "Presupuesto diario UTC agotado"
   },
   "cedulasChecked": 158,
   "cedulaScoreDifferences": [],
@@ -4376,5 +4376,30 @@
     "totalRows": 69,
     "confirmedNewChanges": 0,
     "note": "Las 69 filas coinciden con azul. Sin cambios de datos. Presupuesto UTC: 15 lecturas anteriores + 5 acumuladas."
+  },
+  "dailyPublicReview20270102": {
+    "checkedAtUtc": "2027-01-02T13:42:47.915Z",
+    "scope": "Jornadas completas, posiciones y goleo de las cinco categorías; muestreo de planteles.",
+    "fixtures": 299,
+    "standingsRows": 52,
+    "scorerRows": 518,
+    "confirmedNewChanges": 0,
+    "registrationSamples": {
+      "attempted": 5,
+      "verified": 4,
+      "playersCompared": 111,
+      "categoryMismatch": 1
+    },
+    "knownDifferencesPreserved": [
+      "J9 Veteranos 35+: rol aportado por Jairo frente a reporte semanal",
+      "Pozos GF 33 y Leyendas GC 28 según captura",
+      "Marcadores completos y sedes confirmadas previamente: un guion o un campo vacío en la fuente no revierte un dato verificado"
+    ],
+    "deferred": [
+      "Revisar los planteles restantes de forma rotativa tras el reinicio UTC",
+      "Resolver la discrepancia de horarios de J9 con un aviso posterior",
+      "Tres sanciones solo azules requieren cédula o resolución antes de eliminarlas"
+    ],
+    "budgetNote": "40 lecturas UTC: 15 disciplina/inicios/semanal, 5 tarjetas acumuladas, 15 jornadas/posiciones/goleo y 5 planteles. Un filtro de plantel devolvió un equipo de otra categoría; no se importó. Sin cambios deportivos confirmados."
   }
 }
