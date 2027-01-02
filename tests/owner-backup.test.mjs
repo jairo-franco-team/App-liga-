@@ -148,3 +148,16 @@ test('temporary owner authorization checks server, keeps reader and closes only 
   assert.equal(sessionStorage.getItem(),'saved-reader');
  }
 });
+
+test('identifies only the current reader and never grants access using a username',async()=>{
+ for(const id of ['same','other']){
+  const nodes={},get=id=>nodes[id]??={hidden:true,open:true,focus(){}};
+  const document={getElementById:get,querySelectorAll:()=>[]};
+  const fetch=async url=>({ok:true,json:async()=>url.endsWith('/api/me')?{admin:{id,username:'presidente',owner:true}}:{ownerBackup:true,actor:{id:'same',role:'lector',owner:false}}});
+  vm.runInNewContext(readFileSync('public/presidencia.js','utf8'),{document,window:{addEventListener(){}},fetch,AbortSignal,setTimeout,clearTimeout,sessionStorage:{getItem:()=> 'mock'}});
+  await get('check').onclick();
+  assert.equal(get('authority').textContent.includes('«presidente»'),id==='same');
+  assert.match(get('authority').textContent,/lector/);
+  assert.equal(get('controls').hidden,true);
+ }
+});
