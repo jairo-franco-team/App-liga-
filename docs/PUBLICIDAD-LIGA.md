@@ -72,3 +72,32 @@ El ejemplo de TuPedidoJR conserva su imagen original en `public/ads-media/tupedi
 4. Pulsa **Comprobar publicación** después del despliegue. Cierra el editor y termina el proceso con Ctrl+C.
 
 El programa se conecta a GitHub CLI en tu equipo para modificar únicamente `public/data/advertisements.json` en main. La sesión permanece en GitHub CLI. La consulta a Sites comprueba si hay anuncios administrados allí y puede omitirse si el servidor falla. La publicación conserva la prioridad de los anuncios administrados en Sites. Si descargas otra versión del editor, vuelve a iniciar el programa con ese archivo.
+
+## Publicar desde Android
+
+Esta opción usa el navegador del teléfono y Termux. La APK por sí sola no incluye GitHub CLI. Usa un dispositivo personal y una cuenta que pueda escribir en el repositorio. Para subir un catálogo manualmente puedes seguir usando el editor web.
+
+1. Instala [Termux desde F-Droid](https://f-droid.org/packages/com.termux/) y ábrelo.
+2. La primera vez ejecuta estas líneas una por una. Sigue la autorización en el navegador de GitHub. No compartas el código ni lo pegues en la app.
+
+```sh
+pkg update
+pkg install nodejs-lts gh curl termux-tools
+gh auth login --hostname github.com --web --git-protocol https
+```
+
+3. Guarda el programa en la carpeta privada de Termux. Repite la descarga para actualizarlo.
+
+```sh
+cd "$HOME"
+curl -fSL https://jairo-franco-team.github.io/App-liga-/publicar-liga.mjs -o publicar-liga.mjs
+```
+
+4. Cada vez que quieras publicar, ejecuta el siguiente comando.
+
+```sh
+node "$HOME/publicar-liga.mjs"
+```
+
+5. Mantén Termux abierto. En el navegador guarda los cambios en el borrador y toca **Publicar directamente en GitHub**. Revisa y confirma. Cuando termine el despliegue, toca **Comprobar publicación**. Los archivos nuevos de imagen o video se suben por separado antes de publicar.
+6. No compartas la dirección local. Cierra la pestaña y pulsa Ctrl+C en Termux al terminar. Si Android cerró el proceso, repite el paso 4. Usa **Descargar respaldo** antes de salir si quedan cambios sin guardar.
