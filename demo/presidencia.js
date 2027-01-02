@@ -163,7 +163,8 @@ $('close').onclick=()=>{closePanel();msg('Respaldo cerrado.')};
 $('reload').onclick=()=>run(current=>refresh(current,ticket));
 $('reset').onclick=()=>{if($('email').reportValidity())run(async()=>{
  await firebase('sendOobCode',{email:$('email').value.trim(),requestType:'PASSWORD_RESET'});
- return 'Si tu perfil está registrado, recibirás un enlace. Revisa también el correo no deseado.';
+ const alta=$('alta');if(alta)alta.open=true;
+ return 'La solicitud no confirma el envío. Solo se envía un enlace si el correo ya está registrado. Revisa las opciones de acceso debajo del formulario.';
 })};
 $('link').onclick=()=>{if($('access').reportValidity()&&confirm('¿Vincular el perfil verificado al respaldo de presidencia?'))run(async current=>{
  const session=await verifyOwner();if(current!==epoch)return;

@@ -8,7 +8,7 @@
 [hidden]{display:none!important}*{box-sizing:border-box}body{background:#071336;color:#f9fbff;margin:0 auto;max-width:680px;padding:24px 16px;font:17px/1.5 system-ui;overflow-wrap:anywhere}
 a,summary{color:#80eaff}h1,h2{line-height:1.2}h1{font-size:28px}h2{font-size:21px}section,details{border:1px solid #375798;border-radius:16px;background:#102457;margin:18px 0;padding:16px}
 label,input,textarea,button{display:block;width:100%;min-width:0}input,textarea,button{border:1px solid #87baff;border-radius:10px;font:inherit;padding:10px;margin:5px 0 14px}button{background:#83ecff;color:#081b46;font-weight:bold;cursor:pointer}button.secondary{background:transparent;color:white}button:disabled{opacity:.6}li{margin-bottom:12px}ul{padding-left:20px}#status{color:#fff2a9}summary{cursor:pointer}
-</style><script defer src="./presidencia.js?v=7"></script></head>
+</style><script defer src="./presidencia.js?v=8"></script></head>
 <body><main><a href="./?panel=liga&amp;acceso=presidente">← Administración de la app azul</a>
 <h1>Respaldo de presidencia</h1>
 <p><a href="./agenda.html">Abrir agenda privada de avisos y juntas</a> · Solo borradores. Entra con tu perfil verificado de la Liga.</p>
@@ -19,6 +19,11 @@ label,input,textarea,button{display:block;width:100%;min-width:0}input,textarea,
 <label>Contraseña del perfil de la Liga<input id="pass" type="password" autocomplete="current-password" required></label>
 <button>Entrar al respaldo</button></form>
 <button class="secondary" id="reset">Olvidé la contraseña de mi perfil</button>
+<details id="alta"><summary>¿No llegó el correo o es tu primer acceso?</summary>
+<p>El usuario de administración «presidente» y el perfil por correo se activan por separado. La recuperación solo funciona si ya registraste tu correo en la Liga.</p>
+<p>Si ya tienes un perfil en tu teléfono, abre <a href="./#/accountSecurity">Seguridad</a> en ese dispositivo y elige <strong>Activar acceso por correo</strong>.</p>
+<p>Si aún no tienes perfil, elige <a href="./#/accountRegister">Crear una cuenta</a>, selecciona <strong>Correo</strong> y marca <strong>Entrar también desde otros dispositivos</strong>. Confirma el enlace de verificación que recibirás antes de entrar a la agenda.</p>
+<p>Si ya lo activaste, revisa la dirección y la carpeta de spam. El registro no cambia tus permisos de administración.</p></details>
 <details id="setup"><summary>Vincular o revocar este respaldo</summary>
 <p id="authority" role="status">Comprueba la sesión de administración antes de vincular el perfil.</p>
 <button type="button" id="check" class="secondary">Comprobar permisos de presidencia</button>

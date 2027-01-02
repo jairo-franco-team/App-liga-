@@ -19,7 +19,12 @@ select{width:100%;padding:10px;font:inherit;border-radius:10px;margin-bottom:14p
 <p>Usa el correo autorizado y verificado en Seguridad de tu perfil. Evita escribir la contraseña de Gmail o de Outlook.</p>
 <form id="access"><label>Correo verificado<input required type="email" id="email" autocomplete="username"></label>
 <label>Contraseña de la Liga<input required type="password" id="pass" autocomplete="current-password"></label>
-<button>Entrar a mi agenda</button></form><a href="./presidencia.html">Recuperar contraseña del perfil</a></section>
+<button>Entrar a mi agenda</button></form><a href="./presidencia.html">Recuperar contraseña del perfil</a>
+<details id="alta"><summary>¿No llegó el correo o es tu primer acceso?</summary>
+<p>El usuario de administración «presidente» y el perfil por correo se activan por separado. La recuperación solo funciona si ya registraste tu correo en la Liga.</p>
+<p>Si ya tienes un perfil en tu teléfono, abre <a href="./#/accountSecurity">Seguridad</a> en ese dispositivo y elige <strong>Activar acceso por correo</strong>.</p>
+<p>Si aún no tienes perfil, elige <a href="./#/accountRegister">Crear una cuenta</a>, selecciona <strong>Correo</strong> y marca <strong>Entrar también desde otros dispositivos</strong>. Confirma el enlace de verificación que recibirás antes de entrar a la agenda.</p>
+<p>Si ya lo activaste, revisa la dirección y la carpeta de spam. El registro no cambia tus permisos de administración.</p></details></section>
 <div id="workspace" hidden><button id="exit" class="secondary">Cerrar sesión</button>
 <section><h2 id="heading">Nuevo borrador</h2><form id="draft">
 <label>Tipo<select id="kind"><option value="aviso">Aviso</option><option value="junta">Junta</option></select></label>
