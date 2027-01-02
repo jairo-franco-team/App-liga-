@@ -1,0 +1,35 @@
+name: Comprobar compatibilidad de firma Android
+on:
+  push:
+    branches: [comprobar-firma-liga-20270101]
+    paths: ['.github/workflows/comprobar-firma-liga.yml']
+permissions:
+  contents: read
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Contrastar el certificado público con las aplicaciones de la Liga
+        env:
+          STORE: ${{ secrets.LJR_ANDROID_KEYSTORE_B64 }}
+          STORE_PASS: ${{ secrets.LJR_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.LJR_ANDROID_KEY_ALIAS }}
+          HAS_PASSWORD: ${{ secrets.LJR_ANDROID_KEY_PASSWORD != '' }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$STORE" || -z "$STORE_PASS" || -z "$KEY_ALIAS" || "$HAS_PASSWORD" != true ]]; then
+            echo 'Configuración incompleta'
+            exit 0
+          fi
+          umask 077
+          file=$(mktemp)
+          trap 'rm -f "$file"' EXIT
+          printf '%s' "$STORE" | base64 -d > "$file"
+          cert=$(keytool -exportcert -keystore "$file" -storepass:env STORE_PASS -alias "$KEY_ALIAS" | sha256sum | cut -d' ' -f1)
+          case "$cert" in
+            0bd33fea1ee15f9491d49816357e3bec401fdbe5e4bab2b2bebcaf6d1e3cd738) echo 'Coincide con original';;
+            0d13724a63d7fac5709bea96ff50808d3f489eaafafef3cd9e16903ac95eeb29) echo 'Coincide con candidata';;
+            83a4460520cbbfb7920744af9cb432a42c8ab9313472555e0f1fd0e6764e1f31) echo 'Coincide con paralela';;
+            *) echo 'Sin coincidencia';;
+          esac
