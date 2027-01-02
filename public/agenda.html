@@ -11,19 +11,23 @@ label,input,textarea,button{display:block;width:100%;min-width:0}input,textarea,
 header{margin-top:22px;border-top:3px solid #79e6ff;padding:22px 18px;background:linear-gradient(125deg,#092471,#0644bc);border-radius:12px}
 h1{margin:8px 0}header p{margin:0}small{color:#b9eaff}article{padding:15px 0;border-top:1px solid #426096}article p{white-space:pre-wrap}h3{margin:6px 0}
 select{width:100%;padding:10px;font:inherit;border-radius:10px;margin-bottom:14px}input,textarea,select{background:#f5f9ff;color:#071336}button:focus-visible,a:focus-visible{outline:3px solid gold}#status:empty{margin:0}
-</style><script defer src="./agenda.js"></script></head>
+</style><script defer src="./agenda.js?v=2"></script></head>
 <body><main><a href="./presidencia.html">← Respaldo de presidencia</a>
 <header><small>LIGA JUVENTINO ROSAS</small><h1>Agenda privada</h1><p>Prepara avisos y juntas. Solo tú puedes ver estos borradores. Guardarlos no publica ni envía mensajes.</p></header>
 <p role="status" tabindex="-1" id="status"></p>
 <section id="signin"><h2>Entrar con tu perfil de la Liga</h2>
 <p>Usa el correo autorizado y verificado en Seguridad de tu perfil. Evita escribir la contraseña de Gmail o de Outlook.</p>
-<form id="access"><label>Correo verificado<input required type="email" id="email" autocomplete="username"></label>
+<form id="access"><label>Correo de tu perfil<input required type="email" id="email" autocomplete="username"></label>
 <label>Contraseña de la Liga<input required type="password" id="pass" autocomplete="current-password"></label>
-<button>Entrar a mi agenda</button></form><a href="./presidencia.html">Recuperar contraseña del perfil</a>
+<button>Entrar a mi agenda</button></form>
+<button type="button" class="secondary" id="recover">Olvidé mi contraseña</button>
+<small>Para solicitar el enlace solo necesitas escribir tu correo arriba.</small>
 <details id="alta"><summary>¿No llegó el correo o es tu primer acceso?</summary>
 <p>El usuario de administración «presidente» y el perfil por correo se activan por separado. La recuperación solo funciona si ya registraste tu correo en la Liga.</p>
 <p>Si ya tienes un perfil en tu teléfono, abre <a href="./#/accountSecurity">Seguridad</a> en ese dispositivo y elige <strong>Activar acceso por correo</strong>.</p>
 <p>Si aún no tienes perfil, elige <a href="./#/accountRegister">Crear una cuenta</a>, selecciona <strong>Correo</strong> y marca <strong>Entrar también desde otros dispositivos</strong>. Confirma el enlace de verificación que recibirás antes de entrar a la agenda.</p>
+<p>Si ya tienes contraseña de la Liga y te falta confirmar el correo, escribe ambos datos arriba y pulsa este botón.</p>
+<button type="button" class="secondary" id="verify">Reenviar verificación del correo</button>
 <p>Si ya lo activaste, revisa la dirección y la carpeta de spam. El registro no cambia tus permisos de administración.</p></details></section>
 <div id="workspace" hidden><button id="exit" class="secondary">Cerrar sesión</button>
 <section><h2 id="heading">Nuevo borrador</h2><form id="draft">
