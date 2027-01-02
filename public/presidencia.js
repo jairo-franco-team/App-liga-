@@ -73,17 +73,22 @@ async function verifyOwner(){
  if(session!==owner())throw Error('Cambió la sesión. Comprueba los permisos otra vez.');
  if(actor?.owner!==true){
   const role=actor?.role==='lector'?'El servidor te reconoce como lector. ':'';
-  let account='';
+  let account='',reason='No se pudo confirmar el cargo de propietario en el servidor original. Conserva tu sesión y vuelve a comprobar los permisos.';
   if(!temporary&&actor?.id){
    try{
     const {admin}=await request(media+'me','GET',null,session);
     if(String(admin?.id??admin?.username??'').trim()===String(actor.id)&&typeof admin?.username==='string'&&admin.username.trim()){
+     reason=admin.owner===true
+      ?'El servidor original sí confirma la propiedad, pero el servicio de avisos no. Conserva tu sesión y revisa la conexión entre los dos servicios antes de vincular.'
+      :admin.owner===false
+       ?'El servidor original indica que esta cuenta no es propietaria. Usa «Comprobar otra cuenta administrativa» si tienes otra cuenta propietaria. Si esta es la única, revisa el cargo en liga-juventino-media.'
+       :'El servidor original no confirmó el cargo de propietario. Revisa el registro de la cuenta en liga-juventino-media.';
      account='Usuario de la Liga «'+admin.username.trim().slice(0,254)+'». ';
     }
    }catch{}
    if(session!==owner())throw Error('Cambió la sesión. Comprueba los permisos otra vez.');
   }
-  throw Error(account+role+'Esta sesión no es la del propietario. El propietario original debe autorizar la vinculación. Cambiar la contraseña no cambia el cargo.');
+  throw Error(account+role+reason+' Cambiar la contraseña no cambia el cargo.');
  }
  return session;
 }
