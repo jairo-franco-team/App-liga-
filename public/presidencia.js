@@ -38,7 +38,7 @@ async function run(fn){
 }
 async function request(url,method='GET',body,auth){
  const headers={'X-Firebase-Locale':'es'};
- if(url.startsWith(api))delete headers['X-Firebase-Locale'];
+ if(url.startsWith(api)||url.startsWith(media))delete headers['X-Firebase-Locale'];
  if(body)headers['Content-Type']='application/json';
  if(auth)headers.Authorization='Bearer '+auth;
  const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(14000)});
