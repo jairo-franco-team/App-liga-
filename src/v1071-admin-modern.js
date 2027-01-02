@@ -59,7 +59,7 @@ function improveManage(dialog){
  const intro=el('div','ljr-admin-intro');
  intro.append(el('span','ljr-admin-eyebrow','LIGA MUNICIPAL DE FÚTBOL · CONTROL'));
  const greeting=[...dialog.children].find(x=>x.tagName==='P'&&!x.hasAttribute('data-status'));
- intro.append(el('p','ljr-admin-greeting',greeting?.textContent||'Presidente de la Liga'));
+ intro.append(el('p','ljr-admin-greeting',greeting?.textContent||'Administración de la Liga'));
  greeting?.remove();
  header?.after(intro);
  const tools=el('div','ljr-admin-area');
