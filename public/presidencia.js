@@ -14,7 +14,7 @@ async function run(fn){
  document.querySelectorAll('button:not(#close)').forEach(b=>b.disabled=true);
  $('status').textContent='Consultando…';
  try{const result=await fn(current);if(epoch===current)msg(result)}
- catch(e){if(epoch===current){if(e.status===401&&ticket)closePanel();msg(e.message||'No se pudo completar la operación.')}}
+ catch(e){if(epoch===current){if((e.status===401||e.status===403)&&ticket)closePanel();msg(e.message||'No se pudo completar la operación.')}}
  finally{busy=false;document.querySelectorAll('button:not(#close)').forEach(b=>b.disabled=false)}
 }
 async function request(url,method='GET',body,auth){
@@ -55,13 +55,15 @@ async function refresh(current,token){
  list('meetings',b.items,x=>x.date+' · Versión '+x.revision);
  return 'Listas actualizadas.';
 }
-$('access').onsubmit=e=>{e.preventDefault();run(async current=>{
- const token='respaldo.'+await signIn();
+async function openBackup(current,idToken){
+ if(current!==epoch)return;
+ const token='respaldo.'+idToken;
  await refresh(current,token);if(epoch!==current)return;
  ticket=token;$('panel').hidden=false;$('login').hidden=true;
  timer=setTimeout(()=>{closePanel();msg('La sesión terminó. Vuelve a entrar.')},15*60000);
  return 'Acceso de respaldo activo.';
-})};
+}
+$('access').onsubmit=e=>{e.preventDefault();run(async current=>openBackup(current,await signIn()))};
 $('close').onclick=()=>{closePanel();msg('Respaldo cerrado.')};
 $('reload').onclick=()=>run(current=>refresh(current,ticket));
 $('reset').onclick=()=>{if($('email').reportValidity())run(async()=>{
@@ -72,7 +74,13 @@ $('link').onclick=()=>{if($('access').reportValidity()&&confirm('¿Vincular el p
  const session=owner(),idToken=await signIn();
  if(current!==epoch||owner()!==session)return 'Sesión cambiada. Vuelve a entrar.';
  await request(api+'/admin/backup','POST',{idToken},session);
- return 'Vinculación confirmada. Escribe de nuevo tu contraseña del perfil y entra al respaldo.';
+ try{
+  await openBackup(current,idToken);
+  return 'Respaldo vinculado y comprobado. Ya puedes consultar los avisos y las juntas.';
+ }catch{
+  $('notices').replaceChildren();$('meetings').replaceChildren();
+  return 'Vinculación guardada. No se pudieron comprobar las dos listas. Vuelve a entrar al respaldo sin repetir la vinculación.';
+ }
 })};
 $('revoke').onclick=()=>{if(confirm('¿Revocar el acceso de respaldo en todos los dispositivos?'))run(async()=>{
  await request(api+'/admin/backup','DELETE',null,owner());return 'Solicitud de revocación procesada.';
