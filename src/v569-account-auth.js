@@ -622,7 +622,7 @@ async function mailAction(btn){
 function recoveryMarkup(){
   return '<details data-ljr-help style="margin:10px 0;line-height:1.45;overflow-wrap:anywhere">'+
     '<summary style="cursor:pointer;padding:12px 2px;font-weight:700">¿Olvidaste tu contraseña?</summary>'+
-    '<p>Escribe tu correo de acceso arriba. En este dispositivo también puedes usar el alias o teléfono de un perfil vinculado.</p><button type="button" class="v569-secondary" data-mail="reset">Enviar enlace a mi correo</button><p role="status" data-mail-reset-status></p>'+
+    '<p>Escribe tu correo de acceso arriba. En este dispositivo también puedes usar el alias o teléfono de un perfil vinculado.</p><button type="button" class="v569-secondary" data-mail="reset">Enviar enlace a mi correo</button><p role="status" data-mail-reset-status></p><button type="button" class="v569-secondary" data-after-mail-reset>Ya cambié mi contraseña por correo</button>'+
     '<p>Escribe arriba tu usuario, correo o teléfono. Recupera el perfil con tu biometría o con el código que guardaste en Seguridad.</p>'+
     '<div class="v569-form">'+
     field('Nueva contraseña · mínimo 8 caracteres',input('password','data-reset-first','Nueva contraseña','','autocomplete="new-password"'))+
@@ -631,6 +631,17 @@ function recoveryMarkup(){
     restorePanel()+'<p role="status" data-reset-message></p>'+
     '<p>¿Administras la Liga? Tu acceso administrativo se recupera por separado.</p>'+
     '<button type="button" class="v569-secondary" data-v569-admin-link>Abrir acceso administrativo</button></details>';
+}
+function afterEmailReset(root){
+  const id=$('[data-v569-login-id]',root),pass=$('[data-v569-login-password]',root);
+  const mail=$('[data-mail="login"]',root);
+  if(!id||!pass||!mail)return;
+  pass.value='';
+  const hasAddress=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id.value.trim());
+  $('[data-ljr-help]',root).open=false;
+  $('[data-login-feedback]',root).textContent='Usa tu correo completo y la nueva contraseña. Pulsa Entrar con correo para actualizar el acceso en este dispositivo.';
+  mail.textContent='Entrar con correo y nueva contraseña';
+  (hasAddress?pass:id).focus();
 }
 function loginHelp(root,message){
   const help=$('[data-ljr-help]',root);
@@ -1178,6 +1189,8 @@ document.addEventListener('click',async e=>{
     }catch(_){toast('No se pudo comprobar el acceso. Revisa tu conexión.')}
     return;
   }
+  const afterReset=e.target.closest('[data-after-mail-reset]');
+  if(afterReset){e.preventDefault();afterEmailReset(afterReset.closest('[data-v569-page]'));return}
   const mail=e.target.closest('[data-mail]');
   if(mail&&mail.closest('[data-v569-page]')){e.preventDefault();await mailAction(mail);return}
   const register=e.target.closest('[data-v569-register]');
