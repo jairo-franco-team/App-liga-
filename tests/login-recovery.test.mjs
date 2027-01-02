@@ -83,3 +83,19 @@ test('El acceso por correo abre la ayuda sin enviar enlaces automáticamente',as
  assert.equal(requests,1);
  assert.match(get('[data-mail-reset-status]').textContent,/Si la cuenta/);
 });
+
+test('Después del enlace pide correo completo sin revelar la dirección desde un alias',()=>{
+ const code=source.slice(source.indexOf('function afterEmailReset('),source.indexOf('function loginHelp('));
+ const fields={};let focus='';
+ const get=k=>fields[k]??={focus(){focus=k}};
+ const resume=Function('$',code+';return afterEmailReset')(get);
+ const id=get('[data-v569-login-id]'),pass=get('[data-v569-login-password]');
+ for(const value of ['@alias','5512345678','perfil@example.org']){
+  id.value=value;pass.value='obsoleta';
+  resume({});
+  assert.equal(id.value,value);assert.equal(pass.value,'');
+  assert.equal(focus,value==='perfil@example.org'?'[data-v569-login-password]':'[data-v569-login-id]');
+  assert.equal(get('[data-ljr-help]').open,false);
+  assert.match(get('[data-mail="login"]').textContent,/Entrar con correo/);
+ }
+});
