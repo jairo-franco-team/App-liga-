@@ -208,6 +208,13 @@ function applyOwnedPortraits(d,replacements,counters){
 // Recent public registration observations are a review cache, not a publication.
 // A changed canonical roster/profile invalidates the cached observation for that team.
 const REGISTRATION_WINDOW_DAYS=14;
+// A category filter can contain clubs from another division. Only reconcile
+// teams present in this category's verified standings; new clubs wait for the
+// standings or an explicit category confirmation instead of contaminating it.
+function verifiedCategoryTeam(c,team){
+ const key=norm(team);
+ return !!key&&(c?.standings||[]).some(table=>(table.rows||[]).some(row=>norm(row[1])===key));
+}
 function teamBaseline(c,team){
  const key=norm(team);
  const rosterKey=Object.keys(c.rosters||{}).find(k=>norm(k)===key);
@@ -245,16 +252,17 @@ function sanitizeRegistrationPlayers(items){
 }
 function dailyReadState(checkpoint,previous,now){
  const date=dayStamp(now);
- const saved=checkpoint.dailyReads;
- if(saved?.date===date)return {...saved};
+ const saved=checkpoint.dailyReads?.date===date?checkpoint.dailyReads:null;
  const sameDay=previous.auditDateUtc===date||Object.entries(previous.registrationCoverage||{}).some(([id,state])=>state.verified>0&&previous.cumulativeRegistrationCoverage?.[id]?.listCheckedOn===date);
  const source=sameDay?(previous.dailyRequestBudget||previous.requestBudget):null;
- const count=Math.min(40,Math.max(0,Math.trunc(Number(source?.count??source?.requests)||0)));
- const blocked=/^HTTP (?:3\d\d|401|403|429):/.test(source?.blocked||source?.stoppedReason||'')?(source.blocked||source.stoppedReason):null;
+ // The checkpoint and the public audit may be written by different tasks.
+ // Never let an older checkpoint reset the higher shared daily count or a block.
+ const count=Math.min(40,Math.max(0,Math.trunc(Number(source?.count??source?.requests)||0),Math.trunc(Number(saved?.count)||0)));
+ const blocked=[saved?.blocked,source?.blocked,source?.stoppedReason].find(v=>/^HTTP (?:3\d\d|401|403|429):/.test(v||''))||null;
  return {date,count,blocked};
 }
 function prioritizeRegistrationOrder(order,checkpoint,d,now){
- const pending=([id])=>{const cat=checkpoint.categories[id];return !cat?Infinity:cat.options.filter(item=>!recentTeamObservation(checkpoint,id,item,d.categories?.[id]||{},now)).length};
+ const pending=([id])=>{const cat=checkpoint.categories[id];return !cat?Infinity:cat.options.filter(item=>verifiedCategoryTeam(d.categories?.[id],item.team)&&!recentTeamObservation(checkpoint,id,item,d.categories?.[id]||{},now)).length};
  return [...order].sort((a,b)=>{const x=pending(a),y=pending(b);return x===y?0:x===Infinity?-1:y===Infinity?1:y-x});
 }
 // A blank generic registration screen is not proof that a team has zero
@@ -324,6 +332,9 @@ function applyRegistrationCheckpoint(d,checkpoint,counters,replacements,now){
   if(!c||!cat||!recentDate(cat.listCheckedOn,now))continue;
   state.listed=cat.options.length;state.listCheckedOn=cat.listCheckedOn;
   for(const item of cat.options){
+   if(!verifiedCategoryTeam(c,item.team)){
+    (state.unverifiedCategoryTeams??=[]).push(item.team);continue;
+   }
    const record=recentTeamObservation(checkpoint,category,item,c,now);
    if(!record)continue;
    if(record.emptyConfirmed){
@@ -381,6 +392,9 @@ async function main(){
    const teamOffset=Math.floor(now.getTime()/86400000)%options.length;
    const teamOrder=[...options.slice(teamOffset),...options.slice(0,teamOffset)];
    for(const item of teamOrder){
+    if(!verifiedCategoryTeam(c,item.team)){
+     (state.unverifiedCategoryTeams??=[]).push(item.team);continue;
+    }
     if(recentTeamObservation(checkpoint,category,item,c,now)){state.reused++;continue;}
     if(!canReadRegistration())break;
     await pause(900);
@@ -438,6 +452,6 @@ async function main(){
  if(reportChanged)await writeFile(auditPath,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({listedTeams,registrationCoverage:coverage,cumulativeRegistrationCoverage,requestBudget:gate.stats(),dailyRequestBudget:report.dailyRequestBudget,cedulasAudit:report.cedulasAudit,updates:counters,changed:changed||reportChanged}));
 }
-export {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,teamBaseline,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling,confirmsEmptyTeamDetail,rememberEmptyRegistrationTeam};
+export {verifiedCategoryTeam,teamOptions,parsePlayers,mergeTeam,parseCedulaScore,syncGreenMirror,publicTables,tableFor,mergeOfficialFixtures,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,teamBaseline,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling,confirmsEmptyTeamDetail,rememberEmptyRegistrationTeam};
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1});
 
