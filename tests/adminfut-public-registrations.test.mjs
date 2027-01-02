@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling,confirmsEmptyTeamDetail,rememberEmptyRegistrationTeam} from '../scripts/sync-adminfut-public-players.mjs';
+import {verifiedCategoryTeam,teamOptions,parsePlayers,mergeTeam,parseCedulaScore,createPublicReadGate,registrationOrder,portraitAsset,retainVerifiedReport,normalizeRegistrationCheckpoint,updateRegistrationList,recentTeamObservation,rememberRegistrationTeam,applyRegistrationCheckpoint,dailyReadState,prioritizeRegistrationOrder,registrationReadCeiling,confirmsEmptyTeamDetail,rememberEmptyRegistrationTeam} from '../scripts/sync-adminfut-public-players.mjs';
 const html='<select name="equipo"><option value="">Todos</option><option value="25">FRANCO FC</option><option value="21">JUVENTUS</option></select>'+
 '<table class="table"><thead><tr><th>Jugador</th><th>Documento (CURP)</th></tr></thead><tbody>'+
 '<tr><td><img src="https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/foto-01" alt="Jugador"></td><td><strong>José García</strong></td><td><code>SENSITIVE_DOCUMENT_SHOULD_NOT_BE_STORED</code></td><td>9</td><td>Delantero</td><td>34 años</td></tr>'+
@@ -99,7 +99,7 @@ test('AdminFut preserves verified fixture rows on an unavailable source without 
 test('registration checkpoint accumulates unique verified teams across days and strips non-sports fields',()=>{
  const first=new Date('2026-12-24T12:00:00Z'),second=new Date('2026-12-25T12:00:00Z');
  const candidates=[{id:'1',team:'A'},{id:'2',team:'B'},{id:'3',team:'C'}];
- const source={categories:{'1':{rosters:{A:['Jugador A']},player_profiles:{}}}};
+ const source={categories:{'1':{standings:[{rows:[['1','A'],['2','B'],['3','C']]}],rosters:{A:['Jugador A']},player_profiles:{}}}};
  const cache=normalizeRegistrationCheckpoint(null,first);
  assert.equal(updateRegistrationList(cache,'1','2',candidates,first),true);
  assert.equal(rememberRegistrationTeam(cache,'1',candidates[0],source.categories['1'],[{name:'Jugador A',photo:'https://res.cloudinary.com/rdk7ndhb/image/upload/v1/jugadores/a',CURP:'never store',phone:'never store'}],first),true);
@@ -117,7 +117,7 @@ test('registration checkpoint accumulates unique verified teams across days and 
 });
 test('registration checkpoint invalidates edited canonical roster, changed team list, and expired data',()=>{
  const now=new Date('2026-12-24T12:00:00Z'),next=new Date('2026-12-25T12:00:00Z');
- const options=[{id:'1',team:'A'},{id:'2',team:'B'},{id:'3',team:'C'}],c={rosters:{A:['Original']},player_profiles:{}};
+ const options=[{id:'1',team:'A'},{id:'2',team:'B'},{id:'3',team:'C'}],c={standings:[{rows:[['1','A'],['2','B'],['3','C']]}],rosters:{A:['Original']},player_profiles:{}};
  const cache=normalizeRegistrationCheckpoint(null,now);
  updateRegistrationList(cache,'1','2',options,now);
  rememberRegistrationTeam(cache,'1',options[0],c,[{name:'Nuevo'}],now);
@@ -151,7 +151,7 @@ test('same-day retries share the budget and preserve refusals across runs',()=>{
  assert.equal(dailyReadState(normalizeRegistrationCheckpoint(cached,new Date('2026-12-27T12:00Z')),{},new Date('2026-12-27T12:00Z')).count,0);
 });
 test('pending lists take priority and accepted registrations preserve observation validity',()=>{
- const now=new Date('2026-12-26T17:00:00Z'),c={rosters:{A:['Original']},player_profiles:{}},d={categories:{'1':c}};
+ const now=new Date('2026-12-26T17:00:00Z'),c={standings:[{rows:[['1','A'],['2','B'],['3','C']]}],rosters:{A:['Original']},player_profiles:{}},d={categories:{'1':c}};
  const cache=normalizeRegistrationCheckpoint(null,now),options=[{id:'1',team:'A'},{id:'2',team:'B'},{id:'3',team:'C'}];
  updateRegistrationList(cache,'1','2',options,now);
  rememberRegistrationTeam(cache,'1',options[0],c,[{name:'Nuevo'}],now);
@@ -175,7 +175,7 @@ test('scheduled review checks the eight pending teams plus five category lists b
 
 
 test('only an explicit matching official team detail verifies an empty roster, never the generic report',()=>{
- const item={id:'18',team:'GALACTICOS'},c={name:'Primera Fuerza',rosters:{GALACTICOS:['Jugador histórico']},player_profiles:{GALACTICOS:[{name:'Jugador histórico'}]}};
+ const item={id:'18',team:'GALACTICOS'},c={name:'Primera Fuerza',standings:[{rows:[['1','GALACTICOS']]}],rosters:{GALACTICOS:['Jugador histórico']},player_profiles:{GALACTICOS:[{name:'Jugador histórico'}]}};
  const html='<html><head><title>GALACTICOS - Primera Fuerza</title></head><body><h1>GALACTICOS</h1><p>Primera Fuerza · TORNEO DE COPA 2026 PRIMERA</p><div>Plantilla</div><p>Sin jugadores registrados.</p><h3>Goleadores</h3><p>Sin goles registrados.</p></body></html>';
  assert.equal(confirmsEmptyTeamDetail(html,item,c),true);
  assert.equal(confirmsEmptyTeamDetail('<p>Selecciona una categoría</p>',item,c),false);
@@ -195,4 +195,27 @@ test('only an explicit matching official team detail verifies an empty roster, n
  assert.deepEqual(summary['3'].confirmedEmptyTeams,[{team:'GALACTICOS',source:'https://www.juventinorosasliga.com/equipo/18/',checkedOn:'2026-12-27'}]);
  assert.equal(JSON.stringify(d),before,'no delete historical players or add empty fields');
  assert.equal(recentTeamObservation(saved,'3',item,c,new Date('2026-12-28T07:00:00Z')),null);
+});
+
+test('mixed AdminFut category options cannot import another division from a cached observation',()=>{
+ const now=new Date('2027-01-02T14:00:00Z');
+ const c={standings:[{rows:[['1','LINCES'],['2','FRANCO FC'],['3','GALACTICOS']]}],rosters:{LINCES:['Jugador A']},player_profiles:{}};
+ const options=[{id:'1',team:'LINCES'},{id:'2',team:'CAPIBARAS'},{id:'3',team:'LA CANCHITA DEPORTES'}];
+ const cache=normalizeRegistrationCheckpoint(null,now);
+ updateRegistrationList(cache,'3','3',options,now);
+ for(const item of options)rememberRegistrationTeam(cache,'3',item,c,[{name:'Jugador '+item.id}],now);
+ const d={categories:{'3':c}},counts={added:0,profiles:0,photo:0,position:0,dorsal:0,names:0};
+ assert.equal(verifiedCategoryTeam(c,'LÍNCES'),true);
+ assert.equal(verifiedCategoryTeam(c,'CAPIBARAS'),false);
+ const summary=applyRegistrationCheckpoint(d,cache,counts,{},now)['3'];
+ assert.equal(summary.verified,1);
+ assert.deepEqual(summary.unverifiedCategoryTeams,['CAPIBARAS','LA CANCHITA DEPORTES']);
+ assert.equal(c.rosters.CAPIBARAS,undefined);
+ assert.equal(c.rosters['LA CANCHITA DEPORTES'],undefined);
+});
+test('a stale checkpoint cannot lower the shared audit budget or clear a source block',()=>{
+ const now=new Date('2027-01-02T14:00:00Z');
+ const checkpoint={dailyReads:{date:'2027-01-02',count:12,blocked:null}};
+ const audit={auditDateUtc:'2027-01-02',dailyRequestBudget:{count:40,blocked:'HTTP 429: límite'}};
+ assert.deepEqual(dailyReadState(checkpoint,audit,now),{date:'2027-01-02',count:40,blocked:'HTTP 429: límite'});
 });
