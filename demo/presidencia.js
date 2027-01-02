@@ -43,6 +43,28 @@ function owner(){
  if(!session)throw Error('Entra primero como presidente en la web y vuelve desde Administración en esta misma pestaña.');
  return session;
 }
+async function verifyOwner(){
+ $('controls').hidden=true;
+ const session=owner();
+ const {actor}=await request(api+'/admin/me','GET',null,session);
+ if(session!==owner())throw Error('Cambió la sesión. Comprueba los permisos otra vez.');
+ if(actor?.owner!==true){
+  const role=actor?.role==='lector'?'El servidor te reconoce como lector. ':'';
+  throw Error(role+'Esta sesión no es la del propietario. El propietario original debe autorizar la vinculación. Cambiar la contraseña no cambia el cargo.');
+ }
+ return session;
+}
+async function inspect(){
+ $('authority').textContent='Comprobando la sesión del propietario…';
+ try{
+  await verifyOwner();
+  if(!$('setup').open)return;
+  $('authority').textContent='Propietario confirmado. Ya puedes vincular o revocar el respaldo.';
+  $('controls').hidden=false;
+ }catch(err){$('authority').textContent=err.status===401?'Tu sesión administrativa venció. Vuelve a entrar en Administración.':err.message}
+}
+$('check').onclick=inspect;
+$('setup').ontoggle=()=>{if($('setup').open)inspect();else $('controls').hidden=true};
 function list(id,items,describe){
  const rows=(items.length?items.map(describe):['Sin registros.']).map(text=>{const li=document.createElement('li');li.textContent=text;return li});
  $(id).replaceChildren(...rows);
@@ -71,7 +93,8 @@ $('reset').onclick=()=>{if($('email').reportValidity())run(async()=>{
  return 'Si tu perfil está registrado, recibirás un enlace. Revisa también el correo no deseado.';
 })};
 $('link').onclick=()=>{if($('access').reportValidity()&&confirm('¿Vincular el perfil verificado al respaldo de presidencia?'))run(async current=>{
- const session=owner(),idToken=await signIn();
+ const session=await verifyOwner();if(current!==epoch)return;
+ const idToken=await signIn();
  if(current!==epoch||owner()!==session)return 'Sesión cambiada. Vuelve a entrar.';
  await request(api+'/admin/backup','POST',{idToken},session);
  try{
@@ -83,7 +106,7 @@ $('link').onclick=()=>{if($('access').reportValidity()&&confirm('¿Vincular el p
  }
 })};
 $('revoke').onclick=()=>{if(confirm('¿Revocar el acceso de respaldo en todos los dispositivos?'))run(async()=>{
- await request(api+'/admin/backup','DELETE',null,owner());return 'Solicitud de revocación procesada.';
+ const session=await verifyOwner();await request(api+'/admin/backup','DELETE',null,session);return 'Solicitud de revocación procesada.';
 })};
 $('draft').onsubmit=e=>{e.preventDefault();run(async current=>{
  const when=new Date($('when').value);
@@ -97,7 +120,7 @@ $('draft').onsubmit=e=>{e.preventDefault();run(async current=>{
 })};
 $('login').hidden=true;
 request(api+'/health/ready').then(r=>{
- if(r.ownerBackup===true)$('login').hidden=false;
+ if(r.ownerBackup===true){$('login').hidden=false;if(window.location?.hash==='#setup')$('setup').open=true;}
  else msg('El respaldo aún no está habilitado en el servidor. Conserva tu acceso habitual.');
 }).catch(()=>msg('No se pudo contactar al servidor. Conserva tu acceso habitual.'));
 })();
