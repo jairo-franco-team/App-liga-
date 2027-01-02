@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{background:#071336;color:#f9fbff;margin:0 auto;max-width:680px;padding:24px 16px;font:17px/1.5 system-ui;overflow-wrap:anywhere}
 a,summary{color:#80eaff}h1,h2{line-height:1.2}h1{font-size:28px}h2{font-size:21px}section,details{border:1px solid #375798;border-radius:16px;background:#102457;margin:18px 0;padding:16px}
 label,input,textarea,button{display:block;width:100%;min-width:0}input,textarea,button{border:1px solid #87baff;border-radius:10px;font:inherit;padding:10px;margin:5px 0 14px}button{background:#83ecff;color:#081b46;font-weight:bold;cursor:pointer}button.secondary{background:transparent;color:white}button:disabled{opacity:.6}li{margin-bottom:12px}ul{padding-left:20px}#status{color:#fff2a9}summary{cursor:pointer}
-</style><script defer src="./presidencia.js?v=2"></script></head>
+</style><script defer src="./presidencia.js?v=3"></script></head>
 <body><main><a href="./?panel=liga&amp;acceso=presidente">← Administración de la app azul</a>
 <h1>Respaldo de presidencia</h1>
 <p>Consulta avisos y fechas de juntas. Puedes guardar borradores para la app. La aprobación y los permisos se gestionan desde la administración principal.</p>
@@ -18,11 +18,13 @@ label,input,textarea,button{display:block;width:100%;min-width:0}input,textarea,
 <label>Contraseña del perfil de la Liga<input id="pass" type="password" autocomplete="current-password" required></label>
 <button>Entrar al respaldo</button></form>
 <button class="secondary" id="reset">Olvidé la contraseña de mi perfil</button>
-<details><summary>Vincular o revocar este respaldo</summary>
+<details id="setup"><summary>Vincular o revocar este respaldo</summary>
+<p id="authority" role="status">Comprueba la sesión de administración antes de vincular el perfil.</p>
+<button type="button" id="check" class="secondary">Comprobar permisos de presidencia</button>
 <p>Por primera vez, activa y verifica el correo del perfil en Seguridad. Después, entra como presidente en la <a href="./?panel=liga&amp;acceso=presidente">web de la Liga</a> y abre este panel en la misma pestaña desde Administración. Escribe arriba el correo autorizado y la contraseña del perfil de la Liga.</p>
 <p>La vinculación requiere la sesión del propietario. El enlace de recuperación cambia la contraseña del perfil de la Liga. La contraseña de Sites se conserva.</p>
-<button id="link">Vincular correo verificado</button>
-<button class="secondary" id="revoke">Revocar respaldo</button></details></section>
+<div id="controls" hidden><button id="link">Vincular correo verificado</button>
+<button class="secondary" id="revoke">Revocar respaldo</button></div></details></section>
 <div id="panel" hidden><button id="close">Cerrar respaldo</button>
 <p>La sesión de respaldo dura hasta 15 minutos.</p>
 <section><h2>Nuevo borrador para la app</h2>
