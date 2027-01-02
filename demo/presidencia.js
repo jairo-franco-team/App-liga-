@@ -63,7 +63,7 @@ function owner(){
   return temporary;
  }
  const session=savedSession();
- if(!session)throw Error('Entra primero como presidente en la web y vuelve desde Administración en esta misma pestaña.');
+ if(!session)throw Error('Entra con la cuenta propietaria desde Administración o pulsa «Comprobar otra cuenta administrativa».');
  return session;
 }
 async function verifyOwner(){
@@ -73,7 +73,17 @@ async function verifyOwner(){
  if(session!==owner())throw Error('Cambió la sesión. Comprueba los permisos otra vez.');
  if(actor?.owner!==true){
   const role=actor?.role==='lector'?'El servidor te reconoce como lector. ':'';
-  throw Error(role+'Esta sesión no es la del propietario. El propietario original debe autorizar la vinculación. Cambiar la contraseña no cambia el cargo.');
+  let account='';
+  if(!temporary&&actor?.id){
+   try{
+    const {admin}=await request(media+'me','GET',null,session);
+    if(String(admin?.id??admin?.username??'').trim()===String(actor.id)&&typeof admin?.username==='string'&&admin.username.trim()){
+     account='Usuario de la Liga «'+admin.username.trim().slice(0,254)+'». ';
+    }
+   }catch{}
+   if(session!==owner())throw Error('Cambió la sesión. Comprueba los permisos otra vez.');
+  }
+  throw Error(account+role+'Esta sesión no es la del propietario. El propietario original debe autorizar la vinculación. Cambiar la contraseña no cambia el cargo.');
  }
  return session;
 }
