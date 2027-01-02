@@ -1,8 +1,9 @@
 name: Edición directa de publicidad
 on:
   push:
-    branches: [main]
+    branches: [prueba-publicidad-3b86d8b]
     paths:
+      - '.github/workflows/edicion-directa-publicidad.yml'
       - 'tests/ad-quick-edit.mjs'
       - 'src/league-advertisements.js'
       - 'src/league-advertisements.css'
@@ -19,5 +20,5 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save playwright --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/ad-quick-edit.mjs
+      - run: node --test tests/ad-save-confirmation.test.mjs
+      - run: CHROME_BIN="$(command -v google-chrome)" node tests/ad-quick-edit.mjs
