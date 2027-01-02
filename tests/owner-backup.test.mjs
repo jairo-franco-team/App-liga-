@@ -88,7 +88,7 @@ test('linking checks both lists with the backup identity before declaring succes
   const calls=[];
   const fetch=async(url,opts)=>{
    calls.push([url.split('/').pop(),opts.headers.Authorization]);
-   return {ok:!(fail&&url.endsWith('/meetings')),json:async()=>({ownerBackup:true,idToken:'sample',items:[]})};
+   return {ok:!(fail&&url.endsWith('/meetings')),json:async()=>({ownerBackup:true,actor:{owner:true},idToken:'sample',items:[]})};
   };
   vm.runInNewContext(readFileSync('public/presidencia.js','utf8'),{document,window:{addEventListener(){}},fetch,AbortSignal,setTimeout,clearTimeout,confirm:()=>true,sessionStorage:{getItem:()=> 'owner-test'}});
   const wait=()=>new Promise(resolve=>setImmediate(resolve));
@@ -98,5 +98,22 @@ test('linking checks both lists with the backup identity before declaring succes
    assert.equal(get('panel').hidden,fail);
    assert.match(get('status').textContent,fail?/No se pudieron comprobar/:/vinculado y comprobado/);
   }finally{get('close').onclick()}
+ }
+});
+
+test('reader or secondary cannot link or revoke even with a president display name',async()=>{
+ for(const actor of [{role:'lector',name:'Presidente'},{role:'presidente',secondary:true,owner:false}]){
+  const nodes={},get=id=>nodes[id]??={hidden:true,open:true,focus(){},reportValidity(){return true}};
+  const calls=[];
+  const fetch=async(url,options)=>{calls.push([url,options.method]);return {ok:true,json:async()=>({actor,ownerBackup:true})}};
+  const document={getElementById:get,querySelectorAll:()=>[]};
+  vm.runInNewContext(readFileSync('public/presidencia.js','utf8'),{document,window:{addEventListener(){}},fetch,AbortSignal,setTimeout,clearTimeout,confirm:()=>true,sessionStorage:{getItem:()=> 'session-test'}});
+  const wait=()=>new Promise(resolve=>setImmediate(resolve));
+  await wait();await get('check').onclick();
+  assert.equal(get('controls').hidden,true);
+  assert.match(get('authority').textContent,/propietario/);
+  get('link').onclick();await wait();get('revoke').onclick();await wait();
+  assert.equal(calls.length,4);
+  for(const [url,method] of calls.slice(1)){assert.ok(url.endsWith('/admin/me'));assert.equal(method,'GET')}
  }
 });
