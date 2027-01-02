@@ -63,18 +63,19 @@ try{
   await page.close();
   console.log('PASS editor GitHub: download, verification, drafts, remote changes, conflicts and offline checks');
  }
- {
+ for(const width of [360,412,1366]){
   const files=Object.fromEntries(['public/anuncios.html','public/anuncios-editor.css','public/anuncios-editor.js','src/league-advertisements.js'].map(path=>['/'+path.replace(/^public\//,''),readExample(path,'utf8')]));
   let saved=null;
   const {server:local,url}=await launch(files,async body=>{
    if(!body)return {sha:'a'.repeat(40),content:Buffer.from(JSON.stringify(examples)).toString('base64')};
    saved=body;return {content:{sha:'b'.repeat(40)}};
   });
-  const page=await browser.newPage();
+  const page=await browser.newPage({viewport:{width,height:830},isMobile:width<500,hasTouch:width<500});
   try{
    await page.route('https://**/*',r=>r.fulfill({headers:{'access-control-allow-origin':'*'},json:{items:[]}}));
    await page.goto(url);
    await page.locator('.ad-row').first().getByRole('button',{name:'Editar'}).click();
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await page.locator('[name=title]').fill('Cambio desde PC');
    await page.locator('#save').click();
    page.once('dialog',d=>d.dismiss());
@@ -86,7 +87,7 @@ try{
    await page.getByText('Guardado en GitHub.',{exact:false}).waitFor();
    assert.equal(saved.sha,'a'.repeat(40));assert.equal(saved.branch,'main');
    assert.equal(JSON.parse(Buffer.from(saved.content,'base64').toString()).items[0].title,'Cambio desde PC');
-   console.log('PASS publicación PC con GitHub simulado y cancelación');
+   console.log('PASS publicación con GitHub simulado y cancelación',width);
   }finally{await page.close();local.close()}
  }
  // The GitHub-only editor must not offer edits for CMS-owned IDs, even
