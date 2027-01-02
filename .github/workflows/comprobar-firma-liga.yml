@@ -1,7 +1,7 @@
-name: Validar actualización de prueba firmada 10357 a 10364
+name: Validar actualización de prueba firmada 10364 a 10366
 on:
   push:
-    branches: [validar-liga-firmada-10364]
+    branches: [validar-liga-firmada-10366]
     paths: ['.github/workflows/comprobar-firma-liga.yml']
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          run-id: 53271068663
+          run-id: 53275432652
           github-token: ${{ github.token }}
           name: Liga-Juventino-Android-APK
       - name: Firmar exclusivamente la compilación comprobada
@@ -24,23 +24,23 @@ jobs:
           KEY_PASS: ${{ secrets.LJR_ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          echo 'c6b287e266af620401945f8e6e2c6b8e5eb017b82d9049649ed8df1ed0d03694  app-debug.apk' | sha256sum -c -
+          echo '1af5a3ea021ba44c36624f8341de8f9d8b49346a4a7136ad8a45b9060f7a11d1  app-debug.apk' | sha256sum -c -
           umask 077
           file=$(mktemp)
           trap 'rm -f "$file"' EXIT
           printf '%s' "$STORE" | base64 -d > "$file"
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          out=Liga-Juventino-Prueba-Firmada-10364.apk
+          out=Liga-Juventino-Prueba-Firmada-10366.apk
           "$tools/apksigner" sign --ks "$file" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out "$out" app-debug.apk
           "$tools/apksigner" verify --print-certs "$out" | grep -F 'certificate SHA-256 digest: 0d13724a63d7fac5709bea96ff50808d3f489eaafafef3cd9e16903ac95eeb29'
           "$tools/aapt" dump badging "$out" > info.txt
-          grep -F "package: name='mx.ligajuventino.app' versionCode='10364'" info.txt
-          unzip -p "$out" assets/public/src/league-advertisements.js | grep -F 'for(const delay of [0,500,1500])'
+          grep -F "package: name='mx.ligajuventino.app' versionCode='10366'" info.txt
+          unzip -p "$out" assets/public/presidencia.html | grep -F 'presidencia.js?v=7'
           sha256sum "$out"
       - uses: actions/upload-artifact@v4
         with:
-          name: Prueba-firmada-10364
-          path: Liga-Juventino-Prueba-Firmada-10364.apk
+          name: Prueba-firmada-10366
+          path: Liga-Juventino-Prueba-Firmada-10366.apk
           retention-days: 30
   actualizar:
     needs: firma
@@ -49,16 +49,16 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Prueba-firmada-10364
+          name: Prueba-firmada-10366
       - uses: actions/download-artifact@v4
         with:
-          run-id: 53231649662
+          run-id: 53272641679
           github-token: ${{ github.token }}
-          name: Prueba-firmada-10357
+          name: Prueba-firmada-10364
           path: anterior
       - run: |
           mv "$(find anterior -name '*.apk' -print -quit)" anterior.apk
-          echo 'd95dabf18b3c285da936d13f1258cdb84b4f37f656a8c7b35af2c0bca157b52f  anterior.apk' | sha256sum -c -
+          echo '84140ac0ae0a87699896bb73c71ae0ec2fb1cfe10f2350d7c10464abc5c13c00  anterior.apk' | sha256sum -c -
       - name: Probar en Android 14
         run: |
           set -eu
@@ -101,13 +101,13 @@ jobs:
           adb install anterior.apk
           uid1=$(adb shell pm list packages -U "$pkg")
           echo "$uid1"
-          adb shell dumpsys package "$pkg" | grep 'versionCode=10357'
-          adb shell run-as "$pkg" mkdir -p files
-          adb shell run-as "$pkg" touch files/test-10357
-          adb install -r Liga-Juventino-Prueba-Firmada-10364.apk
-          test "$uid1" = "$(adb shell pm list packages -U "$pkg")"
           adb shell dumpsys package "$pkg" | grep 'versionCode=10364'
-          adb shell run-as "$pkg" ls files/test-10357
+          adb shell run-as "$pkg" mkdir -p files
+          adb shell run-as "$pkg" touch files/test-10364
+          adb install -r Liga-Juventino-Prueba-Firmada-10366.apk
+          test "$uid1" = "$(adb shell pm list packages -U "$pkg")"
+          adb shell dumpsys package "$pkg" | grep 'versionCode=10366'
+          adb shell run-as "$pkg" ls files/test-10364
           adb shell am start -W -n "$pkg/.MainActivity" | grep 'Status: ok'
           sleep 3
           adb shell pidof "$pkg"
