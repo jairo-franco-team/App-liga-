@@ -1,0 +1,95 @@
+(()=>{
+'use strict';
+const api='https://liga-avisos-api-production-dc421c8a.up.railway.app';
+const $=id=>document.getElementById(id), msg=text=>{$('status').textContent=text;$('status').focus()};
+let ticket='',timer,busy=false,epoch=0;
+function closePanel(){
+ epoch++;ticket='';clearTimeout(timer);$('panel').hidden=true;$('login').hidden=false;
+ $('access').reset();$('draft').reset();$('notices').replaceChildren();$('meetings').replaceChildren();
+}
+window.addEventListener('pagehide',closePanel);
+async function run(fn){
+ if(busy)return;
+ busy=true;const current=epoch;
+ document.querySelectorAll('button:not(#close)').forEach(b=>b.disabled=true);
+ $('status').textContent='Consultando…';
+ try{const result=await fn(current);if(epoch===current)msg(result)}
+ catch(e){if(epoch===current){if(e.status===401&&ticket)closePanel();msg(e.message||'No se pudo completar la operación.')}}
+ finally{busy=false;document.querySelectorAll('button:not(#close)').forEach(b=>b.disabled=false)}
+}
+async function request(url,method='GET',body,auth){
+ const headers={'X-Firebase-Locale':'es'};
+ if(url.startsWith(api))delete headers['X-Firebase-Locale'];
+ if(body)headers['Content-Type']='application/json';
+ if(auth)headers.Authorization='Bearer '+auth;
+ const r=await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(14000)});
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok){
+  if(!url.startsWith(api)&&data.error?.message==='EMAIL_NOT_FOUND'&&body.requestType==='PASSWORD_RESET')return {};
+  throw Object.assign(Error(url.startsWith(api)?data.error||'Servicio no disponible.':'Revisa tu correo y contraseña de la Liga. Si olvidaste la contraseña, solicita un enlace.'),{status:r.status});
+ }
+ return data;
+}
+const firebase=(action,data)=>request('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key=AIzaSyBBEtWQfLSN0DRz6fBn2HuKG7iWn4iFsMg','POST',data);
+async function signIn(){
+ const email=$('email').value.trim(),password=$('pass').value;
+ $('pass').value='';
+ const result=await firebase('signInWithPassword',{email,password,returnSecureToken:true});
+ if(!result.idToken)throw Error('No se pudo confirmar la identidad.');
+ return result.idToken;
+}
+function owner(){
+ const session=sessionStorage.getItem('liga-media-session')||localStorage.getItem('liga-media-session');
+ if(!session)throw Error('Entra primero como presidente en la web y vuelve desde Administración en esta misma pestaña.');
+ return session;
+}
+function list(id,items,describe){
+ const rows=(items.length?items.map(describe):['Sin registros.']).map(text=>{const li=document.createElement('li');li.textContent=text;return li});
+ $(id).replaceChildren(...rows);
+}
+async function refresh(current,token){
+ const [a,b]=await Promise.all(['notices','meetings'].map(path=>request(api+'/admin/'+path,'GET',null,token)));
+ if(current!==epoch)return;
+ const states={draft:'Borrador',queued:'En espera',published:'Publicado',sent:'Enviado',cancelled:'Cancelado'};
+ list('notices',a.items,x=>x.title+' · '+(states[x.status]||x.status)+' · '+new Date(x.send_at).toLocaleString('es-MX')+' — '+x.body);
+ list('meetings',b.items,x=>x.date+' · Versión '+x.revision);
+ return 'Listas actualizadas.';
+}
+$('access').onsubmit=e=>{e.preventDefault();run(async current=>{
+ const token='respaldo.'+await signIn();
+ await refresh(current,token);if(epoch!==current)return;
+ ticket=token;$('panel').hidden=false;$('login').hidden=true;
+ timer=setTimeout(()=>{closePanel();msg('La sesión terminó. Vuelve a entrar.')},15*60000);
+ return 'Acceso de respaldo activo.';
+})};
+$('close').onclick=()=>{closePanel();msg('Respaldo cerrado.')};
+$('reload').onclick=()=>run(current=>refresh(current,ticket));
+$('reset').onclick=()=>{if($('email').reportValidity())run(async()=>{
+ await firebase('sendOobCode',{email:$('email').value.trim(),requestType:'PASSWORD_RESET'});
+ return 'Si tu perfil está registrado, recibirás un enlace. Revisa también el correo no deseado.';
+})};
+$('link').onclick=()=>{if($('access').reportValidity()&&confirm('¿Vincular el perfil verificado al respaldo de presidencia?'))run(async current=>{
+ const session=owner(),idToken=await signIn();
+ if(current!==epoch||owner()!==session)return 'Sesión cambiada. Vuelve a entrar.';
+ await request(api+'/admin/backup','POST',{idToken},session);
+ return 'Vinculación confirmada. Escribe de nuevo tu contraseña del perfil y entra al respaldo.';
+})};
+$('revoke').onclick=()=>{if(confirm('¿Revocar el acceso de respaldo en todos los dispositivos?'))run(async()=>{
+ await request(api+'/admin/backup','DELETE',null,owner());return 'Solicitud de revocación procesada.';
+})};
+$('draft').onsubmit=e=>{e.preventDefault();run(async current=>{
+ const when=new Date($('when').value);
+ if(!(when.getTime()>Date.now()+60000))return 'Selecciona una fecha futura con más de un minuto de margen.';
+ const title=$('title').value.trim(),body=$('body').value.trim();
+ if(!title||!body)return 'Escribe un título y un mensaje.';
+ await request(api+'/admin/notices','POST',{title,body,channels:['app'],category:'Todas',sendAt:when.toISOString()},ticket);
+ if(current!==epoch)return;
+ $('draft').reset();
+ return 'Borrador guardado sin enviar. Actualiza la lista para consultarlo.';
+})};
+$('login').hidden=true;
+request(api+'/health/ready').then(r=>{
+ if(r.ownerBackup===true)$('login').hidden=false;
+ else msg('El respaldo aún no está habilitado en el servidor. Conserva tu acceso habitual.');
+}).catch(()=>msg('No se pudo contactar al servidor. Conserva tu acceso habitual.'));
+})();
