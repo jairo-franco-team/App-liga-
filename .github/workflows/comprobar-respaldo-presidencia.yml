@@ -1,0 +1,29 @@
+name: Comprobar disponibilidad del respaldo de presidencia
+on:
+  push:
+    branches: [verificar-respaldo-presidencia-10357]
+permissions: {}
+jobs:
+  disponibilidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verificar panel y servicio sin iniciar sesión ni enviar avisos
+        run: |
+          python - <<'PY'
+          import urllib.request as u, json
+          origin='https://jairo-franco-team.github.io'
+          api='https://liga-avisos-api-production-dc421c8a.up.railway.app'
+          with u.urlopen(u.Request(api+'/health/ready',headers={'Origin':origin}),timeout=20) as r:
+              d=json.load(r)
+              assert r.headers.get('Access-Control-Allow-Origin') in (origin,'*')
+              for k,v in dict(ready=True,database='connected',ownerBackup=True,approvalRequired=True).items():
+                  assert d.get(k)==v,k
+                  print(k,v)
+          for path in ['presidencia.html','presidencia.js']:
+              with u.urlopen(origin+'/App-liga-/'+path,timeout=20) as r:
+                  body=r.read().decode()
+                  if path.endswith('html'): assert 'presidencia.js' in body
+                  else: assert api in body and 'ownerBackup===true' in body
+                  print(path,r.status)
+          PY
