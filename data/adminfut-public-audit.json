@@ -3,7 +3,7 @@
   "auditDateUtc": "2027-01-02",
   "dailyRequestBudget": {
     "date": "2027-01-02",
-    "count": 15,
+    "count": 20,
     "blocked": null,
     "limit": 40
   },
@@ -4230,8 +4230,8 @@
   ],
   "auditPriority": "players",
   "requestBudget": {
-    "requests": 15,
-    "limit": 15,
+    "requests": 5,
+    "limit": 5,
     "stoppedReason": null
   },
   "cedulasChecked": 158,
@@ -4361,5 +4361,20 @@
     "latestRoundCards": 4,
     "weeklyMatches": 5,
     "confirmedNewChanges": 0
+  },
+  "dailyAccumulatedCards20270102": {
+    "checkedAtUtc": "2027-01-02T01:00:07.062909+00:00",
+    "source": "https://www.juventinorosasliga.com/tabla-tarjetas/",
+    "scope": "Toda la temporada, cinco categorías, amarillas y rojas por jugador/equipo.",
+    "rowsByCategory": {
+      "1": 11,
+      "2": 6,
+      "3": 20,
+      "4": 8,
+      "5": 24
+    },
+    "totalRows": 69,
+    "confirmedNewChanges": 0,
+    "note": "Las 69 filas coinciden con azul. Sin cambios de datos. Presupuesto UTC: 15 lecturas anteriores + 5 acumuladas."
   }
 }
