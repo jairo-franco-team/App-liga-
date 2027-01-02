@@ -2,6 +2,7 @@
  * Requiere PostgreSQL, variables de entorno en hosting privado, Twilio y Web Push.
  * Prohibido exponer credenciales al navegador. No hay endpoints públicos de envío.
  */
+import {backupAccess} from './backup-access.mjs';
 import express from 'express';
 import pg from 'pg';
 import webpush from 'web-push';
@@ -45,8 +46,10 @@ const secretEquals=(a,b)=>{if(typeof a!=='string'||typeof b!=='string')return fa
  const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y)};
 // Valida la sesión existente EN EL SERVIDOR; nunca acepta un rol desde el navegador.
 const ROLES=Object.keys(ROLE_PERMS);
+const backup=backupAccess(pool,E.LJR_OWNER_EMAIL_DIGEST);
 async function admin(req,res,next){
  const bearer=req.get('Authorization')||'';
+ if(bearer.startsWith('Bearer respaldo.'))return backup.authorize(req,res,next);
  if(!/^Bearer [^\s]{16,4096}$/.test(bearer))return res.status(401).json({error:'Inicia sesión como administrador de la Liga'});
  try{
   const response=await fetch(E.LJR_MEDIA_AUTH_BASE+'/api/me',{
@@ -108,10 +111,12 @@ function matchPreferences(rec,job){
 const apiError=(err,res)=>{console.error('Notifier error',err?.message);if(!res.headersSent)res.status(500).json({error:'No se pudo completar la operación'})};
 registerMeetingRoutes({app,pool,admin,requirePermission,audit,apiError});
 registerCedulaRoutes({app,pool,admin,requirePermission,apiError});
+app.post('/admin/backup',admin,backup.link);
+app.delete('/admin/backup',admin,backup.link);
 app.get('/health',(_q,res)=>res.json({ok:true,service:'Liga Juventino Rosas · notificaciones',schedulerEnabled:internalDispatchEnabled}));
 app.get('/health/ready',async(_req,res)=>{
  try{await pool.query('SELECT 1');res.json({ready:true,database:'connected',schedulerEnabled:internalDispatchEnabled,
-  pushEnabled:vapidReady,smsEnabled:smsReady,whatsappEnabled:whatsappReady,approvalRequired:true})}
+  ownerBackup:Boolean(E.LJR_OWNER_EMAIL_DIGEST),pushEnabled:vapidReady,smsEnabled:smsReady,whatsappEnabled:whatsappReady,approvalRequired:true})}
  catch(_){res.status(503).json({ready:false,database:'unavailable',schedulerEnabled:internalDispatchEnabled})}
 });
 app.get('/api/push/public-key',(_q,res)=>vapidReady?res.json({publicKey:E.VAPID_PUBLIC_KEY}):res.status(503).json({error:'Push sin configurar'}));
@@ -207,7 +212,7 @@ app.post('/admin/notices',admin,requirePermission('notices:write'),async(req,res
  try{
  await pool.query(`INSERT INTO ljr_scheduled_notices(id,title,body,category,channels,send_at,created_by,notice_type,team,field,status) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'draft')`,
  [id,text(title,120),text(body,700),category(cat),selected,new Date(when).toISOString(),req.actor.subject,type,text(team,90),text(field,100)]);
- await audit(req,'notices:draft',id,{category:category(cat),channels:selected});
+ await audit(req,'notices:draft',id,{backup:!!req.actor.backup,category:category(cat),channels:selected});
  res.status(201).json({ok:true,id,sendAt:new Date(when).toISOString(),status:'draft',revision:1});
  }catch(e){apiError(e,res)}
 });
