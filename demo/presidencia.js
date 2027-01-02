@@ -2,9 +2,28 @@
 'use strict';
 const api='https://liga-avisos-api-production-dc421c8a.up.railway.app';
 const $=id=>document.getElementById(id), msg=text=>{$('status').textContent=text;$('status').focus()};
+const media='https://liga-juventino-media.ruchiz27mb0698.chatgpt.site/api/';
 let ticket='',timer,busy=false,epoch=0;
+let temporary='',expires=0,expiry,attempt=0;
+function savedSession(){
+ return sessionStorage.getItem('liga-media-session')||localStorage.getItem('liga-media-session')||'';
+}
+async function endSession(value){
+ if(!value||value===savedSession())return;
+ try{
+  await fetch(media+'logout',{method:'POST',headers:{Authorization:'Bearer '+value},credentials:'omit',cache:'no-store',redirect:'error',keepalive:true,signal:AbortSignal.timeout(7000)});
+ }catch{}
+}
+function release(){
+ const previous=temporary;
+ temporary='';expires=0;clearTimeout(expiry);attempt++;
+ $('controls').hidden=true;$('disconnect').hidden=true;$('alternate').hidden=false;
+ $('owner-pass').value='';$('owner-user').value='';
+ $('authority').textContent='Comprueba los permisos antes de continuar.';
+ if(previous)void endSession(previous);
+}
 function closePanel(){
- epoch++;ticket='';clearTimeout(timer);$('panel').hidden=true;$('login').hidden=false;
+ release();epoch++;ticket='';clearTimeout(timer);$('panel').hidden=true;$('login').hidden=false;
  $('access').reset();$('draft').reset();$('notices').replaceChildren();$('meetings').replaceChildren();
 }
 window.addEventListener('pagehide',closePanel);
@@ -39,7 +58,11 @@ async function signIn(){
  return result.idToken;
 }
 function owner(){
- const session=sessionStorage.getItem('liga-media-session')||localStorage.getItem('liga-media-session');
+ if(temporary){
+  if(Date.now()>=expires){release();throw Error('La autorización temporal venció.')}
+  return temporary;
+ }
+ const session=savedSession();
  if(!session)throw Error('Entra primero como presidente en la web y vuelve desde Administración en esta misma pestaña.');
  return session;
 }
@@ -54,17 +77,52 @@ async function verifyOwner(){
  }
  return session;
 }
+$('owner-form').onsubmit=e=>{
+ e.preventDefault();
+ if(temporary||busy)return;
+ run(async current=>{
+  const serial=++attempt;
+  const username=$('owner-user').value.trim(),password=$('owner-pass').value;
+  $('owner-pass').value='';$('controls').hidden=true;
+  if(!username||!password)return 'Escribe el usuario y la contraseña de administración.';
+  const response=await fetch(media+'login',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+   signal:AbortSignal.timeout(14000),headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({username,password,remember:false,device:crypto.randomUUID(),label:'Comprobación temporal de presidencia'})});
+  if(response.status===429)return 'El servidor limitó los intentos. Espera antes de volver a entrar.';
+  if(!response.ok)return response.status===401?'Usuario o contraseña de administración incorrectos.':'No se pudo verificar la cuenta de administración.';
+  const result=await response.json();
+  const value=typeof result?.token==='string'?result.token.trim():'';
+  if(!value)return 'El servidor no confirmó la sesión.';
+  try{
+   if(serial!==attempt||current!==epoch||!$('setup').open)return 'Comprobación cancelada.';
+   const {actor}=await request(api+'/admin/me','GET',null,value);
+   if(serial!==attempt||current!==epoch||!$('setup').open)return 'Comprobación cancelada.';
+   if(actor?.owner!==true){
+    $('authority').textContent='La otra cuenta no tiene permiso de propietario.';
+    return 'La cuenta comprobada no es propietaria. Se conserva el acceso habitual.';
+   }
+   temporary=value;expires=Date.now()+300000;
+   expiry=setTimeout(()=>{release();msg('Terminó la autorización temporal.')},300000);
+   $('alternate').open=false;$('alternate').hidden=true;$('disconnect').hidden=false;
+   $('controls').hidden=false;
+   $('authority').textContent='Propietario verificado temporalmente.';
+   return 'Tienes cinco minutos para vincular el correo verificado o revocar el respaldo.';
+  }finally{if(value!==temporary)await endSession(value)}
+ });
+};
+$('disconnect').onclick=()=>{release();msg('Autorización temporal retirada de este panel.')};
 async function inspect(){
+ const serial=++attempt;
  $('authority').textContent='Comprobando la sesión del propietario…';
  try{
   await verifyOwner();
-  if(!$('setup').open)return;
+  if(serial!==attempt||!$('setup').open)return;
   $('authority').textContent='Propietario confirmado. Ya puedes vincular o revocar el respaldo.';
   $('controls').hidden=false;
- }catch(err){$('authority').textContent=err.status===401?'Tu sesión administrativa venció. Vuelve a entrar en Administración.':err.message}
+ }catch(err){if(serial!==attempt)return;$('authority').textContent=err.status===401?'Tu sesión administrativa venció. Vuelve a entrar en Administración.':err.message}
 }
 $('check').onclick=inspect;
-$('setup').ontoggle=()=>{if($('setup').open)inspect();else $('controls').hidden=true};
+$('setup').ontoggle=()=>{if($('setup').open)inspect();else release()};
 function list(id,items,describe){
  const rows=(items.length?items.map(describe):['Sin registros.']).map(text=>{const li=document.createElement('li');li.textContent=text;return li});
  $(id).replaceChildren(...rows);
@@ -81,7 +139,7 @@ async function openBackup(current,idToken){
  if(current!==epoch)return;
  const token='respaldo.'+idToken;
  await refresh(current,token);if(epoch!==current)return;
- ticket=token;$('panel').hidden=false;$('login').hidden=true;
+ release();ticket=token;$('panel').hidden=false;$('login').hidden=true;
  timer=setTimeout(()=>{closePanel();msg('La sesión terminó. Vuelve a entrar.')},15*60000);
  return 'Acceso de respaldo activo.';
 }
@@ -97,6 +155,7 @@ $('link').onclick=()=>{if($('access').reportValidity()&&confirm('¿Vincular el p
  const idToken=await signIn();
  if(current!==epoch||owner()!==session)return 'Sesión cambiada. Vuelve a entrar.';
  await request(api+'/admin/backup','POST',{idToken},session);
+ release();
  try{
   await openBackup(current,idToken);
   return 'Respaldo vinculado y comprobado. Ya puedes consultar los avisos y las juntas.';
@@ -106,7 +165,7 @@ $('link').onclick=()=>{if($('access').reportValidity()&&confirm('¿Vincular el p
  }
 })};
 $('revoke').onclick=()=>{if(confirm('¿Revocar el acceso de respaldo en todos los dispositivos?'))run(async()=>{
- const session=await verifyOwner();await request(api+'/admin/backup','DELETE',null,session);return 'Solicitud de revocación procesada.';
+ const session=await verifyOwner();await request(api+'/admin/backup','DELETE',null,session);release();return 'Solicitud de revocación procesada.';
 })};
 $('draft').onsubmit=e=>{e.preventDefault();run(async current=>{
  const when=new Date($('when').value);
