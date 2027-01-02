@@ -496,7 +496,7 @@ async function notifyAPI(path,options={}){
 }
 window.LJR_MEDIA={api,notifyAPI,get admin(){return admin},get authReady(){return authReady},login,manage,edit,broadcast,transmit,invitations,refresh,base,modal,view,get items(){return items},restoreAdminSession,deviceRemembered,hasSession:()=>!!token};
 // The private link opens the regular CMS login. It never confers a role.
-if(new URLSearchParams(location.search).get('panel')==='liga'){
+if(new URLSearchParams(location.search).get('panel')==='liga'||new URLSearchParams(location.search).get('acceso')==='presidente'){
  const enter=async()=>{
   const url=new URL(location.href);
   if(url.searchParams.get('acceso')!=='presidente')url.searchParams.delete('panel');
