@@ -1,9 +1,9 @@
 {
   "source": "https://www.juventinorosasliga.com",
-  "auditDateUtc": "2027-01-01",
+  "auditDateUtc": "2027-01-02",
   "dailyRequestBudget": {
-    "date": "2027-01-01",
-    "count": 40,
+    "date": "2027-01-02",
+    "count": 15,
     "blocked": null,
     "limit": 40
   },
@@ -4230,8 +4230,8 @@
   ],
   "auditPriority": "players",
   "requestBudget": {
-    "requests": 16,
-    "limit": 16,
+    "requests": 15,
+    "limit": 15,
     "stoppedReason": null
   },
   "cedulasChecked": 158,
@@ -4342,5 +4342,24 @@
       "Intermedia": 13
     },
     "note": "Consulta manual del informe público por categoría y equipo. Los 54 filtros de altas no equivalen al número de clubes de la clasificación. Este informe no detecta cambios de retrato en fichas existentes."
+  },
+  "dailyDisciplineReview20270102": {
+    "checkedAtUtc": "2027-01-02T00:16:16.708799+00:00",
+    "scope": "Castigados de cinco categorías, tarjetas de última jornada, inicio de cuatro categorías y reporte semanal.",
+    "suspensionRowsByCategory": {
+      "1": 2,
+      "2": 0,
+      "3": 1,
+      "4": 25,
+      "5": 2
+    },
+    "blueOnlySuspensionsByCategory": {
+      "2": 1,
+      "5": 2
+    },
+    "note": "No se eliminan sanciones por ausencia: los tres registros azules sin equivalente público requieren cédula o confirmación administrativa. Las tarjetas consultadas son de la última jornada, no el acumulado; revisar jornada=todas. Los campeones visibles coinciden. El rol semanal sigue en conflicto con las capturas que Jairo aportó; se conserva la decisión previa hasta confirmar cuál aviso es posterior.",
+    "latestRoundCards": 4,
+    "weeklyMatches": 5,
+    "confirmedNewChanges": 0
   }
 }
