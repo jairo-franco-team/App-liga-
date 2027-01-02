@@ -4401,5 +4401,14 @@
       "Tres sanciones solo azules requieren cédula o resolución antes de eliminarlas"
     ],
     "budgetNote": "40 lecturas UTC: 15 disciplina/inicios/semanal, 5 tarjetas acumuladas, 15 jornadas/posiciones/goleo y 5 planteles. Un filtro de plantel devolvió un equipo de otra categoría; no se importó. Sin cambios deportivos confirmados."
+  },
+  "categoryGuard20270102": {
+    "mergedCommit": "8487b4ae5b3c881d04f83ff99054f6a27ee59271",
+    "pullRequest": 175,
+    "webChecks": "success",
+    "androidChecks": "success",
+    "stableApkReplaced": false,
+    "followUpScheduled": true,
+    "noticeSent": true
   }
 }
