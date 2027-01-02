@@ -388,13 +388,24 @@ async function putAd(id,payload,revision,published){
  // The write may have succeeded even if the read-back fails. Never retry it
  // automatically: the next save must use the server's current revision.
  try{
-  const result=await api('content?admin=1');
-  const saved=Array.isArray(result?.items)&&result.items.find(x=>x.id===id);
-  const p=saved?.payload;
-  if(!saved||saved.published!==published||!p||
-    ['title','body','mediaType','mediaUrl','placement','enabled','example'].some(k=>p[k]!==payload[k]))
-   throw Error('La respuesta no coincide con el anuncio guardado');
-  return saved;
+  const fields={title:'título',body:'texto',mediaType:'formato',mediaUrl:'archivo',placement:'ubicación',enabled:'activación',example:'ejemplo',url:'enlace',locality:'localidad',whatsapp:'WhatsApp',from:'inicio',to:'fin',priority:'prioridad'};
+  for(const delay of [0,500,1500]){
+   if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
+   const result=await api('content?admin=1');
+   const saved=Array.isArray(result?.items)&&result.items.find(x=>x.id===id);
+   const p=saved?.payload;
+   const differences=[];
+   if(!p)differences.push('registro');
+   else{
+    if(saved.published!==published&&saved.published!==Number(published))differences.push('publicación');
+    for(const [key,label] of Object.entries(fields)){
+     if(!Object.hasOwn(payload,key))continue;
+     if((p[key]??'')!==payload[key])differences.push(label);
+    }
+   }
+   if(!differences.length)return saved;
+   if(delay===1500)throw Error('No coincide: '+differences.join(', '));
+  }
  }catch(e){throw Object.assign(Error('El servidor recibió el cambio, pero no se pudo verificar: '+e.message),{submitted:true})}
 }
 function editor(record,onSaved){
